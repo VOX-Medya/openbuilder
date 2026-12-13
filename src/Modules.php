@@ -84,7 +84,7 @@ final class Modules {
 			'custom-assets' => array(
 				'title'       => __( 'Custom Fonts & Icons', 'openbuilder' ),
 				'description' => __( 'Custom fonts, Adobe Fonts, custom icon sets and Font Awesome Pro kits.', 'openbuilder' ),
-				'icon'        => 'typography',
+				'icon'        => 'edit',
 				'tone'        => 'lavender',
 				'status'      => 'stable',
 			),
