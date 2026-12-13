@@ -406,8 +406,8 @@ class Admin_Page {
 			$search_form .= '</select></label>';
 		}
 		foreach ( array(
-			'after'  => __( 'From', 'openbuilder' ),
-			'before' => __( 'To', 'openbuilder' ),
+			'after'  => _x( 'From', 'date range start', 'openbuilder' ),
+			'before' => _x( 'To', 'date range end', 'openbuilder' ),
 		) as $key => $label ) {
 			$search_form .= '<label class="ob-field"><span>' . esc_html( $label ) . '</span>';
 			$search_form .= '<input type="date" id="ob-submissions-' . esc_attr( $key ) . '" name="' . esc_attr( $key ) . '" value="' . esc_attr( $filters[ $key ] ) . '"></label>';
