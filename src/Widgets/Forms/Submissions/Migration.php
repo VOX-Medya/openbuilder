@@ -21,6 +21,15 @@ class Migration {
 	const VERSION = 5;
 
 	/**
+	 * Set once every index of the schema is present. Kept apart from the
+	 * shared schema version above, which other plugins read as well.
+	 */
+	const INDEX_OPTION  = 'openbuilder_submissions_indexes';
+	const INDEX_VERSION = 1;
+
+	const RETRY_TRANSIENT = 'openbuilder_submissions_indexes_retry';
+
+	/**
 	 * Checked during this request.
 	 *
 	 * @var bool
@@ -36,16 +45,30 @@ class Migration {
 		}
 		self::$checked = true;
 
-		if ( (int) get_option( self::OPTION ) >= self::VERSION && Query::tables_exist() ) {
+		$exist = Query::tables_exist();
+		if ( $exist && get_transient( self::RETRY_TRANSIENT ) ) {
+			return; // A repair failed a moment ago: do not hammer the database on every request.
+		}
+		if ( $exist && (int) get_option( self::OPTION ) >= self::VERSION && (int) get_option( self::INDEX_OPTION ) >= self::INDEX_VERSION ) {
 			return;
 		}
-		if ( Query::tables_exist() ) {
-			// Tables from an older schema: add what the current one has.
+		if ( $exist ) {
+			// Tables from an older schema, or without all their indexes: add what is missing.
 			self::upgrade();
 		} else {
 			self::create();
 		}
-		update_option( self::OPTION, self::VERSION );
+
+		// Versions only advance once the tables and every index are really there.
+		if ( ! Query::tables_exist() || self::missing_indexes() ) {
+			set_transient( self::RETRY_TRANSIENT, 1, HOUR_IN_SECONDS );
+			return;
+		}
+		delete_transient( self::RETRY_TRANSIENT );
+		if ( (int) get_option( self::OPTION ) < self::VERSION ) {
+			update_option( self::OPTION, self::VERSION );
+		}
+		update_option( self::INDEX_OPTION, self::INDEX_VERSION );
 	}
 
 	/**
@@ -120,52 +143,94 @@ class Migration {
 	}
 
 	/**
-	 * Adds the indexes that are missing.
+	 * Indexes of the schema: table => index name => column definition.
+	 *
+	 * Columns shorter than 191 characters are indexed whole (MySQL and
+	 * MariaDB refuse a prefix longer than the column); only the long text
+	 * columns get a prefix.
+	 *
+	 * @return array
+	 */
+	private static function indexes() {
+		return array(
+			Query::table()        => array(
+				'main_meta_id_index'   => array( 'main_meta_id' ),
+				'hash_id_unique_index' => array( 'hash_id', 'UNIQUE' ),
+				'hash_id_index'        => array( 'hash_id' ),
+				'type_index'           => array( 'type' ),
+				'post_id_index'        => array( 'post_id' ),
+				'element_id_index'     => array( 'element_id' ),
+				'campaign_id_index'    => array( 'campaign_id' ),
+				'user_id_index'        => array( 'user_id' ),
+				'user_ip_index'        => array( 'user_ip' ),
+				'status_index'         => array( 'status' ),
+				'is_read_index'        => array( 'is_read' ),
+				'created_at_gmt_index' => array( 'created_at_gmt' ),
+				'updated_at_gmt_index' => array( 'updated_at_gmt' ),
+				'created_at_index'     => array( 'created_at' ),
+				'updated_at_index'     => array( 'updated_at' ),
+				'referer_index'        => array( 'referer', '', 191 ),
+				'referer_title_index'  => array( 'referer_title', '', 191 ),
+			),
+			Query::values_table() => array(
+				'submission_id_index' => array( 'submission_id' ),
+				'key_index'           => array( 'key' ),
+			),
+			Query::log_table()    => array(
+				'submission_id_index'  => array( 'submission_id' ),
+				'action_name_index'    => array( 'action_name' ),
+				'status_index'         => array( 'status' ),
+				'created_at_gmt_index' => array( 'created_at_gmt' ),
+				'updated_at_gmt_index' => array( 'updated_at_gmt' ),
+				'created_at_index'     => array( 'created_at' ),
+				'updated_at_index'     => array( 'updated_at' ),
+			),
+		);
+	}
+
+	/**
+	 * ALTER fragment that adds one index.
+	 *
+	 * @param string $name       Index name.
+	 * @param array  $definition Column, optional UNIQUE, optional prefix length.
+	 * @return string
+	 */
+	private static function index_sql( $name, array $definition ) {
+		$unique = ! empty( $definition[1] ) ? $definition[1] . ' ' : '';
+		$prefix = ! empty( $definition[2] ) ? ' (' . (int) $definition[2] . ')' : '';
+		return "ADD {$unique}INDEX `{$name}` (`{$definition[0]}`{$prefix})";
+	}
+
+	/**
+	 * Indexes the tables do not have yet: table => index name => definition.
+	 *
+	 * @return array
+	 */
+	private static function missing_indexes() {
+		global $wpdb;
+		$missing = array();
+		// phpcs:disable WordPress.DB.DirectDatabaseQuery,WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- our own table names.
+		foreach ( self::indexes() as $table => $list ) {
+			$existing = $wpdb->get_col( "SHOW INDEX FROM `{$table}`", 2 );
+			$lack     = array_diff_key( $list, array_flip( (array) $existing ) );
+			if ( $lack ) {
+				$missing[ $table ] = $lack;
+			}
+		}
+		// phpcs:enable
+		return $missing;
+	}
+
+	/**
+	 * Adds the indexes that are missing, one statement each so a refused
+	 * index cannot keep the others from being created.
 	 */
 	private static function add_indexes() {
 		global $wpdb;
-		$len     = 191;
-		$indexes = array(
-			Query::table()        => array(
-				'main_meta_id_index'   => 'ADD INDEX `main_meta_id_index` (`main_meta_id`)',
-				'hash_id_unique_index' => "ADD UNIQUE INDEX `hash_id_unique_index` (`hash_id` ({$len}))",
-				'hash_id_index'        => "ADD INDEX `hash_id_index` (`hash_id` ({$len}))",
-				'type_index'           => "ADD INDEX `type_index` (`type` ({$len}))",
-				'post_id_index'        => 'ADD INDEX `post_id_index` (`post_id`)',
-				'element_id_index'     => "ADD INDEX `element_id_index` (`element_id` ({$len}))",
-				'campaign_id_index'    => 'ADD INDEX `campaign_id_index` (`campaign_id`)',
-				'user_id_index'        => 'ADD INDEX `user_id_index` (`user_id`)',
-				'user_ip_index'        => 'ADD INDEX `user_ip_index` (`user_ip`)',
-				'status_index'         => 'ADD INDEX `status_index` (`status`)',
-				'is_read_index'        => 'ADD INDEX `is_read_index` (`is_read`)',
-				'created_at_gmt_index' => 'ADD INDEX `created_at_gmt_index` (`created_at_gmt`)',
-				'updated_at_gmt_index' => 'ADD INDEX `updated_at_gmt_index` (`updated_at_gmt`)',
-				'created_at_index'     => 'ADD INDEX `created_at_index` (`created_at`)',
-				'updated_at_index'     => 'ADD INDEX `updated_at_index` (`updated_at`)',
-				'referer_index'        => "ADD INDEX `referer_index` (`referer` ({$len}))",
-				'referer_title_index'  => "ADD INDEX `referer_title_index` (`referer_title` ({$len}))",
-			),
-			Query::values_table() => array(
-				'submission_id_index' => 'ADD INDEX `submission_id_index` (`submission_id`)',
-				'key_index'           => "ADD INDEX `key_index` (`key` ({$len}))",
-			),
-			Query::log_table()    => array(
-				'submission_id_index'  => 'ADD INDEX `submission_id_index` (`submission_id`)',
-				'action_name_index'    => "ADD INDEX `action_name_index` (`action_name` ({$len}))",
-				'status_index'         => 'ADD INDEX `status_index` (`status`)',
-				'created_at_gmt_index' => 'ADD INDEX `created_at_gmt_index` (`created_at_gmt`)',
-				'updated_at_gmt_index' => 'ADD INDEX `updated_at_gmt_index` (`updated_at_gmt`)',
-				'created_at_index'     => 'ADD INDEX `created_at_index` (`created_at`)',
-				'updated_at_index'     => 'ADD INDEX `updated_at_index` (`updated_at`)',
-			),
-		);
-
 		// phpcs:disable WordPress.DB.DirectDatabaseQuery,WordPress.DB.PreparedSQL.InterpolatedNotPrepared,WordPress.DB.PreparedSQL.NotPrepared -- our own table names.
-		foreach ( $indexes as $table => $list ) {
-			$existing = $wpdb->get_col( "SHOW INDEX FROM `{$table}`", 2 );
-			$missing  = array_diff_key( $list, array_flip( (array) $existing ) );
-			if ( $missing ) {
-				$wpdb->query( "ALTER TABLE `{$table}` " . implode( ', ', $missing ) );
+		foreach ( self::missing_indexes() as $table => $list ) {
+			foreach ( $list as $name => $definition ) {
+				$wpdb->query( "ALTER TABLE `{$table}` " . self::index_sql( $name, $definition ) );
 			}
 		}
 		// phpcs:enable
