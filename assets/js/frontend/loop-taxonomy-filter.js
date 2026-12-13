@@ -119,8 +119,118 @@
 				} );
 			},
 
+			/**
+			 * Responsive widget setting for the current device.
+			 *
+			 * @param {string} name Setting name without device suffix.
+			 * @return {string}
+			 */
+			deviceSetting: function ( name ) {
+				var frontend = window.elementorFrontend;
+				return frontend.utils.controls.getResponsiveControlValue( this.getElementSettings(), name, '', frontend.getCurrentDeviceMode() );
+			},
+
+			/**
+			 * Width the items would take on one row.
+			 *
+			 * @param {Element} bar Filter row.
+			 * @return {number}
+			 */
+			itemsWidth: function ( bar ) {
+				var gap = parseFloat( window.getComputedStyle( bar ).columnGap ) || 0;
+				return Array.prototype.reduce.call( bar.children, function ( total, child ) {
+					return total + child.offsetWidth + gap;
+				}, 0 );
+			},
+
+			/**
+			 * An overflowing scroll row starts at its first item (centred or
+			 * end aligned content would be cut off at the start); a row that
+			 * fits goes back to the configured alignment.
+			 */
+			setScrollAlignment: function () {
+				var bar = this.elements.$bar[ 0 ];
+				if ( ! bar || ! bar.children.length ) {
+					return;
+				}
+
+				if ( 'enable' === this.deviceSetting( 'horizontal_scroll' ) && bar.clientWidth < this.itemsWidth( bar ) ) {
+					bar.style.setProperty( '--e-filter-justify-content', 'start' );
+					if ( 'end' === this.deviceSetting( 'item_alignment_horizontal' ) ) {
+						bar.scrollLeft = window.elementorFrontend.config.is_rtl ? -bar.scrollWidth : bar.scrollWidth;
+					} else {
+						bar.scrollLeft = 0;
+					}
+				} else {
+					bar.style.setProperty( '--e-filter-justify-content', '' );
+				}
+			},
+
+			bindScrollEvents: function () {
+				var self = this;
+				var bar = this.elements.$bar[ 0 ];
+				var startX = null;
+				var moved = false;
+
+				if ( ! bar ) {
+					return;
+				}
+
+				this.elements.$bar.on( 'mousedown.obLoopFilterScroll', function ( event ) {
+					startX = event.pageX;
+					moved = false;
+					bar.classList.add( 'e-scroll' );
+				} );
+
+				this.elements.$bar.on( 'mousemove.obLoopFilterScroll', function ( event ) {
+					if ( null === startX || 'enable' !== self.deviceSetting( 'horizontal_scroll' ) || bar.scrollWidth <= bar.clientWidth ) {
+						return;
+					}
+					event.preventDefault();
+					var delta = event.pageX - startX;
+					if ( ! moved && Math.abs( delta ) < 4 ) {
+						return;
+					}
+					moved = true;
+					bar.scrollLeft -= delta;
+					startX = event.pageX;
+					bar.classList.add( 'e-scroll-active' );
+				} );
+
+				this.elements.$bar.on( 'mouseup.obLoopFilterScroll mouseleave.obLoopFilterScroll', function () {
+					startX = null;
+					bar.classList.remove( 'e-scroll', 'e-scroll-active' );
+				} );
+
+				// A drag must not count as a click on the item under the pointer.
+				this.onDragClick = function ( event ) {
+					if ( moved ) {
+						moved = false;
+						event.preventDefault();
+						event.stopImmediatePropagation();
+					}
+				};
+				bar.addEventListener( 'click', this.onDragClick, true );
+
+				this.resizeEvent = 'resize.obLoopFilterScroll' + this.getUniqueHandlerID();
+				$( window ).on( this.resizeEvent, function () {
+					clearTimeout( self.resizeTimer );
+					self.resizeTimer = setTimeout( function () {
+						self.setScrollAlignment();
+					}, 100 );
+				} );
+				this.setScrollAlignment();
+			},
+
+			onElementChange: function ( name ) {
+				if ( 0 === name.indexOf( 'horizontal_scroll' ) || 0 === name.indexOf( 'item_alignment_horizontal' ) ) {
+					this.setScrollAlignment();
+				}
+			},
+
 			bindEvents: function () {
 				var self = this;
+				this.bindScrollEvents();
 				this.elements.$bar.on( 'click.obLoopFilter', this.getSettings( 'selectors.item' ), function ( event ) {
 					event.preventDefault();
 					self.onItemClick( $( this ) );
@@ -128,7 +238,14 @@
 			},
 
 			unbindEvents: function () {
-				this.elements.$bar.off( '.obLoopFilter' );
+				this.elements.$bar.off( '.obLoopFilter .obLoopFilterScroll' );
+				if ( this.onDragClick && this.elements.$bar[ 0 ] ) {
+					this.elements.$bar[ 0 ].removeEventListener( 'click', this.onDragClick, true );
+				}
+				clearTimeout( this.resizeTimer );
+				if ( this.resizeEvent ) {
+					$( window ).off( this.resizeEvent );
+				}
 			},
 
 			onItemClick: function ( $item ) {
