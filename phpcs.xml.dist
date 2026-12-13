@@ -15,6 +15,19 @@
 	<rule ref="WordPress">
 		<exclude name="WordPress.Files.FileName"/>
 	</rule>
+	<!-- Methods documented with a bare {@inheritdoc} inherit the parent's @param and @return tags (Elementor and WordPress
+		overrides), so they are not asked to repeat them. -->
+	<rule ref="Squiz.Commenting.FunctionComment">
+		<properties>
+			<property name="skipIfInheritdoc" value="true"/>
+		</properties>
+	</rule>
+	<!-- Parameter names such as $class, $default, $parent and $list are used by Elementor and WordPress signatures that
+		OpenBuilder overrides, by hook callbacks and by many small helpers; callers pass them positionally, so the PHP 8
+		named-argument concern behind this sniff does not apply and renaming them would only add churn. -->
+	<rule ref="Universal.NamingConventions.NoReservedKeywordParameterNames">
+		<severity>0</severity>
+	</rule>
 	<rule ref="WordPress.WP.I18n">
 		<properties>
 			<property name="text_domain" type="array" value="openbuilder"/>
