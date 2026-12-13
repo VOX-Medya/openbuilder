@@ -143,7 +143,7 @@ class Purchase_Summary extends Base {
 	 */
 	protected function render() {
 		$elementor = \Elementor\Plugin::$instance;
-		$preview   = $elementor->editor->is_edit_mode() || $elementor->preview->is_preview_mode() || is_preview();
+		$preview   = $this->is_order_preview( $elementor );
 
 		if ( $preview ) {
 			$this->set_preview_order();
@@ -175,6 +175,23 @@ class Purchase_Summary extends Base {
 			remove_filter( 'woocommerce_thankyou_order_id', array( $this, 'get_preview_order_id' ) );
 			remove_filter( 'woocommerce_thankyou_order_key', array( $this, 'get_preview_order_key' ) );
 		}
+	}
+
+	/**
+	 * Whether the widget should show a preview order instead of the visitor's own.
+	 *
+	 * The editor and the Elementor preview already check edit rights. The plain
+	 * WordPress `?preview=true` flag does not: anyone can add it to a public page,
+	 * so there the visitor must also be allowed to manage orders.
+	 *
+	 * @param \Elementor\Plugin $elementor Elementor instance.
+	 * @return bool
+	 */
+	protected function is_order_preview( $elementor ) {
+		if ( $elementor->editor->is_edit_mode() || $elementor->preview->is_preview_mode() ) {
+			return true;
+		}
+		return is_preview() && current_user_can( 'edit_shop_orders' );
 	}
 
 	/**
