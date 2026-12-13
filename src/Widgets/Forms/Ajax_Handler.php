@@ -102,8 +102,14 @@ class Ajax_Handler {
 	 * @return string
 	 */
 	public static function get_default_message( $id, $settings ) {
-		if ( ! empty( $settings['custom_messages'] ) && isset( $settings[ $id . '_message' ] ) ) {
-			return $settings[ $id . '_message' ];
+		// Two controls are not named after their outcome: server_message and invalid_message.
+		$names = array(
+			self::SERVER_ERROR => 'server_message',
+			self::INVALID_FORM => 'invalid_message',
+		);
+		$name  = isset( $names[ $id ] ) ? $names[ $id ] : $id . '_message';
+		if ( ! empty( $settings['custom_messages'] ) && isset( $settings[ $name ] ) ) {
+			return $settings[ $name ];
 		}
 		$messages = self::get_default_messages();
 		return isset( $messages[ $id ] ) ? $messages[ $id ] : esc_html__( 'Unknown error.', 'openbuilder' );
