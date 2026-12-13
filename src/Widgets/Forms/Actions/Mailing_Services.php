@@ -360,9 +360,15 @@ class Mailing_Services {
 
 		if ( $double ) {
 			// Someone who unsubscribed earlier has to confirm again; a current subscriber is left alone.
-			$existing = self::request( 'GET', $member, $headers, null, array( 200, 404 ) );
-			if ( 200 === $existing['code'] && isset( $existing['body']['status'] ) && 'subscribed' !== $existing['body']['status'] ) {
-				$body['status'] = 'pending';
+			// If the lookup itself fails, the request below still goes out without a "status": a new member
+			// is created as pending and an existing one keeps their status (a bad key fails there too).
+			try {
+				$existing = self::request( 'GET', $member, $headers, null, array( 200, 404 ) );
+				if ( 200 === $existing['code'] && isset( $existing['body']['status'] ) && 'subscribed' !== $existing['body']['status'] ) {
+					$body['status'] = 'pending';
+				}
+			} catch ( \Exception $e ) {
+				unset( $e );
 			}
 		} else {
 			$body['status'] = 'subscribed';

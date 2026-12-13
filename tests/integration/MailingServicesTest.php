@@ -477,17 +477,26 @@ class MailingServicesTest extends TestCase {
 		$this->assertSame( 'pending', $this->json( 1 )['status_if_new'] );
 	}
 
-	public function test_mailchimp_double_opt_in_fails_when_the_member_lookup_fails() {
-		// Pro ignores a failed lookup and goes on; here the visitor and the log learn that nothing was sent.
+	public function test_mailchimp_double_opt_in_goes_on_when_the_member_lookup_fails() {
+		// The lookup only decides whether a former subscriber is asked again; without it a new member is still pending.
 		$this->options['elementor_pro_mailchimp_api_key'] = 'sitekey-us5';
-		$this->answers									  = array( array( 500, array() ) );
-		try {
-			Mailing_Services::send( 'mailchimp', $this->mailchimp_record( array( 'mailchimp_double_opt_in' => 'yes' ) ) );
-			$this->fail( 'Expected a failure.' );
-		} catch ( \Exception $e ) {
-			$this->assertSame( 'HTTP 500', $e->getMessage() );
-		}
-		$this->assertCount( 1, $this->requests, 'No member request after a failed lookup.' );
+		$this->answers									  = array(
+			array( 500, array() ),
+			array( 200, array( 'tags' => array() ) ),
+		);
+		Mailing_Services::send( 'mailchimp', $this->mailchimp_record( array( 'mailchimp_double_opt_in' => 'yes', 'mailchimp_tags' => '' ) ) );
+
+		$this->assertCount( 2, $this->requests );
+		$this->assertSame( 'GET', $this->requests[0]['method'] );
+		$this->assertSame( 'PUT', $this->requests[1]['method'] );
+		$this->assertSame( 'pending', $this->json( 1 )['status_if_new'] );
+		$this->assertArrayNotHasKey( 'status', $this->json( 1 ), 'Never subscribe someone directly when double opt-in is on.' );
+
+		// A rejected key still fails, at the member request.
+		$this->requests = array();
+		$this->answers	= array( array( 401, array( 'detail' => 'API Key Invalid' ) ), array( 401, array( 'detail' => 'API Key Invalid' ) ) );
+		$this->expectExceptionMessage( 'HTTP 401 API Key Invalid' );
+		Mailing_Services::send( 'mailchimp', $this->mailchimp_record( array( 'mailchimp_double_opt_in' => 'yes' ) ) );
 	}
 
 	public function test_mailchimp_existing_member_keeps_their_tags_when_new_ones_are_added() {
