@@ -101,12 +101,34 @@ class I18nLocaleSwitchTest extends TestCase {
 	}
 
 	/**
-	 * Skips when something already loaded the public Pro domain (it cannot be restored safely).
+	 * Skips when something already loaded the public Pro domain, or the translation controller still holds a
+	 * catalog for it in any locale (unload_textdomain( ..., true ) leaves those behind while
+	 * is_textdomain_loaded() reports false). Such state cannot be restored safely.
 	 */
 	private function skip_when_public_pro_domain_is_loaded() {
 		if ( is_textdomain_loaded( 'elementor-pro' ) ) {
 			$this->markTestSkipped( 'The elementor-pro domain is already loaded here.' );
 		}
+		$property = new ReflectionProperty( 'WP_Translation_Controller', 'loaded_translations' );
+		if ( PHP_VERSION_ID < 80100 ) {
+			$property->setAccessible( true );
+		}
+		foreach ( (array) $property->getValue( WP_Translation_Controller::get_instance() ) as $domains ) {
+			if ( ! empty( $domains['elementor-pro'] ) ) {
+				$this->markTestSkipped( 'The translation controller already holds an elementor-pro catalog.' );
+			}
+		}
+	}
+
+	/**
+	 * The text in the installation's default language (not necessarily English).
+	 *
+	 * @param string $text Original text.
+	 * @return string
+	 */
+	private function default_text( $text = 'This field is required.' ) {
+		$this->use_locale( null );
+		return __( $text, 'openbuilder' ); // phpcs:ignore WordPress.WP.I18n
 	}
 
 	public function filter_pack_dir() {
@@ -201,8 +223,7 @@ class I18nLocaleSwitchTest extends TestCase {
 		file_put_contents( $this->pack_dir . '/elementor-pro-de_DE.mo', self::mo( array( 'This field is required.' => 'Pflichtfeld (Pro)' ) ) );
 		file_put_contents( $this->pack_dir . '/elementor-pro-tr_TR.mo', self::mo( array( 'This field is required.' => 'Zorunlu (Pro)' ) ) );
 
-		$this->use_locale( null );
-		$this->assertSame( 'This field is required.', __( 'This field is required.', 'openbuilder' ) );
+		$default = $this->default_text();
 
 		// Like Elementor's force-locale: only the filters change, no change_locale action fires.
 		$this->locale = 'de_DE';
@@ -210,7 +231,48 @@ class I18nLocaleSwitchTest extends TestCase {
 		$this->locale = 'tr_TR';
 		$this->assertSame( 'Zorunlu (Pro)', __( 'This field is required.', 'openbuilder' ) );
 		$this->locale = null;
+		$this->assertSame( $default, __( 'This field is required.', 'openbuilder' ) );
+	}
+
+	public function test_a_pro_pack_without_the_string_never_returns_the_previous_language() {
+		$this->skip_when_pro_is_active();
+		file_put_contents( $this->pack_dir . '/elementor-pro-de_DE.mo', self::mo( array( 'This field is required.' => 'Pflichtfeld (Pro)' ) ) );
+		file_put_contents( $this->pack_dir . '/elementor-pro-tr_TR.mo', self::mo( array( 'Something else' => 'Başka (Pro)' ) ) ); // No such string.
+		$controller = WP_Translation_Controller::get_instance();
+
+		$this->use_locale( 'tr_TR' ); // Bundled Turkish catalog is loaded for tr_TR ...
+		$this->use_locale( 'de_DE' ); // ... and German is the controller's active locale now.
+		$this->assertSame( 'Pflichtfeld (Pro)', __( 'This field is required.', 'openbuilder' ) );
+
+		// Only a filter switches to Turkish: the Turkish pack lacks the string, so OpenBuilder's Turkish text answers.
+		$this->locale = 'tr_TR';
+		$this->assertSame( 'Bu alan zorunludur.', __( 'This field is required.', 'openbuilder' ) );
+		$this->assertSame( 'Bu alan zorunludur.', __( 'This field is required.', 'openbuilder' ), 'The second lookup is the same.' );
+		$this->assertSame( 'de_DE', $controller->get_locale(), 'Loading the pack must not change the active locale.' );
+
+		// A locale with no catalog at all: English, not Turkish or German.
+		$this->locale = 'nl_NL';
 		$this->assertSame( 'This field is required.', __( 'This field is required.', 'openbuilder' ) );
+		$this->assertSame( 'This field is required.', __( 'This field is required.', 'openbuilder' ) );
+
+		$this->locale = 'en_US';
+		$this->assertSame( 'This field is required.', __( 'This field is required.', 'openbuilder' ) );
+		$this->assertSame( 'de_DE', $controller->get_locale() );
+	}
+
+	public function test_a_fallback_domains_filter_added_or_removed_later_counts() {
+		$this->skip_when_pro_is_active();
+		file_put_contents( $this->pack_dir . '/elementor-pro-de_DE.mo', self::mo( array( 'This field is required.' => 'Pflichtfeld (Pro)' ) ) );
+
+		$this->use_locale( 'de_DE' );
+		$this->assertSame( 'Pflichtfeld (Pro)', __( 'This field is required.', 'openbuilder' ) );
+
+		add_filter( 'openbuilder/i18n/fallback_domains', '__return_empty_array' ); // Removed in tearDown().
+		$this->assertSame( 'Dieses Feld ist erforderlich.', __( 'This field is required.', 'openbuilder' ) );
+		$this->assertSame( 'Dieses Feld ist erforderlich.', OpenBuilder\Support\I18n::front_text( 'This field is required.' ) );
+
+		remove_filter( 'openbuilder/i18n/fallback_domains', '__return_empty_array' );
+		$this->assertSame( 'Pflichtfeld (Pro)', __( 'This field is required.', 'openbuilder' ) );
 	}
 
 	public function test_a_pro_language_file_in_php_form_only_is_used() {
@@ -262,7 +324,7 @@ class I18nLocaleSwitchTest extends TestCase {
 		}
 		$id_start  = 28 + $n * 16;
 		$str_start = $id_start + strlen( $ids );
-		$out       = pack( 'V7', 0x950412de, 0, $n, 28, 28 + $n * 8, 0, 0 );
+		$out       = pack( 'V7', 0x950412de, 0, $n, 28, 28 + $n * 8, 0, $id_start ); // No hash table; its address is where the tables end.
 		foreach ( $id_tab as $t ) {
 			$out .= pack( 'V2', $t[0], $id_start + $t[1] );
 		}

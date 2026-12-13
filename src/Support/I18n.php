@@ -47,13 +47,6 @@ class I18n {
 	private static $pack = false;
 
 	/**
-	 * Text domains to borrow from for $locale (null: not resolved yet).
-	 *
-	 * @var string[]|null
-	 */
-	private static $domains = null;
-
-	/**
 	 * Hooks everything.
 	 */
 	public static function register() {
@@ -73,15 +66,14 @@ class I18n {
 	 * Forgets the language checks after the language was switched.
 	 */
 	public static function reset() {
-		self::$locale  = null;
-		self::$domains = null;
+		self::$locale = null;
 	}
 
 	/**
 	 * Brings the cached state in line with the locale in effect right now.
 	 *
 	 * The call to determine_locale() is cheap and answers for every way a locale can change, so it runs on each
-	 * lookup; only the pack load, the file checks and the borrow list are kept per locale.
+	 * lookup; only the pack load and the file checks are kept per locale.
 	 *
 	 * @return string Current locale.
 	 */
@@ -96,13 +88,18 @@ class I18n {
 	/**
 	 * Works out what a locale needs: nothing (English), or the site's Pro language file.
 	 *
+	 * The file is read into WordPress's translation controller for that one locale, with the locale passed
+	 * explicitly. load_textdomain() is not used: it makes the locale it loads the controller's active one, and
+	 * that setting belongs to every other text domain too.
+	 *
 	 * @param string $locale Locale.
 	 */
 	private static function prepare( $locale ) {
-		self::$locale  = $locale;
-		self::$pack    = false;
-		self::$domains = null;
-		unload_textdomain( self::PACK_DOMAIN );
+		self::$locale = $locale;
+		self::$pack   = false;
+
+		$controller = \WP_Translation_Controller::get_instance();
+		$controller->unload_textdomain( self::PACK_DOMAIN, $locale ); // Only this locale's entry of the private domain.
 
 		// Elementor Pro itself is active: its own domain is borrowed from below, and the file belongs to it.
 		if ( 'en_US' === $locale || defined( 'ELEMENTOR_PRO_VERSION' ) ) {
@@ -118,31 +115,52 @@ class I18n {
 		$dir  = (string) apply_filters( 'openbuilder/i18n/pack_directory', WP_LANG_DIR . '/plugins', $locale );
 		$base = $dir . '/elementor-pro-' . $locale;
 
-		// WordPress 6.5+ loads the .l10n.php file that sits next to the .mo path, and needs no .mo when only it exists.
-		if ( ! is_readable( $base . '.mo' ) && ! is_readable( $base . '.l10n.php' ) ) {
-			return;
+		// The .l10n.php file is preferred, like WordPress does; it needs no .mo next to it.
+		foreach ( array( $base . '.l10n.php', $base . '.mo' ) as $file ) {
+			if ( is_readable( $file ) && $controller->load_file( $file, self::PACK_DOMAIN, $locale ) ) {
+				self::$pack = true;
+				return;
+			}
 		}
-
-		self::$pack = load_textdomain( self::PACK_DOMAIN, $base . '.mo', $locale ) && is_textdomain_loaded( self::PACK_DOMAIN );
 	}
 
 	/**
-	 * Text domains to borrow from, resolved once per locale.
+	 * Text domains to borrow from. Resolved on every call so a filter added or removed later in the request counts.
 	 *
 	 * @return string[]
 	 */
 	private static function domains() {
-		if ( null === self::$domains ) {
-			/**
-			 * Filters the text domains OpenBuilder borrows missing translations from. Return an empty array to switch
-			 * this off, including the use of the site's own Elementor Pro language file. That file stands in for the
-			 * 'elementor-pro' domain while Elementor Pro is not active, and it is used only while that domain is listed.
-			 *
-			 * @param string[] $domains Text domains, first match wins.
-			 */
-			self::$domains = (array) apply_filters( 'openbuilder/i18n/fallback_domains', self::FALLBACK_DOMAINS );
+		/**
+		 * Filters the text domains OpenBuilder borrows missing translations from. Return an empty array to switch
+		 * this off, including the use of the site's own Elementor Pro language file. That file stands in for the
+		 * 'elementor-pro' domain while Elementor Pro is not active, and it is used only while that domain is listed.
+		 *
+		 * @param string[] $domains Text domains, first match wins.
+		 */
+		return (array) apply_filters( 'openbuilder/i18n/fallback_domains', self::FALLBACK_DOMAINS );
+	}
+
+	/**
+	 * Looks a text up for one locale, using only the catalogs loaded for that locale.
+	 *
+	 * Normally WordPress's active locale is the one asked for and the ordinary functions answer (with their
+	 * filters). When a filter alone changed the locale, the active locale is still the previous one and the
+	 * ordinary functions would answer from the previous language: the controller is asked for the locale
+	 * explicitly instead, and its active locale is left alone.
+	 *
+	 * @param string      $text    Original text.
+	 * @param string|null $context Context, or null.
+	 * @param string      $domain  Text domain.
+	 * @param string      $locale  Locale in effect.
+	 * @param bool        $stale   Whether WordPress's active locale differs from $locale.
+	 * @return string Translation, or $text.
+	 */
+	private static function lookup( $text, $context, $domain, $locale, $stale ) {
+		if ( $stale || self::PACK_DOMAIN === $domain ) {
+			$found = \WP_Translation_Controller::get_instance()->translate( $text, null === $context ? '' : $context, $domain, $locale );
+			return false === $found ? $text : $found;
 		}
-		return self::$domains;
+		return null === $context ? translate( $text, $domain ) : translate_with_gettext_context( $text, $context, $domain ); // phpcs:ignore WordPress.WP.I18n -- the text is an OpenBuilder string that Elementor (Pro) also has.
 	}
 
 	/**
@@ -171,26 +189,36 @@ class I18n {
 	 */
 	private static function resolve( $translation, $text, $context ) {
 		$locale = self::sync();
-		if ( '' === $text || 'en_US' === $locale ) {
+		if ( '' === $text ) {
 			return $translation;
 		}
+		// WordPress's active locale only follows load_textdomain() and switch_to_locale(); a locale changed by a filter
+		// alone leaves it behind, and $translation then comes from the previous language.
+		$stale = \WP_Translation_Controller::get_instance()->get_locale() !== $locale;
+		if ( 'en_US' === $locale ) {
+			return $stale ? $text : $translation;
+		}
 
-		if ( self::$pack && in_array( 'elementor-pro', self::domains(), true ) ) {
-			$packed = null === $context ? translate( $text, self::PACK_DOMAIN ) : translate_with_gettext_context( $text, $context, self::PACK_DOMAIN ); // phpcs:ignore WordPress.WP.I18n -- the text is an OpenBuilder string that Elementor Pro also has.
+		$domains = self::domains();
+		if ( self::$pack && in_array( 'elementor-pro', $domains, true ) ) {
+			$packed = self::lookup( $text, $context, self::PACK_DOMAIN, $locale, $stale );
 			if ( $packed !== $text ) {
 				return $packed;
 			}
 		}
 
+		if ( $stale ) {
+			$translation = self::lookup( $text, $context, self::DOMAIN, $locale, true );
+		}
 		if ( $translation !== $text ) {
 			return $translation;
 		}
 
-		foreach ( self::domains() as $domain ) {
+		foreach ( $domains as $domain ) {
 			if ( ! self::usable_domain( $domain ) ) {
 				continue;
 			}
-			$borrowed = null === $context ? translate( $text, $domain ) : translate_with_gettext_context( $text, $context, $domain ); // phpcs:ignore WordPress.WP.I18n -- the text is an OpenBuilder string that Elementor also has.
+			$borrowed = self::lookup( $text, $context, $domain, $locale, $stale );
 			if ( $borrowed !== $text ) {
 				return $borrowed;
 			}
@@ -238,13 +266,11 @@ class I18n {
 		if ( '' === $text || 'en_US' === $locale ) {
 			return $text;
 		}
-		if ( in_array( 'elementor-pro', self::domains(), true ) ) {
-			$domain = self::$pack ? self::PACK_DOMAIN : 'elementor-pro';
-			if ( self::$pack || self::usable_domain( 'elementor-pro' ) ) {
-				$pro = translate( $text, $domain ); // phpcs:ignore WordPress.WP.I18n -- the text is an OpenBuilder string that Elementor Pro also has.
-				if ( $pro !== $text ) {
-					return $pro;
-				}
+		if ( in_array( 'elementor-pro', self::domains(), true ) && ( self::$pack || self::usable_domain( 'elementor-pro' ) ) ) {
+			$stale = \WP_Translation_Controller::get_instance()->get_locale() !== $locale;
+			$pro   = self::lookup( $text, null, self::$pack ? self::PACK_DOMAIN : 'elementor-pro', $locale, $stale );
+			if ( $pro !== $text ) {
+				return $pro;
 			}
 		}
 		return translate( $text, self::DOMAIN ); // phpcs:ignore WordPress.WP.I18n
