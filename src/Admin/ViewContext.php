@@ -503,7 +503,8 @@ class ViewContext {
 		$name = '';
 		switch ( $condition->get_id_object() ) {
 			case 'post':
-				$name = get_the_title( $id );
+				// A title is shown only to those who may read the post (private and draft pages stay hidden).
+				$name = current_user_can( 'read_post', $id ) ? get_the_title( $id ) : '';
 				break;
 			case 'term':
 				$term = get_term( $id );
