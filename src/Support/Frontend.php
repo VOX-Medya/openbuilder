@@ -65,7 +65,12 @@ class Frontend {
 					'assets' => OPENBUILDER_URL . 'assets/',
 					'rest'   => get_rest_url(),
 				),
-				'i18n'    => array(),
+				'i18n'    => array(
+					'carouselPrevSlide'  => __( 'Previous slide', 'openbuilder' ),
+					'carouselNextSlide'  => __( 'Next slide', 'openbuilder' ),
+					'carouselFirstSlide' => __( 'This is the first slide', 'openbuilder' ),
+					'carouselLastSlide'  => __( 'This is the last slide', 'openbuilder' ),
+				),
 			)
 		);
 

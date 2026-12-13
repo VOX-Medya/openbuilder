@@ -13,6 +13,18 @@
 	};
 
 	/**
+	 * Translated text from the localized settings (PHP), with the English text as fallback.
+	 *
+	 * @param {string} key      Key of the i18n settings.
+	 * @param {string} fallback English text.
+	 * @return {string}
+	 */
+	function i18n( key, fallback ) {
+		var texts = ( window.OpenBuilderFrontendConfig && window.OpenBuilderFrontendConfig.i18n ) || {};
+		return texts[ key ] || fallback;
+	}
+
+	/**
 	 * Builds a carousel handler class.
 	 *
 	 * @param {Object} config Selectors: container, slide; defaultPerView.
@@ -100,10 +112,10 @@
 					breakpoints: {},
 					a11y: {
 						enabled: true,
-						prevSlideMessage: this.own( selectors.prev ).attr( 'aria-label' ) || 'Previous slide',
-						nextSlideMessage: this.own( selectors.next ).attr( 'aria-label' ) || 'Next slide',
-						firstSlideMessage: 'This is the first slide',
-						lastSlideMessage: 'This is the last slide',
+						prevSlideMessage: this.own( selectors.prev ).attr( 'aria-label' ) || i18n( 'carouselPrevSlide', 'Previous slide' ),
+						nextSlideMessage: this.own( selectors.next ).attr( 'aria-label' ) || i18n( 'carouselNextSlide', 'Next slide' ),
+						firstSlideMessage: i18n( 'carouselFirstSlide', 'This is the first slide' ),
+						lastSlideMessage: i18n( 'carouselLastSlide', 'This is the last slide' ),
 					},
 					on: {
 						slideChange: function () {

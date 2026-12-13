@@ -70,6 +70,8 @@ class Boot {
 		$settings['lottie']       = array(
 			'defaultAnimationUrl' => OPENBUILDER_URL . 'assets/js/frontend/extras-lottie-default.json',
 		);
+		$settings['i18n']['paymentGatewayError'] = __( 'Gateway not connected. Contact seller', 'openbuilder' );
+		$settings['i18n']['paymentGlobalError']  = __( 'Something went wrong', 'openbuilder' );
 		return $settings;
 	}
 

@@ -7,6 +7,18 @@
 ( function ( $, window ) {
 	'use strict';
 
+	/**
+	 * Translated text from the localized settings (PHP), with the English text as fallback.
+	 *
+	 * @param {string} key      Key of the i18n settings.
+	 * @param {string} fallback English text.
+	 * @return {string}
+	 */
+	function i18n( key, fallback ) {
+		var texts = ( window.OpenBuilderFrontendConfig && window.OpenBuilderFrontendConfig.i18n ) || {};
+		return texts[ key ] || fallback;
+	}
+
 	function showErrors( $scope, type ) {
 		var $messages = $scope.find( '.elementor-message' );
 		var $wanted = type ? $messages.filter( '.elementor-error-message-' + type ) : $messages;
@@ -124,7 +136,7 @@
 				if ( text ) {
 					$message.text( text );
 				} else if ( ! $message.text().trim() ) {
-					$message.text( 'payment' === type ? 'Gateway not connected. Contact seller' : 'Something went wrong' );
+					$message.text( 'payment' === type ? i18n( 'paymentGatewayError', 'Gateway not connected. Contact seller' ) : i18n( 'paymentGlobalError', 'Something went wrong' ) );
 				}
 				$message.removeClass( 'elementor-hidden' ).show();
 			},
