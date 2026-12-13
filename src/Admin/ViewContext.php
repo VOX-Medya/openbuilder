@@ -375,6 +375,10 @@ class ViewContext {
 		);
 		$groups = array();
 		foreach ( $posts as $post ) {
+			// Drafts and private templates are listed only to users who may edit them: titles are content too.
+			if ( 'publish' !== $post->post_status && ! current_user_can( 'edit_post', $post->ID ) ) {
+				continue;
+			}
 			$type              = get_post_meta( $post->ID, '_elementor_template_type', true );
 			$groups[ $type ][] = $post;
 		}
