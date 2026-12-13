@@ -260,8 +260,10 @@ class Custom_Code_Admin {
 			case 'ob_rules':
 				$conditions = (array) get_post_meta( $post_id, '_elementor_conditions', true );
 				$conditions = array_filter( $conditions, 'is_string' );
+				$conditions = array_filter( $conditions, 'strlen' );
 				if ( ! $conditions ) {
-					echo '<span class="ob-chip ob-chip--none">' . esc_html__( 'Every page', 'openbuilder' ) . '</span>';
+					// A snippet without conditions runs on every page (see Custom_Code::print_location()).
+					echo '<ul class="ob-chips ob-chips--cell"><li class="ob-chip ob-chip--include">' . esc_html__( 'Entire Site', 'openbuilder' ) . '</li></ul>';
 					break;
 				}
 				echo '<ul class="ob-chips ob-chips--cell">';
