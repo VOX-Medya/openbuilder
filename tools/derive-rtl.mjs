@@ -98,7 +98,10 @@ let built = 0;
 let unmatched = 0;
 for ( const sub of [ '', 'templates' ] ) {
 	const dir = join( cssRoot, sub );
-	for ( const name of readdirSync( dir ).filter( ( f ) => f.endsWith( '.css' ) && ! /-rtl(\.min)?\.css$/.test( f ) ) ) {
+	const names = readdirSync( dir );
+	// Skips the .min.css copies tools/build-assets.mjs writes next to a source (run `npm run build` after this script).
+	const generatedMin = ( f ) => f.endsWith( '.min.css' ) && names.includes( f.replace( /\.min\.css$/, '.css' ) );
+	for ( const name of names.filter( ( f ) => f.endsWith( '.css' ) && ! /-rtl(\.min)?\.css$/.test( f ) && ! generatedMin( f ) ) ) {
 		const file = join( dir, name );
 		const rtlFile = file.replace( /(\.min)?\.css$/, '-rtl$1.css' );
 		const base = name.replace( /(\.min)?\.css$/, '' );

@@ -1,0 +1,12 @@
+{
+  "name": "openbuilder",
+  "private": true,
+  "description": "Build tools for OpenBuilder (minified scripts and styles).",
+  "license": "GPL-3.0-or-later",
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  },
+  "scripts": {
+    "build": "node tools/build-assets.mjs"
+  }
+}
