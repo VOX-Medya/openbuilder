@@ -44,7 +44,7 @@ class Url extends \Elementor\Core\DynamicTags\Data_Tag {
 	 * {@inheritdoc}
 	 */
 	public function get_categories() {
-		return array( TagsModule::URL_CATEGORY, TagsModule::SVG_CATEGORY );
+		return array( TagsModule::URL_CATEGORY, 'svg' ); // Elementor's SVG_CATEGORY constant only exists in newer versions.
 	}
 
 	/**

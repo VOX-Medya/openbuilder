@@ -69,7 +69,7 @@ return array(
 			'deps' => array( 'openbuilder-frontend', 'imagesloaded' ),
 		),
 	),
-	// Elementor registers this control only while its nested elements feature is on (default on from 3.26).
+	// Elementor registers this control only while its nested elements feature is on (default on from 3.25).
 	'requires' => array(
 		'OpenBuilder\Widgets\Loop\Mega_Menu'       => 'control:nested-elements-repeater',
 		'OpenBuilder\Widgets\Loop\Nested_Carousel' => 'control:nested-elements-repeater',

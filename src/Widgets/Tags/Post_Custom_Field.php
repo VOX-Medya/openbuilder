@@ -46,7 +46,7 @@ class Post_Custom_Field extends \Elementor\Core\DynamicTags\Tag {
 	 * {@inheritdoc}
 	 */
 	public function get_categories() {
-		return array( TagsModule::TEXT_CATEGORY, TagsModule::URL_CATEGORY, TagsModule::POST_META_CATEGORY, TagsModule::COLOR_CATEGORY, TagsModule::DATETIME_CATEGORY, TagsModule::MEDIA_CATEGORY, TagsModule::SVG_CATEGORY );
+		return array( TagsModule::TEXT_CATEGORY, TagsModule::URL_CATEGORY, TagsModule::POST_META_CATEGORY, TagsModule::COLOR_CATEGORY, TagsModule::DATETIME_CATEGORY, TagsModule::MEDIA_CATEGORY, 'svg' ); // Elementor's SVG_CATEGORY constant only exists in newer versions.
 	}
 
 	/**
