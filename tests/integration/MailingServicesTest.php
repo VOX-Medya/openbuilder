@@ -691,6 +691,26 @@ class MailingServicesTest extends TestCase {
 		$this->assertSame( array( 'email', 'name', 'city' ), wp_list_pluck( $data['fields'], 'remote_id' ) );
 	}
 
+	public function test_drip_error_shows_the_reason_without_the_key() {
+		$this->options['elementor_pro_drip_api_token'] = 'driptoken';
+		$this->answers								   = array( array( 422, array( 'errors' => array( array( 'code' => 'validation_error', 'message' => 'Email is invalid' ) ) ) ) );
+		$record										   = new OB_Test_Form_Record(
+			array( 'email' => 'ada@example.com' ),
+			array(
+				'drip_api_token_source' => 'default',
+				'drip_account'			=> '4242',
+				'drip_fields_map'		=> $this->map( array( 'email' => 'email' ) ),
+			)
+		);
+		try {
+			Mailing_Services::send( 'drip', $record );
+			$this->fail( 'Expected a failure.' );
+		} catch ( \Exception $e ) {
+			$this->assertSame( 'HTTP 422 Email is invalid', $e->getMessage() );
+			$this->assertStringNotContainsString( 'driptoken', $e->getMessage() );
+		}
+	}
+
 	public function test_editor_request_stops_on_a_rejected_key_and_a_bad_address() {
 		$this->answers = array( array( 401, array( 'title' => 'API Key Invalid', 'detail' => 'Your API key may be invalid' ) ) );
 		try {

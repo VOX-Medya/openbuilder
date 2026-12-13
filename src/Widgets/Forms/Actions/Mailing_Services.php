@@ -262,6 +262,9 @@ class Mailing_Services {
 					break;
 				}
 			}
+			if ( '' === $detail && isset( $data['errors'][0]['message'] ) && is_string( $data['errors'][0]['message'] ) ) {
+				$detail = $data['errors'][0]['message']; // Drip nests the reason in a list of errors.
+			}
 			throw new \Exception( trim( 'HTTP ' . $code . ' ' . sanitize_text_field( $detail ) ), $code );
 		}
 
