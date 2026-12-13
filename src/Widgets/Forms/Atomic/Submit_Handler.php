@@ -202,7 +202,7 @@ class Submit_Handler {
 	 * @return array|\WP_Error
 	 */
 	private function find_form( $post_id, $form_id ) {
-		$document = \Elementor\Plugin::$instance->documents->get( $post_id );
+		$document = Ajax_Handler::can_submit_to( $post_id ) ? \Elementor\Plugin::$instance->documents->get( $post_id ) : null;
 		if ( ! $document ) {
 			return new \WP_Error( 'document_not_found', __( 'Document not found', 'openbuilder' ) );
 		}

@@ -116,6 +116,30 @@ class Ajax_Handler {
 	}
 
 	/**
+	 * Whether a submission may be taken for the form of a document: the page
+	 * has to be live for this visitor (published and unlocked, or private and
+	 * readable), or the visitor edits it. A form on a page that was
+	 * unpublished, trashed or password protected after it was shown stops
+	 * sending email and calling integrations.
+	 *
+	 * @param int $post_id Document ID.
+	 * @return bool
+	 */
+	public static function can_submit_to( $post_id ) {
+		$post = get_post( (int) $post_id );
+		if ( ! $post ) {
+			return false;
+		}
+		if ( current_user_can( 'edit_post', $post->ID ) ) {
+			return true;
+		}
+		if ( 'publish' === $post->post_status ) {
+			return ! post_password_required( $post );
+		}
+		return 'private' === $post->post_status && current_user_can( 'read_post', $post->ID );
+	}
+
+	/**
 	 * Loads the saved form for the posted IDs.
 	 *
 	 * @param int    $post_id Document ID.
@@ -124,7 +148,7 @@ class Ajax_Handler {
 	 */
 	private function load_form( $post_id, $form_id ) {
 		$elementor = \Elementor\Plugin::$instance;
-		$document  = $post_id ? $elementor->documents->get( $post_id ) : null;
+		$document  = $post_id && self::can_submit_to( $post_id ) ? $elementor->documents->get( $post_id ) : null;
 		if ( ! $document ) {
 			return null;
 		}
@@ -137,7 +161,7 @@ class Ajax_Handler {
 		$settings_post = $post_id;
 		if ( ! empty( $form['templateID'] ) ) {
 			// Global widget: settings come from its template.
-			$template = $elementor->documents->get( $form['templateID'] );
+			$template = self::can_submit_to( $form['templateID'] ) ? $elementor->documents->get( $form['templateID'] ) : null;
 			if ( ! $template ) {
 				return null;
 			}
