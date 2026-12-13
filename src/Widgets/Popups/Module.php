@@ -385,6 +385,21 @@ class Module {
 	}
 
 	/**
+	 * Whether the editor preview or a WordPress post preview is showing.
+	 * Elementor added is_editor_or_preview() in 4.1.0; older versions get the
+	 * same check from the two calls it combines.
+	 *
+	 * @param \Elementor\Preview $preview Elementor's preview object.
+	 * @return bool
+	 */
+	private function is_editor_or_preview( $preview ) {
+		if ( method_exists( $preview, 'is_editor_or_preview' ) ) {
+			return (bool) $preview->is_editor_or_preview();
+		}
+		return is_preview() || $preview->is_preview_mode();
+	}
+
+	/**
 	 * Saved elements of a post. Reads the stored data directly on the front end:
 	 * creating the document object this early would freeze its settings before
 	 * Elementor builds the page CSS.
@@ -398,7 +413,7 @@ class Module {
 		}
 
 		$plugin = \Elementor\Plugin::$instance;
-		if ( $plugin->preview->is_editor_or_preview() ) {
+		if ( $this->is_editor_or_preview( $plugin->preview ) ) {
 			$document = $plugin->documents->get_doc_or_auto_save( $post_id, get_current_user_id() );
 			$data     = $document ? $document->get_elements_data() : array();
 			return is_array( $data ) ? $data : array();
