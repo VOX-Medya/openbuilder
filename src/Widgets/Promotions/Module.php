@@ -124,7 +124,8 @@ class Module {
 		// persistent object cache), the merge reads the feed again unfiltered and withheld names can reach the
 		// editor's promotionWidgets list. The registration guard in Widgets\Registry still keeps them from
 		// being registered as placeholders.
-		if ( class_exists( '\\Elementor\\Api' ) && is_callable( array( '\\Elementor\\Api', 'get_promotion_widgets' ) ) ) {
+		// Only for users who can edit: anyone else must not trigger a remote request through this filter.
+		if ( current_user_can( 'edit_posts' ) && class_exists( '\\Elementor\\Api' ) && is_callable( array( '\\Elementor\\Api', 'get_promotion_widgets' ) ) ) {
 			\Elementor\Api::get_promotion_widgets();
 		}
 		$settings['editingPanelStickyPromotion'] = array();

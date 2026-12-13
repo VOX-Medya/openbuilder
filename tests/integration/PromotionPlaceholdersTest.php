@@ -14,6 +14,40 @@ use PHPUnit\Framework\TestCase;
  */
 class PromotionPlaceholdersTest extends TestCase {
 
+	/**
+	 * Empties the feed cache and returns what was there: the raw option rows, never through get_transient(),
+	 * which runs the plugin's own read filter on the value.
+	 *
+	 * @param string $key Transient name.
+	 * @return array Saved rows for restore_feed_cache().
+	 */
+	private function empty_feed_cache( $key ) {
+		$saved = array(
+			'value'   => get_option( '_transient_' . $key, false ),
+			'expires' => (int) get_option( '_transient_timeout_' . $key, 0 ),
+		);
+		delete_option( '_transient_' . $key );
+		delete_option( '_transient_timeout_' . $key );
+		return $saved;
+	}
+
+	/**
+	 * Puts the exact rows back (no filter, same expiry).
+	 *
+	 * @param string $key   Transient name.
+	 * @param array  $saved Result of empty_feed_cache().
+	 */
+	private function restore_feed_cache( $key, array $saved ) {
+		delete_option( '_transient_' . $key );
+		delete_option( '_transient_timeout_' . $key );
+		if ( false !== $saved['value'] ) {
+			add_option( '_transient_' . $key, $saved['value'], '', 'no' );
+			if ( $saved['expires'] ) {
+				add_option( '_transient_timeout_' . $key, $saved['expires'], '', 'no' );
+			}
+		}
+	}
+
 	protected function tearDown(): void {
 		remove_filter( 'openbuilder/site/breadcrumbs/enabled', '__return_false' );
 		remove_filter( 'openbuilder/site/breadcrumbs/enabled', '__return_true' );
@@ -53,6 +87,10 @@ class PromotionPlaceholdersTest extends TestCase {
 		if ( defined( 'ELEMENTOR_PRO_VERSION' ) || ! class_exists( '\\Elementor\\Api' ) ) {
 			$this->markTestSkipped( 'Needs Elementor without Pro.' );
 		}
+		if ( wp_using_ext_object_cache() ) {
+			// The stored value cannot be read raw or put back exactly through an external cache.
+			$this->markTestSkipped( 'A persistent object cache holds the feed transient here.' );
+		}
 		add_filter( 'openbuilder/site/breadcrumbs/enabled', '__return_false' );
 		Registry::reset();
 		$key  = Registry::INFO_TRANSIENT_PREFIX . ELEMENTOR_VERSION;
@@ -76,12 +114,9 @@ class PromotionPlaceholdersTest extends TestCase {
 				'filename' => null,
 			);
 		};
-		// Keep the installation's own feed cache: value and expiry are put back afterwards.
-		// The raw option is read where there is one: get_transient() would run the plugin's own read filter on it.
-		$ext      = wp_using_ext_object_cache();
-		$previous = $ext ? get_transient( $key ) : get_option( '_transient_' . $key, false );
-		$expires  = $ext ? 0 : (int) get_option( '_transient_timeout_' . $key, 0 );
-		delete_transient( $key );
+		$saved = $this->empty_feed_cache( $key );
+		$user  = get_current_user_id();
+		wp_set_current_user( 1 ); // The feed is primed for users who can edit.
 		add_filter( 'pre_http_request', $mock, 10, 3 );
 		try {
 			( new \OpenBuilder\Widgets\Promotions\Module() )->editor_settings( array() );
@@ -89,13 +124,37 @@ class PromotionPlaceholdersTest extends TestCase {
 		} finally {
 			remove_filter( 'pre_http_request', $mock, 10 );
 			remove_filter( 'openbuilder/site/breadcrumbs/enabled', '__return_false' );
-			delete_transient( $key );
-			if ( false !== $previous ) {
-				$left = $expires > time() ? $expires - time() : ( $expires ? 1 : 12 * HOUR_IN_SECONDS ); // Unknown expiry: Elementor's own 12 hours.
-				set_transient( $key, $previous, $left );
-			}
+			wp_set_current_user( $user );
+			$this->restore_feed_cache( $key, $saved );
 		}
 		$this->assertSame( array( 'not-an-openbuilder-widget' ), array_column( $list, 'name' ) );
+	}
+
+	public function test_the_feed_is_not_fetched_for_users_who_cannot_edit() {
+		if ( defined( 'ELEMENTOR_PRO_VERSION' ) || ! class_exists( '\\Elementor\\Api' ) ) {
+			$this->markTestSkipped( 'Needs Elementor without Pro.' );
+		}
+		if ( wp_using_ext_object_cache() ) {
+			$this->markTestSkipped( 'A persistent object cache holds the feed transient here.' );
+		}
+		$key      = Registry::INFO_TRANSIENT_PREFIX . ELEMENTOR_VERSION;
+		$saved    = $this->empty_feed_cache( $key ); // A warm cache would make no request either way.
+		$user     = get_current_user_id();
+		$requests = 0;
+		$count    = static function ( $pre, $args, $url ) use ( &$requests ) {
+			++$requests;
+			return new \WP_Error( 'ob_test', 'No network in this test.' );
+		};
+		wp_set_current_user( 0 );
+		add_filter( 'pre_http_request', $count, 10, 3 );
+		try {
+			( new \OpenBuilder\Widgets\Promotions\Module() )->editor_settings( array() );
+		} finally {
+			remove_filter( 'pre_http_request', $count, 10 );
+			wp_set_current_user( $user );
+			$this->restore_feed_cache( $key, $saved );
+		}
+		$this->assertSame( 0, $requests );
 	}
 
 	public function test_withheld_widget_gets_no_placeholder_even_with_nothing_registered_under_its_name() {
