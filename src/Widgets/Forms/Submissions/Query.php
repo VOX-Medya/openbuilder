@@ -165,7 +165,8 @@ class Query {
 	/**
 	 * A page of submissions.
 	 *
-	 * @param array $args status (new|trash|all), search, page, per_page.
+	 * @param array $args status (new|trash|all), search, form ("post ID:element ID"), after and before
+	 *                    (Y-m-d, both inclusive, site time), page, per_page.
 	 * @return array rows and total.
 	 */
 	public static function get_submissions( $args = array() ) {
@@ -175,6 +176,9 @@ class Query {
 			array(
 				'status'   => 'all',
 				'search'   => '',
+				'form'     => '',
+				'after'    => '',
+				'before'   => '',
 				'page'     => 1,
 				'per_page' => 20,
 			)
@@ -195,6 +199,19 @@ class Query {
 			$params[] = $like;
 			$params[] = $like;
 		}
+		if ( preg_match( '/^(\d+):([A-Za-z0-9_-]+)$/', (string) $args['form'], $form ) ) {
+			$where[]  = '(s.post_id = %d AND s.element_id = %s)';
+			$params[] = (int) $form[1];
+			$params[] = $form[2];
+		}
+		if ( self::is_date( $args['after'] ) ) {
+			$where[]  = 's.created_at >= %s';
+			$params[] = $args['after'] . ' 00:00:00';
+		}
+		if ( self::is_date( $args['before'] ) ) {
+			$where[]  = 's.created_at <= %s';
+			$params[] = $args['before'] . ' 23:59:59';
+		}
 		$where_sql = implode( ' AND ', $where );
 		$table     = self::table();
 		$per_page  = max( 1, (int) $args['per_page'] );
@@ -209,6 +226,63 @@ class Query {
 			'rows'  => (array) $rows,
 			'total' => $total,
 		);
+	}
+
+	/**
+	 * Whether a value is a calendar date written as Y-m-d.
+	 *
+	 * @param mixed $value Value.
+	 * @return bool
+	 */
+	public static function is_date( $value ) {
+		return is_string( $value ) && preg_match( '/^(\d{4})-(\d{2})-(\d{2})$/', $value, $m ) && checkdate( (int) $m[2], (int) $m[3], (int) $m[1] );
+	}
+
+	/**
+	 * The forms that have submissions outside the trash, by name.
+	 *
+	 * @return array[] key ("post ID:element ID"), name and count.
+	 */
+	public static function get_forms() {
+		global $wpdb;
+		$table = self::table();
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery,WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+		$rows = $wpdb->get_results( $wpdb->prepare( "SELECT post_id, element_id, MAX(form_name) AS form_name, COUNT(*) AS c FROM `{$table}` WHERE status != %s GROUP BY post_id, element_id ORDER BY form_name, post_id", self::STATUS_TRASH ), ARRAY_A );
+		$out  = array();
+		foreach ( (array) $rows as $row ) {
+			$out[] = array(
+				'key'   => (int) $row['post_id'] . ':' . $row['element_id'],
+				'name'  => (string) $row['form_name'],
+				'count' => (int) $row['c'],
+			);
+		}
+		return $out;
+	}
+
+	/**
+	 * Runs one action on several submissions.
+	 *
+	 * @param int[]  $ids Submission IDs.
+	 * @param string $action trash, restore, delete, read or unread.
+	 * @return int Number of submissions the action ran on, 0 for an unknown action.
+	 */
+	public static function bulk( $ids, $action ) {
+		$ids = array_values( array_unique( array_filter( array_map( 'absint', (array) $ids ) ) ) );
+		if ( ! in_array( $action, array( 'trash', 'restore', 'delete', 'read', 'unread' ), true ) ) {
+			return 0;
+		}
+		foreach ( $ids as $id ) {
+			if ( 'trash' === $action ) {
+				self::set_trash( $id, true );
+			} elseif ( 'restore' === $action ) {
+				self::set_trash( $id, false );
+			} elseif ( 'delete' === $action ) {
+				self::delete_submission( $id );
+			} else {
+				self::mark_read( $id, 'read' === $action );
+			}
+		}
+		return count( $ids );
 	}
 
 	/**
@@ -286,13 +360,14 @@ class Query {
 	}
 
 	/**
-	 * Marks a submission read.
+	 * Marks a submission read or unread.
 	 *
-	 * @param int $id Submission ID.
+	 * @param int  $id   Submission ID.
+	 * @param bool $read Read (default) or unread.
 	 */
-	public static function mark_read( $id ) {
+	public static function mark_read( $id, $read = true ) {
 		global $wpdb;
-		$wpdb->update( self::table(), array( 'is_read' => 1 ), array( 'id' => (int) $id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		$wpdb->update( self::table(), array( 'is_read' => $read ? 1 : 0 ), array( 'id' => (int) $id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 	}
 
 	/**

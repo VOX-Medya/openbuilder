@@ -21,6 +21,7 @@ class Boot {
 	 */
 	public function register() {
 		Module::instance()->register();
+		( new Submissions\Rest() )->register();
 		if ( is_admin() ) {
 			( new Submissions\Admin_Page() )->register();
 		}

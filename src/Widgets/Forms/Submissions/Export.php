@@ -35,6 +35,9 @@ class Export {
 				array(
 					'status'   => isset( $args['status'] ) ? $args['status'] : 'all',
 					'search'   => isset( $args['search'] ) ? $args['search'] : '',
+					'form'     => isset( $args['form'] ) ? $args['form'] : '',
+					'after'    => isset( $args['after'] ) ? $args['after'] : '',
+					'before'   => isset( $args['before'] ) ? $args['before'] : '',
 					'page'	   => $page,
 					'per_page' => 500,
 				)

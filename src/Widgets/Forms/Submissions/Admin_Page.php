@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Lists, shows, trashes, restores and deletes stored submissions.
+ * Lists, filters, shows, trashes, restores and deletes stored submissions, one by one or in bulk.
  */
 class Admin_Page {
 
@@ -38,6 +38,7 @@ class Admin_Page {
 		add_action( 'admin_menu', array( $this, 'add_menu' ), 40 );
 		add_action( 'admin_post_' . self::ACTION, array( $this, 'handle_action' ) );
 		add_action( 'admin_post_' . self::ACTION . '_export', array( $this, 'handle_export' ) );
+		add_action( 'admin_post_' . self::ACTION . '_bulk', array( $this, 'handle_bulk' ) );
 		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue' ) );
 		add_filter( 'admin_body_class', array( $this, 'body_class' ) );
 		add_action( 'admin_init', array( $this, 'redirect_promotion_page' ) );
@@ -78,6 +79,7 @@ class Admin_Page {
 	public function enqueue( $hook ) {
 		if ( $hook && $hook === $this->hook ) {
 			wp_enqueue_style( 'openbuilder-admin', OPENBUILDER_URL . 'assets/css/admin.css', array(), OPENBUILDER_VERSION );
+			wp_enqueue_script( 'openbuilder-submissions', OPENBUILDER_URL . 'assets/js/submissions-admin.js', array(), OPENBUILDER_VERSION, true );
 		}
 	}
 
@@ -103,6 +105,66 @@ class Admin_Page {
 	 */
 	private function url( $args = array() ) {
 		return add_query_arg( array_merge( array( 'page' => self::SLUG ), $args ), admin_url( 'admin.php' ) );
+	}
+
+	/**
+	 * The filters of the list, read from the address or from a posted form.
+	 *
+	 * @param array $source Request values.
+	 * @return array status, search, form, after, before.
+	 */
+	private function filters( $source ) {
+		$text = function ( $key ) use ( $source ) {
+			return isset( $source[ $key ] ) && is_scalar( $source[ $key ] ) ? sanitize_text_field( wp_unslash( (string) $source[ $key ] ) ) : '';
+		};
+		$form = $text( 'form' );
+		return array(
+			'status' => 'trash' === $text( 'status' ) ? 'trash' : 'all',
+			'search' => $text( 's' ),
+			'form'   => preg_match( '/^\d+:[A-Za-z0-9_-]+$/', $form ) ? $form : '',
+			'after'  => Query::is_date( $text( 'after' ) ) ? $text( 'after' ) : '',
+			'before' => Query::is_date( $text( 'before' ) ) ? $text( 'before' ) : '',
+		);
+	}
+
+	/**
+	 * Address arguments that carry these filters.
+	 *
+	 * @param array $filters Filters from filters().
+	 * @return array
+	 */
+	private function filter_args( array $filters ) {
+		return array_filter(
+			array(
+				'status' => $filters['status'],
+				's'      => $filters['search'],
+				'form'   => $filters['form'],
+				'after'  => $filters['after'],
+				'before' => $filters['before'],
+			),
+			'strlen'
+		);
+	}
+
+	/**
+	 * Runs a bulk action on the ticked submissions, then goes back to the same list.
+	 */
+	public function handle_bulk() {
+		if ( ! current_user_can( self::CAPABILITY ) ) {
+			wp_die( esc_html__( 'You do not have permission to do this.', 'openbuilder' ), 403 );
+		}
+		check_admin_referer( self::ACTION . '_bulk' );
+
+		$do    = isset( $_POST['bulk'] ) ? sanitize_key( wp_unslash( $_POST['bulk'] ) ) : '';
+		$ids   = isset( $_POST['ids'] ) ? array_map( 'absint', (array) wp_unslash( $_POST['ids'] ) ) : array();
+		$count = Query::tables_exist() ? Query::bulk( $ids, $do ) : 0;
+		$args  = $this->filter_args( $this->filters( $_POST ) );
+		if ( $count ) {
+			$args['done']  = 'bulk-' . $do;
+			$args['count'] = $count;
+		}
+		wp_safe_redirect( $this->url( $args ) );
+		exit;
 	}
 
 	/**
@@ -138,12 +200,7 @@ class Admin_Page {
 			wp_safe_redirect( $this->url() );
 			exit;
 		}
-		Export::download(
-			array(
-				'status' => isset( $_GET['status'] ) && 'trash' === $_GET['status'] ? 'trash' : 'all',
-				'search' => isset( $_GET['s'] ) ? sanitize_text_field( wp_unslash( $_GET['s'] ) ) : '',
-			)
-		);
+		Export::download( $this->filters( $_GET ) );
 	}
 
 	/**
@@ -183,7 +240,7 @@ class Admin_Page {
 		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- Read-only screen state.
 		$id = isset( $_GET['submission'] ) ? absint( $_GET['submission'] ) : 0;
 		if ( isset( $_GET['done'] ) ) {
-			$this->notice( sanitize_key( wp_unslash( $_GET['done'] ) ) );
+			$this->notice( sanitize_key( wp_unslash( $_GET['done'] ) ), isset( $_GET['count'] ) ? absint( $_GET['count'] ) : 0 );
 		}
 		// phpcs:enable
 
@@ -216,66 +273,99 @@ class Admin_Page {
 	/**
 	 * Result notice after an action.
 	 *
-	 * @param string $done Action that ran.
+	 * @param string $done  Action that ran.
+	 * @param int    $count Number of submissions of a bulk action.
 	 */
-	private function notice( $done ) {
+	private function notice( $done, $count = 0 ) {
 		$texts = array(
 			'trash'   => __( 'Submission moved to the trash.', 'openbuilder' ),
 			'restore' => __( 'Submission restored.', 'openbuilder' ),
 			'delete'  => __( 'Submission deleted permanently.', 'openbuilder' ),
 		);
+		if ( $count ) {
+			/* translators: %s: number of submissions. */
+			$bulk = array(
+				'bulk-trash'   => _n( '%s submission moved to the trash.', '%s submissions moved to the trash.', $count, 'openbuilder' ),
+				'bulk-restore' => _n( '%s submission restored.', '%s submissions restored.', $count, 'openbuilder' ),
+				'bulk-delete'  => _n( '%s submission deleted permanently.', '%s submissions deleted permanently.', $count, 'openbuilder' ),
+				'bulk-read'    => _n( '%s submission marked as read.', '%s submissions marked as read.', $count, 'openbuilder' ),
+				'bulk-unread'  => _n( '%s submission marked as unread.', '%s submissions marked as unread.', $count, 'openbuilder' ),
+			);
+			if ( isset( $bulk[ $done ] ) ) {
+				$texts[ $done ] = sprintf( $bulk[ $done ], number_format_i18n( $count ) );
+			}
+		}
 		if ( isset( $texts[ $done ] ) ) {
 			echo '<div class="ob-notice ob-tone--mint">' . Icons::get( 'check', '', 18 ) . '<span>' . esc_html( $texts[ $done ] ) . '</span></div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Icon markup is escaped by Icons::get().
 		}
 	}
 
 	/**
-	 * The list with status filter, search and pages.
+	 * The list with status, form and date filters, search, bulk actions and pages.
 	 */
 	private function render_list() {
 		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- Read-only filters.
-		$status = isset( $_GET['status'] ) && 'trash' === $_GET['status'] ? 'trash' : 'all';
-		$search = isset( $_GET['s'] ) ? sanitize_text_field( wp_unslash( $_GET['s'] ) ) : '';
-		$paged  = isset( $_GET['paged'] ) ? max( 1, absint( $_GET['paged'] ) ) : 1;
+		$filters = $this->filters( $_GET );
+		$paged	 = isset( $_GET['paged'] ) ? max( 1, absint( $_GET['paged'] ) ) : 1;
 		// phpcs:enable
+		$status = $filters['status'];
+		$search = $filters['search'];
 
 		$counts = Query::count_by_status();
 		$result = Query::get_submissions(
-			array(
-				'status'   => $status,
-				'search'   => $search,
-				'page'     => $paged,
-				'per_page' => self::PER_PAGE,
+			array_merge(
+				$filters,
+				array(
+					'page'	   => $paged,
+					'per_page' => self::PER_PAGE,
+				)
 			)
 		);
 		$values = Query::get_values( wp_list_pluck( $result['rows'], 'id' ) );
+		$forms	= 'trash' === $status ? array() : Query::get_forms();
 
 		$search_form  = '<form method="get" class="ob-submissions__search">';
 		$search_form .= '<input type="hidden" name="page" value="' . esc_attr( self::SLUG ) . '">';
 		$search_form .= '<input type="hidden" name="status" value="' . esc_attr( $status ) . '">';
+		if ( count( $forms ) > 1 || '' !== $filters['form'] ) {
+			$search_form .= '<label class="screen-reader-text" for="ob-submissions-form">' . esc_html__( 'Filter by form', 'openbuilder' ) . '</label>';
+			$search_form .= '<select id="ob-submissions-form" name="form"><option value="">' . esc_html__( 'All forms', 'openbuilder' ) . '</option>';
+			foreach ( $forms as $form ) {
+				$search_form .= sprintf( '<option value="%1$s"%2$s>%3$s (%4$s)</option>', esc_attr( $form['key'] ), selected( $filters['form'], $form['key'], false ), esc_html( '' !== $form['name'] ? $form['name'] : $form['key'] ), esc_html( number_format_i18n( $form['count'] ) ) );
+			}
+			$search_form .= '</select>';
+		}
+		foreach ( array(
+			'after'	 => __( 'From date', 'openbuilder' ),
+			'before' => __( 'To date', 'openbuilder' ),
+		) as $key => $label ) {
+			$search_form .= '<label class="screen-reader-text" for="ob-submissions-' . esc_attr( $key ) . '">' . esc_html( $label ) . '</label>';
+			$search_form .= '<input type="date" id="ob-submissions-' . esc_attr( $key ) . '" name="' . esc_attr( $key ) . '" value="' . esc_attr( $filters[ $key ] ) . '" title="' . esc_attr( $label ) . '">';
+		}
 		$search_form .= '<label class="screen-reader-text" for="ob-submissions-search">' . esc_html__( 'Search submissions', 'openbuilder' ) . '</label>';
 		$search_form .= '<input type="search" id="ob-submissions-search" name="s" value="' . esc_attr( $search ) . '" placeholder="' . esc_attr__( 'Search', 'openbuilder' ) . '">';
-		$search_form .= '<button type="submit" class="ob-button ob-button--soft">' . Icons::get( 'search', '', 16 ) . '<span>' . esc_html__( 'Search', 'openbuilder' ) . '</span></button></form>';
+		$search_form .= '<button type="submit" class="ob-button ob-button--soft">' . Icons::get( 'search', '', 16 ) . '<span>' . esc_html__( 'Search', 'openbuilder' ) . '</span></button>';
+		$filtered	  = '' !== $search || '' !== $filters['form'] || '' !== $filters['after'] || '' !== $filters['before'];
+		if ( $filtered ) {
+			$search_form .= '<a class="ob-button ob-button--ghost" href="' . esc_url( $this->url( array( 'status' => $status ) ) ) . '">' . esc_html__( 'Clear filters', 'openbuilder' ) . '</a>';
+		}
+		$search_form .= '</form>';
 
 		$export_url = wp_nonce_url(
 			add_query_arg(
-				array(
-					'action' => self::ACTION . '_export',
-					'status' => $status,
-					's'      => $search,
-				),
+				array_merge( $this->filter_args( $filters ), array( 'action' => self::ACTION . '_export' ) ),
 				admin_url( 'admin-post.php' )
 			),
 			self::ACTION . '_export'
 		);
-		$export     = empty( $result['rows'] ) ? '' : '<a class="ob-button ob-button--soft" href="' . esc_url( $export_url ) . '">' . Icons::get( 'copy', '', 16 ) . '<span>' . esc_html__( 'Export CSV', 'openbuilder' ) . '</span></a>';
+		$export		= empty( $result['rows'] ) ? '' : '<a class="ob-button ob-button--soft" href="' . esc_url( $export_url ) . '">' . Icons::get( 'copy', '', 16 ) . '<span>' . esc_html__( 'Export CSV', 'openbuilder' ) . '</span></a>';
 
 		$this->head( __( 'Submissions', 'openbuilder' ), __( 'Entries sent through your forms.', 'openbuilder' ), $export );
 
 		echo '<div class="ob-submissions__toolbar">';
 		echo '<nav class="ob-chips" aria-label="' . esc_attr__( 'Filter by status', 'openbuilder' ) . '">';
 		foreach ( array(
-			'all'   => __( 'All', 'openbuilder' ),
+			'all'	=> __( 'All', 'openbuilder' ),
 			'trash' => __( 'Trash', 'openbuilder' ),
 		) as $key => $label ) {
 			printf(
@@ -290,17 +380,42 @@ class Admin_Page {
 		echo '</nav>' . $search_form . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Built from escaped parts.
 
 		if ( empty( $result['rows'] ) ) {
-			echo '<div class="ob-card ob-empty">' . Icons::get( 'form', '', 28 ) . '<p>' . esc_html( '' !== $search ? __( 'No submissions match your search.', 'openbuilder' ) : __( 'No submissions here.', 'openbuilder' ) ) . '</p></div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Icon markup is escaped by Icons::get().
+			echo '<div class="ob-card ob-empty">' . Icons::get( 'form', '', 28 ) . '<p>' . esc_html( $filtered ? __( 'No submissions match your search.', 'openbuilder' ) : __( 'No submissions here.', 'openbuilder' ) ) . '</p></div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Icon markup is escaped by Icons::get().
 			return;
 		}
 
+		$bulk = 'trash' === $status
+			? array(
+				'restore' => __( 'Restore', 'openbuilder' ),
+				'delete'  => __( 'Delete permanently', 'openbuilder' ),
+			)
+			: array(
+				'trash'	 => __( 'Move to trash', 'openbuilder' ),
+				'read'	 => __( 'Mark as read', 'openbuilder' ),
+				'unread' => __( 'Mark as unread', 'openbuilder' ),
+			);
+
+		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" class="ob-submissions__bulk" data-confirm="' . esc_attr__( 'Delete the selected submissions permanently? This cannot be undone.', 'openbuilder' ) . '">';
+		echo '<input type="hidden" name="action" value="' . esc_attr( self::ACTION . '_bulk' ) . '">';
+		wp_nonce_field( self::ACTION . '_bulk' );
+		foreach ( $this->filter_args( $filters ) as $key => $value ) {
+			echo '<input type="hidden" name="' . esc_attr( $key ) . '" value="' . esc_attr( $value ) . '">';
+		}
+		echo '<div class="ob-submissions__bulk-bar"><label class="screen-reader-text" for="ob-submissions-bulk">' . esc_html__( 'Bulk actions', 'openbuilder' ) . '</label>';
+		echo '<select id="ob-submissions-bulk" name="bulk"><option value="">' . esc_html__( 'Bulk actions', 'openbuilder' ) . '</option>';
+		foreach ( $bulk as $key => $label ) {
+			echo '<option value="' . esc_attr( $key ) . '">' . esc_html( $label ) . '</option>';
+		}
+		echo '</select><button type="submit" class="ob-button ob-button--ghost">' . esc_html__( 'Apply', 'openbuilder' ) . '</button></div>';
+
 		echo '<section class="ob-card ob-submissions__table"><table class="ob-table"><thead><tr>';
+		echo '<th scope="col" class="ob-check"><input type="checkbox" id="ob-submissions-all" aria-label="' . esc_attr__( 'Select all', 'openbuilder' ) . '"></th>';
 		foreach ( array( __( 'Main field', 'openbuilder' ), __( 'Form', 'openbuilder' ), __( 'Page', 'openbuilder' ), __( 'Date', 'openbuilder' ), __( 'Actions', 'openbuilder' ) ) as $th ) {
 			echo '<th scope="col">' . esc_html( $th ) . '</th>';
 		}
 		echo '</tr></thead><tbody>';
 		foreach ( $result['rows'] as $row ) {
-			$id   = (int) $row['id'];
+			$id	  = (int) $row['id'];
 			$main = '';
 			foreach ( isset( $values[ $id ] ) ? $values[ $id ] : array() as $value ) {
 				if ( '' === $main && '' !== (string) $value['value'] ) {
@@ -309,6 +424,8 @@ class Admin_Page {
 			}
 			$view = $this->url( array( 'submission' => $id ) );
 			echo '<tr>';
+			/* translators: %d: submission number. */
+			echo '<td class="ob-check"><input type="checkbox" name="ids[]" value="' . esc_attr( $id ) . '" aria-label="' . esc_attr( sprintf( __( 'Select submission #%d', 'openbuilder' ), $id ) ) . '"></td>';
 			echo '<td><a href="' . esc_url( $view ) . '"><strong>' . esc_html( '' !== $main ? wp_html_excerpt( $main, 60, '…' ) : '#' . $id ) . '</strong></a>';
 			if ( empty( $row['is_read'] ) && 'trash' !== $status ) {
 				echo ' <span class="ob-pill ob-pill--lemon">' . esc_html__( 'New', 'openbuilder' ) . '</span>';
@@ -320,17 +437,17 @@ class Admin_Page {
 			echo '<td class="ob-template__actions">' . $this->row_actions( $id, 'trash' === $status, $view ) . '</td>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Built from escaped parts.
 			echo '</tr>';
 		}
-		echo '</tbody></table></section>';
+		echo '</tbody></table></section></form>';
 
 		$pages = (int) ceil( $result['total'] / self::PER_PAGE );
 		if ( $pages > 1 ) {
 			echo '<nav class="ob-actions" aria-label="' . esc_attr__( 'Pages', 'openbuilder' ) . '">';
 			echo paginate_links( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Core escapes the links.
 				array(
-					'base'    => add_query_arg( 'paged', '%#%', $this->url( array( 'status' => $status, 's' => $search ) ) ),
+					'base'	  => add_query_arg( 'paged', '%#%', $this->url( $this->filter_args( $filters ) ) ),
 					'format'  => '',
 					'current' => $paged,
-					'total'   => $pages,
+					'total'	  => $pages,
 				)
 			);
 			echo '</nav>';

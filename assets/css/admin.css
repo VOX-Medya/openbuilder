@@ -543,3 +543,11 @@
 }
 .ob-stat__link { font-size: 12px; font-weight: 600; color: var(--ob-primary); text-decoration: none; }
 .ob-stat__link:hover { text-decoration: underline; }
+
+/* Form submissions: filters and bulk actions. */
+.ob-submissions__search select,
+.ob-submissions__search input[type="date"] { margin: 0; max-width: 100%; }
+.ob-submissions__bulk-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 0 0 12px; }
+.ob-submissions__bulk-bar select { margin: 0; }
+.ob-table .ob-check { width: 28px; padding-right: 0; }
+.ob-table .ob-check input { margin: 0; }
