@@ -116,7 +116,7 @@ class PromotionPlaceholdersTest extends TestCase {
 		};
 		$saved = $this->empty_feed_cache( $key );
 		$user  = get_current_user_id();
-		wp_set_current_user( 1 ); // The feed is primed for users who can edit.
+		wp_set_current_user( 1 ); // The feed is primed for administrators.
 		add_filter( 'pre_http_request', $mock, 10, 3 );
 		try {
 			( new \OpenBuilder\Widgets\Promotions\Module() )->editor_settings( array() );
@@ -130,7 +130,7 @@ class PromotionPlaceholdersTest extends TestCase {
 		$this->assertSame( array( 'not-an-openbuilder-widget' ), array_column( $list, 'name' ) );
 	}
 
-	public function test_the_feed_is_not_fetched_for_users_who_cannot_edit() {
+	public function test_the_feed_is_not_fetched_for_users_who_are_not_administrators() {
 		if ( defined( 'ELEMENTOR_PRO_VERSION' ) || ! class_exists( '\\Elementor\\Api' ) ) {
 			$this->markTestSkipped( 'Needs Elementor without Pro.' );
 		}
@@ -145,13 +145,16 @@ class PromotionPlaceholdersTest extends TestCase {
 			++$requests;
 			return new \WP_Error( 'ob_test', 'No network in this test.' );
 		};
-		wp_set_current_user( 0 );
+		$editor = wp_insert_user( array( 'user_login' => 'ob_promo_editor_' . uniqid(), 'user_pass' => wp_generate_password(), 'role' => 'editor' ) );
+		wp_set_current_user( $editor );
 		add_filter( 'pre_http_request', $count, 10, 3 );
 		try {
 			( new \OpenBuilder\Widgets\Promotions\Module() )->editor_settings( array() );
 		} finally {
 			remove_filter( 'pre_http_request', $count, 10 );
 			wp_set_current_user( $user );
+			require_once ABSPATH . 'wp-admin/includes/user.php';
+			wp_delete_user( $editor );
 			$this->restore_feed_cache( $key, $saved );
 		}
 		$this->assertSame( 0, $requests );
