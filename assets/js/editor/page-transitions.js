@@ -56,7 +56,8 @@
 		var icon = setting( container, 'preloader_icon' );
 		var image = setting( container, 'preloader_image' );
 		attribute( element, 'preloader-type', setting( container, 'preloader_type' ) );
-		attribute( element, 'preloader-icon', icon && 'string' === typeof icon.value ? icon.value : '' );
+		// Same text the page prints: the icon classes, then the library.
+		attribute( element, 'preloader-icon', icon && 'string' === typeof icon.value ? ( icon.value + ( icon.library ? ' ' + icon.library : '' ) ).trim() : '' );
 		attribute( element, 'preloader-image-url', image && image.url ? image.url : '' );
 		attribute( element, 'preloader-animation-type', setting( container, 'preloader_animation_type' ) );
 	}

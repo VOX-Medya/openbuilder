@@ -233,11 +233,18 @@
 			return PRELOADER_ATTRIBUTES;
 		}
 
-		attributeChangedCallback() {
+		attributeChangedCallback( name, oldValue, newValue ) {
 			// The editor changes the preloader attributes live; markup is rebuilt only once connected.
-			if ( this.shadowRoot ) {
-				this.render();
+			if ( ! this.shadowRoot ) {
+				return;
 			}
+			if ( 'preloader-icon' === name && oldValue !== newValue ) {
+				// The icon printed with the page (an inline SVG) belongs to the old setting: drop it so the new one shows.
+				while ( this.firstChild ) {
+					this.removeChild( this.firstChild );
+				}
+			}
+			this.render();
 		}
 
 		connectedCallback() {
@@ -251,17 +258,16 @@
 			// Same function references: a moved element gets its page listeners back, never twice.
 			document.addEventListener( 'click', this.onClick );
 			window.addEventListener( 'pageshow', this.onPageShow );
-			if ( ! initial ) {
-				return;
-			}
 
-			if ( this.classList.contains( CLASS_ENTERING ) ) {
+			// Also after a move: the lifecycle work that depends on the page state starts again. Timers of an
+			// exit or entrance in progress are kept (see disconnectedCallback), so nothing is restarted for those.
+			if ( this.classList.contains( CLASS_ENTERING ) && ! this.busy ) {
 				if ( 'complete' === document.readyState ) {
 					this.enter();
 				} else {
 					window.addEventListener( 'load', this.onLoad );
 				}
-			} else if ( this.classList.contains( CLASS_ENTERED ) ) {
+			} else if ( this.classList.contains( CLASS_ENTERED ) && initial ) {
 				// Editor preview prints the element already entered: settle it so
 				// it does not cover the canvas when there is nothing to animate.
 				this.settle();
@@ -302,8 +308,8 @@
 			document.removeEventListener( 'click', this.onClick );
 			window.removeEventListener( 'pageshow', this.onPageShow );
 			window.removeEventListener( 'load', this.onLoad );
-			clearTimeout( this.enterTimer );
-			clearTimeout( this.exitTimer );
+			// The enter and exit timers stay: an element moved in the DOM must still finish, and a navigation
+			// already started by a click must not be lost when the element is removed.
 		}
 
 		/**
@@ -316,7 +322,7 @@
 
 			if ( 'icon' === type ) {
 				var icon = this.getAttribute( 'preloader-icon' ) || '';
-				html += '<div class="preloader" part="preloader"><div class="moving"><slot>' + ( icon ? '<i class="icon ' + this.escape( icon ) + '" aria-hidden="true"></i>' : '' ) + '</slot></div></div>';
+				html += '<div class="preloader" part="preloader"><div class="moving"><slot name="icon">' + ( icon ? '<i class="icon ' + this.escape( icon ) + '" aria-hidden="true"></i>' : '' ) + '</slot></div></div>';
 			} else if ( 'image' === type ) {
 				var url = this.getAttribute( 'preloader-image-url' );
 				html += url ? '<div class="preloader" part="preloader"><div class="moving"><img src="' + this.escape( url ) + '" alt=""></div></div>' : '';
@@ -447,6 +453,10 @@
 			if ( ! link.getAttribute( 'href' ) || FRAGMENT.test( link.href ) ) {
 				return false;
 			}
+			// Never a page load: any fragment of this very document, whatever characters it holds ("#tab[2]", "#a|b", "#").
+			if ( ( link.hash || /#$/.test( link.href ) ) && link.origin === window.location.origin && link.pathname === window.location.pathname && link.search === window.location.search ) {
+				return false;
+			}
 			if ( Object.prototype.hasOwnProperty.call( link.dataset, 'eDisablePageTransition' ) ) {
 				return false;
 			}
@@ -499,8 +509,12 @@
 			if ( this.busy ) {
 				return;
 			}
+			// Like Elementor Pro's preview: the preloader (after its own delay) shows for 1500 ms before the page returns.
+			var delay = toMs( window.getComputedStyle( this ).getPropertyValue( '--e-preloader-delay' ) ) + 1500;
 			this.exit( function () {
-				self.enter();
+				self.previewTimer = setTimeout( function () {
+					self.enter();
+				}, delay );
 			} );
 		}
 	}
