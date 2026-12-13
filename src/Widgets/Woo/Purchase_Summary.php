@@ -145,6 +145,12 @@ class Purchase_Summary extends Base {
 		$elementor = \Elementor\Plugin::$instance;
 		$preview   = $this->is_order_preview( $elementor );
 
+		if ( ! $preview && $this->is_editor_context( $elementor ) ) {
+			// No order rights: never load a real order, show the placeholder only.
+			$this->render_empty_preview();
+			return;
+		}
+
 		if ( $preview ) {
 			$this->set_preview_order();
 			add_filter( 'woocommerce_thankyou_order_id', array( $this, 'get_preview_order_id' ) );
@@ -161,11 +167,7 @@ class Purchase_Summary extends Base {
 		if ( isset( $wp->query_vars['order-received'] ) && wc_get_order( intval( $wp->query_vars['order-received'] ) ) ) {
 			echo do_shortcode( '[woocommerce_checkout]' );
 		} elseif ( $preview ) {
-			?>
-		<div class="woocommerce-error" role="alert">
-			<?php echo esc_html__( 'You need at least one WooCommerce order to preview the order here.', 'openbuilder' ); ?>
-		</div>
-			<?php
+			$this->render_empty_preview();
 		}
 
 		remove_filter( 'gettext', array( $this, 'filter_gettext' ), 20 );
@@ -178,20 +180,42 @@ class Purchase_Summary extends Base {
 	}
 
 	/**
-	 * Whether the widget should show a preview order instead of the visitor's own.
+	 * Prints the placeholder shown when no real order is previewed.
+	 */
+	private function render_empty_preview() {
+		?>
+		<div class="woocommerce-error" role="alert">
+			<?php echo esc_html__( 'You need at least one WooCommerce order to preview the order here.', 'openbuilder' ); ?>
+		</div>
+		<?php
+	}
+
+	/**
+	 * Whether the current request is the Elementor editor or its preview.
 	 *
-	 * The editor and the Elementor preview already check edit rights. The plain
-	 * WordPress `?preview=true` flag does not: anyone can add it to a public page,
-	 * so there the visitor must also be allowed to manage orders.
+	 * @param \Elementor\Plugin $elementor Elementor instance.
+	 * @return bool
+	 */
+	protected function is_editor_context( $elementor ) {
+		return $elementor->editor->is_edit_mode() || $elementor->preview->is_preview_mode();
+	}
+
+	/**
+	 * Whether the widget should load a real order as preview instead of the visitor's own.
+	 *
+	 * Anyone who can edit the page reaches the editor, and the plain WordPress
+	 * `?preview=true` flag can be added to a public page by anyone. Real orders
+	 * hold customer data (guest orders too), so in both cases the user must be
+	 * allowed to manage orders. Other editor users get the placeholder only.
 	 *
 	 * @param \Elementor\Plugin $elementor Elementor instance.
 	 * @return bool
 	 */
 	protected function is_order_preview( $elementor ) {
-		if ( $elementor->editor->is_edit_mode() || $elementor->preview->is_preview_mode() ) {
-			return true;
+		if ( ! $this->is_editor_context( $elementor ) && ! is_preview() ) {
+			return false;
 		}
-		return is_preview() && current_user_can( 'edit_shop_orders' );
+		return current_user_can( 'edit_shop_orders' ) || current_user_can( 'manage_woocommerce' );
 	}
 
 	/**
