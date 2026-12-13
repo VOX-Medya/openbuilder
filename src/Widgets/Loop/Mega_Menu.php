@@ -538,16 +538,10 @@ class Mega_Menu extends Widget_Nested_Base {
 		<nav {{{ view.getRenderAttributeString( 'e-n-menu' ) }}}>
 			<button {{{ view.getRenderAttributeString( 'toggle' ) }}}>
 				<span class="e-n-menu-toggle-icon e-open">
-					<# if ( toggleNormal ) { #>{{{ toggleNormal.value }}}<# } else { #><?php Icons_Manager::render_icon( array(
-'library' => 'eicons',
-'value'   => 'eicon-menu-bar'
-) ); ?><# } #>
+					<# if ( toggleNormal ) { #>{{{ toggleNormal.value }}}<# } else { #><?php Icons_Manager::render_icon( array( 'library' => 'eicons', 'value' => 'eicon-menu-bar' ) ); ?><# } #>
 				</span>
 				<span class="e-n-menu-toggle-icon e-close">
-					<# if ( toggleActive ) { #>{{{ toggleActive.value }}}<# } else { #><?php Icons_Manager::render_icon( array(
-'library' => 'eicons',
-'value'   => 'eicon-close'
-) ); ?><# } #>
+					<# if ( toggleActive ) { #>{{{ toggleActive.value }}}<# } else { #><?php Icons_Manager::render_icon( array( 'library' => 'eicons', 'value' => 'eicon-close' ) ); ?><# } #>
 				</span>
 			</button>
 			<div class="e-n-menu-wrapper" id="menubar-{{ uid }}" aria-labelledby="menu-toggle-{{ uid }}">

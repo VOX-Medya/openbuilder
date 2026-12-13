@@ -463,10 +463,10 @@ class Post_Navigation extends Widget_Base {
 					'rem' => array( 'max' => 10 ),
 				),
 				'selectors'  => array(
-					$nav . '__separator' => 'width: {{SIZE}}{{UNIT}}',
-					$nav                 => 'border-block-width: {{SIZE}}{{UNIT}};',
-					$nav . '__next.elementor-post-navigation__link' => 'width: calc(50% - ({{SIZE}}{{UNIT}} / 2))',
-					$nav . '__prev.elementor-post-navigation__link' => 'width: calc(50% - ({{SIZE}}{{UNIT}} / 2))',
+					$nav . '__separator'                                  => 'width: {{SIZE}}{{UNIT}}',
+					$nav                                                  => 'border-block-width: {{SIZE}}{{UNIT}};',
+					$nav . '__next.elementor-post-navigation__link'       => 'width: calc(50% - ({{SIZE}}{{UNIT}} / 2))',
+					$nav . '__prev.elementor-post-navigation__link'       => 'width: calc(50% - ({{SIZE}}{{UNIT}} / 2))',
 				),
 			)
 		);

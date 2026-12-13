@@ -299,18 +299,12 @@ class Nested_Carousel extends Widget_Nested_Base {
 		#>
 		<div class="elementor-swiper-button elementor-swiper-button-prev" role="button" tabindex="0" aria-label="<?php echo esc_attr__( 'Previous', 'openbuilder' ); ?>">
 			<# if ( 'eicon-chevron-left' === settings.navigation_previous_icon.value ) { #>
-				<?php Icons_Manager::render_icon( array(
-'library' => 'eicons',
-'value'   => 'eicon-chevron-left'
-) ); ?>
+				<?php Icons_Manager::render_icon( array( 'library' => 'eicons', 'value' => 'eicon-chevron-left' ) ); ?>
 			<# } else if ( prevIcon && prevIcon.value ) { #>{{{ prevIcon.value }}}<# } #>
 		</div>
 		<div class="elementor-swiper-button elementor-swiper-button-next" role="button" tabindex="0" aria-label="<?php echo esc_attr__( 'Next', 'openbuilder' ); ?>">
 			<# if ( 'eicon-chevron-right' === settings.navigation_next_icon.value ) { #>
-				<?php Icons_Manager::render_icon( array(
-'library' => 'eicons',
-'value'   => 'eicon-chevron-right'
-) ); ?>
+				<?php Icons_Manager::render_icon( array( 'library' => 'eicons', 'value' => 'eicon-chevron-right' ) ); ?>
 			<# } else if ( nextIcon && nextIcon.value ) { #>{{{ nextIcon.value }}}<# } #>
 		</div>
 		<# } #>

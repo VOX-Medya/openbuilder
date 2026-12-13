@@ -161,7 +161,7 @@ abstract class Skin_Base extends Elementor_Skin_Base {
 				'label_off'          => __( 'Off', 'openbuilder' ),
 				'label_on'           => __( 'On', 'openbuilder' ),
 				'condition'          => array(
-					$this->get_control_id( 'columns!' )  => '1',
+					$this->get_control_id( 'columns!' ) => '1',
 					$this->get_control_id( 'thumbnail' ) => 'top',
 				),
 				'render_type'        => 'ui',
@@ -374,7 +374,7 @@ abstract class Skin_Base extends Elementor_Skin_Base {
 				// --item-display styles both the card and the text box.
 				'selectors'   => array( '{{WRAPPER}}' => '--item-display: flex; --read-more-alignment: 1;' ),
 				'condition'   => array(
-					$this->get_control_id( 'masonry!' ) => 'yes',
+					$this->get_control_id( 'masonry!' )      => 'yes',
 					$this->get_control_id( 'show_read_more' ) => 'yes',
 				),
 			)
@@ -806,8 +806,8 @@ abstract class Skin_Base extends Elementor_Skin_Base {
 	 * @return string
 	 */
 	protected function thumbnail_html() {
-		$settings         = $this->parent->get_settings();
-		$key              = $this->get_control_id( 'thumbnail_size' );
+		$settings       = $this->parent->get_settings();
+		$key            = $this->get_control_id( 'thumbnail_size' );
 		$settings[ $key ] = array( 'id' => get_post_thumbnail_id() );
 		return Group_Control_Image_Size::get_attachment_image_html( $settings, $key );
 	}

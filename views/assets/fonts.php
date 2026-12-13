@@ -19,10 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 			<option value=""><?php esc_html_e( 'Static', 'openbuilder' ); ?></option>
 			<option value="variable" <?php selected( $row['font_type'], 'variable' ); ?>><?php esc_html_e( 'Variable', 'openbuilder' ); ?></option>
 		</select></label>
-		<?php foreach ( array(
-'font_weight' => array( 'normal', 'bold', '100', '200', '300', '400', '500', '600', '700', '800', '900' ),
-'font_style'  => array( 'normal', 'italic', 'oblique' )
-) as $key => $values ) : ?>
+		<?php foreach ( array( 'font_weight' => array( 'normal', 'bold', '100', '200', '300', '400', '500', '600', '700', '800', '900' ), 'font_style' => array( 'normal', 'italic', 'oblique' ) ) as $key => $values ) : ?>
 		<label><?php echo 'font_weight' === $key ? esc_html__( 'Weight', 'openbuilder' ) : esc_html__( 'Style', 'openbuilder' ); ?>
 		<select name="font_face[<?php echo esc_attr( $index ); ?>][<?php echo esc_attr( $key ); ?>]">
 		<?php foreach ( $values as $value ) : ?>

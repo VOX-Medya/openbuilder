@@ -10,36 +10,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 return array(
-	'bold'    => array(
-'label' => 'Bold',
-'count' => 2169
-),
-	'broken'  => array(
-'label' => 'Broken',
-'count' => 2145
-),
-	'bulk'    => array(
-'label' => 'Bulk',
-'count' => 2152
-),
-	'linear'  => array(
-'label' => 'Linear',
-'count' => 2192
-),
-	'mini'    => array(
-'label' => 'Mini',
-'count' => 4
-),
-	'outline' => array(
-'label' => 'Outline',
-'count' => 2148
-),
-	'premium' => array(
-'label' => 'Premium',
-'count' => 26
-),
-	'twotone' => array(
-'label' => 'Twotone',
-'count' => 2142
-),
+	'bold' => array( 'label' => 'Bold', 'count' => 2169 ),
+	'broken' => array( 'label' => 'Broken', 'count' => 2145 ),
+	'bulk' => array( 'label' => 'Bulk', 'count' => 2152 ),
+	'linear' => array( 'label' => 'Linear', 'count' => 2192 ),
+	'mini' => array( 'label' => 'Mini', 'count' => 4 ),
+	'outline' => array( 'label' => 'Outline', 'count' => 2148 ),
+	'premium' => array( 'label' => 'Premium', 'count' => 26 ),
+	'twotone' => array( 'label' => 'Twotone', 'count' => 2142 ),
 );

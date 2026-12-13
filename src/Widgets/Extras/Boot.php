@@ -63,11 +63,11 @@ class Boot {
 	 * @return array
 	 */
 	public function frontend_settings( $settings ) {
-		$settings['facebook_sdk']                = array(
+		$settings['facebook_sdk'] = array(
 			'lang'   => get_locale(),
 			'app_id' => get_option( Facebook_Base::APP_ID_OPTION, '' ),
 		);
-		$settings['lottie']                      = array(
+		$settings['lottie']       = array(
 			'defaultAnimationUrl' => OPENBUILDER_URL . 'assets/js/frontend/extras-lottie-default.json',
 		);
 		$settings['i18n']['paymentGatewayError'] = __( 'Gateway not connected. Contact seller', 'openbuilder' );

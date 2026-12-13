@@ -241,8 +241,8 @@ class Skin_Cards extends Skin_Base {
 				'size_units' => array( 'px', 'em', 'rem', 'custom' ),
 				'range'      => self::range(),
 				'selectors'  => array(
-					'{{WRAPPER}} .elementor-post__avatar' => 'top: calc(-{{SIZE}}{{UNIT}} / 2);',
-					'{{WRAPPER}} .elementor-post__avatar img' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .elementor-post__avatar'           => 'top: calc(-{{SIZE}}{{UNIT}} / 2);',
+					'{{WRAPPER}} .elementor-post__avatar img'       => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};',
 					'{{WRAPPER}} .elementor-post__thumbnail__link' => 'margin-bottom: calc({{SIZE}}{{UNIT}} / 2)',
 				),
 				'condition'  => $avatar,
@@ -352,9 +352,9 @@ class Skin_Cards extends Skin_Base {
 				'size_units' => array( 'px', 'em', 'rem', 'custom' ),
 				'range'      => self::range( 50 ),
 				'selectors'  => array(
-					'{{WRAPPER}} .elementor-post__text'   => 'padding: 0 {{SIZE}}{{UNIT}}',
+					'{{WRAPPER}} .elementor-post__text'      => 'padding: 0 {{SIZE}}{{UNIT}}',
 					'{{WRAPPER}} .elementor-post__meta-data' => 'padding: 10px {{SIZE}}{{UNIT}}',
-					'{{WRAPPER}} .elementor-post__avatar' => 'padding-right: {{SIZE}}{{UNIT}}; padding-left: {{SIZE}}{{UNIT}}',
+					'{{WRAPPER}} .elementor-post__avatar'    => 'padding-right: {{SIZE}}{{UNIT}}; padding-left: {{SIZE}}{{UNIT}}',
 				),
 			)
 		);

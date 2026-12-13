@@ -169,22 +169,22 @@ class Video_Playlist extends Base {
 		foreach ( $s['tabs'] as $index => $row ) {
 			$number = $index + 1;
 			$item   = array(
-				'type'         => $row['type'],
-				'url'          => '',
-				'overlay'      => false,
-				'tabs_visible' => $row['inner_tab_is_content_visible'],
-				'tabs'         => array(),
+				'type'          => $row['type'],
+				'url'           => '',
+				'overlay'       => false,
+				'tabs_visible'  => $row['inner_tab_is_content_visible'],
+				'tabs'          => array(),
 			);
 
 			if ( 'section' === $row['type'] ) {
 				$item['title'] = $row['title'];
 				$item['tag']   = Utils::validate_html_tag( $row['section_html_tag'] );
 			} elseif ( in_array( $row['type'], array( 'youtube', 'vimeo', 'hosted' ), true ) ) {
-				$item['url']              = self::video_url( $row );
-				$item['title']            = $row['title'];
-				$item['tag']              = Utils::validate_html_tag( $row['video_html_tag'] );
-				$item['duration']         = $s['show_duration'] ? $row['duration'] : '';
-				$item['thumbnail']        = $s['show_thumbnail'] ? $row['thumbnail']['url'] : '';
+				$item['url']       = self::video_url( $row );
+				$item['title']     = $row['title'];
+				$item['tag']       = Utils::validate_html_tag( $row['video_html_tag'] );
+				$item['duration']  = $s['show_duration'] ? $row['duration'] : '';
+				$item['thumbnail'] = $s['show_thumbnail'] ? $row['thumbnail']['url'] : '';
 				$item['title_attributes'] = array(
 					'id'            => 'e-tab-title-' . $prefix . $number,
 					'class'         => array( 'e-tab-title', 'e-tab-desktop-title' ),

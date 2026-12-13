@@ -146,26 +146,26 @@ class Form extends Form_Widget_Base {
 	 */
 	private function field_types() {
 		$types = array(
-			'text'         => esc_html__( 'Text', 'openbuilder' ),
-			'email'        => esc_html__( 'Email', 'openbuilder' ),
-			'textarea'     => esc_html__( 'Textarea', 'openbuilder' ),
-			'url'          => esc_html__( 'URL', 'openbuilder' ),
-			'tel'          => esc_html__( 'Phone', 'openbuilder' ),
-			'radio'        => esc_html__( 'Radio', 'openbuilder' ),
-			'select'       => esc_html__( 'Select', 'openbuilder' ),
-			'checkbox'     => esc_html__( 'Checkbox', 'openbuilder' ),
-			'acceptance'   => esc_html__( 'Acceptance', 'openbuilder' ),
-			'number'       => esc_html__( 'Number', 'openbuilder' ),
-			'date'         => esc_html__( 'Date', 'openbuilder' ),
-			'time'         => esc_html__( 'Time', 'openbuilder' ),
-			'upload'       => esc_html__( 'File upload', 'openbuilder' ),
-			'password'     => esc_html__( 'Password', 'openbuilder' ),
-			'html'         => esc_html__( 'HTML', 'openbuilder' ),
-			'hidden'       => esc_html__( 'Hidden', 'openbuilder' ),
-			'step'         => esc_html__( 'Step', 'openbuilder' ),
-			'recaptcha'    => esc_html__( 'reCAPTCHA', 'openbuilder' ),
+			'text'       => esc_html__( 'Text', 'openbuilder' ),
+			'email'      => esc_html__( 'Email', 'openbuilder' ),
+			'textarea'   => esc_html__( 'Textarea', 'openbuilder' ),
+			'url'        => esc_html__( 'URL', 'openbuilder' ),
+			'tel'        => esc_html__( 'Phone', 'openbuilder' ),
+			'radio'      => esc_html__( 'Radio', 'openbuilder' ),
+			'select'     => esc_html__( 'Select', 'openbuilder' ),
+			'checkbox'   => esc_html__( 'Checkbox', 'openbuilder' ),
+			'acceptance' => esc_html__( 'Acceptance', 'openbuilder' ),
+			'number'     => esc_html__( 'Number', 'openbuilder' ),
+			'date'       => esc_html__( 'Date', 'openbuilder' ),
+			'time'       => esc_html__( 'Time', 'openbuilder' ),
+			'upload'     => esc_html__( 'File upload', 'openbuilder' ),
+			'password'   => esc_html__( 'Password', 'openbuilder' ),
+			'html'       => esc_html__( 'HTML', 'openbuilder' ),
+			'hidden'     => esc_html__( 'Hidden', 'openbuilder' ),
+			'step'       => esc_html__( 'Step', 'openbuilder' ),
+			'recaptcha'  => esc_html__( 'reCAPTCHA', 'openbuilder' ),
 			'recaptcha_v3' => esc_html__( 'reCAPTCHA v3', 'openbuilder' ),
-			'honeypot'     => esc_html__( 'Honeypot', 'openbuilder' ),
+			'honeypot'   => esc_html__( 'Honeypot', 'openbuilder' ),
 		);
 
 		/** Same filter name third-party field types already use. */
@@ -284,11 +284,11 @@ class Form extends Form_Widget_Base {
 		$r->add_control(
 			'file_sizes',
 			array(
-				'label'     => esc_html__( 'Max. file size (MB)', 'openbuilder' ),
-				'type'      => Controls_Manager::NUMBER,
-				'min'       => 1,
-				'max'       => wp_max_upload_size() / pow( 1024, 2 ),
-				'condition' => array( 'field_type' => 'upload' ),
+				'label'       => esc_html__( 'Max. file size (MB)', 'openbuilder' ),
+				'type'        => Controls_Manager::NUMBER,
+				'min'         => 1,
+				'max'         => wp_max_upload_size() / pow( 1024, 2 ),
+				'condition'   => array( 'field_type' => 'upload' ),
 			)
 		);
 		$r->add_control(
@@ -340,10 +340,7 @@ class Form extends Form_Widget_Base {
 		);
 
 		// Number fields.
-		foreach ( array(
-'field_min' => __( 'Min. value', 'openbuilder' ),
-'field_max' => __( 'Max. value', 'openbuilder' )
-) as $id => $label ) {
+		foreach ( array( 'field_min' => __( 'Min. value', 'openbuilder' ), 'field_max' => __( 'Max. value', 'openbuilder' ) ) as $id => $label ) {
 			$r->add_control(
 				$id,
 				array(
@@ -355,10 +352,7 @@ class Form extends Form_Widget_Base {
 		}
 
 		// Date fields.
-		foreach ( array(
-'min_date' => __( 'Min. date', 'openbuilder' ),
-'max_date' => __( 'Max. date', 'openbuilder' )
-) as $id => $label ) {
+		foreach ( array( 'min_date' => __( 'Min. date', 'openbuilder' ), 'max_date' => __( 'Max. date', 'openbuilder' ) ) as $id => $label ) {
 			$r->add_control(
 				$id,
 				array(
@@ -712,10 +706,7 @@ class Form extends Form_Widget_Base {
 				'separator' => 'before',
 			)
 		);
-		foreach ( array(
-'step_next_label'     => __( 'Next', 'openbuilder' ),
-'step_previous_label' => __( 'Previous', 'openbuilder' )
-) as $id => $label ) {
+		foreach ( array( 'step_next_label' => __( 'Next', 'openbuilder' ), 'step_previous_label' => __( 'Previous', 'openbuilder' ) ) as $id => $label ) {
 			$this->add_control(
 				$id,
 				array(
@@ -1013,7 +1004,7 @@ class Form extends Form_Widget_Base {
 				'default'    => array( 'size' => 10 ),
 				'range'      => self::range( 60 ),
 				'selectors'  => array(
-					'{{WRAPPER}} .elementor-field-group' => 'padding-right: calc( {{SIZE}}{{UNIT}}/2 ); padding-left: calc( {{SIZE}}{{UNIT}}/2 );',
+					'{{WRAPPER}} .elementor-field-group'         => 'padding-right: calc( {{SIZE}}{{UNIT}}/2 ); padding-left: calc( {{SIZE}}{{UNIT}}/2 );',
 					'{{WRAPPER}} .elementor-form-fields-wrapper' => 'margin-left: calc( -{{SIZE}}{{UNIT}}/2 ); margin-right: calc( -{{SIZE}}{{UNIT}}/2 );',
 				),
 			)

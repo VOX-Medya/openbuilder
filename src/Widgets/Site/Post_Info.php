@@ -421,11 +421,11 @@ class Post_Info extends Widget_Base {
 					'rem' => array( 'max' => 10 ),
 				),
 				'selectors'  => array(
-					"$block .elementor-icon-list-item:not(:last-child)" => 'padding-bottom: calc({{SIZE}}{{UNIT}}/2)',
+					"$block .elementor-icon-list-item:not(:last-child)"  => 'padding-bottom: calc({{SIZE}}{{UNIT}}/2)',
 					"$block .elementor-icon-list-item:not(:first-child)" => 'margin-top: calc({{SIZE}}{{UNIT}}/2)',
-					"$inline .elementor-icon-list-item" => 'margin-right: calc({{SIZE}}{{UNIT}}/2); margin-left: calc({{SIZE}}{{UNIT}}/2)',
-					$inline                             => 'margin-right: calc(-{{SIZE}}{{UNIT}}/2); margin-left: calc(-{{SIZE}}{{UNIT}}/2)',
-					"body.rtl $inline .elementor-icon-list-item:after" => 'left: calc(-{{SIZE}}{{UNIT}}/2)',
+					"$inline .elementor-icon-list-item"                  => 'margin-right: calc({{SIZE}}{{UNIT}}/2); margin-left: calc({{SIZE}}{{UNIT}}/2)',
+					$inline                                               => 'margin-right: calc(-{{SIZE}}{{UNIT}}/2); margin-left: calc(-{{SIZE}}{{UNIT}}/2)',
+					"body.rtl $inline .elementor-icon-list-item:after"   => 'left: calc(-{{SIZE}}{{UNIT}}/2)',
 					"body:not(.rtl) $inline .elementor-icon-list-item:after" => 'right: calc(-{{SIZE}}{{UNIT}}/2)',
 				),
 			)
@@ -769,7 +769,7 @@ class Post_Info extends Widget_Base {
 				break;
 
 			case 'terms':
-				$data  = array(
+				$data = array(
 					'icon'          => 'fa fa-tags',
 					'selected_icon' => array(
 						'value'   => 'fas fa-tags',
