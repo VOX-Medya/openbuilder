@@ -557,7 +557,8 @@ class Admin {
 
 		switch ( $nav_id ) {
 			case 'openbuilder':
-				if ( $ctx->theme_builder_active() && $this->modules->is_active( 'theme-builder' ) ) {
+				$tb_cap = isset( $pages[ self::SLUG . '-theme-builder' ] ) ? $pages[ self::SLUG . '-theme-builder' ][1] : 'publish_posts';
+				if ( current_user_can( $tb_cap ) && $ctx->theme_builder_active() && $this->modules->is_active( 'theme-builder' ) ) {
 					$args['actions'][] = array(
 						'label'   => __( 'Open the Theme Builder', 'openbuilder' ),
 						'url'     => $ctx->url( 'openbuilder-theme-builder' ),

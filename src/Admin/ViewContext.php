@@ -267,7 +267,23 @@ class ViewContext {
 			'custom-code'      => admin_url( 'edit.php?post_type=elementor_snippet' ),
 		);
 
+		// Capability the target screen of each card needs; cards the user cannot open keep no link.
+		$library_cap = 'edit_posts';
+		$library_obj = get_post_type_object( 'elementor_library' );
+		if ( $library_obj && ! empty( $library_obj->cap->edit_posts ) ) {
+			$library_cap = $library_obj->cap->edit_posts;
+		}
+		$screen_caps = array(
+			'theme-builder'    => 'publish_posts',
+			'template-library' => $library_cap,
+			'forms'            => 'manage_options',
+			'popups'           => $library_cap,
+			'custom-code'      => 'manage_options',
+		);
+
 		foreach ( $defs as $slug => $module ) {
+			$cap = isset( $screen_caps[ $slug ] ) ? $screen_caps[ $slug ] : 'manage_options'; // Modules screen.
+			$url = isset( $screen_urls[ $slug ] ) ? $screen_urls[ $slug ] : $this->url( 'openbuilder-modules' );
 			$cards[] = array(
 				'id'          => $slug,
 				'title'       => $module['title'],
@@ -276,7 +292,7 @@ class ViewContext {
 				'tone'        => isset( $module['tone'] ) ? $module['tone'] : 'lavender',
 				'active'      => $this->modules->is_active( $slug ),
 				'planned'     => isset( $module['status'] ) && 'planned' === $module['status'],
-				'url'         => isset( $screen_urls[ $slug ] ) ? $screen_urls[ $slug ] : $this->url( 'openbuilder-modules' ),
+				'url'         => current_user_can( $cap ) ? $url : '',
 				'toggle'      => true,
 			);
 		}
