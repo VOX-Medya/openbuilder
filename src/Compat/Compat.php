@@ -64,6 +64,7 @@ class Compat {
 
 		Categories::register();
 		Frontend::register();
+		( new Theme_Compat() )->register();
 
 		if ( $this->modules->is_active( 'pro-hooks' ) ) {
 			( new ProHooks() )->register();
