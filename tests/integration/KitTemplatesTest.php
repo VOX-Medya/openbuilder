@@ -10,6 +10,9 @@ use OpenBuilder\ThemeBuilder\Documents\Header;
 use OpenBuilder\ThemeBuilder\Kit\Condition_Refs;
 use OpenBuilder\ThemeBuilder\Kit\Export_Runner;
 use OpenBuilder\ThemeBuilder\Kit\Import_Runner;
+use OpenBuilder\ThemeBuilder\Kit\Legacy_Export_Runner;
+use OpenBuilder\ThemeBuilder\Kit\Legacy_Import_Runner;
+use OpenBuilder\ThemeBuilder\Kit\Legacy_Revert_Runner;
 use OpenBuilder\ThemeBuilder\Kit\Module as KitModule;
 use OpenBuilder\ThemeBuilder\Kit\Revert_Runner;
 use OpenBuilder\ThemeBuilder\Module as ThemeBuilder;
@@ -198,6 +201,11 @@ class KitTemplatesTest extends TestCase {
 		remove_action( $hooks[0], array( $free, 'register_export_runner' ) );
 		remove_action( $hooks[1], array( $free, 'register_import_runner' ) );
 		remove_action( $hooks[2], array( $free, 'register_revert_runner' ) );
+		foreach ( array( 'export-kit' => 'register_export_runner', 'import-kit' => 'register_import_runner', 'revert-kit' => 'register_revert_runner' ) as $hook => $method ) {
+			$this->assertSame( 10, has_action( 'elementor/import-export/' . $hook, array( $free, $method ) ), 'The legacy module too.' );
+			remove_action( 'elementor/import-export/' . $hook, array( $free, $method ) );
+		}
+		remove_filter( 'elementor/import/get_default_settings_conflicts', array( $free, 'add_location_conflicts' ), 10 );
 
 		// This site has no premium add-on, so the theme builder registered its own.
 		foreach ( $hooks as $hook ) {
@@ -205,19 +213,46 @@ class KitTemplatesTest extends TestCase {
 		}
 	}
 
-	public function test_runners_register_with_elementors_processes() {
-		$calls = array();
-		$spy   = new class( $calls ) {
-			public $calls;
-			public function __construct( &$calls ) {
-				$this->calls = &$calls;
+	/**
+	 * Stand-in for an Elementor export or import process.
+	 *
+	 * @param array      $include       Included parts.
+	 * @param array      $manifest      Manifest.
+	 * @param array|null $customization Customization.
+	 * @return object
+	 */
+	private function process( array $include, array $manifest = array(), $customization = null ) {
+		return new class( $include, $manifest, $customization ) {
+			public $calls = array();
+			public $include;
+			private $manifest;
+			private $customization;
+			public function __construct( $include, $manifest, $customization ) {
+				$this->include       = $include;
+				$this->manifest      = $manifest;
+				$this->customization = $customization;
 			}
 			public function register( $runner, $priority = 0 ) {
 				$this->calls[ get_class( $runner ) ] = array( $runner::get_name(), $priority );
 			}
+			public function get_settings_include() {
+				return $this->include;
+			}
+			public function settings_include( $include ) {
+				$this->include = $include;
+			}
+			public function get_manifest() {
+				return $this->manifest;
+			}
+			public function get_settings_customization() {
+				return $this->customization;
+			}
 		};
+	}
 
+	public function test_runners_register_with_elementors_processes() {
 		$module = new KitModule( false );
+		$spy    = $this->process( array( 'templates' ) );
 		$module->register_export_runner( $spy );
 		$module->register_import_runner( $spy );
 		$module->register_revert_runner( $spy );
@@ -225,6 +260,67 @@ class KitTemplatesTest extends TestCase {
 		$this->assertSame( array( KitModule::RUNNER_NAME, 10 ), $spy->calls[ Export_Runner::class ] );
 		$this->assertSame( array( KitModule::RUNNER_NAME, 10 ), $spy->calls[ Import_Runner::class ] );
 		$this->assertSame( array( KitModule::RUNNER_NAME, 0 ), $spy->calls[ Revert_Runner::class ] );
+		$this->assertSame( array( 'templates' ), $spy->include );
+	}
+
+	public function test_legacy_runners_share_the_logic_and_name() {
+		foreach ( array( Legacy_Export_Runner::class, Legacy_Import_Runner::class, Legacy_Revert_Runner::class ) as $class ) {
+			$this->assertSame( KitModule::RUNNER_NAME, $class::get_name() );
+		}
+		$this->assertInstanceOf( \Elementor\App\Modules\ImportExport\Runners\Export\Export_Runner_Base::class, new Legacy_Export_Runner() );
+		$this->assertTrue( method_exists( Legacy_Import_Runner::class, 'with_override_ids' ) );
+		$this->assertNotFalse( has_action( 'elementor/import-export/import-kit' ) );
+		$this->assertNotFalse( has_action( 'elementor/import-export/export-kit' ) );
+		$this->assertNotFalse( has_action( 'elementor/import-export/revert-kit' ) );
+	}
+
+	public function test_screens_that_leave_templates_out_get_them_added() {
+		$this->template( 'header', 'OB kit auto header' );
+		$module = new KitModule( false );
+
+		$export = $this->process( array( 'content', 'settings' ) );
+		$module->register_export_runner( $export );
+		$this->assertSame( array( 'content', 'settings', 'templates' ), $export->include );
+
+		$kept = $this->process( array( 'content' ) );
+		add_filter( 'openbuilder/kit/include_templates', '__return_false' );
+		$module->register_export_runner( $kept );
+		remove_filter( 'openbuilder/kit/include_templates', '__return_false' );
+		$this->assertSame( array( 'content' ), $kept->include, 'The filter turns it off.' );
+
+		$off = $this->process( array( 'content' ), array(), array( 'templates' => array( 'themeBuilder' => array( 'enabled' => false ) ) ) );
+		$module->register_export_runner( $off );
+		$this->assertSame( array( 'content' ), $off->include, 'An explicit choice wins.' );
+
+		$manifest = array( 'templates' => array( 5 => array( 'doc_type' => 'header' ) ) );
+		$import   = $this->process( array( 'content' ), $manifest );
+		$module->register_import_runner( $import );
+		$this->assertSame( array( 'content', 'templates' ), $import->include );
+
+		$other = $this->process( array( 'content' ), array( 'templates' => array( 5 => array( 'doc_type' => 'page' ) ) ) );
+		$module->register_import_runner( $other );
+		$this->assertSame( array( 'content' ), $other->include, 'Templates of other types are not ours.' );
+
+		$none = $this->process( array( 'content' ), array() );
+		$module->register_import_runner( $none );
+		$this->assertSame( array( 'content' ), $none->include );
+	}
+
+	public function test_import_screen_lists_taken_locations() {
+		$page  = $this->page( 'ob-kit-listed' );
+		$owner = $this->template( 'header', 'OB kit listed owner', array( 'include/singular/page/' . $page ) );
+		$free  = $this->page( 'ob-kit-free' );
+
+		$kit = array(
+			7 => array( 'doc_type' => 'header', 'location' => 'header', 'conditions' => array(), 'ob_conditions' => array( array( 'type' => 'include', 'name' => 'singular', 'sub_name' => 'page', 'sub_id' => (string) $page, 'ref' => array( 'object' => 'post', 'type' => 'page', 'slug' => get_post_field( 'post_name', $page ) ) ) ) ),
+			8 => array( 'doc_type' => 'header', 'location' => 'header', 'conditions' => array(), 'ob_conditions' => array( array( 'type' => 'include', 'name' => 'singular', 'sub_name' => 'page', 'sub_id' => (string) $free, 'ref' => array( 'object' => 'post', 'type' => 'page', 'slug' => 'does-not-exist-here' ) ) ) ),
+			9 => array( 'doc_type' => 'popup', 'location' => 'popup', 'ob_conditions' => array( array( 'type' => 'include', 'name' => 'general', 'sub_name' => '', 'sub_id' => '' ) ) ),
+		);
+		$conflicts = ( new KitModule( false ) )->add_location_conflicts( array(), $kit );
+		$this->assertSame( array( 7 ), array_keys( $conflicts ) );
+		$this->assertSame( $owner, $conflicts[7][0]['template_id'] );
+		$this->assertSame( 'OB kit listed owner', $conflicts[7][0]['template_title'] );
+		$this->assertSame( array( 'x' => 1 ), ( new KitModule( false ) )->add_location_conflicts( array( 'x' => 1 ), array() ) );
 	}
 
 	public function test_theme_templates_have_their_own_export_group() {
@@ -430,6 +526,10 @@ class KitTemplatesTest extends TestCase {
 		$this->assertSame( array( 'include/singular/page/' . $page ), $this->conditions_of( $owner ) );
 		$this->assertSame( array( 'include/singular/page/' . $page ), $this->conditions_of( $new_popup ), 'Popups can share a place.' );
 
+		$report = $result[ KitModule::RUNNER_NAME ];
+		$this->assertSame( array( $owner ), $report['skipped'][0]['held_by'], 'The REST response shows what was skipped.' );
+		$this->assertCount( 2, $report['created'] );
+
 		$notes = $importer->get_import_session_metadata();
 		$this->assertSame( array(), $notes['previous_conditions'] );
 		$this->assertCount( 1, $notes['skipped'] );
@@ -484,6 +584,7 @@ class KitTemplatesTest extends TestCase {
 		$this->assertNotContains( 'exclude/singular/page/' . $old_page, $this->conditions_of( $new ) );
 		$this->assertSame( array( 'include/singular/post', 'exclude/singular/page/' . $new_page ), $this->conditions_of( $new ) );
 
+		$this->assertSame( 'include/singular/page/987654323', $result[ KitModule::RUNNER_NAME ]['unresolved'][0]['condition'] );
 		$notes = $importer->get_import_session_metadata();
 		$this->assertCount( 1, $notes['unresolved'] );
 		$this->assertSame( 'include/singular/page/987654323', $notes['unresolved'][0]['condition'] );
