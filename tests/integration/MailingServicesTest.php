@@ -186,6 +186,35 @@ class MailingServicesTest extends TestCase {
 		);
 	}
 
+	public function test_mapped_zero_values_are_sent_but_blank_ones_are_not() {
+		$this->options['elementor_pro_mailchimp_api_key'] = 'sitekey-us5';
+		$this->answers									  = array( array( 200, array() ) );
+		$record											  = new OB_Test_Form_Record(
+			array(
+				'email'	  => 'ada@example.com',
+				'age'	  => 0,
+				'count'	  => '0',
+				'blank'	  => '',
+			),
+			array(
+				'mailchimp_api_key_source' => 'default',
+				'mailchimp_list'		   => 'abc123',
+				'mailchimp_fields_map'	   => $this->map(
+					array(
+						'email' => 'email',
+						'AGE'	=> 'age',
+						'COUNT' => 'count',
+						'BLANK' => 'blank',
+					)
+				),
+			)
+		);
+
+		Mailing_Services::send( 'mailchimp', $record );
+
+		$this->assertSame( array( 'AGE' => 0, 'COUNT' => '0' ), $this->json( 0 )['merge_fields'] );
+	}
+
 	public function test_mailchimp_double_opt_in_asks_a_former_subscriber_to_confirm_again() {
 		$this->options['elementor_pro_mailchimp_api_key'] = 'sitekey-us5';
 		$this->answers									  = array(

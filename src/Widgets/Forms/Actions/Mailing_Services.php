@@ -183,7 +183,7 @@ class Mailing_Services {
 	}
 
 	/**
-	 * Values of the mapped fields, keyed by the service's field ID. Empty values are left out.
+	 * Values of the mapped fields, keyed by the service's field ID. Blank values are left out; zero is kept.
 	 *
 	 * @param \OpenBuilder\Widgets\Forms\Form_Record $record  Submission.
 	 * @param string								 $setting Field map setting.
@@ -193,10 +193,15 @@ class Mailing_Services {
 		$out	= array();
 		$fields = (array) $record->get( 'fields' );
 		foreach ( (array) $record->get_form_settings( $setting ) as $item ) {
-			if ( ! is_array( $item ) || empty( $item['remote_id'] ) || empty( $item['local_id'] ) || empty( $fields[ $item['local_id'] ]['value'] ) ) {
+			if ( ! is_array( $item ) || empty( $item['remote_id'] ) || empty( $item['local_id'] ) || ! isset( $fields[ $item['local_id'] ]['value'] ) ) {
 				continue;
 			}
-			$out[ (string) $item['remote_id'] ] = $fields[ $item['local_id'] ]['value'];
+			$value = $fields[ $item['local_id'] ]['value'];
+			// Blank is "not filled in"; a zero is a real answer.
+			if ( '' === $value || array() === $value ) {
+				continue;
+			}
+			$out[ (string) $item['remote_id'] ] = $value;
 		}
 		return $out;
 	}
