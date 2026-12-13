@@ -45,6 +45,17 @@ class Page_Transitions {
 		add_action( 'elementor/element/after_section_end', array( $this, 'replace_teaser' ), 10, 2 );
 		add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_scripts' ) );
 		add_action( 'wp_body_open', array( $this, 'print_element' ) );
+		add_action( 'elementor/editor/after_enqueue_scripts', array( $this, 'enqueue_editor_script' ) );
+	}
+
+	/**
+	 * Editor: connects the Preview buttons to the element (Elementor Pro's own editor script does that when it is active).
+	 */
+	public function enqueue_editor_script() {
+		if ( defined( 'ELEMENTOR_PRO_VERSION' ) ) {
+			return;
+		}
+		wp_enqueue_script( 'openbuilder-page-transitions-editor', \OpenBuilder\Support\Assets::src( 'assets/js/editor/page-transitions.js' ), array( 'elementor-editor' ), OPENBUILDER_VERSION, true );
 	}
 
 	/**
