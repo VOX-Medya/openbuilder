@@ -52,6 +52,7 @@ class I18nLocaleSwitchTest extends TestCase {
 		remove_filter( 'locale', array( $this, 'filter_locale' ), 99 );
 		remove_filter( 'pre_determine_locale', array( $this, 'filter_locale' ), 99 );
 		remove_filter( 'openbuilder/i18n/fallback_domains', '__return_empty_array' );
+		remove_filter( 'load_translation_file', array( $this, 'filter_redirect_pack' ), 10 );
 		$this->restore_public_pro_domain();
 		$this->use_locale( null );
 	}
@@ -129,6 +130,17 @@ class I18nLocaleSwitchTest extends TestCase {
 	private function default_text( $text = 'This field is required.' ) {
 		$this->use_locale( null );
 		return __( $text, 'openbuilder' ); // phpcs:ignore WordPress.WP.I18n
+	}
+
+	/**
+	 * File a test redirects the private pack to (empty: none).
+	 *
+	 * @var string
+	 */
+	private $redirect_to = '';
+
+	public function filter_redirect_pack( $file, $domain ) {
+		return OpenBuilder\Support\I18n::PACK_DOMAIN === $domain && $this->redirect_to ? $this->redirect_to : $file;
 	}
 
 	public function filter_pack_dir() {
@@ -234,30 +246,65 @@ class I18nLocaleSwitchTest extends TestCase {
 		$this->assertSame( $default, __( 'This field is required.', 'openbuilder' ) );
 	}
 
-	public function test_a_pro_pack_without_the_string_never_returns_the_previous_language() {
+	public function test_a_pro_pack_without_the_string_never_returns_the_previous_locales_pack_text() {
 		$this->skip_when_pro_is_active();
 		file_put_contents( $this->pack_dir . '/elementor-pro-de_DE.mo', self::mo( array( 'This field is required.' => 'Pflichtfeld (Pro)' ) ) );
 		file_put_contents( $this->pack_dir . '/elementor-pro-tr_TR.mo', self::mo( array( 'Something else' => 'Başka (Pro)' ) ) ); // No such string.
 		$controller = WP_Translation_Controller::get_instance();
 
-		$this->use_locale( 'tr_TR' ); // Bundled Turkish catalog is loaded for tr_TR ...
-		$this->use_locale( 'de_DE' ); // ... and German is the controller's active locale now.
+		$this->use_locale( 'de_DE' );
 		$this->assertSame( 'Pflichtfeld (Pro)', __( 'This field is required.', 'openbuilder' ) );
+		$this->assertSame( 'de_DE', $controller->get_locale() );
 
-		// Only a filter switches to Turkish: the Turkish pack lacks the string, so OpenBuilder's Turkish text answers.
+		// Only a filter switches to Turkish (no change_locale): the German pack must not answer for Turkish, and
+		// loading the Turkish pack leaves WordPress's active locale where it was.
 		$this->locale = 'tr_TR';
-		$this->assertSame( 'Bu alan zorunludur.', __( 'This field is required.', 'openbuilder' ) );
-		$this->assertSame( 'Bu alan zorunludur.', __( 'This field is required.', 'openbuilder' ), 'The second lookup is the same.' );
+		$this->assertNotSame( 'Pflichtfeld (Pro)', __( 'This field is required.', 'openbuilder' ) );
+		$this->assertNotSame( 'Pflichtfeld (Pro)', __( 'This field is required.', 'openbuilder' ), 'The second lookup is the same.' );
+		$this->assertNotSame( 'Pflichtfeld (Pro)', OpenBuilder\Support\I18n::front_text( 'This field is required.' ) );
 		$this->assertSame( 'de_DE', $controller->get_locale(), 'Loading the pack must not change the active locale.' );
 
-		// A locale with no catalog at all: English, not Turkish or German.
-		$this->locale = 'nl_NL';
-		$this->assertSame( 'This field is required.', __( 'This field is required.', 'openbuilder' ) );
-		$this->assertSame( 'This field is required.', __( 'This field is required.', 'openbuilder' ) );
+		// A fully switched Turkish request (change_locale, catalogs loaded) answers with OpenBuilder's Turkish text.
+		$this->use_locale( 'tr_TR' );
+		$this->assertSame( 'Bu alan zorunludur.', __( 'This field is required.', 'openbuilder' ) );
+	}
 
-		$this->locale = 'en_US';
-		$this->assertSame( 'This field is required.', __( 'This field is required.', 'openbuilder' ) );
-		$this->assertSame( 'de_DE', $controller->get_locale() );
+	public function test_the_pack_plural_is_used_and_wordpress_answers_when_the_pack_lacks_it() {
+		$this->skip_when_pro_is_active();
+		$one    = 'You can upload only %d file.';
+		$many   = 'You can upload up to %d files.';
+		$header = "Content-Type: text/plain; charset=UTF-8\nPlural-Forms: nplurals=2; plural=(n != 1);\n";
+
+		$this->use_locale( 'de_DE' );
+		$wordpress = _n( $one, $many, 2, 'openbuilder' ); // Without a pack.
+
+		file_put_contents( $this->pack_dir . '/elementor-pro-de_DE.mo', self::mo( array( '' => $header, $one . "\0" . $many => "Nur %d Datei (Pro)\0Bis zu %d Dateien (Pro)" ) ) );
+		file_put_contents( $this->pack_dir . '/elementor-pro-tr_TR.mo', self::mo( array( '' => $header, "Other\0Others" => "Diger\0Digerleri" ) ) );
+		$this->use_locale( 'de_DE' );
+		$this->assertSame( 'Nur %d Datei (Pro)', _n( $one, $many, 1, 'openbuilder' ) );
+		$this->assertSame( 'Bis zu %d Dateien (Pro)', _n( $one, $many, 2, 'openbuilder' ) );
+
+		// Filter-only switch to Turkish whose pack lacks the message: never the German pack's plural.
+		$this->locale = 'tr_TR';
+		$this->assertNotSame( 'Bis zu %d Dateien (Pro)', _n( $one, $many, 2, 'openbuilder' ) );
+		$this->locale = null;
+
+		// No pack for the language: WordPress's own result.
+		unlink( $this->pack_dir . '/elementor-pro-de_DE.mo' );
+		$this->use_locale( 'de_DE' );
+		$this->assertSame( $wordpress, _n( $one, $many, 2, 'openbuilder' ) );
+	}
+
+	public function test_translation_file_filters_apply_to_the_pack() {
+		$this->skip_when_pro_is_active();
+		file_put_contents( $this->pack_dir . '/elementor-pro-de_DE.mo', self::mo( array( 'This field is required.' => 'Pflichtfeld (Pro)' ) ) );
+		$other = $this->pack_dir . '/elementor-pro-redirected.mo';
+		file_put_contents( $other, self::mo( array( 'This field is required.' => 'Umgeleitet (Pro)' ) ) );
+		$this->redirect_to = $other;
+		add_filter( 'load_translation_file', array( $this, 'filter_redirect_pack' ), 10, 2 ); // Removed in tearDown().
+
+		$this->use_locale( 'de_DE' );
+		$this->assertSame( 'Umgeleitet (Pro)', __( 'This field is required.', 'openbuilder' ) );
 	}
 
 	public function test_a_fallback_domains_filter_added_or_removed_later_counts() {

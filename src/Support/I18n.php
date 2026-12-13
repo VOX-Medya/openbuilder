@@ -52,6 +52,8 @@ class I18n {
 	public static function register() {
 		add_filter( 'gettext_' . self::DOMAIN, array( __CLASS__, 'fallback' ), 10, 2 );
 		add_filter( 'gettext_with_context_' . self::DOMAIN, array( __CLASS__, 'fallback_with_context' ), 10, 3 );
+		add_filter( 'ngettext_' . self::DOMAIN, array( __CLASS__, 'plural' ), 10, 4 );
+		add_filter( 'ngettext_with_context_' . self::DOMAIN, array( __CLASS__, 'plural_with_context' ), 10, 5 );
 		// A language switch (WPML, Polylang, switch_to_locale) forgets the checks. A locale changed only through
 		// the pre_determine_locale / determine_locale / locale filters fires no action; that is caught by the
 		// locale comparison in sync().
@@ -88,18 +90,16 @@ class I18n {
 	/**
 	 * Works out what a locale needs: nothing (English), or the site's Pro language file.
 	 *
-	 * The file is read into WordPress's translation controller for that one locale, with the locale passed
-	 * explicitly. load_textdomain() is not used: it makes the locale it loads the controller's active one, and
-	 * that setting belongs to every other text domain too.
+	 * The file goes through load_textdomain(), so the translation_file_format, load_textdomain_mofile and
+	 * load_translation_file filters apply. That function makes the locale it loads WordPress's active locale for
+	 * every text domain; the previous active locale is put back right after.
 	 *
 	 * @param string $locale Locale.
 	 */
 	private static function prepare( $locale ) {
 		self::$locale = $locale;
 		self::$pack   = false;
-
-		$controller = \WP_Translation_Controller::get_instance();
-		$controller->unload_textdomain( self::PACK_DOMAIN, $locale ); // Only this locale's entry of the private domain.
+		unload_textdomain( self::PACK_DOMAIN );
 
 		// Elementor Pro itself is active: its own domain is borrowed from below, and the file belongs to it.
 		if ( 'en_US' === $locale || defined( 'ELEMENTOR_PRO_VERSION' ) ) {
@@ -112,15 +112,14 @@ class I18n {
 		 * @param string $dir    Folder, without a trailing slash.
 		 * @param string $locale Locale, for example de_DE.
 		 */
-		$dir  = (string) apply_filters( 'openbuilder/i18n/pack_directory', WP_LANG_DIR . '/plugins', $locale );
-		$base = $dir . '/elementor-pro-' . $locale;
+		$dir        = (string) apply_filters( 'openbuilder/i18n/pack_directory', WP_LANG_DIR . '/plugins', $locale );
+		$controller = \WP_Translation_Controller::get_instance();
+		$previous   = $controller->get_locale();
 
-		// The .l10n.php file is preferred, like WordPress does; it needs no .mo next to it.
-		foreach ( array( $base . '.l10n.php', $base . '.mo' ) as $file ) {
-			if ( is_readable( $file ) && $controller->load_file( $file, self::PACK_DOMAIN, $locale ) ) {
-				self::$pack = true;
-				return;
-			}
+		self::$pack = load_textdomain( self::PACK_DOMAIN, $dir . '/elementor-pro-' . $locale . '.mo', $locale ) && is_textdomain_loaded( self::PACK_DOMAIN );
+
+		if ( $controller->get_locale() !== $previous ) {
+			$controller->set_locale( $previous );
 		}
 	}
 
@@ -141,26 +140,19 @@ class I18n {
 	}
 
 	/**
-	 * Looks a text up for one locale, using only the catalogs loaded for that locale.
+	 * The private pack's translation of a text for the locale in effect, or null when the pack has none.
 	 *
-	 * Normally WordPress's active locale is the one asked for and the ordinary functions answer (with their
-	 * filters). When a filter alone changed the locale, the active locale is still the previous one and the
-	 * ordinary functions would answer from the previous language: the controller is asked for the locale
-	 * explicitly instead, and its active locale is left alone.
+	 * The controller is asked for that locale explicitly, so the answer never comes from another language's
+	 * catalog, whatever WordPress's active locale is.
 	 *
 	 * @param string      $text    Original text.
 	 * @param string|null $context Context, or null.
-	 * @param string      $domain  Text domain.
 	 * @param string      $locale  Locale in effect.
-	 * @param bool        $stale   Whether WordPress's active locale differs from $locale.
-	 * @return string Translation, or $text.
+	 * @return string|null
 	 */
-	private static function lookup( $text, $context, $domain, $locale, $stale ) {
-		if ( $stale || self::PACK_DOMAIN === $domain ) {
-			$found = \WP_Translation_Controller::get_instance()->translate( $text, null === $context ? '' : $context, $domain, $locale );
-			return false === $found ? $text : $found;
-		}
-		return null === $context ? translate( $text, $domain ) : translate_with_gettext_context( $text, $context, $domain ); // phpcs:ignore WordPress.WP.I18n -- the text is an OpenBuilder string that Elementor (Pro) also has.
+	private static function pack_text( $text, $context, $locale ) {
+		$found = \WP_Translation_Controller::get_instance()->translate( $text, null === $context ? '' : $context, self::PACK_DOMAIN, $locale );
+		return false === $found || $found === $text ? null : $found;
 	}
 
 	/**
@@ -189,27 +181,18 @@ class I18n {
 	 */
 	private static function resolve( $translation, $text, $context ) {
 		$locale = self::sync();
-		if ( '' === $text ) {
+		if ( '' === $text || 'en_US' === $locale ) {
 			return $translation;
-		}
-		// WordPress's active locale only follows load_textdomain() and switch_to_locale(); a locale changed by a filter
-		// alone leaves it behind, and $translation then comes from the previous language.
-		$stale = \WP_Translation_Controller::get_instance()->get_locale() !== $locale;
-		if ( 'en_US' === $locale ) {
-			return $stale ? $text : $translation;
 		}
 
 		$domains = self::domains();
 		if ( self::$pack && in_array( 'elementor-pro', $domains, true ) ) {
-			$packed = self::lookup( $text, $context, self::PACK_DOMAIN, $locale, $stale );
-			if ( $packed !== $text ) {
+			$packed = self::pack_text( $text, $context, $locale );
+			if ( null !== $packed ) {
 				return $packed;
 			}
 		}
 
-		if ( $stale ) {
-			$translation = self::lookup( $text, $context, self::DOMAIN, $locale, true );
-		}
 		if ( $translation !== $text ) {
 			return $translation;
 		}
@@ -218,13 +201,59 @@ class I18n {
 			if ( ! self::usable_domain( $domain ) ) {
 				continue;
 			}
-			$borrowed = self::lookup( $text, $context, $domain, $locale, $stale );
+			$borrowed = null === $context ? translate( $text, $domain ) : translate_with_gettext_context( $text, $context, $domain ); // phpcs:ignore WordPress.WP.I18n -- the text is an OpenBuilder string that Elementor (Pro) also has.
 			if ( $borrowed !== $text ) {
 				return $borrowed;
 			}
 		}
 
 		return $translation;
+	}
+
+	/**
+	 * The private pack's plural form, when the pack has the message; WordPress's result otherwise.
+	 *
+	 * @param string      $translation Result of WordPress.
+	 * @param string      $single      Singular text.
+	 * @param string      $plural      Plural text.
+	 * @param int         $number      Count.
+	 * @param string|null $context     Context, or null.
+	 * @return string
+	 */
+	private static function resolve_plural( $translation, $single, $plural, $number, $context ) {
+		$locale = self::sync();
+		if ( ! self::$pack || 'en_US' === $locale || ! in_array( 'elementor-pro', self::domains(), true ) ) {
+			return $translation;
+		}
+		$found = \WP_Translation_Controller::get_instance()->translate_plural( array( $single, $plural ), (int) $number, null === $context ? '' : $context, self::PACK_DOMAIN, $locale );
+		return false === $found ? $translation : $found;
+	}
+
+	/**
+	 * Plural filter (ngettext).
+	 *
+	 * @param string $translation Result of WordPress.
+	 * @param string $single      Singular text.
+	 * @param string $plural      Plural text.
+	 * @param int    $number      Count.
+	 * @return string
+	 */
+	public static function plural( $translation, $single, $plural, $number ) {
+		return self::resolve_plural( $translation, $single, $plural, $number, null );
+	}
+
+	/**
+	 * Plural filter with a context (ngettext_with_context).
+	 *
+	 * @param string $translation Result of WordPress.
+	 * @param string $single      Singular text.
+	 * @param string $plural      Plural text.
+	 * @param int    $number      Count.
+	 * @param string $context     Context.
+	 * @return string
+	 */
+	public static function plural_with_context( $translation, $single, $plural, $number, $context ) {
+		return self::resolve_plural( $translation, $single, $plural, $number, $context );
 	}
 
 	/**
@@ -266,10 +295,16 @@ class I18n {
 		if ( '' === $text || 'en_US' === $locale ) {
 			return $text;
 		}
-		if ( in_array( 'elementor-pro', self::domains(), true ) && ( self::$pack || self::usable_domain( 'elementor-pro' ) ) ) {
-			$stale = \WP_Translation_Controller::get_instance()->get_locale() !== $locale;
-			$pro   = self::lookup( $text, null, self::$pack ? self::PACK_DOMAIN : 'elementor-pro', $locale, $stale );
-			if ( $pro !== $text ) {
+		if ( in_array( 'elementor-pro', self::domains(), true ) ) {
+			if ( self::$pack ) {
+				$pro = self::pack_text( $text, null, $locale );
+			} elseif ( self::usable_domain( 'elementor-pro' ) ) {
+				$pro = translate( $text, 'elementor-pro' ); // phpcs:ignore WordPress.WP.I18n -- the text is an OpenBuilder string that Elementor Pro also has.
+				$pro = $pro === $text ? null : $pro;
+			} else {
+				$pro = null;
+			}
+			if ( null !== $pro ) {
 				return $pro;
 			}
 		}
