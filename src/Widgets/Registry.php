@@ -294,11 +294,12 @@ final class Registry {
 						$file = $rtl_file;
 					}
 				}
+				$url = self::style_url( $file, ! empty( $style['responsive'] ) && $custom_breakpoints );
 				wp_register_style(
 					$handle,
-					self::style_url( $file, ! empty( $style['responsive'] ) && $custom_breakpoints ),
+					$url,
 					isset( $style['deps'] ) ? $style['deps'] : array(),
-					OPENBUILDER_VERSION
+					self::style_version( $url )
 				);
 				if ( ! empty( $style['page_asset'] ) ) {
 					self::add_loader_asset( $handle );
@@ -346,6 +347,25 @@ final class Registry {
 			return \Elementor\Plugin::$instance->frontend->get_frontend_file( $file, 'custom-ob-', self::templates_path() . $file )->get_url();
 		}
 		return \OpenBuilder\Support\Assets::src( 'assets/css/widgets/' . $file );
+	}
+
+	/**
+	 * Version to register a widget stylesheet with. Elementor's generated
+	 * breakpoint copies already carry their own ?ver=, and a second one would
+	 * print twice; null leaves the URL as it is.
+	 *
+	 * @param string $url Stylesheet URL.
+	 * @return string|null
+	 */
+	public static function style_version( $url ) {
+		$query = wp_parse_url( $url, PHP_URL_QUERY );
+		if ( is_string( $query ) ) {
+			parse_str( $query, $args );
+			if ( isset( $args['ver'] ) ) {
+				return null;
+			}
+		}
+		return OPENBUILDER_VERSION;
 	}
 
 	/**
