@@ -33,7 +33,7 @@ class I18n {
 	const PACK_DOMAIN = 'openbuilder-pro-pack';
 
 	/**
-	 * Locale the checks below were made for (null: not checked yet for the current language).
+	 * Locale the cached state below belongs to (null: nothing checked yet).
 	 *
 	 * @var string|null
 	 */
@@ -47,14 +47,22 @@ class I18n {
 	private static $pack = false;
 
 	/**
+	 * Text domains to borrow from for $locale (null: not resolved yet).
+	 *
+	 * @var string[]|null
+	 */
+	private static $domains = null;
+
+	/**
 	 * Hooks everything.
 	 */
 	public static function register() {
 		add_filter( 'gettext_' . self::DOMAIN, array( __CLASS__, 'fallback' ), 10, 2 );
 		add_filter( 'gettext_with_context_' . self::DOMAIN, array( __CLASS__, 'fallback_with_context' ), 10, 3 );
-		// A language switch (WPML, Polylang, switch_to_locale) and a new current user both can change the locale.
+		// A language switch (WPML, Polylang, switch_to_locale) forgets the checks. A locale changed only through
+		// the pre_determine_locale / determine_locale / locale filters fires no action; that is caught by the
+		// locale comparison in sync().
 		add_action( 'change_locale', array( __CLASS__, 'reset' ) );
-		add_action( 'set_current_user', array( __CLASS__, 'reset' ) );
 
 		foreach ( array( 'admin_enqueue_scripts', 'wp_enqueue_scripts', 'elementor/editor/after_enqueue_scripts', 'elementor/preview/enqueue_scripts' ) as $hook ) {
 			add_action( $hook, array( __CLASS__, 'script_translations' ), 999 );
@@ -65,20 +73,35 @@ class I18n {
 	 * Forgets the language checks after the language was switched.
 	 */
 	public static function reset() {
-		self::$locale = null;
+		self::$locale  = null;
+		self::$domains = null;
 	}
 
 	/**
-	 * Works out, once per language, what the current locale needs: nothing (English), or the pack.
+	 * Brings the cached state in line with the locale in effect right now.
 	 *
-	 * The result is kept until the locale changes, so a translated string costs one static check here
-	 * and no determine_locale() call.
+	 * The call to determine_locale() is cheap and answers for every way a locale can change, so it runs on each
+	 * lookup; only the pack load, the file checks and the borrow list are kept per locale.
+	 *
+	 * @return string Current locale.
 	 */
-	private static function prepare() {
+	private static function sync() {
 		$locale = determine_locale();
+		if ( $locale !== self::$locale ) {
+			self::prepare( $locale );
+		}
+		return $locale;
+	}
 
-		self::$locale = $locale;
-		self::$pack   = false;
+	/**
+	 * Works out what a locale needs: nothing (English), or the site's Pro language file.
+	 *
+	 * @param string $locale Locale.
+	 */
+	private static function prepare( $locale ) {
+		self::$locale  = $locale;
+		self::$pack    = false;
+		self::$domains = null;
 		unload_textdomain( self::PACK_DOMAIN );
 
 		// Elementor Pro itself is active: its own domain is borrowed from below, and the file belongs to it.
@@ -104,19 +127,22 @@ class I18n {
 	}
 
 	/**
-	 * Text domains to borrow from.
+	 * Text domains to borrow from, resolved once per locale.
 	 *
 	 * @return string[]
 	 */
 	private static function domains() {
-		/**
-		 * Filters the text domains OpenBuilder borrows missing translations from. Return an empty array to switch
-		 * this off, including the use of the site's own Elementor Pro language file. That file stands in for the
-		 * 'elementor-pro' domain while Elementor Pro is not active, and it is used only while that domain is listed.
-		 *
-		 * @param string[] $domains Text domains, first match wins.
-		 */
-		return (array) apply_filters( 'openbuilder/i18n/fallback_domains', self::FALLBACK_DOMAINS );
+		if ( null === self::$domains ) {
+			/**
+			 * Filters the text domains OpenBuilder borrows missing translations from. Return an empty array to switch
+			 * this off, including the use of the site's own Elementor Pro language file. That file stands in for the
+			 * 'elementor-pro' domain while Elementor Pro is not active, and it is used only while that domain is listed.
+			 *
+			 * @param string[] $domains Text domains, first match wins.
+			 */
+			self::$domains = (array) apply_filters( 'openbuilder/i18n/fallback_domains', self::FALLBACK_DOMAINS );
+		}
+		return self::$domains;
 	}
 
 	/**
@@ -129,8 +155,48 @@ class I18n {
 		if ( self::DOMAIN === $domain ) {
 			return false;
 		}
-		// Without Elementor Pro the pack answers for its domain; asking the domain too would depend on whether something loaded it.
-		return 'elementor-pro' !== $domain || defined( 'ELEMENTOR_PRO_VERSION' );
+		// With the site's own pack loaded it answers for the 'elementor-pro' domain (deterministic precedence), so
+		// the public domain is not asked. Without a pack, a public 'elementor-pro' domain that something else
+		// loaded (a translation plugin, a custom folder) fills the missing translations.
+		return 'elementor-pro' !== $domain || defined( 'ELEMENTOR_PRO_VERSION' ) || ! self::$pack;
+	}
+
+	/**
+	 * Translates a text with the pack first, then OpenBuilder's own result, then the borrowed domains.
+	 *
+	 * @param string      $translation Translated text (equals $text when there is no translation).
+	 * @param string      $text        Original text.
+	 * @param string|null $context     Context, or null.
+	 * @return string
+	 */
+	private static function resolve( $translation, $text, $context ) {
+		$locale = self::sync();
+		if ( '' === $text || 'en_US' === $locale ) {
+			return $translation;
+		}
+
+		if ( self::$pack && in_array( 'elementor-pro', self::domains(), true ) ) {
+			$packed = null === $context ? translate( $text, self::PACK_DOMAIN ) : translate_with_gettext_context( $text, $context, self::PACK_DOMAIN ); // phpcs:ignore WordPress.WP.I18n -- the text is an OpenBuilder string that Elementor Pro also has.
+			if ( $packed !== $text ) {
+				return $packed;
+			}
+		}
+
+		if ( $translation !== $text ) {
+			return $translation;
+		}
+
+		foreach ( self::domains() as $domain ) {
+			if ( ! self::usable_domain( $domain ) ) {
+				continue;
+			}
+			$borrowed = null === $context ? translate( $text, $domain ) : translate_with_gettext_context( $text, $context, $domain ); // phpcs:ignore WordPress.WP.I18n -- the text is an OpenBuilder string that Elementor also has.
+			if ( $borrowed !== $text ) {
+				return $borrowed;
+			}
+		}
+
+		return $translation;
 	}
 
 	/**
@@ -144,40 +210,7 @@ class I18n {
 	 * @return string
 	 */
 	public static function fallback( $translation, $text ) {
-		if ( null === self::$locale ) {
-			self::prepare();
-		}
-		if ( '' === $text || 'en_US' === self::$locale ) {
-			return $translation;
-		}
-
-		$domains = null;
-		if ( self::$pack ) {
-			$domains = self::domains();
-			if ( in_array( 'elementor-pro', $domains, true ) ) {
-				$packed = translate( $text, self::PACK_DOMAIN ); // phpcs:ignore WordPress.WP.I18n -- the text is an OpenBuilder string that Elementor Pro also has.
-				if ( $packed !== $text ) {
-					return $packed;
-				}
-			}
-		}
-
-		if ( $translation !== $text ) {
-			return $translation;
-		}
-
-		$domains = null === $domains ? self::domains() : $domains;
-		foreach ( $domains as $domain ) {
-			if ( ! self::usable_domain( $domain ) ) {
-				continue;
-			}
-			$borrowed = translate( $text, $domain ); // phpcs:ignore WordPress.WP.I18n -- the text is an OpenBuilder string that Elementor also has.
-			if ( $borrowed !== $text ) {
-				return $borrowed;
-			}
-		}
-
-		return $translation;
+		return self::resolve( $translation, $text, null );
 	}
 
 	/**
@@ -189,40 +222,32 @@ class I18n {
 	 * @return string
 	 */
 	public static function fallback_with_context( $translation, $text, $context ) {
-		if ( null === self::$locale ) {
-			self::prepare();
-		}
-		if ( '' === $text || 'en_US' === self::$locale ) {
-			return $translation;
-		}
+		return self::resolve( $translation, $text, $context );
+	}
 
-		$domains = null;
-		if ( self::$pack ) {
-			$domains = self::domains();
-			if ( in_array( 'elementor-pro', $domains, true ) ) {
-				$packed = translate_with_gettext_context( $text, $context, self::PACK_DOMAIN ); // phpcs:ignore WordPress.WP.I18n
-				if ( $packed !== $text ) {
-					return $packed;
+	/**
+	 * Text for saved pages that already show in the site language: Elementor Pro's words first (the site's
+	 * pack, or the public domain while Pro is active or something loaded it), then OpenBuilder's own. Follows
+	 * the openbuilder/i18n/fallback_domains opt-out.
+	 *
+	 * @param string $text English text.
+	 * @return string
+	 */
+	public static function front_text( $text ) {
+		$locale = self::sync();
+		if ( '' === $text || 'en_US' === $locale ) {
+			return $text;
+		}
+		if ( in_array( 'elementor-pro', self::domains(), true ) ) {
+			$domain = self::$pack ? self::PACK_DOMAIN : 'elementor-pro';
+			if ( self::$pack || self::usable_domain( 'elementor-pro' ) ) {
+				$pro = translate( $text, $domain ); // phpcs:ignore WordPress.WP.I18n -- the text is an OpenBuilder string that Elementor Pro also has.
+				if ( $pro !== $text ) {
+					return $pro;
 				}
 			}
 		}
-
-		if ( $translation !== $text ) {
-			return $translation;
-		}
-
-		$domains = null === $domains ? self::domains() : $domains;
-		foreach ( $domains as $domain ) {
-			if ( ! self::usable_domain( $domain ) ) {
-				continue;
-			}
-			$borrowed = translate_with_gettext_context( $text, $context, $domain ); // phpcs:ignore WordPress.WP.I18n
-			if ( $borrowed !== $text ) {
-				return $borrowed;
-			}
-		}
-
-		return $translation;
+		return translate( $text, self::DOMAIN ); // phpcs:ignore WordPress.WP.I18n
 	}
 
 	/**

@@ -27,6 +27,13 @@ class I18nLocaleSwitchTest extends TestCase {
 	 */
 	private $locale = null;
 
+	/**
+	 * State of the public 'elementor-pro' domain before a test loaded a fixture into it (null: untouched).
+	 *
+	 * @var array|null
+	 */
+	private $public_saved = null;
+
 	protected function setUp(): void {
 		$this->pack_dir = sys_get_temp_dir() . '/ob-i18n-' . uniqid( '', true );
 		mkdir( $this->pack_dir );
@@ -44,7 +51,62 @@ class I18nLocaleSwitchTest extends TestCase {
 		rmdir( $this->pack_dir );
 		remove_filter( 'locale', array( $this, 'filter_locale' ), 99 );
 		remove_filter( 'pre_determine_locale', array( $this, 'filter_locale' ), 99 );
+		remove_filter( 'openbuilder/i18n/fallback_domains', '__return_empty_array' );
+		$this->restore_public_pro_domain();
 		$this->use_locale( null );
+	}
+
+	/**
+	 * Loads a fixture into the public 'elementor-pro' domain, the way a translation plugin would.
+	 *
+	 * @param string $file   .mo file.
+	 * @param string $locale Locale.
+	 */
+	private function load_public_pro_domain( $file, $locale ) {
+		global $l10n, $l10n_unloaded;
+		if ( ! $this->public_saved ) {
+			$this->public_saved = array(
+				'loaded'   => isset( $l10n['elementor-pro'] ),
+				'unloaded' => isset( $l10n_unloaded['elementor-pro'] ) ? $l10n_unloaded['elementor-pro'] : null,
+			);
+		}
+		load_textdomain( 'elementor-pro', $file, $locale );
+	}
+
+	/**
+	 * Removes what load_public_pro_domain() added, including the translation controller's catalog.
+	 */
+	private function restore_public_pro_domain() {
+		global $l10n_unloaded;
+		if ( ! $this->public_saved ) {
+			return;
+		}
+		unload_textdomain( 'elementor-pro' ); // Not reloadable: also drops the controller's catalog.
+		$l10n_unloaded = (array) $l10n_unloaded;
+		if ( null === $this->public_saved['unloaded'] ) {
+			unset( $l10n_unloaded['elementor-pro'] );
+		} else {
+			$l10n_unloaded['elementor-pro'] = $this->public_saved['unloaded'];
+		}
+		$this->public_saved = null;
+	}
+
+	/**
+	 * The site's own Pro language file is used only while Elementor Pro is not active.
+	 */
+	private function skip_when_pro_is_active() {
+		if ( defined( 'ELEMENTOR_PRO_VERSION' ) ) {
+			$this->markTestSkipped( 'Elementor Pro is active: its own domain is used, not the private pack.' );
+		}
+	}
+
+	/**
+	 * Skips when something already loaded the public Pro domain (it cannot be restored safely).
+	 */
+	private function skip_when_public_pro_domain_is_loaded() {
+		if ( is_textdomain_loaded( 'elementor-pro' ) ) {
+			$this->markTestSkipped( 'The elementor-pro domain is already loaded here.' );
+		}
 	}
 
 	public function filter_pack_dir() {
@@ -88,6 +150,7 @@ class I18nLocaleSwitchTest extends TestCase {
 	}
 
 	public function test_a_pro_language_file_of_the_site_wins_over_the_bundled_one() {
+		$this->skip_when_pro_is_active();
 		file_put_contents( $this->pack_dir . '/elementor-pro-de_DE.mo', self::mo( array( 'This field is required.' => 'Pflichtfeld (Pro)' ) ) );
 
 		$this->use_locale( 'de_DE' );
@@ -100,21 +163,58 @@ class I18nLocaleSwitchTest extends TestCase {
 	}
 
 	public function test_the_result_does_not_depend_on_whether_the_pro_domain_was_loaded_first() {
+		$this->skip_when_pro_is_active();
 		$file = $this->pack_dir . '/elementor-pro-de_DE.mo';
 		file_put_contents( $file, self::mo( array( 'This field is required.' => 'Pflichtfeld (Pro)' ) ) );
 
-		// Something else (OpenBuilder's own Front_Text, a theme) loads the Pro domain before the string is translated.
+		// Something else (a translation plugin, a theme) loads the Pro domain before the string is translated.
+		$this->skip_when_public_pro_domain_is_loaded();
 		$this->use_locale( 'de_DE' );
-		load_textdomain( 'elementor-pro', $file, 'de_DE' );
+		$this->load_public_pro_domain( $file, 'de_DE' );
 		$this->assertTrue( is_textdomain_loaded( 'elementor-pro' ) );
 		$this->assertSame( 'Pflichtfeld (Pro)', __( 'This field is required.', 'openbuilder' ) );
 
-		unload_textdomain( 'elementor-pro', true );
+		$this->restore_public_pro_domain();
 		$this->use_locale( 'de_DE' );
 		$this->assertSame( 'Pflichtfeld (Pro)', __( 'This field is required.', 'openbuilder' ) );
 	}
 
+	public function test_a_public_pro_domain_fills_missing_translations_when_there_is_no_pack() {
+		$this->skip_when_pro_is_active();
+		$this->skip_when_public_pro_domain_is_loaded();
+		$file = $this->pack_dir . '/elementor-pro-public.mo';
+		file_put_contents( $file, self::mo( array( 'OB only in the public pro domain' => 'Öffentlich (Pro)' ) ) );
+
+		$this->use_locale( 'de_DE' );
+		$this->load_public_pro_domain( $file, 'de_DE' );
+		$this->assertSame( 'Öffentlich (Pro)', __( 'OB only in the public pro domain', 'openbuilder' ) );
+
+		// With a private pack for the language the pack answers for the domain; the public one is not asked.
+		file_put_contents( $this->pack_dir . '/elementor-pro-de_DE.mo', self::mo( array( 'This field is required.' => 'Pflichtfeld (Pro)' ) ) );
+		$this->use_locale( 'de_DE' );
+		$this->assertSame( 'OB only in the public pro domain', __( 'OB only in the public pro domain', 'openbuilder' ) );
+		$this->assertSame( 'Pflichtfeld (Pro)', __( 'This field is required.', 'openbuilder' ) );
+	}
+
+	public function test_a_locale_changed_by_a_filter_alone_is_followed() {
+		$this->skip_when_pro_is_active();
+		file_put_contents( $this->pack_dir . '/elementor-pro-de_DE.mo', self::mo( array( 'This field is required.' => 'Pflichtfeld (Pro)' ) ) );
+		file_put_contents( $this->pack_dir . '/elementor-pro-tr_TR.mo', self::mo( array( 'This field is required.' => 'Zorunlu (Pro)' ) ) );
+
+		$this->use_locale( null );
+		$this->assertSame( 'This field is required.', __( 'This field is required.', 'openbuilder' ) );
+
+		// Like Elementor's force-locale: only the filters change, no change_locale action fires.
+		$this->locale = 'de_DE';
+		$this->assertSame( 'Pflichtfeld (Pro)', __( 'This field is required.', 'openbuilder' ) );
+		$this->locale = 'tr_TR';
+		$this->assertSame( 'Zorunlu (Pro)', __( 'This field is required.', 'openbuilder' ) );
+		$this->locale = null;
+		$this->assertSame( 'This field is required.', __( 'This field is required.', 'openbuilder' ) );
+	}
+
 	public function test_a_pro_language_file_in_php_form_only_is_used() {
+		$this->skip_when_pro_is_active();
 		if ( ! class_exists( 'WP_Translation_Controller' ) ) {
 			$this->markTestSkipped( 'WordPress 6.5 or newer reads .l10n.php files.' );
 		}
@@ -133,13 +233,12 @@ class I18nLocaleSwitchTest extends TestCase {
 	}
 
 	public function test_an_empty_fallback_list_also_switches_the_pro_language_file_off() {
+		$this->skip_when_pro_is_active();
 		file_put_contents( $this->pack_dir . '/elementor-pro-de_DE.mo', self::mo( array( 'This field is required.' => 'Pflichtfeld (Pro)' ) ) );
-		add_filter( 'openbuilder/i18n/fallback_domains', '__return_empty_array' );
+		add_filter( 'openbuilder/i18n/fallback_domains', '__return_empty_array' ); // Removed in tearDown().
 
 		$this->use_locale( 'de_DE' );
 		$this->assertSame( 'Dieses Feld ist erforderlich.', __( 'This field is required.', 'openbuilder' ) );
-
-		remove_filter( 'openbuilder/i18n/fallback_domains', '__return_empty_array' );
 	}
 
 	/**

@@ -25,10 +25,6 @@ final class Front_Text {
 	 * @return string
 	 */
 	public static function get( $text ) {
-		if ( 0 === strpos( get_locale(), 'en_' ) ) {
-			return $text;
-		}
-		$translated = translate( $text, 'elementor-pro' ); // phpcs:ignore WordPress.WP.I18n
-		return $translated === $text ? translate( $text, 'openbuilder' ) : $translated; // phpcs:ignore WordPress.WP.I18n
+		return \OpenBuilder\Support\I18n::front_text( $text );
 	}
 }
