@@ -1,0 +1,243 @@
+<?php
+/**
+ * Runs code written for the premium add-on's hooks.
+ *
+ * @package OpenBuilder
+ */
+
+namespace OpenBuilder\Compat;
+
+use OpenBuilder\Support\Frontend;
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+/**
+ * Sites built with the premium add-on often carry custom code and add-ons that
+ * hook into it: a CRM hand-off on `elementor_pro/forms/new_record`, an extra
+ * form action, a custom theme condition, a button that opens a popup through
+ * `elementorProFrontend`. OpenBuilder fires its own `openbuilder/*` hooks, so
+ * that code would stop running without a word.
+ *
+ * This class fires the premium hook next to each OpenBuilder hook that mirrors
+ * it, with the same arguments, and answers the premium class names that such
+ * code extends or type-hints with OpenBuilder's own classes.
+ *
+ * It only loads while the premium add-on is not active (see Compat), so no
+ * hook ever fires twice. `elementor_pro/init` is deliberately not fired: code
+ * hooked there expects the whole premium plugin object.
+ */
+class ProHooks {
+
+	/**
+	 * Actions: OpenBuilder hook => premium hook and number of arguments.
+	 *
+	 * @var array<string, array{0: string, 1: int}>
+	 */
+	const ACTIONS = array(
+		'openbuilder/forms/new_record'          => array( 'elementor_pro/forms/new_record', 2 ),
+		'openbuilder/forms/validation'          => array( 'elementor_pro/forms/validation', 2 ),
+		'openbuilder/forms/process'             => array( 'elementor_pro/forms/process', 2 ),
+		'openbuilder/forms/actions/after_run'   => array( 'elementor_pro/forms/actions/after_run', 2 ),
+		'openbuilder/forms/actions/register'    => array( 'elementor_pro/forms/actions/register', 1 ),
+		'openbuilder/forms/mail_sent'           => array( 'elementor_pro/forms/mail_sent', 2 ),
+		'openbuilder/forms/webhooks/response'   => array( 'elementor_pro/forms/webhooks/response', 2 ),
+		'openbuilder/forms/pre_render'          => array( 'elementor-pro/forms/pre_render', 2 ),
+		'openbuilder/theme/register_conditions' => array( 'elementor/theme/register_conditions', 1 ),
+	);
+
+	/**
+	 * Filters: OpenBuilder hook => premium hook and number of arguments.
+	 *
+	 * @var array<string, array{0: string, 1: int}>
+	 */
+	const FILTERS = array(
+		'openbuilder/forms/record/actions_before'     => array( 'elementor_pro/forms/record/actions_before', 2 ),
+		'openbuilder/forms/submit_actions'            => array( 'elementor_pro/forms/submit_actions', 3 ),
+		'openbuilder/forms/wp_mail_fields'            => array( 'elementor_pro/forms/wp_mail_fields', 2 ),
+		'openbuilder/forms/wp_mail_headers'           => array( 'elementor_pro/forms/wp_mail_headers', 1 ),
+		'openbuilder/forms/wp_mail_message'           => array( 'elementor_pro/forms/wp_mail_message', 1 ),
+		'openbuilder/forms/webhooks/request_args'     => array( 'elementor_pro/forms/webhooks/request_args', 2 ),
+		'openbuilder/forms/slack/webhook_args'        => array( 'elementor_pro/forms/slack/webhook_args', 1 ),
+		'openbuilder/forms/discord/webhook_args'      => array( 'elementor_pro/forms/discord/webhook_args', 1 ),
+		'openbuilder/forms/upload/blocked_extensions' => array( 'elementor_pro/forms/filetypes/blacklist', 1 ),
+		'openbuilder/forms/upload_path'               => array( 'elementor_pro/forms/upload_path', 1 ),
+		'openbuilder/forms/upload_url'                => array( 'elementor_pro/forms/upload_url', 2 ),
+		'openbuilder/forms/render/item'               => array( 'elementor_pro/forms/render/item', 3 ),
+	);
+
+	/**
+	 * Premium class names that custom code extends or type-hints, and the
+	 * OpenBuilder class that answers each.
+	 *
+	 * @var array<string, string>
+	 */
+	const CLASS_MAP = array(
+		'ElementorPro\Modules\Forms\Classes\Form_Record'              => 'OpenBuilder\Widgets\Forms\Form_Record',
+		'ElementorPro\Modules\Forms\Classes\Ajax_Handler'             => 'OpenBuilder\Widgets\Forms\Ajax_Handler',
+		'ElementorPro\Modules\Forms\Classes\Action_Base'              => 'OpenBuilder\Widgets\Forms\Actions\Action_Base',
+		'ElementorPro\Modules\Forms\Fields\Field_Base'                => 'OpenBuilder\Compat\Pro\Field_Base',
+		'ElementorPro\Modules\ThemeBuilder\Conditions\Condition_Base' => 'OpenBuilder\Compat\Pro\Condition_Base',
+	);
+
+	/**
+	 * Whether the layer is running in this request.
+	 *
+	 * @var bool
+	 */
+	private static $active = false;
+
+	/**
+	 * Form fields added through `elementor_pro/forms/fields/register`.
+	 *
+	 * @var Pro\Fields_Registrar|null
+	 */
+	private $fields_registrar = null;
+
+	/**
+	 * Hooks into WordPress.
+	 */
+	public function register() {
+		if ( self::$active ) {
+			return;
+		}
+		self::$active = true;
+
+		spl_autoload_register( array( __CLASS__, 'autoload_alias' ) );
+
+		foreach ( self::ACTIONS as $hook => $target ) {
+			add_action(
+				$hook,
+				static function ( ...$args ) use ( $target ) {
+					self::fire( $target[0], ...$args );
+				},
+				10,
+				$target[1]
+			);
+		}
+
+		foreach ( self::FILTERS as $hook => $target ) {
+			add_filter(
+				$hook,
+				static function ( ...$args ) use ( $target ) {
+					return self::filter( $target[0], ...$args );
+				},
+				10,
+				$target[1]
+			);
+		}
+
+		// Field add-ons register on their own hook; the premium add-on fires it once Elementor is ready.
+		if ( did_action( 'elementor/init' ) ) {
+			$this->register_fields();
+		} else {
+			add_action( 'elementor/init', array( $this, 'register_fields' ), 20 );
+		}
+
+		add_action( 'elementor/frontend/after_enqueue_scripts', array( $this, 'print_frontend_object' ), 20 );
+	}
+
+	/**
+	 * Whether the layer is running.
+	 *
+	 * @return bool
+	 */
+	public static function is_active() {
+		return self::$active;
+	}
+
+	/**
+	 * Fires a premium action when the layer is running.
+	 *
+	 * @param string $hook    Premium hook name.
+	 * @param mixed  ...$args Arguments.
+	 */
+	public static function fire( $hook, ...$args ) {
+		if ( ! self::$active || ! has_action( $hook ) ) {
+			return;
+		}
+		self::alias_loaded_classes();
+		do_action( $hook, ...$args );
+	}
+
+	/**
+	 * Applies a premium filter when the layer is running.
+	 *
+	 * @param string $hook    Premium hook name.
+	 * @param mixed  $value   Value.
+	 * @param mixed  ...$args Further arguments.
+	 * @return mixed
+	 */
+	public static function filter( $hook, $value, ...$args ) {
+		if ( ! self::$active || ! has_filter( $hook ) ) {
+			return $value;
+		}
+		self::alias_loaded_classes();
+		return apply_filters( $hook, $value, ...$args );
+	}
+
+	/**
+	 * Answers a premium class name with OpenBuilder's class when code extends it.
+	 *
+	 * @param string $class Class name being loaded.
+	 */
+	public static function autoload_alias( $class ) {
+		$class = ltrim( $class, '\\' );
+		if ( isset( self::CLASS_MAP[ $class ] ) && class_exists( self::CLASS_MAP[ $class ] ) ) {
+			class_alias( self::CLASS_MAP[ $class ], $class );
+		}
+	}
+
+	/**
+	 * A type hint does not load a class, so the names of classes that are
+	 * already in memory are answered before a premium hook runs. Otherwise
+	 * a callback declared with the premium class name would reject
+	 * OpenBuilder's object.
+	 */
+	private static function alias_loaded_classes() {
+		foreach ( self::CLASS_MAP as $alias => $class ) {
+			if ( class_exists( $class, false ) && ! class_exists( $alias, false ) ) {
+				class_alias( $class, $alias );
+			}
+		}
+	}
+
+	/**
+	 * Lets field add-ons register their field types.
+	 */
+	public function register_fields() {
+		if ( null !== $this->fields_registrar || ! has_action( 'elementor_pro/forms/fields/register' ) ) {
+			return;
+		}
+		$this->fields_registrar = new Pro\Fields_Registrar();
+		do_action( 'elementor_pro/forms/fields/register', $this->fields_registrar );
+	}
+
+	/**
+	 * Gives front-end scripts the `elementorProFrontend` object they call to
+	 * open and close popups.
+	 */
+	public function print_frontend_object() {
+		if ( ! wp_script_is( Frontend::HANDLE, 'enqueued' ) ) {
+			return;
+		}
+
+		$script = '( function ( w ) {'
+			. 'if ( w.elementorProFrontend ) { return; }'
+			. 'var c = w.OpenBuilderFrontendConfig || {};'
+			. 'function call( method, settings, event ) {'
+			. 'if ( w.openBuilderPopups && w.openBuilderPopups[ method ] ) { w.openBuilderPopups[ method ]( settings || {}, event ); }'
+			. '}'
+			. 'w.elementorProFrontend = {'
+			. 'config: { ajaxurl: c.ajaxurl, urls: c.urls || {} },'
+			. 'modules: { popup: {'
+			. 'showPopup: function ( settings, event ) { call( "show", settings, event ); },'
+			. 'closePopup: function ( settings, event ) { call( "close", settings, event ); }'
+			. '} }'
+			. '};'
+			. '}( window ) );';
+
+		wp_add_inline_script( Frontend::HANDLE, $script, 'after' );
+	}
+}

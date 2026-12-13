@@ -1855,6 +1855,7 @@ class Form extends Form_Widget_Base {
 					/** Lets add-ons adjust a field before it renders. */
 					$item = apply_filters( 'openbuilder/forms/render/item', $item, $index, $this );
 					$item = apply_filters( "openbuilder/forms/render/item/{$type}", $item, $index, $this );
+					$item = \OpenBuilder\Compat\ProHooks::filter( "elementor_pro/forms/render/item/{$type}", $item, $index, $this );
 
 					$print_label = ! in_array( $item['field_type'], array( 'hidden', 'html', 'step' ), true );
 					?>
@@ -1934,6 +1935,7 @@ class Form extends Form_Widget_Base {
 				}
 				/** Lets add-ons render their own field types. */
 				do_action( "openbuilder/forms/render_field/{$type}", $item, $index, $this );
+				\OpenBuilder\Compat\ProHooks::fire( "elementor_pro/forms/render_field/{$type}", $item, $index, $this );
 		}
 		// phpcs:enable
 	}

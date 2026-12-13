@@ -65,6 +65,10 @@ class Compat {
 		Categories::register();
 		Frontend::register();
 
+		if ( $this->modules->is_active( 'pro-hooks' ) ) {
+			( new ProHooks() )->register();
+		}
+
 		if ( $this->modules->is_active( 'custom-css' ) ) {
 			( new CustomCss() )->register();
 		}

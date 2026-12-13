@@ -138,6 +138,18 @@ abstract class Condition {
 	}
 
 	/**
+	 * Adds a sub condition from outside, as add-ons written for the premium
+	 * add-on do on `elementor/theme/register_conditions`.
+	 *
+	 * @param Condition $condition Condition.
+	 */
+	public function register_sub_condition( $condition ) {
+		if ( $condition instanceof Condition && null !== $this->manager ) {
+			$this->add_sub_condition( $condition );
+		}
+	}
+
+	/**
 	 * Data sent to the admin conditions editor.
 	 *
 	 * @return array

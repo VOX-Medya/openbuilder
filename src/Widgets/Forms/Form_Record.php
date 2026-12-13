@@ -144,7 +144,9 @@ class Form_Record {
 		 * @param string $value Value.
 		 * @param array  $field Field.
 		 */
-		return apply_filters( "openbuilder/forms/sanitize/{$field['type']}", $value, $field );
+		$value = apply_filters( "openbuilder/forms/sanitize/{$field['type']}", $value, $field );
+
+		return \OpenBuilder\Compat\ProHooks::filter( "elementor_pro/forms/sanitize/{$field['type']}", $value, $field );
 	}
 
 	/**
@@ -168,6 +170,7 @@ class Form_Record {
 
 			/** Validates one field type. */
 			do_action( "openbuilder/forms/validation/{$field['type']}", $field, $this, $handler );
+			\OpenBuilder\Compat\ProHooks::fire( "elementor_pro/forms/validation/{$field['type']}", $field, $this, $handler );
 		}
 
 		foreach ( $module->fields() as $type_handler ) {
@@ -194,6 +197,7 @@ class Form_Record {
 				$type_handler->process_field( $field, $this, $handler );
 			}
 			do_action( "openbuilder/forms/process/{$field['type']}", $field, $this, $handler );
+			\OpenBuilder\Compat\ProHooks::fire( "elementor_pro/forms/process/{$field['type']}", $field, $this, $handler );
 		}
 
 		foreach ( $module->fields() as $type_handler ) {

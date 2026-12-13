@@ -95,6 +95,13 @@ final class Modules {
 				'tone'        => 'rose',
 				'status'      => 'stable',
 			),
+			'pro-hooks'     => array(
+				'title'       => __( 'Premium Add-on Hooks', 'openbuilder' ),
+				'description' => __( 'Keeps custom code and add-ons running that were written for the premium add-on\'s form, theme condition and popup hooks.', 'openbuilder' ),
+				'icon'        => 'link',
+				'tone'        => 'sky',
+				'status'      => 'stable',
+			),
 		);
 
 		foreach ( $this->statuses() as $slug => $status ) {
@@ -129,6 +136,7 @@ final class Modules {
 			'popups'        => 'stable',
 			'custom-code'   => 'stable',
 			'custom-assets' => 'stable',
+			'pro-hooks'     => 'stable',
 		);
 
 		/**
