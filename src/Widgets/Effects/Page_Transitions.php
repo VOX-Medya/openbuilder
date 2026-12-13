@@ -661,14 +661,7 @@ class Page_Transitions {
 		<e-page-transition <?php $kit->print_render_attribute_string( self::TAB ); ?>>
 			<?php
 			if ( ! empty( $icon ) && \Elementor\Plugin::$instance->experiments->is_feature_active( 'e_font_icon_svg' ) ) {
-				// Named slot: the whitespace around the icon never counts as the icon.
-				Icons_Manager::render_icon(
-					$icon,
-					array(
-						'class' => 'e-page-transition--preloader',
-						'slot'  => 'icon',
-					)
-				);
+				Icons_Manager::render_icon( $icon, array( 'class' => 'e-page-transition--preloader' ) );
 			}
 			?>
 		</e-page-transition>

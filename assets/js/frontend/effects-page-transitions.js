@@ -66,6 +66,7 @@
 		// below, never declarations on :host, which would override what the kit sets.
 		'.preloader{display:flex;align-items:center;justify-content:center;color:var(--e-preloader-color);opacity:0;animation:show 1ms var(--e-preloader-delay) forwards}',
 		'.moving{display:flex;align-items:center;justify-content:center}',
+		'.icon[hidden]{display:none}',
 		':host(.' + CLASS_ENTERED + ') .preloader,:host(.' + CLASS_DONE + ') .preloader{display:none}',
 		'::slotted(*),.icon{width:var(--e-preloader-size);height:var(--e-preloader-size);font-size:var(--e-preloader-size);fill:var(--e-preloader-color);color:var(--e-preloader-color);transform:rotate(var(--e-preloader-rotate,0deg))}',
 		'.moving{animation-name:var(--e-preloader-animation,none);animation-duration:var(--e-preloader-animation-duration);animation-timing-function:linear;animation-iteration-count:infinite}',
@@ -251,7 +252,10 @@
 			var initial = ! this.shadowRoot;
 			if ( initial ) {
 				addOverlayStyles();
-				this.attachShadow( { mode: 'open' } );
+				// Manual slot assignment where supported: only the icon element goes into the slot, never the whitespace around it.
+				this.attachShadow( { mode: 'open', slotAssignment: 'manual' } );
+				this.manual = 'manual' === this.shadowRoot.slotAssignment;
+				new window.MutationObserver( this.syncIcon.bind( this ) ).observe( this, { childList: true } );
 				this.render();
 				this.addEventListener( 'animationend', this.onAnimationEnd );
 			}
@@ -322,7 +326,7 @@
 
 			if ( 'icon' === type ) {
 				var icon = this.getAttribute( 'preloader-icon' ) || '';
-				html += '<div class="preloader" part="preloader"><div class="moving"><slot name="icon">' + ( icon ? '<i class="icon ' + this.escape( icon ) + '" aria-hidden="true"></i>' : '' ) + '</slot></div></div>';
+				html += '<div class="preloader" part="preloader"><div class="moving"><slot></slot>' + ( icon ? '<i class="icon ' + this.escape( icon ) + '" aria-hidden="true"></i>' : '' ) + '</div></div>';
 			} else if ( 'image' === type ) {
 				var url = this.getAttribute( 'preloader-image-url' );
 				html += url ? '<div class="preloader" part="preloader"><div class="moving"><img src="' + this.escape( url ) + '" alt=""></div></div>' : '';
@@ -333,12 +337,33 @@
 			}
 
 			root.innerHTML = html;
+			root.querySelector( 'slot' ) && root.querySelector( 'slot' ).addEventListener( 'slotchange', this.syncIcon.bind( this ) );
+			this.syncIcon();
 
 			// Icon fonts load from the page, so give the shadow root their styles.
 			if ( 'icon' === type && ! this.children.length ) {
 				document.querySelectorAll( 'link[rel="stylesheet"][id*="font-awesome"], link[rel="stylesheet"][id*="elementor-icons"]' ).forEach( function ( link ) {
 					root.appendChild( link.cloneNode() );
 				} );
+			}
+		}
+
+		/**
+		 * Shows the icon printed with the page when there is one, otherwise the fallback built from the attribute.
+		 * Only elements count: whitespace text around the printed icon never hides the fallback.
+		 */
+		syncIcon() {
+			var root = this.shadowRoot;
+			var slot = root && root.querySelector( 'slot' );
+			if ( ! slot ) {
+				return;
+			}
+			if ( this.manual && 'function' === typeof slot.assign ) {
+				slot.assign.apply( slot, this.children.length ? [ this.children[ 0 ] ] : [] );
+			}
+			var fallback = root.querySelector( 'i.icon' );
+			if ( fallback ) {
+				fallback.hidden = slot.assignedElements().length > 0;
 			}
 		}
 
