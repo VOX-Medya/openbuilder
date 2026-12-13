@@ -52,7 +52,10 @@ return array(
 		'widget-share-buttons'        => $ob_creative_css( 'widget-share-buttons.css' ),
 		'widget-table-of-contents'    => $ob_creative_css( 'widget-table-of-contents.css' ),
 		'widget-blockquote'           => $ob_creative_css( 'widget-blockquote.css' ),
-		'e-ribbon'                    => array( 'file' => 'ribbon.css' ),
+		'e-ribbon'                    => array(
+			'file'       => 'ribbon.css',
+			'page_asset' => true,
+		),
 		'e-transitions'               => array( 'file' => 'transitions.css' ),
 	),
 	'scripts' => array(

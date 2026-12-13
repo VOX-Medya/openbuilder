@@ -16,8 +16,9 @@ return array(
 	'styles'  => array(
 		// Same handle saved popups list in their asset meta.
 		'e-popup' => array(
-			'file' => 'popup.css',
-			'deps' => array( 'elementor-frontend' ),
+			'file'       => 'popup.css',
+			'deps'       => array( 'elementor-frontend' ),
+			'page_asset' => true,
 		),
 	),
 	'scripts' => array(

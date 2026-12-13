@@ -15,11 +15,14 @@ return array(
 	'widgets' => array(),
 	'styles'  => array(
 		'e-sticky'    => array( 'file' => 'e-sticky.css' ),
-		'e-motion-fx' => array( 'file' => 'e-motion-fx.css' ),
+		'e-motion-fx' => array(
+			'file'       => 'e-motion-fx.css',
+			'page_asset' => true,
+		),
 	),
 	'scripts' => array(
 		// Same handle saved pages enqueue through their asset list; our own code.
-		'e-sticky'            => array(
+		'e-sticky'             => array(
 			'file' => 'js/frontend/effects-sticky.js',
 			'deps' => array( 'jquery', 'openbuilder-frontend' ),
 		),
