@@ -14,9 +14,9 @@ if ( ! $ob->theme_builder_active() ) :
 	$ob_mode = $ob->mode_info();
 	?>
 	<main class="ob-page">
-		<section class="ob-empty ob-tone--<?php echo esc_attr( $ob_mode['tone'] ); ?>">
+		<section class="ob-empty">
 			<?php $ob->icon( $ob_mode['icon'], 'ob-empty__icon', 40 ); ?>
-			<h1><?php esc_html_e( 'The Theme Builder is resting', 'openbuilder' ); ?></h1>
+			<h2><?php esc_html_e( 'The Theme Builder is resting', 'openbuilder' ); ?></h2>
 			<p><?php echo esc_html( $ob_mode['text'] ); ?></p>
 		</section>
 	</main>
@@ -28,13 +28,6 @@ $ob_groups = $ob->templates_by_type();
 $ob_tabs   = $ob->template_tabs();
 ?>
 <main class="ob-page">
-	<div class="ob-page__head">
-		<div>
-			<h1><?php esc_html_e( 'Theme Builder', 'openbuilder' ); ?></h1>
-			<p class="ob-muted"><?php esc_html_e( 'Every part of your site in one place. Pick a template to edit it, or choose where it shows.', 'openbuilder' ); ?></p>
-		</div>
-	</div>
-
 	<?php
 	// Types shown on the page; generic types only show when used.
 	$ob_visible = array();

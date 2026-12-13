@@ -206,6 +206,7 @@ class ViewContext {
 				'cap'         => 'manage_options',
 				'icon'        => 'dashicons-admin-settings',
 				'module'      => null,
+				'description' => __( 'Connect your font projects and icon kits.', 'openbuilder' ),
 			);
 		}
 

@@ -9,14 +9,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 ?>
 <div class="ob-app"><main class="ob-page ob-asset-settings">
-<header class="ob-page__head"><div>
-<h1><?php esc_html_e( 'Font & Icon Settings', 'openbuilder' ); ?></h1>
-<p class="ob-muted"><?php esc_html_e( 'Connect your font projects and icon kits.', 'openbuilder' ); ?></p>
-</div></header>
+
 <?php if ( isset( $_GET['asset_status'] ) ) : ?>
 <p class="ob-notice ob-tone--mint" role="status"><?php echo 'sync-error' === $_GET['asset_status'] ? esc_html__( 'Settings saved. Adobe synchronization failed; any previous data for this project was preserved.', 'openbuilder' ) : esc_html__( 'Settings saved.', 'openbuilder' ); ?></p>
 <?php endif; ?>
-<form class="ob-card" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" method="post">
+<form class="ob-card" id="ob-asset-settings-form" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" method="post">
 <input type="hidden" name="action" value="openbuilder_asset_settings">
 <?php wp_nonce_field( 'openbuilder-asset-settings' ); ?>
 <table class="form-table" role="presentation">

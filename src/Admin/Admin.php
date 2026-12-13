@@ -59,10 +59,7 @@ class Admin {
 		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue' ) );
 		add_filter( 'plugin_action_links_' . plugin_basename( OPENBUILDER_FILE ), array( $this, 'action_links' ) );
 		add_filter( 'admin_body_class', array( $this, 'body_class' ) );
-		add_action( 'in_admin_header', array( $this, 'render_shell_nav' ) );
-		foreach ( array_merge( self::SHELL_POST_TYPES, array( 'elementor_library' ) ) as $post_type ) {
-			add_filter( 'views_edit-' . $post_type, array( $this, 'list_intro' ) );
-		}
+		add_action( 'in_admin_header', array( $this, 'render_header' ) );
 		// Run after Elementor's library source adds elementor_library at priority 10.
 		add_filter( 'elementor/editor-one/menu/elementor_post_types', array( $this, 'release_post_types' ), 100 );
 		add_filter( 'parent_file', array( $this, 'parent_file' ), 100 );
@@ -435,19 +432,162 @@ class Admin {
 	}
 
 	/**
-	 * Left nav on CPT list screens and the submissions page (outside render_page).
+	 * Whether this is one of our screens: our own pages or a shell screen.
+	 *
+	 * @param \WP_Screen|null $screen Screen.
+	 * @return bool
 	 */
-	public function render_shell_nav() {
+	public function is_openbuilder_screen( $screen ) {
+		return $screen && ( in_array( $screen->id, $this->hooks, true ) || $this->is_shell_screen( $screen ) );
+	}
+
+	/**
+	 * Prints the page header on every OpenBuilder screen, our own and the WordPress list and edit screens.
+	 */
+	public function render_header() {
 		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
-		if ( ! $screen || ! $this->is_shell_screen( $screen ) ) {
+		if ( ! $this->is_openbuilder_screen( $screen ) ) {
 			return;
 		}
 
-		$context = new ViewContext( $this->modules, $this->detect_nav_id( $screen ), $this->pages() );
 		Icons::print_sprite();
-		echo '<div class="ob-shell-nav" id="ob-shell-nav">';
-		$context->render( 'partials/nav' );
-		echo '</div>';
+		Page_Header::render( $this->header_args( $screen ) );
+	}
+
+	/**
+	 * Title, description and actions of the header of a screen.
+	 *
+	 * @param \WP_Screen $screen Screen.
+	 * @return array
+	 */
+	private function header_args( $screen ) {
+		$nav_id = in_array( $screen->id, $this->hooks, true ) ? $this->current_page_slug() : $this->detect_nav_id( $screen );
+		$pages  = $this->pages();
+		$ctx    = new ViewContext( $this->modules, $nav_id, $pages );
+		$args   = array(
+			'title'       => 'OpenBuilder',
+			'description' => '',
+			'actions'     => array(),
+		);
+		foreach ( $ctx->nav_items() as $item ) {
+			if ( $item['id'] === $nav_id ) {
+				$args['title']       = $item['label'];
+				$args['description'] = isset( $item['description'] ) ? $item['description'] : '';
+				break;
+			}
+		}
+
+		switch ( $nav_id ) {
+			case 'openbuilder':
+				if ( $ctx->theme_builder_active() && $this->modules->is_active( 'theme-builder' ) ) {
+					$args['actions'][] = array(
+						'label'   => __( 'Open the Theme Builder', 'openbuilder' ),
+						'url'     => $ctx->url( 'openbuilder-theme-builder' ),
+						'primary' => true,
+					);
+				}
+				break;
+			case 'openbuilder-theme-builder':
+				if ( $ctx->theme_builder_active() ) {
+					$url = $ctx->create_url( 'header' );
+					if ( $url ) {
+						$args['actions'][] = array(
+							'label'   => __( 'Add header', 'openbuilder' ),
+							'url'     => $url,
+							'primary' => true,
+							'icon'    => 'add',
+						);
+					}
+				}
+				break;
+			case 'openbuilder-migration':
+				$args['actions'][] = array(
+					'label'   => \OpenBuilder\Migration\Scanner::last_report() ? __( 'Scan again', 'openbuilder' ) : __( 'Scan my site', 'openbuilder' ),
+					'primary' => true,
+					'icon'    => 'refresh',
+					'attrs'   => array( 'data-run-scan' => '' ),
+				);
+				break;
+			case 'openbuilder-asset-settings':
+				$args['description'] = __( 'Connect your font projects and icon kits.', 'openbuilder' );
+				$args['actions'][]   = array(
+					'label'   => __( 'Save changes', 'openbuilder' ),
+					'primary' => true,
+					'attrs'   => array(
+						'type' => 'submit',
+						'form' => 'ob-asset-settings-form',
+					),
+				);
+				break;
+			case 'popups':
+				$url = $ctx->theme_builder_active() ? $ctx->create_url( 'popup' ) : '';
+				if ( $url ) {
+					$args['actions'][] = array(
+						'label'   => __( 'Add popup', 'openbuilder' ),
+						'url'     => $url,
+						'primary' => true,
+						'icon'    => 'add',
+					);
+				}
+				break;
+			case 'custom-code':
+			case 'custom-fonts':
+			case 'custom-icons':
+				$args['actions'] = $this->post_type_actions( $screen );
+				break;
+		}
+
+		/**
+		 * Filters the header of an OpenBuilder admin screen.
+		 *
+		 * @param array  $args   title, description and actions.
+		 * @param string $nav_id Screen id of the OpenBuilder navigation.
+		 */
+		$args = apply_filters( 'openbuilder/admin/page_header', $args, $nav_id );
+
+		if ( 'post' === $screen->base && ! empty( $screen->post_type ) ) {
+			// Add and edit screens: the form has its own publish button, so the header leads back to the list.
+			$args['actions'] = array(
+				array(
+					'label' => __( 'Back to the list', 'openbuilder' ),
+					'url'   => admin_url( 'edit.php?post_type=' . $screen->post_type ),
+				),
+			);
+		}
+		return $args;
+	}
+
+	/**
+	 * The "add new" button of a post type list.
+	 *
+	 * @param \WP_Screen $screen Screen.
+	 * @return array
+	 */
+	private function post_type_actions( $screen ) {
+		$type = $screen->post_type ? get_post_type_object( $screen->post_type ) : null;
+		if ( ! $type || 'edit' !== $screen->base || ! current_user_can( $type->cap->create_posts ) ) {
+			return array();
+		}
+		$label = ! empty( $type->labels->add_new ) && 'Add New' !== $type->labels->add_new ? $type->labels->add_new : __( 'Add new', 'openbuilder' );
+		return array(
+			array(
+				'label'   => $label,
+				'url'     => admin_url( 'post-new.php?post_type=' . $screen->post_type ),
+				'primary' => true,
+				'icon'    => 'add',
+			),
+		);
+	}
+
+	/**
+	 * Slug of the OpenBuilder page that is being shown.
+	 *
+	 * @return string
+	 */
+	private function current_page_slug() {
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only page routing.
+		$slug = isset( $_GET['page'] ) ? sanitize_key( wp_unslash( $_GET['page'] ) ) : self::SLUG;
+		return isset( $this->pages()[ $slug ] ) ? $slug : self::SLUG;
 	}
 
 	/**
@@ -481,30 +621,6 @@ class Admin {
 		}
 
 		return false;
-	}
-
-	/**
-	 * Prints a short description above the filters of a list screen.
-	 *
-	 * @param array $views List table views.
-	 * @return array
-	 */
-	public function list_intro( $views ) {
-		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
-		if ( ! $screen || ! $this->is_shell_screen( $screen ) ) {
-			return $views;
-		}
-
-		$nav_id  = $this->detect_nav_id( $screen );
-		$context = new ViewContext( $this->modules, $nav_id, $this->pages() );
-		foreach ( $context->nav_items() as $item ) {
-			if ( $item['id'] === $nav_id && ! empty( $item['description'] ) ) {
-				echo '<p class="ob-list-intro">' . esc_html( $item['description'] ) . '</p>';
-				break;
-			}
-		}
-
-		return $views;
 	}
 
 	/**
@@ -588,9 +704,7 @@ class Admin {
 
 		Icons::print_sprite();
 		echo '<div class="ob-app">';
-		$context->render( 'partials/nav' );
-		echo '<div class="ob-app__main">';
 		$context->render( $view );
-		echo '</div></div>';
+		echo '</div>';
 	}
 }

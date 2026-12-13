@@ -29,7 +29,7 @@ $ob_features = $ob->feature_cards();
 		<div class="ob-hero__icon"><?php $ob->icon( $ob_mode['icon'], '', 28 ); ?></div>
 		<div class="ob-hero__body">
 			<p class="ob-eyebrow"><?php esc_html_e( 'Status', 'openbuilder' ); ?></p>
-			<h1 class="ob-hero__title"><?php echo esc_html( $ob_mode['label'] ); ?></h1>
+			<h2 class="ob-hero__title"><?php echo esc_html( $ob_mode['label'] ); ?></h2>
 			<p class="ob-hero__text"><?php echo esc_html( $ob_mode['text'] ); ?></p>
 		</div>
 	</section>

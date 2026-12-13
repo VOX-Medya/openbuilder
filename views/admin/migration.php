@@ -13,16 +13,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 $ob_report = \OpenBuilder\Migration\Scanner::last_report();
 ?>
 <main class="ob-page">
-	<div class="ob-page__head">
-		<div>
-			<h1><?php esc_html_e( 'Migration check', 'openbuilder' ); ?></h1>
-			<p class="ob-muted"><?php esc_html_e( 'Scans your pages and templates for premium widgets and features, and shows which ones OpenBuilder already renders. Nothing is changed.', 'openbuilder' ); ?></p>
-		</div>
-		<button type="button" class="ob-button ob-button--primary" data-run-scan><?php $ob->icon( 'refresh', '', 16 ); ?><?php echo $ob_report ? esc_html__( 'Scan again', 'openbuilder' ) : esc_html__( 'Scan my site', 'openbuilder' ); ?></button>
-	</div>
-
 	<?php if ( ! $ob_report ) : ?>
-		<section class="ob-empty ob-tone--mint">
+		<section class="ob-empty">
 			<?php $ob->icon( 'search', 'ob-empty__icon', 40 ); ?>
 			<h2><?php esc_html_e( 'No scan yet', 'openbuilder' ); ?></h2>
 			<p><?php esc_html_e( 'A scan reads your saved pages only. It usually takes a few seconds.', 'openbuilder' ); ?></p>

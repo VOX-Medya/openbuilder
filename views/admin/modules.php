@@ -11,12 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 ?>
 <main class="ob-page">
-	<div class="ob-page__head">
-		<div>
-			<h1><?php esc_html_e( 'Modules', 'openbuilder' ); ?></h1>
-			<p class="ob-muted"><?php esc_html_e( 'Switch off what you do not use. Content saved with a switched-off module stays in the database and comes back when you switch it on.', 'openbuilder' ); ?></p>
-		</div>
-	</div>
+	<p class="ob-muted ob-lead"><?php esc_html_e( 'Switch off what you do not use. Content saved with a switched-off module stays in the database and comes back when you switch it on.', 'openbuilder' ); ?></p>
 	<?php if ( 'coexist' === $ob->mode() ) : ?>
 		<div class="ob-notice ob-tone--sky"><?php $ob->icon( 'info', '', 18 ); ?><span><?php esc_html_e( 'The premium add-on is active, so these switches take effect once it is switched off.', 'openbuilder' ); ?></span></div>
 	<?php endif; ?>

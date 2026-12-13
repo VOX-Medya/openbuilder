@@ -25,19 +25,22 @@
 	--ob-radius: 12px;
 	--ob-radius-sm: 8px;
 	--ob-shadow: 0 1px 2px rgba(43, 40, 64, 0.04), 0 4px 16px rgba(43, 40, 64, 0.05);
+	/* One scale for every OpenBuilder screen: spacing, type, controls. */
+	--ob-pad: 32px;
+	--ob-gap: 16px;
+	--ob-fs-title: 20px;
+	--ob-fs-body: 14px;
+	--ob-fs-small: 13px;
+	--ob-control-h: 36px;
 	background: var(--ob-bg);
 }
+@media (max-width: 782px) { .openbuilder-admin { --ob-pad: 16px; } }
 
 .openbuilder-admin #wpcontent { padding-left: 0; padding-inline-start: 0; }
 .openbuilder-admin #wpbody-content { padding-bottom: 40px; }
-.openbuilder-admin .ob-app {
-	color: var(--ob-text); font-size: 14px; line-height: 1.5;
-	display: flex; align-items: stretch; min-height: calc(100vh - 32px);
-}
-.openbuilder-admin .ob-app__main { flex: 1; min-width: 0; }
+.openbuilder-admin .ob-app { color: var(--ob-text); font-size: var(--ob-fs-body); line-height: 1.5; }
 .openbuilder-admin .ob-app h1,
 .openbuilder-admin .ob-app h2 { color: var(--ob-text); margin: 0; }
-.openbuilder-admin .ob-app h1 { font-size: 24px; font-weight: 650; line-height: 1.25; }
 .openbuilder-admin .ob-app h2 { font-size: 16px; font-weight: 600; }
 .ob-muted { color: var(--ob-muted); margin: 4px 0 0; }
 .ob-icon { display: inline-block; flex: none; vertical-align: middle; color: currentColor; }
@@ -50,105 +53,6 @@
 .ob-tone--sky { background: var(--ob-sky); color: var(--ob-sky-ink); }
 .ob-tone--lemon { background: var(--ob-lemon); color: var(--ob-lemon-ink); }
 
-/* Left vertical nav (Elementor 4.4-style) */
-.ob-sidenav {
-	--ob-nav-width: 240px;
-	--ob-nav-active: #2563eb;
-	box-sizing: border-box;
-	width: var(--ob-nav-width);
-	flex: none;
-	background: #fff;
-	border-inline-end: 1px solid #e5e7eb;
-	padding: 20px 12px;
-	display: flex;
-	flex-direction: column;
-	gap: 16px;
-}
-.ob-sidenav__brand {
-	display: flex; align-items: center; gap: 10px;
-	padding: 4px 12px 12px;
-}
-.ob-sidenav__mark {
-	display: grid; place-items: center; width: 32px; height: 32px; border-radius: 8px;
-	background: #eff6ff; color: var(--ob-nav-active);
-}
-.ob-sidenav__name { font-size: 15px; font-weight: 700; letter-spacing: -0.01em; color: #111827; }
-.ob-sidenav__nav { display: flex; flex-direction: column; gap: 2px; }
-.ob-sidenav__item {
-	display: flex; align-items: center; gap: 10px;
-	padding: 10px 12px; border-radius: 8px;
-	color: #4b5563; text-decoration: none;
-	font-size: 14px; font-weight: 500; line-height: 1.3;
-	border-inline-start: 3px solid transparent;
-	margin-inline-start: 0;
-}
-.ob-sidenav__item:hover { background: #f3f4f6; color: #111827; }
-.ob-sidenav__item.is-active {
-	background: #eff6ff;
-	color: var(--ob-nav-active);
-	border-inline-start-color: var(--ob-nav-active);
-	font-weight: 600;
-}
-.ob-sidenav__item:focus-visible {
-	outline: 2px solid var(--ob-nav-active); outline-offset: 2px;
-}
-.ob-sidenav__icon {
-	width: 20px; height: 20px; font-size: 18px;
-	display: inline-flex; align-items: center; justify-content: center;
-	flex: none; color: inherit;
-}
-.ob-sidenav__icon:before { width: 20px; height: 20px; font-size: 18px; }
-.ob-sidenav__label { min-width: 0; }
-
-/* Shell: CPT / submissions screens — nav outside #wpbody-content */
-.openbuilder-admin--shell #wpcontent { position: relative; }
-.openbuilder-admin--shell .ob-shell-nav {
-	position: fixed;
-	top: 32px;
-	inset-inline-start: 160px;
-	bottom: 0;
-	z-index: 100;
-	width: 240px;
-	background: #fff;
-	border-inline-end: 1px solid #e5e7eb;
-	overflow: auto;
-}
-.openbuilder-admin--shell .ob-shell-nav .ob-sidenav {
-	width: 100%;
-	min-height: 100%;
-	border-inline-end: 0;
-}
-.openbuilder-admin--shell.folded .ob-shell-nav { inset-inline-start: 36px; }
-.openbuilder-admin--shell #wpbody-content {
-	margin-inline-start: 240px;
-	/* WordPress sets width:100% and float:left; a margin would overflow it. */
-	width: auto;
-	float: none;
-	padding-bottom: 40px;
-}
-.openbuilder-admin--shell .ob-app { min-height: 0; }
-.openbuilder-admin--shell .ob-page {
-	box-sizing: border-box;
-	width: 100%;
-	max-width: none;
-	margin: 0;
-	align-content: start;
-}
-.openbuilder-admin--list #wpbody-content > .wrap { margin: 0; padding: 32px; display: flow-root; } /* New block context: list clears must not clear the floated OB nav. */
-.openbuilder-admin--list .wrap > h1 {
-	color: var(--ob-text); font-size: 24px; font-weight: 650; line-height: 1.25;
-	margin: 0; padding: 0; vertical-align: middle;
-}
-.openbuilder-admin--list .wrap > .page-title-action {
-	display: inline-flex; align-items: center; top: 0; margin: 0 0 0 12px;
-	padding: 8px 14px; border: 1px solid transparent; border-radius: var(--ob-radius-sm);
-	background: var(--ob-primary); color: #fff; font-size: 13px; font-weight: 600; line-height: 1.4;
-}
-.openbuilder-admin--list .wrap > .page-title-action:hover { background: var(--ob-primary-hover); }
-.openbuilder-admin--list .wrap > .wp-header-end { margin-bottom: 24px; }
-.openbuilder-admin--list .wp-list-table { width: 100%; }
-.openbuilder-admin--list .search-box { max-width: 100%; }
-
 /* Submissions use a compact toolbar, independent of dashboard action lists. */
 .ob-submissions__toolbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 .ob-submissions__toolbar .ob-chips { margin: 0; align-items: center; }
@@ -159,32 +63,14 @@
 .ob-asset-settings .form-table { margin-top: 0; }
 .ob-asset-settings .regular-text { max-width: 100%; }
 .ob-asset-settings__actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
-.ob-button:focus-visible, .ob-icon-button:focus-visible, .ob-actions a:focus-visible, .ob-sidenav__item:focus-visible {
+.ob-button:focus-visible, .ob-icon-button:focus-visible, .ob-actions a:focus-visible {
 	outline: 2px solid var(--ob-primary); outline-offset: 2px; box-shadow: none;
 }
 
-/* Legacy top bar (kept for older markup) */
-.ob-topbar {
-	display: flex; align-items: center; gap: 24px; flex-wrap: wrap;
-	padding: 16px 32px; background: var(--ob-surface); border-bottom: 1px solid var(--ob-line);
-}
-.ob-brand { display: flex; align-items: center; gap: 8px; }
-.ob-brand__mark {
-	display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px;
-	background: linear-gradient(135deg, var(--ob-lavender), var(--ob-sky)); color: var(--ob-lavender-ink);
-}
-.ob-brand__name { font-size: 17px; font-weight: 700; letter-spacing: -0.01em; }
-.ob-nav { display: flex; gap: 4px; flex-wrap: wrap; }
-.ob-nav__item {
-	display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: var(--ob-radius-sm);
-	color: var(--ob-muted); text-decoration: none; font-weight: 500;
-}
-.ob-nav__item:hover { background: var(--ob-bg); color: var(--ob-text); }
-.ob-nav__item.is-active { background: var(--ob-lavender); color: var(--ob-lavender-ink); }
-
 /* Page */
-.ob-page { max-width: 1120px; margin: 0 auto; padding: 32px; display: grid; gap: 24px; }
+.ob-page { box-sizing: border-box; width: 100%; max-width: none; margin: 0; padding: 24px var(--ob-pad) 40px; display: grid; gap: 24px; align-content: start; }
 .ob-page__head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.ob-lead { margin: 0; max-width: 760px; }
 .ob-eyebrow { margin: 0 0 4px; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; opacity: 0.8; }
 
 /* Hero */
@@ -303,53 +189,7 @@
 .ob-toast { position: fixed; right: 24px; bottom: 24px; z-index: 100000; display: flex; gap: 8px; align-items: center; padding: 12px 16px; border-radius: var(--ob-radius-sm); box-shadow: var(--ob-shadow); }
 
 @media (max-width: 782px) {
-	.ob-topbar, .ob-page { padding-left: 16px; padding-right: 16px; padding-inline: 16px; }
 	.ob-template { flex-direction: column; align-items: stretch; }
-	.openbuilder-admin--list #wpbody-content > .wrap { padding: 24px 16px; }
-}
-
-/* Collapse the OB nav before the content becomes cramped beside WP's menu. */
-@media (max-width: 1100px) {
-	.openbuilder-admin .ob-app { flex-direction: column; min-height: 0; }
-	.ob-sidenav {
-		width: 100%;
-		border-inline-end: 0;
-		border-block-end: 1px solid #e5e7eb;
-		padding: 12px;
-		gap: 8px;
-	}
-	.ob-sidenav__brand { padding: 0 8px 4px; }
-	.ob-sidenav__nav {
-		flex-direction: row;
-		flex-wrap: nowrap;
-		overflow-x: auto;
-		gap: 4px;
-		-webkit-overflow-scrolling: touch;
-	}
-	.ob-sidenav__item {
-		flex: none;
-		border-inline-start: 0;
-		border-block-end: 3px solid transparent;
-		border-radius: 8px 8px 0 0;
-		padding: 8px 10px;
-	}
-	.ob-sidenav__item.is-active {
-		border-inline-start-color: transparent;
-		border-block-end-color: #2563eb;
-	}
-
-	.openbuilder-admin--shell .ob-shell-nav {
-		position: relative;
-		top: auto;
-		inset-inline-start: 0;
-		bottom: auto;
-		width: 100%;
-		z-index: 100;
-		border-inline-end: 0;
-		border-block-end: 1px solid #e5e7eb;
-	}
-	.openbuilder-admin--shell.folded .ob-shell-nav { inset-inline-start: 0; }
-	.openbuilder-admin--shell #wpbody-content { margin-inline-start: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
 	.ob-button, .ob-switch__track, .ob-switch__track::after { transition: none; }
@@ -363,48 +203,54 @@
 .ob-tb-tabs__tab.is-active .ob-count { background: rgba(255,255,255,.25); color: #fff; }
 .ob-tb__group[hidden] { display: none; }
 
-/* Admin notices printed before the page wrap (Elementor's e-notice, WP notices) must sit beside the floated OB nav, not below it. */
-.openbuilder-admin--shell #wpbody-content > .notice,
-.openbuilder-admin--shell #wpbody-content > .e-notice,
-.openbuilder-admin--shell #wpbody-content > .updated,
-.openbuilder-admin--shell #wpbody-content > .error { clear: none; overflow: hidden; margin-left: 32px; margin-right: 32px; }
 .openbuilder-admin--list .wp-list-table td input[type="text"], .openbuilder-admin--list .wp-list-table td .elementor-shortcode-textarea { width: 100%; max-width: 100%; box-sizing: border-box; }
 
 /* ==========================================================================
    One look for every OpenBuilder screen: own pages, WordPress list tables and edit forms.
    ========================================================================== */
 .openbuilder-admin { --ob-field-line: #d9d6e8; --ob-focus: 0 0 0 3px rgba(108, 92, 231, 0.18); --ob-danger: #b42318; }
-.openbuilder-admin .ob-sidenav { --ob-nav-active: var(--ob-primary); }
 .ob-tb-tabs { border-bottom-color: var(--ob-line); }
 .ob-tb-tabs__tab { color: var(--ob-text); border-color: var(--ob-line); }
 .ob-tb-tabs__tab:hover, .ob-tb-tabs__tab:focus-visible { color: var(--ob-primary); border-color: var(--ob-primary); }
 .ob-tb-tabs__tab.is-active { background: var(--ob-primary); border-color: var(--ob-primary); }
 
-/* Use the whole width that is free beside the menus. */
-.openbuilder-admin .ob-app__main { flex: 1 1 auto; min-width: 0; }
-.openbuilder-admin .ob-page { box-sizing: border-box; width: 100%; max-width: none; margin: 0; }
+/* Use the whole width that is free beside the WordPress menu. */
+.openbuilder-admin #wpcontent { padding-left: 0; padding-inline-start: 0; }
+.openbuilder-admin #wpbody-content { float: none; width: auto; padding-bottom: 40px; }
+.openbuilder-admin #wpbody-content > .notice,
+.openbuilder-admin #wpbody-content > .e-notice,
+.openbuilder-admin #wpbody-content > .updated,
+.openbuilder-admin #wpbody-content > .error { margin: 16px var(--ob-pad) 0; }
+.openbuilder-admin .wrap .notice { margin: 0 0 16px; }
 
-/* The Screen Options tab floats in WordPress and pushed the list 170px narrower. Take it out of the flow. */
-.openbuilder-admin--shell #wpbody-content { position: relative; }
-.openbuilder-admin--shell #screen-meta { margin: 0 32px; border-color: var(--ob-line); box-shadow: none; }
-.openbuilder-admin--shell #screen-meta-links { float: none; position: absolute; inset-inline-end: 32px; margin: 0; z-index: 2; }
-.openbuilder-admin--shell #screen-meta-links .show-settings { border-color: var(--ob-line); border-radius: 0 0 var(--ob-radius-sm) var(--ob-radius-sm); background: var(--ob-surface); color: var(--ob-muted); box-shadow: none; }
-
-/* Page head, shared by list and edit screens. */
-.openbuilder-admin--edit #wpbody-content > .wrap { margin: 0; padding: 32px; display: flow-root; }
-.openbuilder-admin--list #wpbody-content > .wrap,
-.openbuilder-admin--edit #wpbody-content > .wrap { color: var(--ob-text); font-size: 14px; }
-.openbuilder-admin--edit .wrap > h1 { color: var(--ob-text); font-size: 24px; font-weight: 650; line-height: 1.25; margin: 0; padding: 0; vertical-align: middle; }
-.openbuilder-admin--edit .wrap > .page-title-action {
-	display: inline-flex; align-items: center; top: 0; margin: 0 0 0 12px;
-	padding: 8px 14px; border: 1px solid var(--ob-field-line); border-radius: var(--ob-radius-sm);
-	background: var(--ob-surface); color: var(--ob-text); font-size: 13px; font-weight: 600; line-height: 1.4;
+/* Page header: the same slim bar on every OpenBuilder screen. */
+.ob-header {
+	display: flex; align-items: center; gap: 12px 16px; flex-wrap: wrap;
+	padding: 16px var(--ob-pad); background: var(--ob-surface); border-bottom: 1px solid var(--ob-line);
+	color: var(--ob-text);
 }
-.openbuilder-admin--edit .wrap > .page-title-action:hover { border-color: var(--ob-primary); color: var(--ob-primary); }
-.openbuilder-admin--edit .wrap > .wp-header-end { margin-bottom: 8px; }
-.openbuilder-admin--list .wrap > .wp-header-end { margin-bottom: 12px; }
-.ob-list-intro { margin: 0 0 20px; max-width: 760px; color: var(--ob-muted); font-size: 14px; line-height: 1.5; }
+.ob-header__mark {
+	display: grid; place-items: center; width: 40px; height: 40px; flex: none; border-radius: 10px;
+	background: var(--ob-lavender); color: var(--ob-lavender-ink);
+}
+.ob-header__text { flex: 1 1 280px; min-width: 0; }
+.openbuilder-admin .ob-header__title { margin: 0; padding: 0; color: var(--ob-text); font-size: var(--ob-fs-title); font-weight: 650; line-height: 1.25; }
+.ob-header__desc { margin: 2px 0 0; color: var(--ob-muted); font-size: var(--ob-fs-body); line-height: 1.45; }
+.ob-header__actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-inline-start: auto; }
 
+/* Screen Options: a row of its own above the content, never over the header. */
+.openbuilder-admin--shell #screen-meta { margin: 0 var(--ob-pad); border-color: var(--ob-line); box-shadow: none; }
+.openbuilder-admin--shell #screen-meta-links { float: none; position: static; display: flex; justify-content: flex-end; height: auto; margin: 0; padding: 8px var(--ob-pad) 0; }
+.openbuilder-admin--shell #screen-meta-links .screen-meta-toggle { float: none; margin: 0; }
+.openbuilder-admin--shell #screen-meta-links .show-settings { border-color: var(--ob-line); border-radius: var(--ob-radius-sm); background: var(--ob-surface); color: var(--ob-muted); box-shadow: none; }
+
+/* List and edit screens: the header carries the title and the primary action, so the WordPress heading goes. */
+.openbuilder-admin--list #wpbody-content > .wrap,
+.openbuilder-admin--edit #wpbody-content > .wrap { margin: 0; padding: 16px var(--ob-pad) 40px; display: flow-root; color: var(--ob-text); font-size: var(--ob-fs-body); }
+.openbuilder-admin--shell .wrap > h1.wp-heading-inline,
+.openbuilder-admin--shell .wrap > .page-title-action:not(#elementor-import-template-trigger) { display: none; }
+.openbuilder-admin--shell .wrap > #elementor-import-template-trigger { display: inline-flex; margin: 0 0 12px; }
+.openbuilder-admin--shell .wrap > .wp-header-end { margin: 0; }
 /* Fields and buttons. */
 .openbuilder-admin--shell .wrap input[type="text"],
 .openbuilder-admin--shell .wrap input[type="search"],
@@ -526,20 +372,15 @@
 .openbuilder-admin--edit #submitdiv .submitdelete { color: var(--ob-danger); }
 .openbuilder-admin--edit #submitdiv #publish { min-width: 96px; }
 
-/* Beside two menus the form gets narrow early: stack the side boxes under it. */
+/* Beside the WordPress menu the form gets narrow early: stack the side boxes under it. */
 @media (min-width: 851px) and (max-width: 1400px) {
 	.openbuilder-admin--edit #poststuff #post-body.columns-2 { margin-right: 0; margin-left: 0; }
 	.openbuilder-admin--edit #post-body.columns-2 #postbox-container-1 { float: none; width: 100%; margin-right: 0; margin-left: 0; }
 	.openbuilder-admin--edit #post-body.columns-2 #side-sortables { min-height: 0; width: auto; }
 }
 @media (max-width: 782px) {
-	.openbuilder-admin--edit #wpbody-content > .wrap { padding: 24px 16px; }
-	.openbuilder-admin--shell #screen-meta-links { inset-inline-end: 16px; }
 	.openbuilder-admin--list .wp-list-table tbody td,
 	.openbuilder-admin--list .wp-list-table tbody th { padding: 12px; }
-}
-@media (max-width: 1100px) {
-	.ob-sidenav__item.is-active { border-block-end-color: var(--ob-primary); }
 }
 .ob-stat__link { font-size: 12px; font-weight: 600; color: var(--ob-primary); text-decoration: none; }
 .ob-stat__link:hover { text-decoration: underline; }
@@ -557,3 +398,6 @@
 .ob-rules-field .ob-rule { max-width: 860px; }
 .ob-rule--raw { grid-template-columns: 1fr 32px; background: var(--ob-bg); }
 .ob-rule--raw code { background: transparent; overflow-wrap: anywhere; }
+
+/* Buttons share one height with the WordPress controls on the same screens. */
+.ob-button { min-height: var(--ob-control-h); box-sizing: border-box; justify-content: center; }
