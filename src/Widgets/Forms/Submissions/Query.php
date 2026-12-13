@@ -89,6 +89,20 @@ class Query {
 			array( 'hash_id' => wp_generate_uuid4() )
 		);
 
+		// Longer text would make the insert fail (and the submission be lost): cut it to the column.
+		foreach ( array(
+			'form_name'     => 60,
+			'element_id'    => 20,
+			'referer'       => 500,
+			'referer_title' => 300,
+			'user_ip'       => 46,
+		) as $column => $length ) {
+			if ( isset( $data[ $column ] ) && is_string( $data[ $column ] ) ) {
+				$data[ $column ] = mb_substr( $data[ $column ], 0, $length, 'UTF-8' );
+			}
+		}
+
+		// Every write is checked: one that fails undoes the whole submission.
 		$wpdb->query( 'START TRANSACTION' ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 		if ( ! $wpdb->insert( self::table(), $data ) ) { // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 			$wpdb->query( 'ROLLBACK' ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
@@ -98,7 +112,7 @@ class Query {
 		$main  = 0;
 		$first = 0;
 		foreach ( $fields as $field ) {
-			$wpdb->insert( // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+			$written = $wpdb->insert( // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 				self::values_table(),
 				array(
 					'submission_id' => $id,
@@ -106,6 +120,10 @@ class Query {
 					'value'         => $field['value'],
 				)
 			);
+			if ( ! $written ) {
+				$wpdb->query( 'ROLLBACK' ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+				return 0;
+			}
 			if ( ! $first ) {
 				$first = (int) $wpdb->insert_id;
 			}
@@ -113,7 +131,10 @@ class Query {
 				$main = (int) $wpdb->insert_id;
 			}
 		}
-		$wpdb->update( self::table(), array( 'main_meta_id' => $main ? $main : $first ), array( 'id' => $id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		if ( false === $wpdb->update( self::table(), array( 'main_meta_id' => $main ? $main : $first ), array( 'id' => $id ) ) ) { // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+			$wpdb->query( 'ROLLBACK' ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+			return 0;
+		}
 		$wpdb->query( 'COMMIT' ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 
 		return $id;

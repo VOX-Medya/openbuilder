@@ -121,6 +121,12 @@ class Save_To_Database extends Action_Base {
 			$record->get_field( null )
 		);
 
+		if ( ! $this->submission_id ) {
+			// Nothing was stored: say so instead of showing the visitor a success message.
+			global $wpdb;
+			throw new \Exception( 'Could not save the submission.' . ( $wpdb->last_error ? ' ' . $wpdb->last_error : '' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped
+		}
+
 		$fields = array();
 		foreach ( (array) $record->get_form_settings( 'form_fields' ) as $field ) {
 			$mapped = array(
