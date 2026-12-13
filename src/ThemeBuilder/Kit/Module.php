@@ -105,9 +105,8 @@ class Module {
 	public function register_import_runner( $import ) {
 		$legacy = $import instanceof \Elementor\App\Modules\ImportExport\Processes\Import;
 		$runner = $legacy ? new Legacy_Import_Runner() : new Import_Runner();
-		if ( $legacy && method_exists( $import, 'get_settings_selected_override_conditions' ) ) {
-			$runner->with_override_ids( (array) $import->get_settings_selected_override_conditions() );
-		}
+		// The legacy process defaults to overriding every conflict, which would take occupied
+		// locations without a decision, so its override list is deliberately not used.
 		$import->register( $runner, self::RUNNER_PRIORITY );
 
 		$manifest = method_exists( $import, 'get_manifest' ) ? $import->get_manifest() : array();
