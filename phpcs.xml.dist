@@ -20,9 +20,40 @@
 			<property name="text_domain" type="array" value="openbuilder"/>
 		</properties>
 	</rule>
+	<!-- Hook names follow the Elementor style, which separates words with "/" (and "-" in a few Pro names), for example
+		openbuilder/forms/new_record and elementor-pro/off-canvas/id. Treat both as word delimiters so these names are
+		valid as they are; renaming them would break Elementor Pro compatibility. -->
+	<!-- WooCommerce capabilities that WordPress core does not know. -->
+	<rule ref="WordPress.WP.Capabilities">
+		<properties>
+			<property name="custom_capabilities" type="array" value="edit_shop_orders,manage_woocommerce"/>
+		</properties>
+	</rule>
+	<rule ref="WordPress.NamingConventions.ValidHookName">
+		<properties>
+			<property name="additionalWordDelimiters" value="/-"/>
+		</properties>
+	</rule>
 	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
 		<properties>
-			<property name="prefixes" type="array" value="openbuilder,OpenBuilder,ob"/>
+			<property name="prefixes" type="array" value="openbuilder,OpenBuilder"/>
 		</properties>
+	</rule>
+	<!-- Variables in view, template, family and control files are not globals: each of these files is included from
+		inside a method or function (Admin\ViewContext::render(), Assets\Manager::font_box()/icon_box(),
+		Assets\Integrations::render(), Loop\Loop_Builder, Widgets\Registry, the Spec and Controls loaders, and
+		WooCommerce's wc_get_template() for the mini-cart template), so their variables are local. -->
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound">
+		<exclude-pattern>/views/*</exclude-pattern>
+		<exclude-pattern>/src/Widgets/*/family\.php</exclude-pattern>
+		<exclude-pattern>/src/Widgets/*/controls/*</exclude-pattern>
+		<exclude-pattern>/src/Widgets/Woo/templates/*</exclude-pattern>
+	</rule>
+	<!-- Hooks that OpenBuilder fires or filters for Elementor Pro compatibility (elementor/..., elementor_pro/...,
+		elementor-pro/...) and WordPress or WooCommerce core hooks it deliberately invokes (the_content, woocommerce_...)
+		must keep their original names, so they cannot carry the plugin prefix. OpenBuilder's own hooks all start with
+		openbuilder/ and are reviewed in code review. -->
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
+		<exclude name="WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound"/>
 	</rule>
 </ruleset>
