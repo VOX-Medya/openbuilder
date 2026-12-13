@@ -30,3 +30,18 @@ Fixed after the cross-review of 13 December 2026:
 - The Form Submissions link is hidden when its screen is not available, for example while the premium add-on is active.
 - Uninstall cleans every site of a multisite network and also removes the pending cache flag; a network-wide activation marks every site's cache for clearing.
 - `.distignore` for release zips.
+
+Added and fixed after the cross-review, second pass:
+
+- Forms: the email marketing actions (Mailchimp, ActiveCampaign, GetResponse, ConvertKit, MailerLite, Drip, MailPoet) now send the submission to the service. API keys are read from Elementor > Settings > Integrations; lists and fields load in the editor. The atomic form has a Mailchimp action.
+- Form submissions: CSV export of the current filter, with cells that start with a formula character made harmless.
+- Custom code written for the premium add-on keeps running: its form, theme condition and popup hooks are fired under their original names, and its base classes are answered (module "pro-hooks").
+- Module switches now really switch: a switched-off module no longer registers its widgets. Effects and display conditions, and custom code, have their own modules.
+- The editor experiments that saved content relies on (mega menu, loop collections, theme builder, atomic forms) are reported as active.
+- Search widget: the number of results is capped (filter `openbuilder/search/max_results`).
+- Custom fonts and icon sets: the catalogue is cached per request, and an icon set's files are removed with the set.
+- The old submissions address of the premium add-on redirects to OpenBuilder's screen; leftover upgrade teasers in the editor are removed.
+- Admin screens: lists use the full width as cards, and the add and edit screens of custom fonts, icons and code sit in the same frame as the other OpenBuilder screens. The empty "Display Conditions" page is gone.
+- Translations: the plugin is translatable, scripts included. Turkish is complete (3,906 strings). In other languages, labels shared with Elementor come from Elementor's language pack.
+- Documentation: README in English, Turkish, German, Spanish and French; a developer guide in English and Turkish.
+- Tests: 166 integration tests (106 before).

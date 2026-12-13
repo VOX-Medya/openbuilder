@@ -1,0 +1,114 @@
+# Developer guide
+
+[Türkçe](developers.tr.md)
+
+## Hooks
+
+OpenBuilder's own hooks start with `openbuilder/`.
+
+Actions:
+
+| Hook | Arguments |
+| --- | --- |
+| `openbuilder/loaded` | plugin object |
+| `openbuilder/forms/pre_render` | widget settings, widget |
+| `openbuilder/forms/validation` | record, submit handler |
+| `openbuilder/forms/process` | record, submit handler |
+| `openbuilder/forms/new_record` | record, submit handler |
+| `openbuilder/forms/mail_sent` | action settings, record |
+| `openbuilder/forms/webhooks/response` | HTTP response, record |
+| `openbuilder/forms/actions/register` | actions registrar |
+| `openbuilder/forms/actions/after_run` | action, exception or null |
+| `openbuilder/theme/register_conditions` | conditions manager |
+| `openbuilder/site/breadcrumbs/render` | before, after, widget |
+
+Filters:
+
+| Hook | Purpose |
+| --- | --- |
+| `openbuilder/compat/enabled` | Switch the compatibility layer on or off |
+| `openbuilder/modules`, `openbuilder/modules/statuses` | The module list and its switches |
+| `openbuilder/widgets/families` | Widget families that are loaded |
+| `openbuilder/theme_builder/document_types` | Template types of the Theme Builder |
+| `openbuilder/display_conditions/check` | Result of an element's display conditions |
+| `openbuilder/search/max_results` | Most results the Search widget fetches (default 100, 0 for no limit) |
+| `openbuilder/tags/site_option_allowlist` | Option names the Site Option (Plus) tag may output |
+| `openbuilder/migration/supported_widgets` | Widgets the migration scan counts as rendered |
+| `openbuilder/i18n/fallback_domains` | Text domains missing translations are borrowed from |
+| `openbuilder/forms/fields`, `openbuilder/forms/render/item` | Form field types and the markup of one field |
+| `openbuilder/forms/submit_actions`, `openbuilder/forms/record/actions_before` | Actions of a submission |
+| `openbuilder/forms/wp_mail_fields`, `.../wp_mail_headers`, `.../wp_mail_message` | Parts of the email action |
+| `openbuilder/forms/webhooks/request_args`, `.../slack/webhook_args`, `.../discord/webhook_args` | Outgoing requests |
+| `openbuilder/forms/upload_path`, `.../upload_url`, `.../upload/blocked_extensions` | File uploads |
+| `openbuilder/forms/atomic/*` | The same for atomic (v4) forms |
+
+## Premium hook compatibility
+
+Sites built with the premium add-on often carry custom code that hooks into it.
+While the premium add-on is not active, OpenBuilder fires the premium hook next
+to each of its own hooks that mirrors it, with the same arguments:
+
+- Actions: `elementor_pro/forms/new_record`, `validation`, `process`,
+  `mail_sent`, `webhooks/response`, `actions/register`, `actions/after_run`,
+  `fields/register` and `elementor/theme/register_conditions`.
+- Filters: `elementor_pro/forms/wp_mail_fields`, `wp_mail_headers`,
+  `wp_mail_message`, `webhooks/request_args`, `slack/webhook_args`,
+  `discord/webhook_args`, `submit_actions`, `record/actions_before`,
+  `render/item`, `upload_path`, `upload_url` and `filetypes/blacklist`.
+- The premium base classes that such code extends (theme condition, form field
+  and the fields registrar) are answered with OpenBuilder's own classes.
+- Front-end scripts find a small `elementorProFrontend` object for popup code.
+
+`elementor_pro/init` is deliberately not fired, because code hooked there
+expects the whole premium plugin object. The layer has its own module switch
+(`pro-hooks`).
+
+## Module switches
+
+Modules: `theme-builder`, `dynamic-tags`, `widgets`, `custom-css`,
+`custom-attributes`, `template-library`, `forms`, `popups`, `custom-assets`,
+`custom-code`, `effects`, `pro-hooks`.
+
+Switch them under **OpenBuilder > Modules** or with WP-CLI. Content saved with a
+switched-off module stays in the database and comes back when the module is
+switched on again.
+
+## WP-CLI
+
+The commands are available while the premium add-on is not active.
+
+    wp openbuilder modules list
+    wp openbuilder modules enable <id>
+    wp openbuilder modules disable <id>
+    wp openbuilder theme-builder list
+    wp openbuilder theme-builder clear-conditions
+    wp openbuilder cache clear
+    wp openbuilder migrate status
+
+## Email marketing services
+
+The form actions for Mailchimp, ActiveCampaign, GetResponse, ConvertKit,
+MailerLite (Classic and the new platform), Drip and MailPoet send each
+submission to the service. API keys are entered under **Elementor > Settings >
+Integrations** and are stored in the options the premium add-on uses
+(`elementor_pro_mailchimp_api_key` and so on), so keys saved earlier keep
+working. A key can also be set per form in the widget. MailPoet needs the
+MailPoet plugin and no key.
+
+Lists, groups and fields are loaded in the editor when the action's section is
+opened. The error message of a failed request never includes the subscriber's
+address.
+
+## Translations
+
+- Text domain: `openbuilder`. Files live in `languages/`.
+- `openbuilder.pot` is the template. A language needs
+  `openbuilder-<locale>.po`, the `.mo` and `.l10n.php` files made from it, and
+  one `.json` file per script.
+- Build them with `wp i18n make-mo languages`, `wp i18n make-php languages` and
+  `wp i18n make-json languages`.
+- Where OpenBuilder has no translation of its own, the same English text is
+  looked up in Elementor's language pack. Change the list of text domains with
+  the `openbuilder/i18n/fallback_domains` filter, or return an empty array to
+  switch this off.
+- Scripts that depend on `wp-i18n` get their translations automatically.

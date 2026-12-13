@@ -1,54 +1,110 @@
 # OpenBuilder
 
-A free, GPL add-on for the free Elementor plugin. A site built with the premium
-add-on keeps working after that add-on is switched off: OpenBuilder reads the
-same widget names, setting keys, template types, conditions index, popup
-settings, form fields and dynamic tag names, and nothing is converted.
+**English** · [Türkçe](docs/README.tr.md) · [Deutsch](docs/README.de.md) · [Español](docs/README.es.md) · [Français](docs/README.fr.md)
+
+A free, GPL add-on for the free Elementor plugin: theme builder, forms, popups,
+loop templates, dynamic tags, WooCommerce widgets, custom code, custom fonts and
+icons.
+
+A site built with the premium add-on keeps working after that add-on is
+switched off: OpenBuilder reads the same widget names, setting keys, template
+types, conditions index, popup settings, form fields and dynamic tag names, and
+nothing is converted.
 
 OpenBuilder is an independent project and is not affiliated with Elementor Ltd.
 
-## Status (0.1.0, in development, not released)
+## Status
 
-Checked on WordPress 7.2, PHP 8.3 and Elementor 4.4.3. The numbers below come
-from the cross-review of 13 December 2026, which compared live dumps of a site
-running the premium add-on with a site running OpenBuilder.
+Version 0.1.0, in development, not released. Checked on WordPress 7.2, PHP 8.3
+and Elementor 4.4.3, with 166 integration tests.
 
-### Covered
+## What you get
 
-- Environment modes: `coexist` (the premium add-on is active, so OpenBuilder
-  steps aside and only shows its own screens), `migration` (saved premium data
-  found) and `clean`.
-- Widgets: the 113 classic premium widget names, WooCommerce widgets included,
-  with the same control keys.
-- Theme Builder: header, footer, single, archive, search results, 404, section,
-  product, product archive and loop item templates, display conditions with the
-  shared conditions index, and theme locations.
-- Popups: document type, triggers and timing rules.
-- Forms: form widget, field types and steps. Actions: email, email 2, redirect,
-  webhook, Slack, Discord, activity log, CF7DB, popup and Collect Submissions.
-  A submissions screen in the admin.
-- Dynamic tags: the 59 premium tag names, ACF and SCF tags, 12 additional
-  `ob-*` tags and advanced output options (fallback, truncate, find and
-  replace, format).
-- Loop: loop templates, Loop Grid, Loop Carousel, taxonomy filter and search.
-- Element display conditions (with 13 additional conditions), motion effects,
-  sticky, scroll snap and page transitions.
-- Custom CSS, custom attributes, custom code, custom fonts and icons, role
-  manager (content-only editing), WP-CLI commands, module switches and a
-  migration scan.
+- **Theme Builder:** header, footer, single, archive, search results, 404,
+  section, product, product archive and loop item templates, with display
+  conditions and theme locations.
+- **Widgets:** the 113 classic premium widget names, WooCommerce widgets
+  included, with the same control keys.
+- **Forms:** form widget, field types and multi-step forms. Actions after
+  submit: email, email 2, redirect, webhook, Slack, Discord, activity log,
+  CF7DB, popup, Collect Submissions and the email marketing services Mailchimp,
+  ActiveCampaign, GetResponse, ConvertKit, MailerLite, Drip and MailPoet. A
+  submissions screen with CSV export.
+- **Popups:** triggers, timing rules and display conditions.
+- **Loop:** loop templates, Loop Grid, Loop Carousel, taxonomy filter and
+  search.
+- **Dynamic tags:** the 59 premium tag names, ACF and SCF tags, 12 additional
+  `ob-*` tags and output options (fallback, truncate, find and replace,
+  format).
+- **Effects:** element display conditions (with 13 additional conditions),
+  motion effects, sticky, scroll snap and page transitions.
+- **Site tools:** custom CSS, custom attributes, custom code, custom fonts and
+  icon sets, role manager (content-only editing), module switches, a migration
+  scan and WP-CLI commands.
+- **Existing custom code keeps running:** the premium add-on's form, theme
+  condition and popup hooks are fired under their original names. See the
+  [developer guide](docs/developers.md).
 
-### Known gaps
+## Requirements
 
-- The email marketing form actions (Mailchimp, ActiveCampaign, GetResponse,
-  ConvertKit, MailerLite, Drip, MailPoet) keep their settings but do not
-  contact the service yet. A form that only uses one of them reports success
-  without delivering the entry.
-- The premium add-on's hook names (`elementor_pro/forms/*` and others), its
-  `elementorProFrontend` JavaScript object and its class names are not
-  provided, so add-ons and custom snippets written against them do not run.
-- No translation files yet.
-- No publish-conditions dialog inside the editor, no kit import and export of
-  templates, no Notes and no global widget editing flow.
+- WordPress 6.8 or newer and PHP 7.4 or newer
+- The free Elementor plugin, 3.20 or newer
+
+## Installation
+
+1. Install and activate the free Elementor plugin.
+2. Copy the `openbuilder` folder to `wp-content/plugins/` and activate
+   OpenBuilder.
+3. Open **OpenBuilder** in the admin menu.
+
+## Moving from the premium add-on
+
+1. Activate OpenBuilder next to the premium add-on. In this mode OpenBuilder
+   steps aside and only shows its own screens.
+2. Open **OpenBuilder > Migration check** and run the scan. It lists the premium
+   widgets and features your pages use and which of them OpenBuilder renders.
+   Nothing is changed.
+3. Deactivate the premium add-on. Your templates, popups, forms and conditions
+   are used as they are.
+4. Email marketing form actions read their API keys from **Elementor >
+   Settings > Integrations**. Keys saved there earlier keep working.
+
+You can switch back at any time, because nothing is converted.
+
+## Languages
+
+- English (source) and Turkish (complete, 3,906 strings).
+- In every other language, labels that OpenBuilder shares with Elementor are
+  taken from Elementor's own language pack, so the editor is partly translated
+  from the first day. OpenBuilder's own texts stay in English there for now.
+- To add a language, translate `languages/openbuilder.pot`. See
+  [Translations](docs/developers.md#translations).
+
+## Documentation
+
+- [Developer guide](docs/developers.md) ([Türkçe](docs/developers.tr.md)):
+  hooks, premium hook compatibility, module switches, WP-CLI, email marketing
+  services and translations
+- [Template library](docs/template-library.md)
+- [Upgrade promotions that are removed](docs/promotions.md)
+- [Changelog](CHANGELOG.md)
+- [Third-party material](THIRD-PARTY.md)
+
+## Known gaps
+
+- No publish-conditions dialog inside the editor (conditions are set on the
+  Theme Builder screen) and no condition editor on the Custom Code edit screen.
+- No kit import and export of templates, no Notes and no global widget editing
+  flow.
+- Form submissions: no bulk actions, no filters by form or date and no REST
+  routes yet.
+- The email marketing actions are covered by tests with simulated service
+  answers. They have not been run against live accounts yet.
+- The `elementorProFrontend` object for popup code has not been clicked through
+  in a browser yet.
+- Scripts and styles are not minified and there is no build step yet.
+- The declared minimum versions (WordPress 6.8, Elementor 3.20, PHP 7.4) have
+  not been tested; only the versions under Status have.
 - The bundled MX Icons set (53 MB) needs its licence confirmed before a public
   release. See `THIRD-PARTY.md`.
 
@@ -60,6 +116,10 @@ running the premium add-on with a site running OpenBuilder.
     # Coding standards (needs WordPress Coding Standards)
     composer install && composer lint
 
+    # Translation template and language files
+    wp i18n make-pot . languages/openbuilder.pot --exclude=vendor,tests,node_modules,assets/mx-icons,tools
+    wp i18n make-mo languages && wp i18n make-php languages && wp i18n make-json languages
+
     # Rebuild the icon sprite from the mx-icons npm package
     node tools/build-icons.mjs <mx-icons components dir> tools/icons.txt assets/icons
 
@@ -68,3 +128,7 @@ OpenBuilder against one database and compares the HTML. See `tests/parity/`.
 
 `.distignore` lists what stays out of a release zip (development dependencies,
 tests and build tools).
+
+## Licence
+
+GPL-3.0-or-later. See `LICENSE`.

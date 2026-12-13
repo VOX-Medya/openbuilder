@@ -1,0 +1,92 @@
+# Geliştirici kılavuzu
+
+[English](developers.md)
+
+## Kancalar
+
+OpenBuilder'ın kendi kancaları `openbuilder/` ile başlar. Eylemlerin ve
+süzgeçlerin tam listesi, argümanlarıyla birlikte [İngilizce
+kılavuzdadır](developers.md#hooks). En sık kullanılanlar:
+
+| Kanca | Ne işe yarar |
+| --- | --- |
+| `openbuilder/forms/new_record` | Bir form gönderildiğinde çalışır (kayıt, gönderim işleyicisi) |
+| `openbuilder/forms/validation` | Form doğrulamasına kendi kuralınızı ekler |
+| `openbuilder/forms/actions/register` | Kendi gönderim sonrası eyleminizi kaydeder |
+| `openbuilder/theme/register_conditions` | Tema Oluşturucu'ya kendi koşulunuzu ekler |
+| `openbuilder/search/max_results` | Arama bileşeninin getireceği en fazla sonuç (varsayılan 100, sınırsız için 0) |
+| `openbuilder/tags/site_option_allowlist` | Site Seçeneği (Plus) etiketinin gösterebileceği seçenek adları |
+| `openbuilder/i18n/fallback_domains` | Eksik çevirilerin ödünç alındığı metin alanları |
+| `openbuilder/modules` | Modül listesi |
+
+## Ücretli eklenti kancalarıyla uyumluluk
+
+Ücretli eklentiyle kurulmuş sitelerde çoğu zaman ona bağlanan özel kodlar
+bulunur. Ücretli eklenti etkin değilken OpenBuilder, kendi kancalarının
+karşılığı olan ücretli eklenti kancasını aynı argümanlarla tetikler:
+
+- Eylemler: `elementor_pro/forms/new_record`, `validation`, `process`,
+  `mail_sent`, `webhooks/response`, `actions/register`, `actions/after_run`,
+  `fields/register` ve `elementor/theme/register_conditions`.
+- Süzgeçler: `elementor_pro/forms/wp_mail_fields`, `wp_mail_headers`,
+  `wp_mail_message`, `webhooks/request_args`, `slack/webhook_args`,
+  `discord/webhook_args`, `submit_actions`, `record/actions_before`,
+  `render/item`, `upload_path`, `upload_url` ve `filetypes/blacklist`.
+- Bu tür kodların genişlettiği ücretli eklenti temel sınıfları (tema koşulu,
+  form alanı ve alan kaydedicisi) OpenBuilder'ın kendi sınıflarıyla
+  karşılanır.
+- Sitedeki betikler, açılır pencere kodları için küçük bir
+  `elementorProFrontend` nesnesi bulur.
+
+`elementor_pro/init` bilerek tetiklenmez, çünkü oraya bağlanan kod ücretli
+eklentinin bütün nesnesini bekler. Bu katmanın kendi modül anahtarı vardır
+(`pro-hooks`).
+
+## Modül anahtarları
+
+Modüller: `theme-builder`, `dynamic-tags`, `widgets`, `custom-css`,
+`custom-attributes`, `template-library`, `forms`, `popups`, `custom-assets`,
+`custom-code`, `effects`, `pro-hooks`.
+
+**OpenBuilder > Modüller** ekranından ya da WP-CLI ile açıp kapatılır. Kapalı
+bir modülle kaydedilen içerik veritabanında kalır ve modül açıldığında geri
+gelir.
+
+## WP-CLI
+
+Komutlar, ücretli eklenti etkin değilken kullanılabilir.
+
+    wp openbuilder modules list
+    wp openbuilder modules enable <id>
+    wp openbuilder modules disable <id>
+    wp openbuilder theme-builder list
+    wp openbuilder theme-builder clear-conditions
+    wp openbuilder cache clear
+    wp openbuilder migrate status
+
+## E-posta pazarlama servisleri
+
+Mailchimp, ActiveCampaign, GetResponse, ConvertKit, MailerLite (Classic ve yeni
+platform), Drip ve MailPoet form eylemleri her gönderimi ilgili servise iletir.
+API anahtarları **Elementor > Ayarlar > Entegrasyonlar** bölümüne girilir ve
+ücretli eklentinin kullandığı seçeneklerde saklanır
+(`elementor_pro_mailchimp_api_key` vb.); bu yüzden daha önce kaydedilen
+anahtarlar çalışmaya devam eder. Anahtar, bileşenin içinde form başına da
+verilebilir. MailPoet için MailPoet eklentisi gerekir, anahtar gerekmez.
+
+Listeler, gruplar ve alanlar, editörde eylemin bölümü açıldığında yüklenir.
+Başarısız bir isteğin hata iletisinde abonenin adresi hiçbir zaman yer almaz.
+
+## Çeviriler
+
+- Metin alanı: `openbuilder`. Dosyalar `languages/` klasöründedir.
+- `openbuilder.pot` şablondur. Bir dil için `openbuilder-<yerel>.po`, ondan
+  üretilen `.mo` ve `.l10n.php` dosyaları ve her betik için bir `.json` dosyası
+  gerekir.
+- Bunlar `wp i18n make-mo languages`, `wp i18n make-php languages` ve
+  `wp i18n make-json languages` komutlarıyla üretilir.
+- OpenBuilder'ın kendi çevirisi olmayan yerlerde aynı İngilizce metin
+  Elementor'un dil paketinde aranır. Metin alanı listesini
+  `openbuilder/i18n/fallback_domains` süzgeciyle değiştirebilir, boş bir dizi
+  döndürerek bunu kapatabilirsiniz.
+- `wp-i18n` bağımlılığı olan betikler çevirilerini kendiliğinden alır.

@@ -1,0 +1,120 @@
+# OpenBuilder
+
+[English](../README.md) · [Türkçe](README.tr.md) · **Deutsch** · [Español](README.es.md) · [Français](README.fr.md)
+
+Eine kostenlose Erweiterung unter GPL für das kostenlose Elementor-Plugin:
+Theme Builder, Formulare, Popups, Loop-Vorlagen, dynamische Tags,
+WooCommerce-Widgets, eigener Code, eigene Schriften und Icons.
+
+Eine Website, die mit der kostenpflichtigen Erweiterung gebaut wurde, läuft
+weiter, nachdem diese deaktiviert wurde: OpenBuilder liest dieselben
+Widget-Namen, Einstellungsschlüssel, Vorlagentypen, den Bedingungsindex, die
+Popup-Einstellungen, Formularfelder und Namen der dynamischen Tags. Nichts wird
+umgewandelt.
+
+OpenBuilder ist ein unabhängiges Projekt und steht in keiner Verbindung zu
+Elementor Ltd.
+
+## Stand
+
+Version 0.1.0, in Entwicklung, nicht veröffentlicht. Geprüft mit WordPress 7.2,
+PHP 8.3 und Elementor 4.4.3, mit 166 Integrationstests.
+
+## Funktionen
+
+- **Theme Builder:** Vorlagen für Header, Footer, Einzelseite, Archiv,
+  Suchergebnisse, 404, Abschnitt, Produkt, Produktarchiv und Loop-Element, mit
+  Anzeigebedingungen und Theme-Positionen.
+- **Widgets:** die 113 klassischen Widget-Namen der kostenpflichtigen
+  Erweiterung, einschließlich der WooCommerce-Widgets, mit denselben
+  Einstellungsschlüsseln.
+- **Formulare:** Formular-Widget, Feldtypen und mehrstufige Formulare. Aktionen
+  nach dem Absenden: E-Mail, E-Mail 2, Weiterleitung, Webhook, Slack, Discord,
+  Aktivitätsprotokoll, CF7DB, Popup, Einsendungen sammeln sowie die
+  E-Mail-Marketing-Dienste Mailchimp, ActiveCampaign, GetResponse, ConvertKit,
+  MailerLite, Drip und MailPoet. Eine Übersicht der Einsendungen mit CSV-Export.
+- **Popups:** Auslöser, Zeitregeln und Anzeigebedingungen.
+- **Loop:** Loop-Vorlagen, Loop Grid, Loop Carousel, Taxonomie-Filter und Suche.
+- **Dynamische Tags:** die 59 Tag-Namen der kostenpflichtigen Erweiterung, ACF-
+  und SCF-Tags, 12 zusätzliche `ob-*`-Tags und Ausgabeoptionen (Ersatzwert,
+  Kürzen, Suchen und Ersetzen, Format).
+- **Effekte:** Anzeigebedingungen für Elemente (mit 13 zusätzlichen
+  Bedingungen), Bewegungseffekte, Sticky, Scroll Snap und Seitenübergänge.
+- **Website-Werkzeuge:** eigenes CSS, eigene Attribute, eigener Code, eigene
+  Schriften und Icon-Sets, Rollenverwaltung (nur Inhalte bearbeiten),
+  Modulschalter, eine Migrationsprüfung und WP-CLI-Befehle.
+- **Vorhandener eigener Code läuft weiter:** Die Formular-, Theme-Bedingungs-
+  und Popup-Hooks der kostenpflichtigen Erweiterung werden unter ihren
+  ursprünglichen Namen ausgelöst. Siehe den
+  [Leitfaden für Entwickler](developers.md) (Englisch).
+
+## Voraussetzungen
+
+- WordPress 6.8 oder neuer und PHP 7.4 oder neuer
+- Das kostenlose Elementor-Plugin, 3.20 oder neuer
+
+## Installation
+
+1. Das kostenlose Elementor-Plugin installieren und aktivieren.
+2. Den Ordner `openbuilder` nach `wp-content/plugins/` kopieren und OpenBuilder
+   aktivieren.
+3. Im Admin-Menü **OpenBuilder** öffnen.
+
+## Umstieg von der kostenpflichtigen Erweiterung
+
+1. OpenBuilder neben der kostenpflichtigen Erweiterung aktivieren. In diesem
+   Modus hält sich OpenBuilder zurück und zeigt nur seine eigenen Seiten.
+2. **OpenBuilder > Migration check** öffnen und die Prüfung starten. Sie listet
+   die kostenpflichtigen Widgets und Funktionen Ihrer Seiten auf und zeigt,
+   welche davon OpenBuilder darstellt. Nichts wird verändert.
+3. Die kostenpflichtige Erweiterung deaktivieren. Vorlagen, Popups, Formulare
+   und Bedingungen werden unverändert verwendet.
+4. Die E-Mail-Marketing-Aktionen lesen ihre API-Schlüssel unter **Elementor >
+   Einstellungen > Integrationen**. Dort bereits gespeicherte Schlüssel
+   funktionieren weiter.
+
+Der Weg zurück ist jederzeit möglich, weil nichts umgewandelt wird.
+
+## Sprachen
+
+- Englisch (Ausgangssprache) und Türkisch (vollständig, 3.906 Texte).
+- In allen anderen Sprachen werden Beschriftungen, die OpenBuilder mit
+  Elementor gemeinsam hat, aus dem Sprachpaket von Elementor übernommen. Der
+  Editor ist dadurch vom ersten Tag an teilweise übersetzt. Die
+  OpenBuilder-eigenen Texte bleiben vorerst englisch.
+- Für eine neue Sprache `languages/openbuilder.pot` übersetzen. Siehe
+  [Translations](developers.md#translations).
+
+## Dokumentation
+
+- [Leitfaden für Entwickler](developers.md) (Englisch): Hooks, Kompatibilität
+  mit den Hooks der kostenpflichtigen Erweiterung, Modulschalter, WP-CLI,
+  E-Mail-Marketing-Dienste und Übersetzungen
+- [Vorlagenbibliothek](template-library.md) (Englisch)
+- [Entfernte Upgrade-Hinweise](promotions.md) (Englisch)
+- [Änderungsprotokoll](../CHANGELOG.md) (Englisch)
+- [Material von Dritten](../THIRD-PARTY.md) (Englisch)
+
+## Bekannte Lücken
+
+- Kein Dialog für Veröffentlichungsbedingungen im Editor (Bedingungen werden
+  auf der Theme-Builder-Seite gesetzt) und kein Bedingungseditor auf der
+  Bearbeitungsseite für eigenen Code.
+- Kein Kit-Import und -Export von Vorlagen, keine Notizen und kein Ablauf zum
+  Bearbeiten globaler Widgets.
+- Einsendungen: noch keine Sammelaktionen, keine Filter nach Formular oder
+  Datum und keine REST-Routen.
+- Die E-Mail-Marketing-Aktionen sind durch Tests mit simulierten Antworten der
+  Dienste abgedeckt. Mit echten Konten wurden sie noch nicht ausgeführt.
+- Das Objekt `elementorProFrontend` für Popup-Code wurde noch nicht im Browser
+  durchgeklickt.
+- Skripte und Stile sind nicht minifiziert, einen Build-Schritt gibt es noch
+  nicht.
+- Die angegebenen Mindestversionen (WordPress 6.8, Elementor 3.20, PHP 7.4)
+  wurden nicht getestet, nur die unter Stand genannten Versionen.
+- Die Lizenz des mitgelieferten MX-Icons-Sets (53 MB) muss vor einer
+  öffentlichen Veröffentlichung bestätigt werden. Siehe `THIRD-PARTY.md`.
+
+## Lizenz
+
+GPL-3.0-or-later. Siehe `LICENSE`.
