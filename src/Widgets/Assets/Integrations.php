@@ -15,6 +15,9 @@ final class Integrations {
 	const ADOBE_DATA = 'elementor_typekit-data';
 	const AWESOME    = 'elementor_font_awesome_pro_kit_id';
 
+	/**
+	 * Registers the hooks.
+	 */
 	public function register() {
 		add_action( 'admin_menu', array( $this, 'menu' ), 60 );
 		add_action( 'admin_post_openbuilder_asset_settings', array( $this, 'save' ) );
@@ -26,10 +29,16 @@ final class Integrations {
 		add_action( 'elementor/frontend/after_enqueue_scripts', array( $this, 'kit' ) );
 	}
 
+	/**
+	 * Adds the settings submenu page.
+	 */
 	public function menu() {
 		add_submenu_page( 'openbuilder', __( 'Font & Icon Settings', 'openbuilder' ), __( 'Font & Icon Settings', 'openbuilder' ), 'manage_options', 'openbuilder-asset-settings', array( $this, 'page' ) );
 	}
 
+	/**
+	 * Prints the settings page.
+	 */
 	public function page() {
 		if ( ! current_user_can( 'manage_options' ) ) {
 			return;
@@ -37,10 +46,19 @@ final class Integrations {
 		require OPENBUILDER_PATH . 'views/assets/settings.php';
 	}
 
+	/**
+	 * Returns a kit ID reduced to letters, digits, underscores and hyphens.
+	 *
+	 * @param mixed $value Value.
+	 * @return mixed
+	 */
 	public static function id( $value ) {
 		return is_string( $value ) ? substr( preg_replace( '/[^a-zA-Z0-9_-]/', '', $value ), 0, 100 ) : '';
 	}
 
+	/**
+	 * Saves the kit IDs and, when asked, synchronizes the Adobe fonts.
+	 */
 	public function save() {
 		if ( ! current_user_can( 'manage_options' ) ) {
 			wp_die( esc_html__( 'Access denied.', 'openbuilder' ), '', array( 'response' => 403 ) );
@@ -89,11 +107,20 @@ final class Integrations {
 		exit;
 	}
 
+	/**
+	 * Adds the synchronized Adobe fonts to the font list.
+	 *
+	 * @param mixed $fonts Fonts.
+	 * @return mixed
+	 */
 	public function fonts( $fonts ) {
 		$data = get_option( self::ADOBE_DATA, array() );
 		return is_array( $data ) ? array_merge( $data, $fonts ) : $fonts;
 	}
 
+	/**
+	 * Enqueues the Adobe Fonts stylesheet.
+	 */
 	public function adobe_styles() {
 		$id = self::id( get_option( self::ADOBE, '' ) );
 		if ( $id ) {
@@ -101,6 +128,12 @@ final class Integrations {
 		}
 	}
 
+	/**
+	 * Adds the Font Awesome Pro tabs to the icon library.
+	 *
+	 * @param mixed $tabs Tabs.
+	 * @return mixed
+	 */
 	public function awesome_tabs( $tabs ) {
 		if ( ! self::id( get_option( self::AWESOME, '' ) ) ) {
 			return $tabs;
@@ -144,6 +177,9 @@ final class Integrations {
 		return $tabs;
 	}
 
+	/**
+	 * Enqueues the Font Awesome Pro kit script.
+	 */
 	public function kit() {
 		$id = self::id( get_option( self::AWESOME, '' ) );
 		if ( $id ) {

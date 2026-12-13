@@ -29,6 +29,9 @@ final class Fonts {
 		self::$catalog = null;
 	}
 
+	/**
+	 * Registers the hooks.
+	 */
 	public function register() {
 		add_action( 'save_post_elementor_font', array( $this, 'save' ) );
 		add_action( 'elementor/css-file/post/parse', array( $this, 'parse' ) );
@@ -46,6 +49,11 @@ final class Fonts {
 		add_filter( 'wp_handle_upload_prefilter', array( $this, 'validate_upload' ) );
 	}
 
+	/**
+	 * Returns the supported font file extensions and their MIME types.
+	 *
+	 * @return array
+	 */
 	public static function formats() {
 		return array(
 			'woff2' => 'font/woff2',
@@ -56,15 +64,32 @@ final class Fonts {
 		);
 	}
 
+	/**
+	 * Whether the current request is an authorized font upload.
+	 *
+	 * @return mixed
+	 */
 	private function font_upload() {
 		return current_user_can( 'manage_options' ) && isset( $_POST['openbuilder_font_nonce'] ) && is_string( $_POST['openbuilder_font_nonce'] ) && wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['openbuilder_font_nonce'] ) ), 'openbuilder-font-upload' );
 	}
 
+	/**
+	 * Allows the font MIME types during a font upload.
+	 *
+	 * @param mixed $mimes Allowed MIME types.
+	 * @return mixed
+	 */
 	public function mimes( $mimes ) {
 		return $this->font_upload() ? array_merge( $mimes, self::formats() ) : $mimes;
 	}
 
-	/** Validate binary headers before allowing WordPress's font MIME workaround. */
+	/**
+	 * Validate binary headers before allowing WordPress's font MIME workaround.
+	 *
+	 * @param mixed $bytes Bytes.
+	 * @param mixed $ext   Ext.
+	 * @return mixed
+	 */
 	public static function valid_binary( $bytes, $ext ) {
 		$magic    = substr( $bytes, 0, 4 );
 		$expected = array(
@@ -79,6 +104,15 @@ final class Fonts {
 		return 'eot' === $ext && strlen( $bytes ) >= 36 && 'LP' === substr( $bytes, 34, 2 );
 	}
 
+	/**
+	 * Validates the type of an uploaded font file.
+	 *
+	 * @param mixed $data     Data.
+	 * @param mixed $file     File.
+	 * @param mixed $filename Filename.
+	 * @param mixed $mimes    Allowed MIME types.
+	 * @return mixed
+	 */
 	public function filetype( $data, $file, $filename, $mimes ) {
 		$ext = strtolower( pathinfo( $filename, PATHINFO_EXTENSION ) );
 		if ( $this->font_upload() && isset( self::formats()[ $ext ] ) && 'svg' !== $ext && self::valid_binary( (string) file_get_contents( $file, false, null, 0, 64 ), $ext ) ) {
@@ -88,7 +122,12 @@ final class Fonts {
 		return $data;
 	}
 
-	/** SVG fonts pass Elementor's sanitizer before WordPress can store them. */
+	/**
+	 * SVG fonts pass Elementor's sanitizer before WordPress can store them.
+	 *
+	 * @param mixed $file File.
+	 * @return mixed
+	 */
 	public function validate_upload( $file ) {
 		if ( ! $this->font_upload() ) {
 			return $file;
@@ -107,7 +146,12 @@ final class Fonts {
 		return $file;
 	}
 
-	/** Whitelist the persisted schema, including Pro's variable font fields. */
+	/**
+	 * Whitelist the persisted schema, including Pro's variable font fields.
+	 *
+	 * @param mixed $row Row.
+	 * @return mixed
+	 */
 	public static function clean_row( $row ) {
 		$row   = is_array( $row ) ? $row : array();
 		$clean = array(
@@ -136,11 +180,23 @@ final class Fonts {
 		return $clean;
 	}
 
-	/** CSS strings cannot terminate their quoted value or the containing style. */
+	/**
+	 * CSS strings cannot terminate their quoted value or the containing style.
+	 *
+	 * @param mixed $value Value.
+	 * @return mixed
+	 */
 	private static function css_string( $value ) {
 		return str_replace( array( '\\', "'", '<', '>', "\r", "\n" ), array( '\\\\', '\\27 ', '\\3c ', '\\3e ', '', '' ), $value );
 	}
 
+	/**
+	 * Builds the @font-face CSS for a font family.
+	 *
+	 * @param mixed $family Font family.
+	 * @param mixed $rows   Rows.
+	 * @return mixed
+	 */
 	public static function face( $family, $rows ) {
 		$css = '';
 		foreach ( (array) $rows as $row ) {
@@ -182,6 +238,11 @@ final class Fonts {
 		return $css;
 	}
 
+	/**
+	 * Saves the font files posted with the font post.
+	 *
+	 * @param mixed $id ID.
+	 */
 	public function save( $id ) {
 		// phpcs:disable WordPress.Security.NonceVerification.Missing -- Manager::can_save() verifies the asset nonce first.
 		if ( ! Manager::can_save( $id ) || ! isset( $_POST['font_face'] ) || ! is_array( $_POST['font_face'] ) ) {
@@ -260,6 +321,12 @@ final class Fonts {
 		return $fonts;
 	}
 
+	/**
+	 * Adds the custom font groups to the font group list.
+	 *
+	 * @param mixed $groups Groups.
+	 * @return mixed
+	 */
 	public function groups( $groups ) {
 		return array_replace(
 			array(
@@ -271,11 +338,24 @@ final class Fonts {
 		);
 	}
 
+	/**
+	 * Adds the custom fonts to the typography font list.
+	 *
+	 * @param mixed $fonts Fonts.
+	 * @return mixed
+	 */
 	public function control( $fonts ) {
 		$this->catalog();
 		return array_replace( get_option( self::TYPES, array() ), $fonts );
 	}
 
+	/**
+	 * Merges one metadata key of the custom fonts into the existing values.
+	 *
+	 * @param mixed $existing Existing values.
+	 * @param mixed $key      Key.
+	 * @return mixed
+	 */
 	private function metadata( $existing, $key ) {
 		foreach ( $this->catalog() as $name => $data ) {
 			if ( ! empty( $data[ $key ] ) ) {
@@ -285,14 +365,31 @@ final class Fonts {
 		return $existing;
 	}
 
+	/**
+	 * Adds the variable font flags.
+	 *
+	 * @param mixed $existing Existing values.
+	 * @return mixed
+	 */
 	public function variables( $existing ) {
 		return $this->metadata( $existing, 'variables' );
 	}
 
+	/**
+	 * Adds the variable font axis ranges.
+	 *
+	 * @param mixed $existing Existing values.
+	 * @return mixed
+	 */
 	public function ranges( $existing ) {
 		return $this->metadata( $existing, 'variable_ranges' );
 	}
 
+	/**
+	 * Adds the font CSS of the fonts used in a generated stylesheet.
+	 *
+	 * @param mixed $file File.
+	 */
 	public function parse( $file ) {
 		$fonts = $this->catalog();
 		foreach ( $file->get_fonts() as $name ) {
@@ -302,12 +399,22 @@ final class Fonts {
 		}
 	}
 
+	/**
+	 * Prints the CSS of the given fonts.
+	 *
+	 * @param mixed $fonts Fonts.
+	 */
 	public function styles( $fonts ) {
 		foreach ( $fonts as $font ) {
 			$this->print_font( $font );
 		}
 	}
 
+	/**
+	 * Enqueues the CSS of one custom font once.
+	 *
+	 * @param mixed $font Font.
+	 */
 	public function print_font( $font ) {
 		if ( isset( $this->printed[ $font ] ) ) {
 			return;

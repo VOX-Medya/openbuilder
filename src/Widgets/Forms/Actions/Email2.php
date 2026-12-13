@@ -44,6 +44,8 @@ class Email2 extends Email {
 	 * Reply-To is a free text address here.
 	 *
 	 * {@inheritdoc}
+	 *
+	 * @param mixed $form Form.
 	 */
 	protected function add_reply_to_control( $form ) {
 		$admin_email = get_option( 'admin_email' );

@@ -389,6 +389,9 @@ class Integration extends Action_Base {
 	 * Removes API secrets from exports.
 	 *
 	 * {@inheritdoc}
+	 *
+	 * @param mixed $element Element.
+	 * @return mixed
 	 */
 	public function on_export( $element ) {
 		foreach ( array_keys( $this->definition['controls'] ) as $id ) {
@@ -403,6 +406,9 @@ class Integration extends Action_Base {
 	 * Sends the submission to the service.
 	 *
 	 * {@inheritdoc}
+	 *
+	 * @param mixed $record  Record.
+	 * @param mixed $handler Handler.
 	 */
 	public function run( $record, $handler ) {
 		Mailing_Services::send( $this->name, $record );

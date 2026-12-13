@@ -66,6 +66,10 @@ class Number extends Field_Base {
 	 * Keeps what was typed when it is a number (blank stays blank, decimals are not cut); anything else is dropped.
 	 *
 	 * {@inheritdoc}
+	 *
+	 * @param mixed $value Value.
+	 * @param mixed $field Field.
+	 * @return mixed
 	 */
 	public function sanitize_field( $value, $field ) {
 		$value = is_string( $value ) ? trim( $value ) : $value;

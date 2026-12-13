@@ -156,7 +156,17 @@ class Integration {
 		return $groups;
 	}
 
-	/** List group leaves without exposing repeaters or flexible layouts. */
+	/**
+	 * List group leaves without exposing repeaters or flexible layouts.
+	 *
+	 * @param mixed &$groups      Groups.
+	 * @param array $parent       Parent.
+	 * @param array $types        Types.
+	 * @param mixed $label        Label.
+	 * @param array $path         Path.
+	 * @param mixed $on_options   On options.
+	 * @param mixed $options_only Options only.
+	 */
 	private static function group_options( &$groups, array $parent, array $types, $label, array $path, $on_options, $options_only ) {
 		$path[]  = $parent['key'];
 		$label  .= ' / ' . $parent['label'];
@@ -202,7 +212,8 @@ class Integration {
 	 * Field object and meta name for a saved "field_key:field_name" key, read
 	 * from the term, the loop post or the queried object.
 	 *
-	 * @param string $key Saved key.
+	 * @param string $key          Saved key.
+	 * @param bool   $format_value Format value.
 	 * @return array Empty, or array( field|false, meta_key ).
 	 */
 	public static function field( $key, $format_value = true ) {
@@ -243,7 +254,12 @@ class Integration {
 		return array( $field, $meta_key );
 	}
 
-	/** Use the same source for formatted and raw values, including options and users. */
+	/**
+	 * Use the same source for formatted and raw values, including options and users.
+	 *
+	 * @param mixed $is_option Is option.
+	 * @return mixed
+	 */
 	private static function context( $is_option ) {
 		if ( $is_option ) {
 			return 'options';
@@ -258,13 +274,23 @@ class Integration {
 		return $object instanceof \WP_User ? 'user_' . $object->ID : $object;
 	}
 
-	/** Unformatted ACF value in the tag's source context. */
+	/**
+	 * Unformatted ACF value in the tag's source context.
+	 *
+	 * @param mixed $key Key.
+	 * @return mixed
+	 */
 	public static function raw_value( $key ) {
 		$result = self::field( $key, false );
 		return $result[0]['value'] ?? null;
 	}
 
-	/** Normalize the three user return formats without exposing profile fields. */
+	/**
+	 * Normalize the three user return formats without exposing profile fields.
+	 *
+	 * @param mixed $value Value.
+	 * @return mixed
+	 */
 	public static function users( $value ) {
 		if ( ! is_array( $value ) || isset( $value['ID'] ) || isset( $value['id'] ) ) {
 			$value = array( $value );

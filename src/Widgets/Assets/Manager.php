@@ -128,6 +128,11 @@ final class Manager {
 		add_meta_box( 'openbuilder-icon-files', __( 'Icon Set', 'openbuilder' ), array( $this, 'icon_box' ), 'elementor_icons', 'normal' );
 	}
 
+	/**
+	 * Prints the font files meta box.
+	 *
+	 * @param mixed $post Post object.
+	 */
 	public function font_box( $post ) {
 		$rows = get_post_meta( $post->ID, Fonts::FILES, true );
 		$rows = is_array( $rows ) && $rows ? $rows : array( array() );
@@ -135,28 +140,52 @@ final class Manager {
 		require OPENBUILDER_PATH . 'views/assets/fonts.php';
 	}
 
+	/**
+	 * Prints the icon set meta box.
+	 *
+	 * @param mixed $post Post object.
+	 */
 	public function icon_box( $post ) {
 		$config = json_decode( (string) get_post_meta( $post->ID, Icons::META, true ), true );
 		wp_nonce_field( 'openbuilder-asset-' . $post->ID, 'openbuilder_asset_nonce' );
 		require OPENBUILDER_PATH . 'views/assets/icons.php';
 	}
 
+	/**
+	 * Makes the post form accept file uploads on the icon set screen.
+	 */
 	public function form_encoding() {
 		if ( 'elementor_icons' === get_post_type() && current_user_can( 'manage_options' ) ) {
 			echo ' enctype="multipart/form-data"';
 		}
 	}
 
-	/** Single authorization predicate for form saves. */
+	/**
+	 * Single authorization predicate for form saves.
+	 *
+	 * @param mixed $id ID.
+	 * @return mixed
+	 */
 	public static function can_save( $id ) {
 		return ! ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) && ! wp_is_post_revision( $id ) && current_user_can( 'manage_options' ) && current_user_can( 'edit_post', $id ) && isset( $_POST['openbuilder_asset_nonce'] ) && is_string( $_POST['openbuilder_asset_nonce'] ) && wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['openbuilder_asset_nonce'] ) ), 'openbuilder-asset-' . $id );
 	}
 
-	/** Invalidate Pro's derived caches across trash, restore and publication. */
+	/**
+	 * Invalidate Pro's derived caches across trash, restore and publication.
+	 *
+	 * @param mixed $new  New value.
+	 * @param mixed $old  Old value.
+	 * @param mixed $post Post object.
+	 */
 	public function invalidate( $new, $old, $post ) {
 		$this->deleted( $post->ID );
 	}
 
+	/**
+	 * Clears the cached catalog when a font or icon post is removed.
+	 *
+	 * @param mixed $id ID.
+	 */
 	public function deleted( $id ) {
 		if ( 'elementor_font' === get_post_type( $id ) ) {
 			delete_option( Fonts::FONTS );

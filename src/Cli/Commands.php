@@ -7,6 +7,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 class Commands {
+	/**
+	 * Registers the WP-CLI commands.
+	 */
 	public function register() {
 		if ( defined( 'ELEMENTOR_PRO_VERSION' ) || ! defined( 'WP_CLI' ) || ! WP_CLI ) {
 			return;
@@ -31,6 +34,9 @@ class Commands {
 		\WP_CLI::add_command( 'openbuilder migrate status', array( $this, 'migration_status' ) );
 	}
 
+	/**
+	 * Stops the command unless it runs with administrator rights.
+	 */
 	private function authorize() {
 		if ( defined( 'ELEMENTOR_PRO_VERSION' ) ) {
 			\WP_CLI::error( 'OpenBuilder commands are disabled while Elementor Pro is active.' );
@@ -42,6 +48,9 @@ class Commands {
 		}
 	}
 
+	/**
+	 * Lists the modules and whether each is active.
+	 */
 	public function modules_list() {
 		$this->authorize();
 		$modules = new \OpenBuilder\Modules();
@@ -57,6 +66,9 @@ class Commands {
 		\WP_CLI\Utils\format_items( 'table', $rows, array( 'id', 'title', 'status', 'enabled' ) );
 	}
 
+	/**
+	 * Lists the theme builder templates.
+	 */
 	public function templates_list() {
 		$this->authorize();
 		$rows  = array();
@@ -82,6 +94,9 @@ class Commands {
 		\WP_CLI\Utils\format_items( 'table', $rows, array( 'id', 'title', 'type', 'status', 'conditions' ) );
 	}
 
+	/**
+	 * Rebuilds the stored display conditions of the theme builder templates.
+	 */
 	private function rebuild_conditions() {
 		if ( ! ( new \OpenBuilder\Modules() )->is_active( 'theme-builder' ) ) {
 			\WP_CLI::error( 'Enable the theme-builder module before rebuilding its conditions.' );
@@ -91,12 +106,18 @@ class Commands {
 		$manager->clear_location_cache();
 	}
 
+	/**
+	 * Clears the cached theme builder conditions.
+	 */
 	public function clear_conditions() {
 		$this->authorize();
 		$this->rebuild_conditions();
 		\WP_CLI::success( 'Theme Builder conditions cache rebuilt.' );
 	}
 
+	/**
+	 * Clears the generated CSS and conditions caches.
+	 */
 	public function cache_clear() {
 		$this->authorize();
 		\OpenBuilder\Support\CacheReset::clear_now();
@@ -115,6 +136,9 @@ class Commands {
 		\WP_CLI::success( 'Elementor CSS and OpenBuilder caches cleared.' );
 	}
 
+	/**
+	 * Prints the migration report.
+	 */
 	public function migration_status() {
 		$this->authorize();
 		$report = \OpenBuilder\Migration\Scanner::last_report();

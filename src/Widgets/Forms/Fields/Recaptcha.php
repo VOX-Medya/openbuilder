@@ -137,6 +137,9 @@ class Recaptcha extends Field_Base {
 	 * Checks the token with Google.
 	 *
 	 * {@inheritdoc}
+	 *
+	 * @param Form_Record  $record  Record.
+	 * @param Ajax_Handler $handler Handler.
 	 */
 	public function validate_record( Form_Record $record, Ajax_Handler $handler ) {
 		if ( ! $this->is_enabled() ) {

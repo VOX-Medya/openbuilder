@@ -56,7 +56,12 @@ class Module {
 		}
 	}
 
-	/** This filter, unlike the copy-only promotion filters, has a visibility flag. */
+	/**
+	 * This filter, unlike the copy-only promotion filters, has a visibility flag.
+	 *
+	 * @param mixed $details Details.
+	 * @return mixed
+	 */
 	public function panel_details( $details ) {
 		if ( ! defined( 'ELEMENTOR_PRO_VERSION' ) && is_array( $details ) ) {
 			$details['show_banner'] = false;
@@ -64,12 +69,22 @@ class Module {
 		return $details;
 	}
 
-	/** Hide the Pro installer/license banner, including its later REST refresh. */
+	/**
+	 * Hide the Pro installer/license banner, including its later REST refresh.
+	 *
+	 * @param mixed $state State.
+	 * @return mixed
+	 */
 	public function setup_state( $state ) {
 		return defined( 'ELEMENTOR_PRO_VERSION' ) ? $state : 'hidden';
 	}
 
-	/** Remove only atomic promotion controls; retain real controls and schemas. */
+	/**
+	 * Remove only atomic promotion controls; retain real controls and schemas.
+	 *
+	 * @param mixed $controls Controls.
+	 * @return mixed
+	 */
 	public function atomic_controls( $controls ) {
 		if ( defined( 'ELEMENTOR_PRO_VERSION' ) || ! is_array( $controls ) ) {
 			return $controls;
@@ -87,7 +102,12 @@ class Module {
 		return $remaining;
 	}
 
-	/** Preserve unsupported widget offers; remove only registered family names. */
+	/**
+	 * Preserve unsupported widget offers; remove only registered family names.
+	 *
+	 * @param mixed $settings Settings.
+	 * @return mixed
+	 */
 	public function editor_settings( $settings ) {
 		if ( defined( 'ELEMENTOR_PRO_VERSION' ) || ! is_array( $settings ) ) {
 			return $settings;
@@ -121,7 +141,12 @@ class Module {
 		return $settings;
 	}
 
-	/** Remove category sales links without removing their free or real widgets. */
+	/**
+	 * Remove category sales links without removing their free or real widgets.
+	 *
+	 * @param mixed $config Configuration.
+	 * @return mixed
+	 */
 	public function document_config( $config ) {
 		if ( defined( 'ELEMENTOR_PRO_VERSION' ) || ! is_array( $config ) ) {
 			return $config;
@@ -137,7 +162,12 @@ class Module {
 		return $config;
 	}
 
-	/** Elementor explicitly supports a menu-only sidebar without the upgrade CTA. */
+	/**
+	 * Elementor explicitly supports a menu-only sidebar without the upgrade CTA.
+	 *
+	 * @param mixed $config Configuration.
+	 * @return mixed
+	 */
 	public function sidebar_config( $config ) {
 		if ( ! defined( 'ELEMENTOR_PRO_VERSION' ) && is_array( $config ) ) {
 			$config['isMinimal'] = true;
@@ -145,12 +175,22 @@ class Module {
 		return $config;
 	}
 
-	/** Prevent the bundled Elementor One upgrade submenu from being added. */
+	/**
+	 * Prevent the bundled Elementor One upgrade submenu from being added.
+	 *
+	 * @param mixed $available Available.
+	 * @return mixed
+	 */
 	public function upgrade_available( $available ) {
 		return defined( 'ELEMENTOR_PRO_VERSION' ) ? $available : false;
 	}
 
-	/** Filter only identifiable Pro builder campaigns in the remote home sidebar. */
+	/**
+	 * Filter only identifiable Pro builder campaigns in the remote home sidebar.
+	 *
+	 * @param mixed $data Data.
+	 * @return mixed
+	 */
 	public function home_screen( $data ) {
 		if ( defined( 'ELEMENTOR_PRO_VERSION' ) || ! is_array( $data ) || ! isset( $data['sidebar_promotion_variants'] ) || ! is_array( $data['sidebar_promotion_variants'] ) ) {
 			return $data;
@@ -172,7 +212,12 @@ class Module {
 		return $data;
 	}
 
-	/** Keep settings and all other plugin actions. */
+	/**
+	 * Keep settings and all other plugin actions.
+	 *
+	 * @param mixed $links Links.
+	 * @return mixed
+	 */
 	public function action_links( $links ) {
 		if ( ! defined( 'ELEMENTOR_PRO_VERSION' ) ) {
 			unset( $links['go_pro'] );
@@ -180,7 +225,12 @@ class Module {
 		return $links;
 	}
 
-	/** Keep recently edited posts, help links, and the rest of the dashboard. */
+	/**
+	 * Keep recently edited posts, help links, and the rest of the dashboard.
+	 *
+	 * @param mixed $actions Actions.
+	 * @return mixed
+	 */
 	public function dashboard_actions( $actions ) {
 		if ( ! defined( 'ELEMENTOR_PRO_VERSION' ) ) {
 			unset( $actions['go-pro'] );
@@ -243,13 +293,22 @@ class Module {
 		$this->enqueue_assets( 'admin' );
 	}
 
+	/**
+	 * Whether the current user can edit the post open in the editor.
+	 *
+	 * @return mixed
+	 */
 	private function can_edit() {
 		$editor  = \Elementor\Plugin::$instance->editor;
 		$post_id = $editor ? $editor->get_post_id() : 0;
 		return $post_id ? current_user_can( 'edit_post', $post_id ) : current_user_can( 'edit_posts' );
 	}
 
-	/** WordPress escapes asset URLs; no HTML, user data, or state-changing endpoints. */
+	/**
+	 * WordPress escapes asset URLs; no HTML, user data, or state-changing endpoints.
+	 *
+	 * @param mixed $context Context.
+	 */
 	private function enqueue_assets( $context ) {
 		wp_enqueue_style( 'openbuilder-promotions-' . $context, esc_url( OPENBUILDER_URL . 'assets/css/promotions-' . $context . '.css' ), array(), OPENBUILDER_VERSION );
 		wp_enqueue_script( 'openbuilder-promotions', esc_url( OPENBUILDER_URL . 'assets/js/promotions-ui.js' ), array(), OPENBUILDER_VERSION, true );

@@ -21,26 +21,44 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 class Template extends Widget_Base {
 
+	/**
+	 * {@inheritdoc}
+	 */
 	public function get_name() {
 		return 'template';
 	}
 
+	/**
+	 * {@inheritdoc}
+	 */
 	public function get_title() {
 		return esc_html__( 'Template', 'openbuilder' );
 	}
 
+	/**
+	 * {@inheritdoc}
+	 */
 	public function get_icon() {
 		return 'eicon-document-file';
 	}
 
+	/**
+	 * {@inheritdoc}
+	 */
 	public function get_categories() {
 		return array( 'openbuilder' );
 	}
 
+	/**
+	 * {@inheritdoc}
+	 */
 	public function get_keywords() {
 		return array( 'template', 'library', 'block', 'page', 'saved' );
 	}
 
+	/**
+	 * {@inheritdoc}
+	 */
 	public function is_reload_preview_required() {
 		return false;
 	}
@@ -86,5 +104,8 @@ class Template extends Widget_Base {
 		<?php
 	}
 
+	/**
+	 * {@inheritdoc}
+	 */
 	public function render_plain_content() {}
 }

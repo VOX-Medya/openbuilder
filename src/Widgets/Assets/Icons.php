@@ -26,12 +26,20 @@ final class Icons {
 		self::$catalog = null;
 	}
 
+	/**
+	 * Registers the hooks.
+	 */
 	public function register() {
 		add_action( 'save_post_elementor_icons', array( $this, 'save' ) );
 		add_filter( 'elementor/icons_manager/additional_tabs', array( $this, 'tabs' ) );
 		add_filter( 'elementor/editor/localize_settings', array( $this, 'editor_settings' ) );
 	}
 
+	/**
+	 * Imports an uploaded icon archive when the icon post is saved.
+	 *
+	 * @param mixed $id ID.
+	 */
 	public function save( $id ) {
 		if ( ! Manager::can_save( $id ) ) {
 			return;
@@ -105,10 +113,22 @@ final class Icons {
 		return $sets;
 	}
 
+	/**
+	 * Adds the custom icon sets to the icon library tabs.
+	 *
+	 * @param mixed $tabs Tabs.
+	 * @return mixed
+	 */
 	public function tabs( $tabs ) {
 		return array_replace( $tabs, $this->catalog() );
 	}
 
+	/**
+	 * Adds the custom icons URL to the editor settings.
+	 *
+	 * @param mixed $settings Settings.
+	 * @return mixed
+	 */
 	public function editor_settings( $settings ) {
 		$settings['customIconsURL'] = admin_url( 'edit.php?post_type=elementor_icons' );
 		return $settings;

@@ -327,6 +327,9 @@ class Upload extends Field_Base {
 	 * Stores file URLs (value) and paths (raw value) on the record.
 	 *
 	 * {@inheritdoc}
+	 *
+	 * @param Form_Record  $record  Record.
+	 * @param Ajax_Handler $handler Handler.
 	 */
 	public function process_record( Form_Record $record, Ajax_Handler $handler ) {
 		$files = $record->get( 'files' );

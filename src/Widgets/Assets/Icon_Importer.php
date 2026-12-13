@@ -11,7 +11,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 final class Icon_Importer {
-	/** No archive paths are extracted; only selected, validated font files are written. */
+	/**
+	 * No archive paths are extracted; only selected, validated font files are written.
+	 *
+	 * @param mixed $file    File.
+	 * @param mixed $post_id Post ID.
+	 * @return mixed
+	 */
 	public function import( $file, $post_id ) {
 		if ( ! class_exists( '\ZipArchive' ) || ! isset( $file['error'], $file['tmp_name'], $file['name'], $file['size'] ) || UPLOAD_ERR_OK !== $file['error'] || ! is_uploaded_file( $file['tmp_name'] ) || $file['size'] > 20 * MB_IN_BYTES || 'zip' !== strtolower( pathinfo( $file['name'], PATHINFO_EXTENSION ) ) ) {
 			return new \WP_Error( 'invalid_archive' );
@@ -29,10 +35,20 @@ final class Icon_Importer {
 		}
 	}
 
+	/**
+	 * Aborts the import with an invalid archive error.
+	 */
 	private function fail() {
 		throw new \RuntimeException( 'Invalid icon archive.' );
 	}
 
+	/**
+	 * Returns the text when it is a safe token, otherwise aborts the import.
+	 *
+	 * @param mixed $text  Text.
+	 * @param bool  $empty Empty.
+	 * @return mixed
+	 */
 	private function token( $text, $empty = false ) {
 		if ( ! is_string( $text ) || ( ! $empty && '' === $text ) || ( '' !== $text && ! preg_match( '/^[a-zA-Z0-9_-]+$/D', $text ) ) ) {
 			$this->fail();
@@ -40,6 +56,13 @@ final class Icon_Importer {
 		return $text;
 	}
 
+	/**
+	 * Reads and validates the entries of the archive.
+	 *
+	 * @param mixed $zip     Zip.
+	 * @param mixed $post_id Post ID.
+	 * @return mixed
+	 */
 	private function read( $zip, $post_id ) {
 		if ( $zip->numFiles > 1000 ) { // phpcs:ignore WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase -- ZipArchive property name.
 			$this->fail();
