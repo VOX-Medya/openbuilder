@@ -6,6 +6,8 @@
 	<exclude-pattern>/node_modules/*</exclude-pattern>
 	<exclude-pattern>/tests/*</exclude-pattern>
 	<exclude-pattern>/tools/*</exclude-pattern>
+	<!-- Generated translation files (wp i18n make-php / make-json). -->
+	<exclude-pattern>/languages/*</exclude-pattern>
 	<arg name="extensions" value="php"/>
 	<arg value="sp"/>
 	<config name="testVersion" value="7.4-"/>
