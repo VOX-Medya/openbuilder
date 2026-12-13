@@ -142,51 +142,64 @@
 				} );
 			},
 
+			// Mirrors Elementor Pro: every in-page anchor item is active while its target is in
+			// the viewport (the lower half is ignored, and for a target taller than half the
+			// viewport the upper half too), and carries aria-current="location" meanwhile.
 			watchAnchors: function () {
 				var self = this;
 
-				if ( ! window.elementorFrontend.waypoint ) {
+				this.unwatchAnchors();
+
+				if ( ! window.IntersectionObserver || ( window.elementorFrontend && window.elementorFrontend.isEditMode() ) ) {
 					return;
 				}
 
+				this.anchorObservers = [];
+
 				this.elements.$anchorLinks.each( function () {
 					var link = this;
-					var hash = link.hash;
-					var $target;
+					var target;
 
-					if ( ! hash || link.pathname.replace( /\/$/, '' ) !== window.location.pathname.replace( /\/$/, '' ) ) {
+					if ( ! link.hash || window.location.pathname !== link.pathname ) {
 						return;
 					}
 
 					try {
-						$target = $( decodeURIComponent( hash ) );
+						target = document.querySelector( decodeURIComponent( link.hash ) );
 					} catch ( e ) {
 						return;
 					}
 
-					if ( ! $target.length || $target.hasClass( 'elementor-menu-anchor' ) ) {
+					if ( ! target ) {
 						return;
 					}
 
-					var toggleActive = function ( direction, entering ) {
-						var active = 'down' === direction ? entering : ! entering;
-						self.elements.$anchorLinks.removeClass( 'elementor-item-active' );
-						$( link ).toggleClass( 'elementor-item-active', active );
-					};
+					var half = window.innerHeight / 2;
+					var top = target.offsetHeight > half ? -half : 0;
+					var observer = new window.IntersectionObserver( function ( entries ) {
+						entries.forEach( function ( entry ) {
+							$( link ).toggleClass( 'elementor-item-active', entry.isIntersecting );
+							link.setAttribute( 'aria-current', entry.isIntersecting ? 'location' : '' );
+						} );
+					}, { root: null, rootMargin: top + 'px 0px ' + -half + 'px 0px' } );
 
-					window.elementorFrontend.waypoint( $target, function ( direction ) {
-						toggleActive( direction, true );
-					}, { offset: '50%', triggerOnce: false } );
-
-					window.elementorFrontend.waypoint( $target, function ( direction ) {
-						toggleActive( direction, false );
-					}, {
-						offset: function () {
-							return -this.element.clientHeight / 2;
-						},
-						triggerOnce: false,
-					} );
+					observer.observe( target );
+					self.anchorObservers.push( observer );
 				} );
+
+				if ( ! this.onAnchorResize ) {
+					this.onAnchorResize = function () {
+						self.watchAnchors();
+					};
+					window.addEventListener( 'resize', this.onAnchorResize );
+				}
+			},
+
+			unwatchAnchors: function () {
+				( this.anchorObservers || [] ).forEach( function ( observer ) {
+					observer.disconnect();
+				} );
+				this.anchorObservers = [];
 			},
 
 			onInit: function () {
@@ -208,6 +221,11 @@
 			},
 
 			onDestroy: function () {
+				this.unwatchAnchors();
+				if ( this.onAnchorResize ) {
+					window.removeEventListener( 'resize', this.onAnchorResize );
+					this.onAnchorResize = null;
+				}
 				if ( $.fn.smartmenus && this.elements.$menu.data( 'smartmenus' ) ) {
 					this.elements.$menu.off( 'keydown.obNavMenu' ).smartmenus( 'destroy' );
 				}
