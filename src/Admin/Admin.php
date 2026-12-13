@@ -182,11 +182,11 @@ class Admin {
 			return;
 		}
 
-		$elementor_pos   = null;
-		$elementor_home  = null;
+		$elementor_pos     = null;
+		$elementor_home    = null;
 		$elementor_classic = null;
-		$openbuilder_pos = null;
-		$openbuilder_item = null;
+		$openbuilder_pos   = null;
+		$openbuilder_item  = null;
 
 		foreach ( $menu as $position => $item ) {
 			if ( ! is_array( $item ) || empty( $item[2] ) ) {
@@ -244,7 +244,6 @@ class Admin {
 				'edit.php?post_type=elementor_icons'
 			);
 		}
-
 	}
 
 	/**
@@ -273,12 +272,12 @@ class Admin {
 			$by_slug[ $submissions_key ][0] = __( 'Form Submissions', 'openbuilder' );
 		}
 
-		$ordered  = array();
-		$used     = array();
+		$ordered = array();
+		$used    = array();
 		foreach ( $desired as $slug ) {
 			$key = $this->normalize_menu_slug( $slug );
 			if ( isset( $by_slug[ $key ] ) ) {
-				$ordered[] = $by_slug[ $key ];
+				$ordered[]    = $by_slug[ $key ];
 				$used[ $key ] = true;
 			}
 		}
@@ -291,7 +290,7 @@ class Admin {
 			$title = isset( $item[0] ) ? wp_strip_all_tags( $item[0] ) : '';
 			$slug  = isset( $item[2] ) ? (string) $item[2] : '';
 			if ( preg_match( '/settings|tools/i', $title . ' ' . $slug ) ) {
-				$ordered[] = $item;
+				$ordered[]    = $item;
 				$used[ $key ] = true;
 			}
 		}
@@ -405,7 +404,7 @@ class Admin {
 	 * @param string $hook Screen hook.
 	 */
 	public function enqueue( $hook ) {
-		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+		$screen   = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
 		$our_page = in_array( $hook, $this->hooks, true );
 		$shell    = $screen && $this->is_shell_screen( $screen );
 
@@ -468,7 +467,7 @@ class Admin {
 			$context = new ViewContext( $this->modules, $nav_id, $this->pages() );
 			$url     = $context->theme_builder_active() ? $context->create_url( 'popup' ) : '';
 		}
-		$can = current_user_can( $type->cap->create_posts );
+		$can                     = current_user_can( $type->cap->create_posts );
 		$type->labels->not_found = Empty_State::get(
 			array(
 				'icon'  => $texts[ $nav_id ][0],

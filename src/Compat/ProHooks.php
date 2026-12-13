@@ -74,10 +74,10 @@ class ProHooks {
 	 * @var array<string, string>
 	 */
 	const CLASS_MAP = array(
-		'ElementorPro\Modules\Forms\Classes\Form_Record'              => 'OpenBuilder\Widgets\Forms\Form_Record',
-		'ElementorPro\Modules\Forms\Classes\Ajax_Handler'             => 'OpenBuilder\Widgets\Forms\Ajax_Handler',
-		'ElementorPro\Modules\Forms\Classes\Action_Base'              => 'OpenBuilder\Widgets\Forms\Actions\Action_Base',
-		'ElementorPro\Modules\Forms\Fields\Field_Base'                => 'OpenBuilder\Compat\Pro\Field_Base',
+		'ElementorPro\Modules\Forms\Classes\Form_Record'  => 'OpenBuilder\Widgets\Forms\Form_Record',
+		'ElementorPro\Modules\Forms\Classes\Ajax_Handler' => 'OpenBuilder\Widgets\Forms\Ajax_Handler',
+		'ElementorPro\Modules\Forms\Classes\Action_Base'  => 'OpenBuilder\Widgets\Forms\Actions\Action_Base',
+		'ElementorPro\Modules\Forms\Fields\Field_Base'    => 'OpenBuilder\Compat\Pro\Field_Base',
 		'ElementorPro\Modules\ThemeBuilder\Conditions\Condition_Base' => 'OpenBuilder\Compat\Pro\Condition_Base',
 	);
 

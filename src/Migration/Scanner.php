@@ -28,12 +28,12 @@ class Scanner {
 	 * Element settings that need premium features to render.
 	 */
 	const FEATURE_KEYS = array(
-		'custom_css'             => 'custom-css',
+		'custom_css'                    => 'custom-css',
 		'motion_fx_motion_fx_scrolling' => 'motion-effects',
 		'motion_fx_motion_fx_mouse'     => 'motion-effects',
-		'sticky'                 => 'sticky',
-		'e_display_conditions'   => 'display-conditions',
-		'_attributes'            => 'custom-attributes',
+		'sticky'                        => 'sticky',
+		'e_display_conditions'          => 'display-conditions',
+		'_attributes'                   => 'custom-attributes',
 	);
 
 	/**
@@ -69,7 +69,7 @@ class Scanner {
 	 * @return string
 	 */
 	private static function widget_name_from_class( $class ) {
-		$map = array(
+		$map   = array(
 			'Site_Logo'           => 'theme-site-logo',
 			'Site_Title'          => 'theme-site-title',
 			'Page_Title'          => 'theme-page-title',

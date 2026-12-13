@@ -40,7 +40,12 @@ class CacheReset {
 	 */
 	public static function schedule( $network_wide = false ) {
 		if ( true === $network_wide && is_multisite() ) {
-			foreach ( get_sites( array( 'fields' => 'ids', 'number' => 0 ) ) as $site_id ) {
+			foreach ( get_sites(
+				array(
+					'fields' => 'ids',
+					'number' => 0,
+				)
+			) as $site_id ) {
 				switch_to_blog( $site_id );
 				update_option( self::OPTION, 1, true );
 				restore_current_blog();
@@ -84,7 +89,15 @@ class CacheReset {
 	 */
 	public static function sites_to_clear( $network_wide ) {
 		if ( $network_wide && is_multisite() ) {
-			return array_map( 'intval', get_sites( array( 'fields' => 'ids', 'number' => 0 ) ) );
+			return array_map(
+				'intval',
+				get_sites(
+					array(
+						'fields' => 'ids',
+						'number' => 0,
+					)
+				)
+			);
 		}
 		return array( get_current_blog_id() );
 	}

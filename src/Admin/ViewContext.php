@@ -225,7 +225,7 @@ class ViewContext {
 			'label'       => __( 'Migration', 'openbuilder' ),
 			'url'         => $this->url( 'openbuilder-migration' ),
 			'cap'         => 'manage_options',
-				'icon'        => 'dashicons-update',
+			'icon'        => 'dashicons-update',
 			'module'      => null,
 			'description' => __( 'Scan your site for premium widgets and see what OpenBuilder already covers.', 'openbuilder' ),
 		);
@@ -282,8 +282,8 @@ class ViewContext {
 		);
 
 		foreach ( $defs as $slug => $module ) {
-			$cap = isset( $screen_caps[ $slug ] ) ? $screen_caps[ $slug ] : 'manage_options'; // Modules screen.
-			$url = isset( $screen_urls[ $slug ] ) ? $screen_urls[ $slug ] : $this->url( 'openbuilder-modules' );
+			$cap     = isset( $screen_caps[ $slug ] ) ? $screen_caps[ $slug ] : 'manage_options'; // Modules screen.
+			$url     = isset( $screen_urls[ $slug ] ) ? $screen_urls[ $slug ] : $this->url( 'openbuilder-modules' );
 			$cards[] = array(
 				'id'          => $slug,
 				'title'       => $module['title'],
@@ -472,7 +472,7 @@ class ViewContext {
 	 * One condition as a chip.
 	 *
 	 * @param \OpenBuilder\ThemeBuilder\Conditions\ConditionsManager $manager Manager.
-	 * @param array                                                     $parsed  type, name, sub_name, sub_id.
+	 * @param array                                                  $parsed  type, name, sub_name, sub_id.
 	 * @return array
 	 */
 	private static function chip( $manager, array $parsed ) {

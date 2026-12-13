@@ -13,13 +13,17 @@ class Commands {
 		}
 		\WP_CLI::add_command( 'openbuilder modules list', array( $this, 'modules_list' ) );
 		foreach ( array( 'enable', 'disable' ) as $action ) {
-			\WP_CLI::add_command( 'openbuilder modules ' . $action, function ( $args ) use ( $action ) {
-				$this->authorize();
-				if ( 1 !== count( $args ) || ! ( new \OpenBuilder\Modules() )->set_active( $args[0], 'enable' === $action ) ) {
-					\WP_CLI::error( 'Supply one valid, available module ID.' );
-				}
-				\WP_CLI::success( 'Module ' . $args[0] . ( 'enable' === $action ? ' enabled.' : ' disabled.' ) );
-			}, array( 'synopsis' => '<id>' ) );
+			\WP_CLI::add_command(
+				'openbuilder modules ' . $action,
+				function ( $args ) use ( $action ) {
+					$this->authorize();
+					if ( 1 !== count( $args ) || ! ( new \OpenBuilder\Modules() )->set_active( $args[0], 'enable' === $action ) ) {
+						\WP_CLI::error( 'Supply one valid, available module ID.' );
+					}
+					\WP_CLI::success( 'Module ' . $args[0] . ( 'enable' === $action ? ' enabled.' : ' disabled.' ) );
+				},
+				array( 'synopsis' => '<id>' )
+			);
 		}
 		\WP_CLI::add_command( 'openbuilder theme-builder list', array( $this, 'templates_list' ) );
 		\WP_CLI::add_command( 'openbuilder theme-builder clear-conditions', array( $this, 'clear_conditions' ) );
@@ -41,20 +45,39 @@ class Commands {
 	public function modules_list() {
 		$this->authorize();
 		$modules = new \OpenBuilder\Modules();
-		$rows = array();
+		$rows    = array();
 		foreach ( $modules->definitions() as $id => $definition ) {
-			$rows[] = array( 'id' => $id, 'title' => $definition['title'], 'status' => $definition['status'], 'enabled' => $modules->is_active( $id ) ? 'yes' : 'no' );
+			$rows[] = array(
+				'id'      => $id,
+				'title'   => $definition['title'],
+				'status'  => $definition['status'],
+				'enabled' => $modules->is_active( $id ) ? 'yes' : 'no',
+			);
 		}
 		\WP_CLI\Utils\format_items( 'table', $rows, array( 'id', 'title', 'status', 'enabled' ) );
 	}
 
 	public function templates_list() {
 		$this->authorize();
-		$rows = array();
-		$posts = get_posts( array( 'post_type' => 'elementor_library', 'post_status' => array( 'publish', 'draft', 'pending', 'private', 'future' ), 'numberposts' => -1, 'orderby' => 'ID', 'order' => 'ASC' ) );
+		$rows  = array();
+		$posts = get_posts(
+			array(
+				'post_type'   => 'elementor_library',
+				'post_status' => array( 'publish', 'draft', 'pending', 'private', 'future' ),
+				'numberposts' => -1,
+				'orderby'     => 'ID',
+				'order'       => 'ASC',
+			)
+		);
 		foreach ( $posts as $post ) {
-			$type = get_post_meta( $post->ID, '_elementor_template_type', true );
-			$rows[] = array( 'id' => $post->ID, 'title' => $post->post_title, 'type' => $type, 'status' => $post->post_status, 'conditions' => wp_json_encode( get_post_meta( $post->ID, '_elementor_conditions', true ) ?: array() ) );
+			$type   = get_post_meta( $post->ID, '_elementor_template_type', true );
+			$rows[] = array(
+				'id'         => $post->ID,
+				'title'      => $post->post_title,
+				'type'       => $type,
+				'status'     => $post->post_status,
+				'conditions' => wp_json_encode( get_post_meta( $post->ID, '_elementor_conditions', true ) ?: array() ),
+			);
 		}
 		\WP_CLI\Utils\format_items( 'table', $rows, array( 'id', 'title', 'type', 'status', 'conditions' ) );
 	}
