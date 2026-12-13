@@ -7,7 +7,6 @@
 
 namespace OpenBuilder\ThemeBuilder\Kit;
 
-use Elementor\App\Modules\ImportExportCustomization\Utils as ImportExportUtils;
 use Elementor\Plugin;
 use Elementor\TemplateLibrary\Source_Local;
 use OpenBuilder\ThemeBuilder\Documents\Theme_Document;
@@ -69,7 +68,8 @@ trait Import_Logic {
 	public function should_import( array $data ) {
 		return Module::wants_templates( $data )
 			&& ! empty( $data['extracted_directory_path'] )
-			&& ! empty( $data['manifest']['templates'] );
+			&& ! empty( $data['manifest']['templates'] )
+			&& is_array( $data['manifest']['templates'] );
 	}
 
 	/**
@@ -84,6 +84,7 @@ trait Import_Logic {
 
 		$types   = Module::document_types();
 		$path    = $data['extracted_directory_path'] . 'templates/';
+		$utils   = self::kit_utils_class();
 		$result  = array(
 			'templates' => array(
 				'succeed'         => array(),
@@ -93,13 +94,20 @@ trait Import_Logic {
 		);
 		$created = array();
 
-		foreach ( $data['manifest']['templates'] as $id => $settings ) {
+		$templates = isset( $data['manifest']['templates'] ) && is_array( $data['manifest']['templates'] ) ? $data['manifest']['templates'] : array();
+		foreach ( $templates as $id => $settings ) {
 			if ( ! is_array( $settings ) || empty( $settings['doc_type'] ) || ! in_array( $settings['doc_type'], $types, true ) ) {
 				continue;
 			}
 
+			// Elementor writes post IDs; anything else could point outside templates/.
+			if ( ! preg_match( '/^[A-Za-z0-9_-]+$/', (string) $id ) ) {
+				$result['templates']['failed'][ $id ] = 'The template ID in the manifest is not valid.';
+				continue;
+			}
+
 			try {
-				$template_data = ImportExportUtils::read_json_file( $path . $id );
+				$template_data = $utils::read_json_file( $path . $id );
 				if ( ! is_array( $template_data ) || ! isset( $template_data['content'] ) || ! is_array( $template_data['content'] ) ) {
 					throw new \Exception( 'The template file is missing or is not valid JSON.' );
 				}
@@ -162,6 +170,18 @@ trait Import_Logic {
 		);
 
 		return $result;
+	}
+
+	/**
+	 * Elementor's kit Utils class: the customization module's, or the legacy module's on older Elementor.
+	 *
+	 * Both have the same `read_json_file`, `map_old_new_post_ids` and `map_old_new_term_ids`.
+	 *
+	 * @return string Class name.
+	 */
+	private static function kit_utils_class() {
+		$customization = '\\Elementor\\App\\Modules\\ImportExportCustomization\\Utils';
+		return class_exists( $customization ) ? $customization : '\\Elementor\\App\\Modules\\ImportExport\\Utils';
 	}
 
 	/**
@@ -280,8 +300,9 @@ trait Import_Logic {
 			$override = array_map( 'strval', (array) $data['customization']['templates']['themeBuilder']['overrideConditions'] );
 		}
 
-		$post_map = $created + ImportExportUtils::map_old_new_post_ids( $imported_data );
-		$term_map = ImportExportUtils::map_old_new_term_ids( $imported_data );
+		$utils    = self::kit_utils_class();
+		$post_map = $created + $utils::map_old_new_post_ids( $imported_data );
+		$term_map = $utils::map_old_new_term_ids( $imported_data );
 
 		$report = array(
 			'removed'    => array(),

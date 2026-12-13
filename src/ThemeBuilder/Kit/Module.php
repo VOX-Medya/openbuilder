@@ -113,7 +113,7 @@ class Module {
 		$import->register( $runner, self::RUNNER_PRIORITY );
 
 		$manifest = method_exists( $import, 'get_manifest' ) ? $import->get_manifest() : array();
-		if ( ! empty( $manifest['templates'] ) && array_intersect( array_column( $manifest['templates'], 'doc_type' ), self::document_types() ) ) {
+		if ( ! empty( $manifest['templates'] ) && is_array( $manifest['templates'] ) && array_intersect( array_column( $manifest['templates'], 'doc_type' ), self::document_types() ) ) {
 			$this->add_templates_to_include( $import, 'import' );
 		}
 	}
