@@ -25,7 +25,7 @@ class Linked_Products {
 	 */
 	public static function related( $settings ) {
 		global $product;
-		$product = wc_get_product(); // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
+		$product = wc_get_product(); // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited,WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- WooCommerce template global, set on purpose.
 		if ( ! $product ) {
 			return null;
 		}

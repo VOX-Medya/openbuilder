@@ -75,7 +75,7 @@ class Product extends Single_Base {
 		}
 		global $product;
 		if ( is_singular( 'product' ) ) {
-			$product = wc_get_product(); // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
+			$product = wc_get_product(); // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited,WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- WooCommerce template global, set on purpose.
 		}
 		$this->enqueue_gallery_assets();
 	}
@@ -143,7 +143,7 @@ class Product extends Single_Base {
 		parent::before_get_content();
 		global $product;
 		if ( ! is_object( $product ) ) {
-			$product = wc_get_product( get_the_ID() ); // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
+			$product = wc_get_product( get_the_ID() ); // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited,WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- WooCommerce template global, set on purpose.
 		}
 		do_action( 'woocommerce_before_single_product' );
 	}

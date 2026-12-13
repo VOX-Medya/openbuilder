@@ -85,7 +85,7 @@ class Add_To_Cart extends \Elementor\Widget_Button {
 		$product_id = ! empty( $settings['product_id'] ) ? $settings['product_id'] : get_queried_object_id();
 
 		global $product;
-		$product = $this->get_product( $product_id ); // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
+		$product = $this->get_product( $product_id ); // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited,WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- WooCommerce template global, set on purpose.
 
 		$wrap = in_array( $settings['layout'], array( 'auto', 'stacked' ), true );
 		if ( $wrap ) {

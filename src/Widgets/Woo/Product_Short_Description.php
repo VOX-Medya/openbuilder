@@ -39,7 +39,7 @@ class Product_Short_Description extends Base {
 	 */
 	protected function render() {
 		global $product;
-		$product = $this->get_product(); // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
+		$product = $this->get_product(); // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited,WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- WooCommerce template global, set on purpose.
 		if ( $product ) {
 			wc_get_template( 'single-product/short-description.php' );
 		}

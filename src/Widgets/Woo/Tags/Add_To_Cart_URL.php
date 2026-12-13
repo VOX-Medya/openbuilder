@@ -103,7 +103,7 @@ class Add_To_Cart_URL extends \Elementor\Core\DynamicTags\Data_Tag {
 
 		if ( ! $settings['product_id'] ) {
 			global $product;
-			$product = wc_get_product(); // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
+			$product = wc_get_product(); // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited,WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- WooCommerce template global, set on purpose.
 			if ( empty( $product ) ) {
 				return null;
 			}

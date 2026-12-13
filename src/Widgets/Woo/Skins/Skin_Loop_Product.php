@@ -140,7 +140,7 @@ class Skin_Loop_Product extends Skin_Loop_Base {
 	protected function render_post() {
 		global $product;
 		if ( ! $product instanceof \WC_Product ) {
-			$product = wc_get_product( get_the_ID() ); // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- store templates read it.
+			$product = wc_get_product( get_the_ID() ); // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited,WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- WooCommerce template global, set on purpose; store templates read it.
 		}
 		parent::render_post();
 	}

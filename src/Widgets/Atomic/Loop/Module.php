@@ -62,7 +62,7 @@ class Module {
 		$types = Template_Types::instance();
 		if ( ! $types->get( Taxonomy_Type::ID ) ) {
 			$types->register( new Taxonomy_Type() );
-			do_action( Template_Types::REGISTER_ACTION, $types );
+			do_action( Template_Types::REGISTER_ACTION, $types ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.DynamicHooknameFound -- Action name is a class constant that matches Elementor's.
 		}
 	}
 

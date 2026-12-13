@@ -218,7 +218,7 @@ class Admin {
 		}
 
 		unset( $menu[ $openbuilder_pos ] );
-		$menu[ $new_pos ] = $openbuilder_item;
+		$menu[ $new_pos ] = $openbuilder_item; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- Reorders the admin menu through the documented $menu global.
 	}
 
 	/**
@@ -300,7 +300,7 @@ class Admin {
 			}
 		}
 
-		$submenu[ self::SLUG ] = $ordered;
+		$submenu[ self::SLUG ] = $ordered; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- Reorders the admin submenu through the documented $submenu global.
 	}
 
 	/**

@@ -84,7 +84,7 @@ class Skin_Classic extends \Elementor\Skin_Base {
 		}
 
 		global $woocommerce_loop;
-		$woocommerce_loop['columns'] = (int) $this->get_instance_value( 'columns' ); // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
+		$woocommerce_loop['columns'] = (int) $this->get_instance_value( 'columns' ); // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited,WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- WooCommerce template global, set on purpose.
 
 		add_filter( 'post_class', array( $this, 'add_product_class' ) );
 

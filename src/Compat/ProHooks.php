@@ -158,7 +158,7 @@ class ProHooks {
 			return;
 		}
 		self::alias_loaded_classes();
-		do_action( $hook, ...$args );
+		do_action( $hook, ...$args ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.DynamicHooknameFound -- Relays an Elementor Pro compatible hook whose name is passed in by the caller.
 	}
 
 	/**
@@ -174,7 +174,7 @@ class ProHooks {
 			return $value;
 		}
 		self::alias_loaded_classes();
-		return apply_filters( $hook, $value, ...$args );
+		return apply_filters( $hook, $value, ...$args ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.DynamicHooknameFound -- Relays an Elementor Pro compatible hook whose name is passed in by the caller.
 	}
 
 	/**

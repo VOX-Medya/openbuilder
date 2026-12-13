@@ -107,7 +107,7 @@ class Loop_Context {
 		wp_reset_postdata();
 		foreach ( $state as $key => $value ) {
 			if ( $value[0] ) {
-				$GLOBALS[ $key ] = $value[1];
+				$GLOBALS[ $key ] = $value[1]; // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Restores the WordPress post globals saved earlier by name.
 			} else {
 				unset( $GLOBALS[ $key ] );
 			}

@@ -85,7 +85,7 @@ class Single_Elements extends Base {
 	 */
 	private function get_element() {
 		global $product;
-		$product = $this->get_product(); // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
+		$product = $this->get_product(); // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited,WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- WooCommerce template global, set on purpose.
 
 		$element = $this->get_settings( 'element' );
 		$html    = '';

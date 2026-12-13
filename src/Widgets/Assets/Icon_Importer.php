@@ -41,13 +41,13 @@ final class Icon_Importer {
 	}
 
 	private function read( $zip, $post_id ) {
-		if ( $zip->numFiles > 1000 ) {
+		if ( $zip->numFiles > 1000 ) { // phpcs:ignore WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase -- ZipArchive property name.
 			$this->fail();
 		}
 		$entries = array();
 		$total   = 0;
 		$root    = null;
-		for ( $i = 0; $i < $zip->numFiles; ++$i ) {
+		for ( $i = 0; $i < $zip->numFiles; ++$i ) { // phpcs:ignore WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase,Generic.CodeAnalysis.ForLoopWithTestFunctionCall.NotAllowed -- ZipArchive property name; it is a property, not a function call.
 			$stat       = $zip->statIndex( $i );
 			$path       = $stat['name'];
 			$total     += $stat['size'];

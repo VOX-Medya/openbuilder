@@ -419,7 +419,7 @@ class Store_Hooks {
 	public function define_checkout_on_summary_page() {
 		$page_id = get_option( self::SUMMARY_OPTION );
 		if ( $page_id && intval( $page_id ) === get_queried_object_id() && ! defined( 'WOOCOMMERCE_CHECKOUT' ) ) {
-			define( 'WOOCOMMERCE_CHECKOUT', true );
+			define( 'WOOCOMMERCE_CHECKOUT', true ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedConstantFound -- WooCommerce's own constant, defined so checkout code paths run as on a real checkout page.
 		}
 	}
 
