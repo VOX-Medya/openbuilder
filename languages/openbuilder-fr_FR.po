@@ -14816,6 +14816,11 @@ msgstr "Continuer sur les pages suivantes"
 msgid "Menu"
 msgstr ""
 
+#: src/Widgets/Site/Nav_Menu.php:57
+msgctxt "widget title"
+msgid "Menu"
+msgstr "Menu de navigation"
+
 #. translators: %d: item number.
 #: src/Widgets/Loop/Mega_Menu.php:90
 #: src/Widgets/Loop/Mega_Menu.php:109

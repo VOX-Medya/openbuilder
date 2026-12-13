@@ -14816,6 +14816,11 @@ msgstr "Über Seiten hinweg fortsetzen"
 msgid "Menu"
 msgstr ""
 
+#: src/Widgets/Site/Nav_Menu.php:57
+msgctxt "widget title"
+msgid "Menu"
+msgstr "Navigationsmenü"
+
 #. translators: %d: item number.
 #: src/Widgets/Loop/Mega_Menu.php:90
 #: src/Widgets/Loop/Mega_Menu.php:109

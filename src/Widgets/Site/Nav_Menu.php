@@ -54,7 +54,7 @@ class Nav_Menu extends Widget_Base {
 	 * {@inheritdoc}
 	 */
 	public function get_title() {
-		return __( 'Menu', 'openbuilder' );
+		return _x( 'Menu', 'widget title', 'openbuilder' );
 	}
 
 	/**
