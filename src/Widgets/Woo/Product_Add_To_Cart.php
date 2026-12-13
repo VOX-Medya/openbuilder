@@ -44,6 +44,15 @@ class Product_Add_To_Cart extends Base {
 	}
 
 	/**
+	 * Script handles: keeps a loop item's quantity box and its AJAX button in step.
+	 *
+	 * @return string[]
+	 */
+	public function get_script_depends(): array {
+		return array( 'ob-woo-pages' );
+	}
+
+	/**
 	 * Prints the form.
 	 */
 	protected function render() {

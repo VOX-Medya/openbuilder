@@ -291,6 +291,47 @@
 		} ) );
 	} );
 
+	/**
+	 * Loop item add to cart: the quantity box beside the AJAX button decides how
+	 * many units the button adds. The store's script reads data-quantity on click.
+	 */
+	add( 'woocommerce-product-add-to-cart', function () {
+		var inputSelector = '.e-loop-add-to-cart-form input.qty';
+		var buttonSelector = '.e-loop-add-to-cart-form .ajax_add_to_cart';
+		var addedSelector = '.added_to_cart';
+		var containerSelector = '.e-loop-add-to-cart-form-container';
+
+		return base().extend( {
+			updateButtonQuantity: function () {
+				var $input = this.$element.find( inputSelector );
+				var $button = this.$element.find( buttonSelector );
+				var quantity = $input.val();
+				// The attribute feeds the store's script; the data cache must not keep an older value.
+				$button.attr( 'data-quantity', quantity ).data( 'quantity', quantity );
+			},
+
+			handleAddedToCart: function ( $button ) {
+				var $added = $button.siblings( addedSelector );
+				var $container = $added.parents( containerSelector );
+				$container.children( addedSelector ).remove();
+				$container.append( $added );
+			},
+
+			bindEvents: function () {
+				var self = this;
+				base().prototype.bindEvents.apply( this, arguments );
+				this.$element.on( 'change input', inputSelector, function () {
+					self.updateButtonQuantity();
+				} );
+				window.elementorFrontend.elements.$body
+					.off( 'added_to_cart.elementor-woocommerce-product-add-to-cart' )
+					.on( 'added_to_cart.elementor-woocommerce-product-add-to-cart', function ( e, fragments, cartHash, $button ) {
+						self.handleAddedToCart( $button );
+					} );
+			},
+		} );
+	} );
+
 	add( 'woocommerce-notices', function () {
 		return base().extend( {
 			onInit: function () {
