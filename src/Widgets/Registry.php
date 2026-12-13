@@ -246,6 +246,10 @@ final class Registry {
 		if ( ! $enabled || ! $widget instanceof \Elementor\Modules\Promotions\Widgets\Pro_Widget_Promotion ) {
 			return $enabled;
 		}
+		// Withheld on purpose: Pro offers nothing under these names, whatever feed data Elementor has in hand.
+		if ( in_array( $widget->get_name(), self::withheld_widget_names(), true ) ) {
+			return false;
+		}
 		$existing = \Elementor\Plugin::$instance->widgets_manager->get_widget_types( $widget->get_name() );
 		return ! $existing || $existing instanceof \Elementor\Modules\Promotions\Widgets\Pro_Widget_Promotion;
 	}

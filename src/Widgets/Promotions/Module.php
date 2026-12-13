@@ -115,6 +115,12 @@ class Module {
 		if ( defined( 'ELEMENTOR_PRO_VERSION' ) || ! is_array( $settings ) ) {
 			return $settings;
 		}
+		// Elementor adds its own widget list to this one after the filter, straight from the feed. On a cold
+		// cache that fetch returns the fresh data without the cache read filter; fetching it here first stores
+		// it, so the later read is the filtered, cached copy.
+		if ( class_exists( '\\Elementor\\Api' ) && is_callable( array( '\\Elementor\\Api', 'get_promotion_widgets' ) ) ) {
+			\Elementor\Api::get_promotion_widgets();
+		}
 		$settings['editingPanelStickyPromotion'] = array();
 		unset( $settings['proSetupPromotion'] );
 		$names = array_merge( \OpenBuilder\Widgets\Registry::widget_names(), \OpenBuilder\Widgets\Registry::withheld_widget_names() );
