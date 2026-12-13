@@ -411,11 +411,12 @@ class Submit_Handler {
 			}
 		}
 
+		// Every value posted for a group, whichever member carried it.
 		$checked = array();
 		foreach ( $groups as $key => $members ) {
 			foreach ( $members as $member ) {
 				if ( isset( $values[ $member ] ) && ! self::is_blank( $values[ $member ] ) ) {
-					$checked[ $key ] = $values[ $member ];
+					$checked[ $key ][] = $values[ $member ];
 				}
 			}
 		}
@@ -435,7 +436,7 @@ class Submit_Handler {
 					continue; // Judged once per group.
 				}
 				$checked_groups[ $key ] = true;
-				$value                  = isset( $checked[ $key ] ) ? $checked[ $key ] : '';
+				$posted                 = isset( $checked[ $key ] ) ? $checked[ $key ] : array();
 				$all                    = $groups[ $key ];
 				$is_required            = false;
 				$allowed                = array();
@@ -444,14 +445,23 @@ class Submit_Handler {
 					$option      = isset( $elements[ $member ]['settings']['value'] ) && is_string( $elements[ $member ]['settings']['value'] ) ? $elements[ $member ]['settings']['value'] : '';
 					$allowed[]   = '' === $option ? 'on' : sanitize_text_field( $option );
 				}
-				if ( self::is_blank( $value ) ) {
+				if ( ! $posted ) {
 					if ( $is_required ) {
 						return $label . $required;
 					}
 					continue;
 				}
-				if ( is_string( $value ) && ! self::among( $value, $allowed ) ) {
-					return $label . __( 'This value is not one of the choices.', 'openbuilder' );
+				$multiple  = 'e-form-checkbox' === $element['type'];
+				$selected  = 0;
+				$not_valid = __( 'This value is not one of the choices.', 'openbuilder' );
+				foreach ( $posted as $value ) {
+					$selected += is_array( $value ) ? count( array_filter( $value, 'strlen' ) ) : 1;
+					if ( ! self::is_choice( $value, $allowed, $multiple ) ) {
+						return $label . $not_valid;
+					}
+				}
+				if ( ! $multiple && $selected > 1 ) {
+					return $label . $not_valid; // A radio group holds one choice.
 				}
 				continue;
 			}
@@ -462,6 +472,9 @@ class Submit_Handler {
 				}
 				continue;
 			}
+			if ( is_array( $value ) && ! ( 'e-form-select' === $element['type'] && ! empty( $settings['multiple'] ) ) ) {
+				return $label . __( 'Enter a single value.', 'openbuilder' ); // Only a multiple select posts a list.
+			}
 			if ( 'e-form-input' === $element['type'] && is_string( $value ) ) {
 				$type = isset( $settings['type'] ) ? $settings['type'] : 'text';
 				if ( 'email' === $type && ! is_email( $value ) ) {
@@ -471,7 +484,7 @@ class Submit_Handler {
 					return $label . __( 'Enter a number.', 'openbuilder' );
 				}
 			}
-			if ( 'e-form-select' === $element['type'] && is_string( $value ) && ! empty( $settings['options'] ) && is_array( $settings['options'] ) ) {
+			if ( 'e-form-select' === $element['type'] && ! empty( $settings['options'] ) && is_array( $settings['options'] ) ) {
 				$allowed = array( '' );
 				foreach ( $settings['options'] as $option ) {
 					if ( ! is_array( $option ) ) {
@@ -484,7 +497,7 @@ class Submit_Handler {
 					}
 					$allowed[] = sanitize_text_field( (string) $option_value );
 				}
-				if ( $allowed && ! in_array( $value, $allowed, true ) ) {
+				if ( $allowed && ! self::is_choice( $value, $allowed, ! empty( $settings['multiple'] ) ) ) {
 					return $label . __( 'This value is not one of the choices.', 'openbuilder' );
 				}
 			}
@@ -512,27 +525,59 @@ class Submit_Handler {
 	}
 
 	/**
-	 * Whether a value, or every part of a list of values ("a, b"), is allowed.
+	 * Whether a posted selection is made of saved choices only. A list (or the
+	 * ", " joined text the browser sends for several boxes) may hold several
+	 * choices when the field allows it, each at most once.
 	 *
-	 * @param string   $value   Posted value.
-	 * @param string[] $allowed Saved choices.
+	 * @param string|array $value    Posted value.
+	 * @param string[]     $allowed  Saved choices.
+	 * @param bool         $multiple Whether several choices may be selected.
 	 * @return bool
 	 */
-	private static function among( $value, array $allowed ) {
+	private static function is_choice( $value, array $allowed, $multiple ) {
+		if ( is_array( $value ) ) {
+			$value = array_values( array_filter( $value, 'strlen' ) );
+			if ( ! $multiple && count( $value ) > 1 ) {
+				return false;
+			}
+			foreach ( $value as $item ) {
+				if ( ! is_string( $item ) || ! in_array( $item, $allowed, true ) ) {
+					return false;
+				}
+			}
+			return count( $value ) === count( array_unique( $value ) );
+		}
 		if ( in_array( $value, $allowed, true ) ) {
 			return true;
 		}
+		return $multiple && self::is_sequence( $value, $allowed, array() );
+	}
+
+	/**
+	 * Whether text is saved choices joined by ", ", read so that a choice may
+	 * itself hold a comma.
+	 *
+	 * @param string   $text    Text left to read.
+	 * @param string[] $allowed Saved choices.
+	 * @param string[] $used    Choices already read.
+	 * @return bool
+	 */
+	private static function is_sequence( $text, array $allowed, array $used ) {
+		if ( '' === $text ) {
+			return false;
+		}
 		foreach ( $allowed as $choice ) {
-			if ( false !== strpos( $choice, ',' ) ) {
-				return true; // A choice holding the list separator makes the parts ambiguous.
+			if ( '' === $choice || in_array( $choice, $used, true ) ) {
+				continue;
+			}
+			if ( $text === $choice ) {
+				return true;
+			}
+			if ( 0 === strpos( $text, $choice . ', ' ) && self::is_sequence( substr( $text, strlen( $choice ) + 2 ), $allowed, array_merge( $used, array( $choice ) ) ) ) {
+				return true;
 			}
 		}
-		foreach ( explode( ',', $value ) as $part ) {
-			if ( ! in_array( trim( $part ), $allowed, true ) ) {
-				return false;
-			}
-		}
-		return true;
+		return false;
 	}
 
 	/**

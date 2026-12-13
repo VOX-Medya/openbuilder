@@ -232,4 +232,59 @@ class FormsAtomicValidationTest extends TestCase {
 		$answer = $this->submit( array( $radio_a, $radio_b ), array( 'rad2' => array( 'large', 'radio' ) ) );
 		$this->assertTrue( $answer['success'] );
 	}
+
+	public function test_a_list_posted_for_a_single_value_field_is_refused() {
+		$answer = $this->submit( array( $this->field( 'mail1', 'e-form-input', array( 'type' => 'email' ) ) ), array( 'mail1' => array( array( 'not-an-address', 'ada@example.com' ), 'email' ) ) );
+		$this->assertFalse( $answer['success'] );
+		$this->assertSame( 0, $this->mails );
+
+		$answer = $this->submit( array( $this->field( 'num1', 'e-form-input', array( 'type' => 'number' ) ) ), array( 'num1' => array( array( 'x' ), 'number' ) ) );
+		$this->assertFalse( $answer['success'] );
+		$this->assertSame( 0, $this->mails );
+	}
+
+	public function test_every_member_of_a_choice_group_is_checked() {
+		$a = $this->field( 'chk1', 'e-form-checkbox', array( 'name' => 'tags', 'value' => 'one' ) );
+		$b = $this->field( 'chk2', 'e-form-checkbox', array( 'name' => 'tags', 'value' => 'two' ) );
+
+		$answer = $this->submit( array( $a, $b ), array( 'chk1' => array( 'bogus', 'checkbox' ), 'chk2' => array( 'two', 'checkbox' ) ) );
+		$this->assertFalse( $answer['success'], 'An invalid first value must not hide behind a valid later one.' );
+		$this->assertSame( 0, $this->mails );
+
+		$answer = $this->submit( array( $a, $b ), array( 'chk1' => array( 'one', 'checkbox' ), 'chk2' => array( 'two', 'checkbox' ) ) );
+		$this->assertTrue( $answer['success'] );
+
+		$answer = $this->submit( array( $a, $b ), array( 'chk1' => array( 'one, two', 'checkbox' ) ) );
+		$this->assertTrue( $answer['success'] );
+
+		$answer = $this->submit( array( $a, $b ), array( 'chk1' => array( array( 'one', 'nope' ), 'checkbox' ) ) );
+		$this->assertFalse( $answer['success'], 'Every element of a posted list is checked.' );
+	}
+
+	public function test_a_radio_group_takes_at_most_one_value() {
+		$a = $this->field( 'rad1', 'e-form-radio-button', array( 'name' => 'size', 'value' => 'small' ) );
+		$b = $this->field( 'rad2', 'e-form-radio-button', array( 'name' => 'size', 'value' => 'large' ) );
+
+		$answer = $this->submit( array( $a, $b ), array( 'rad1' => array( 'small', 'radio' ), 'rad2' => array( 'large', 'radio' ) ) );
+		$this->assertFalse( $answer['success'] );
+
+		$answer = $this->submit( array( $a, $b ), array( 'rad1' => array( 'small, large', 'radio' ) ) );
+		$this->assertFalse( $answer['success'] );
+		$this->assertSame( 0, $this->mails );
+	}
+
+	public function test_choices_that_contain_commas_do_not_make_every_value_valid() {
+		$a = $this->field( 'chk1', 'e-form-checkbox', array( 'name' => 'tags', 'value' => 'red, green' ) );
+		$b = $this->field( 'chk2', 'e-form-checkbox', array( 'name' => 'tags', 'value' => 'blue' ) );
+
+		$answer = $this->submit( array( $a, $b ), array( 'chk1' => array( 'anything at all', 'checkbox' ) ) );
+		$this->assertFalse( $answer['success'] );
+		$this->assertSame( 0, $this->mails );
+
+		$answer = $this->submit( array( $a, $b ), array( 'chk1' => array( 'red, green, blue', 'checkbox' ) ) );
+		$this->assertTrue( $answer['success'] );
+
+		$answer = $this->submit( array( $a, $b ), array( 'chk1' => array( 'red, green, nope', 'checkbox' ) ) );
+		$this->assertFalse( $answer['success'] );
+	}
 }
