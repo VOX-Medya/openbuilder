@@ -30,10 +30,12 @@
 
 	// Overlay animations: "out" uncovers the page, "in" covers it.
 	var OVERLAY_CSS = [
-		NAME + '{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;pointer-events:none;--e-page-transition-animation-duration:1500ms}',
+		NAME + '{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;pointer-events:none}',
 		NAME + '.' + CLASS_ENTERING + '{pointer-events:auto}',
-		NAME + '.' + CLASS_ENTERED + '{animation:var(--e-page-transition-entrance-animation,none) var(--e-page-transition-animation-duration) forwards}',
-		NAME + '.' + CLASS_EXITING + '{pointer-events:auto;animation:var(--e-page-transition-exit-animation,none) var(--e-page-transition-animation-duration) forwards}',
+		// Longhands, never the shorthand: with an unset variable `none 1500ms forwards`
+		// makes Chrome read `forwards` as the animation name and the overlay never ends.
+		NAME + '.' + CLASS_ENTERED + '{animation-name:var(--e-page-transition-entrance-animation,none);animation-duration:var(--e-page-transition-animation-duration,1500ms);animation-fill-mode:forwards}',
+		NAME + '.' + CLASS_EXITING + '{pointer-events:auto;animation-name:var(--e-page-transition-exit-animation,none);animation-duration:var(--e-page-transition-animation-duration,1500ms);animation-fill-mode:forwards}',
 		NAME + '.' + CLASS_DONE + '{display:none}',
 		frames( 'fade-out', 'opacity:1', 'opacity:0' ),
 		frames( 'fade-out-down', 'opacity:1;transform:none', 'opacity:0;transform:translateY(100%)' ),
@@ -63,7 +65,7 @@
 		'.preloader{display:flex;align-items:center;justify-content:center;color:var(--e-preloader-color);opacity:0;animation:show 1ms var(--e-preloader-delay) forwards}',
 		':host(.' + CLASS_ENTERED + ') .preloader,:host(.' + CLASS_DONE + ') .preloader{display:none}',
 		'::slotted(*),.icon{width:var(--e-preloader-size);height:var(--e-preloader-size);font-size:var(--e-preloader-size);fill:var(--e-preloader-color);color:var(--e-preloader-color);transform:rotate(var(--e-preloader-rotate,0deg))}',
-		'.moving{animation:var(--e-preloader-animation,none) var(--e-preloader-animation-duration) linear infinite}',
+		'.moving{animation-name:var(--e-preloader-animation,none);animation-duration:var(--e-preloader-animation-duration);animation-timing-function:linear;animation-iteration-count:infinite}',
 		'img{display:block;width:var(--e-preloader-width,auto);max-width:var(--e-preloader-max-width,100%);opacity:var(--e-preloader-opacity,1)}',
 		'.loader{position:relative;width:var(--e-preloader-size);height:var(--e-preloader-size);font-size:var(--e-preloader-size)}',
 		'.loader span{position:absolute;box-sizing:border-box}',
@@ -128,10 +130,47 @@
 		( document.head || document.documentElement ).appendChild( style );
 	}
 
-	function hasAnimation( element ) {
-		var name = window.getComputedStyle( element ).animationName;
-		return !! name && 'none' !== name;
+	/**
+	 * Parses a computed time list ("1.5s", "1500ms, 0s") into milliseconds.
+	 *
+	 * @param {string} value Computed animation-duration.
+	 * @return {number} First duration in ms, 0 when unparsable.
+	 */
+	function toMs( value ) {
+		var first = String( value || '' ).split( ',' )[ 0 ].trim();
+		var number = parseFloat( first );
+		if ( isNaN( number ) ) {
+			return 0;
+		}
+		return /ms$/.test( first ) ? number : number * 1000;
 	}
+
+	/**
+	 * Whether the element really runs a named animation. An unset or empty
+	 * variable, "none" or a keyword mistaken for a name all mean "no animation",
+	 * so callers can finish at once instead of waiting for an animationend that
+	 * never fires.
+	 *
+	 * @param {Element} element  Overlay.
+	 * @param {string}  variable Custom property that names the animation.
+	 * @return {boolean} Whether an animation plays.
+	 */
+	function hasAnimation( element, variable ) {
+		var style = window.getComputedStyle( element );
+		var name = ( style.animationName || '' ).split( ',' )[ 0 ].trim();
+		if ( ! name || 'none' === name || 'forwards' === name || 'both' === name || 'backwards' === name ) {
+			return false;
+		}
+		if ( ! style.getPropertyValue( variable ).trim() ) {
+			return false;
+		}
+		return toMs( style.animationDuration ) > 0;
+	}
+
+	var VAR_ENTRANCE = '--' + NAME + '-entrance-animation';
+	var VAR_EXIT = '--' + NAME + '-exit-animation';
+	// Extra time on top of the duration before an animation is treated as stuck.
+	var SAFETY_MARGIN = 400;
 
 	class PageTransition extends window.HTMLElement {
 		constructor() {
@@ -159,7 +198,30 @@
 				} else {
 					window.addEventListener( 'load', this.enter.bind( this ), { once: true } );
 				}
+			} else if ( this.classList.contains( CLASS_ENTERED ) ) {
+				// Editor preview prints the element already entered: settle it so
+				// it does not cover the canvas when there is nothing to animate.
+				this.settle();
 			}
+		}
+
+		/**
+		 * Finishes the entered state at once when nothing animates, otherwise
+		 * after the animation plus a safety margin if animationend never fires.
+		 */
+		settle() {
+			var self = this;
+			clearTimeout( this.enterTimer );
+			if ( ! hasAnimation( this, VAR_ENTRANCE ) ) {
+				this.finish();
+				return;
+			}
+			var limit = toMs( window.getComputedStyle( this ).animationDuration ) + SAFETY_MARGIN;
+			this.enterTimer = setTimeout( function () {
+				if ( self.classList.contains( CLASS_ENTERED ) ) {
+					self.finish();
+				}
+			}, limit );
 		}
 
 		disconnectedCallback() {
@@ -209,12 +271,11 @@
 		enter() {
 			this.classList.remove( CLASS_ENTERING, CLASS_EXITING );
 			this.classList.add( CLASS_ENTERED );
-			if ( ! hasAnimation( this ) ) {
-				this.finish();
-			}
+			this.settle();
 		}
 
 		finish() {
+			clearTimeout( this.enterTimer );
 			this.classList.remove( CLASS_ENTERED, CLASS_ENTERING );
 			this.classList.add( CLASS_DONE );
 		}
@@ -227,11 +288,27 @@
 		exit( done ) {
 			this.classList.remove( CLASS_DONE, CLASS_ENTERED, CLASS_ENTERING );
 			this.classList.add( CLASS_EXITING );
-			if ( ! hasAnimation( this ) ) {
+			clearTimeout( this.exitTimer );
+			if ( ! hasAnimation( this, VAR_EXIT ) ) {
+				this.pendingExit = null;
 				done();
 				return;
 			}
+			var self = this;
 			this.pendingExit = done;
+			var limit = toMs( window.getComputedStyle( this ).animationDuration ) + SAFETY_MARGIN;
+			this.exitTimer = setTimeout( function () {
+				self.runPendingExit();
+			}, limit );
+		}
+
+		runPendingExit() {
+			clearTimeout( this.exitTimer );
+			var done = this.pendingExit;
+			this.pendingExit = null;
+			if ( done ) {
+				done();
+			}
 		}
 
 		onAnimationEnd( event ) {
@@ -241,14 +318,13 @@
 			if ( this.classList.contains( CLASS_ENTERED ) ) {
 				this.finish();
 			} else if ( this.classList.contains( CLASS_EXITING ) && this.pendingExit ) {
-				var done = this.pendingExit;
-				this.pendingExit = null;
-				done();
+				this.runPendingExit();
 			}
 		}
 
 		onPageShow( event ) {
 			if ( event.persisted ) {
+				clearTimeout( this.exitTimer );
 				this.pendingExit = null;
 				this.classList.remove( CLASS_EXITING, CLASS_ENTERING, CLASS_ENTERED );
 				this.classList.add( CLASS_DONE );
