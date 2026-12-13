@@ -148,5 +148,8 @@ olarak eşler.
 - OpenBuilder'ın kendi çevirisi olmayan yerlerde aynı İngilizce metin
   Elementor'un dil paketinde aranır. Metin alanı listesini
   `openbuilder/i18n/fallback_domains` süzgeciyle değiştirebilir, boş bir dizi
-  döndürerek bunu kapatabilirsiniz.
+  döndürerek bunu kapatabilirsiniz. Bu, sitenin kendi Elementor Pro dil dosyasının
+  (`elementor-pro-<dil>.mo` veya `.l10n.php`, Pro etkin değilken kullanılır)
+  ödünç alınmasını da durdurur; `openbuilder/i18n/pack_directory` dosyanın
+  okunduğu klasörü değiştirir.
 - `wp-i18n` bağımlılığı olan betikler çevirilerini kendiliğinden alır.

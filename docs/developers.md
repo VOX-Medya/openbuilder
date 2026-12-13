@@ -167,5 +167,8 @@ looks for the script's `.json` file.
 - Where OpenBuilder has no translation of its own, the same English text is
   looked up in Elementor's language pack. Change the list of text domains with
   the `openbuilder/i18n/fallback_domains` filter, or return an empty array to
-  switch this off.
+  switch this off. That also stops the site's own Elementor Pro language file
+  (`elementor-pro-<locale>.mo` or `.l10n.php`, used while Pro is not active) from
+  being borrowed from; `openbuilder/i18n/pack_directory` moves the folder it is
+  read from.
 - Scripts that depend on `wp-i18n` get their translations automatically.
