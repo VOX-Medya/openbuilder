@@ -61,8 +61,11 @@
 
 	// Preloader styles live in the shadow root so their keyframes stay private.
 	var PRELOADER_CSS = [
-		':host{--e-preloader-color:#fff;--e-preloader-size:20px;--e-preloader-animation-duration:1500ms;--e-preloader-delay:0ms}',
+		// The reveal ("show") sits on .preloader and the icon/image movement on the .moving child, so one
+		// never replaces the other. The kit's variables are inherited from the page; defaults are var() fallbacks
+		// below, never declarations on :host, which would override what the kit sets.
 		'.preloader{display:flex;align-items:center;justify-content:center;color:var(--e-preloader-color);opacity:0;animation:show 1ms var(--e-preloader-delay) forwards}',
+		'.moving{display:flex;align-items:center;justify-content:center}',
 		':host(.' + CLASS_ENTERED + ') .preloader,:host(.' + CLASS_DONE + ') .preloader{display:none}',
 		'::slotted(*),.icon{width:var(--e-preloader-size);height:var(--e-preloader-size);font-size:var(--e-preloader-size);fill:var(--e-preloader-color);color:var(--e-preloader-color);transform:rotate(var(--e-preloader-rotate,0deg))}',
 		'.moving{animation-name:var(--e-preloader-animation,none);animation-duration:var(--e-preloader-animation-duration);animation-timing-function:linear;animation-iteration-count:infinite}',
@@ -108,7 +111,11 @@
 		'@keyframes tada{0%,100%{transform:scale(1)}10%,20%{transform:scale(.9) rotate(-3deg)}30%,50%,70%,90%{transform:scale(1.1) rotate(3deg)}40%,60%,80%{transform:scale(1.1) rotate(-3deg)}}',
 		'@keyframes wobble{0%,100%{transform:none}15%{transform:translateX(-25%) rotate(-5deg)}30%{transform:translateX(20%) rotate(3deg)}45%{transform:translateX(-15%) rotate(-3deg)}60%{transform:translateX(10%) rotate(2deg)}}',
 		'@keyframes jello{0%,11%,100%{transform:none}22%{transform:skew(-12deg,-12deg)}33%{transform:skew(6deg,6deg)}44%{transform:skew(-3deg,-3deg)}}',
-	].join( '' );
+	].join( '' )
+		.replace( /var\(--e-preloader-color\)/g, 'var(--e-preloader-color,#fff)' )
+		.replace( /var\(--e-preloader-size\)/g, 'var(--e-preloader-size,20px)' )
+		.replace( /var\(--e-preloader-animation-duration\)/g, 'var(--e-preloader-animation-duration,1500ms)' )
+		.replace( /var\(--e-preloader-delay\)/g, 'var(--e-preloader-delay,0ms)' );
 
 	var LOADER_SPANS = {
 		'bouncing-dots': 3,
@@ -131,46 +138,83 @@
 	}
 
 	/**
-	 * Parses a computed time list ("1.5s", "1500ms, 0s") into milliseconds.
+	 * First entry of a computed comma separated list.
 	 *
-	 * @param {string} value Computed animation-duration.
-	 * @return {number} First duration in ms, 0 when unparsable.
+	 * @param {string} value Computed value.
+	 * @return {string} First entry.
 	 */
-	function toMs( value ) {
-		var first = String( value || '' ).split( ',' )[ 0 ].trim();
-		var number = parseFloat( first );
-		if ( isNaN( number ) ) {
-			return 0;
-		}
-		return /ms$/.test( first ) ? number : number * 1000;
+	function first( value ) {
+		return String( value || '' ).split( ',' )[ 0 ].trim();
 	}
 
 	/**
-	 * Whether the element really runs a named animation. An unset or empty
-	 * variable, "none" or a keyword mistaken for a name all mean "no animation",
-	 * so callers can finish at once instead of waiting for an animationend that
-	 * never fires.
+	 * Parses a computed time ("1.5s", "1500ms", "-200ms") into milliseconds.
+	 *
+	 * @param {string} value Computed time, or a list of them (the first counts).
+	 * @return {number} Milliseconds, 0 when unparsable.
+	 */
+	function toMs( value ) {
+		var entry = first( value );
+		var number = parseFloat( entry );
+		if ( isNaN( number ) ) {
+			return 0;
+		}
+		return /ms$/.test( entry ) ? number : number * 1000;
+	}
+
+	/**
+	 * How long the host's first animation runs: its delay plus duration times iteration count. An infinite
+	 * count counts as one run, like Elementor Pro, which waits for the duration only: an animation that never
+	 * ends must not hold the page back.
+	 *
+	 * @param {CSSStyleDeclaration} style Computed style of the overlay.
+	 * @return {number} Milliseconds, never negative.
+	 */
+	function animationSpan( style ) {
+		var count = parseFloat( first( style.animationIterationCount ) );
+		if ( ! isFinite( count ) || count < 0 ) {
+			count = 1;
+		}
+		return Math.max( 0, toMs( style.animationDelay ) + toMs( style.animationDuration ) * count );
+	}
+
+	/**
+	 * Name of the overlay's first animation when it really runs one, otherwise ''. An unset or empty
+	 * variable, "none" or a keyword mistaken for a name all mean "no animation", so callers can finish at
+	 * once instead of waiting for an animationend that never fires.
 	 *
 	 * @param {Element} element  Overlay.
 	 * @param {string}  variable Custom property that names the animation.
-	 * @return {boolean} Whether an animation plays.
+	 * @return {string} Animation name, or '' when none plays.
 	 */
-	function hasAnimation( element, variable ) {
+	function animationName( element, variable ) {
 		var style = window.getComputedStyle( element );
-		var name = ( style.animationName || '' ).split( ',' )[ 0 ].trim();
+		var name = first( style.animationName );
 		if ( ! name || 'none' === name || 'forwards' === name || 'both' === name || 'backwards' === name ) {
-			return false;
+			return '';
 		}
 		if ( ! style.getPropertyValue( variable ).trim() ) {
-			return false;
+			return '';
 		}
-		return toMs( style.animationDuration ) > 0;
+		if ( toMs( style.animationDuration ) <= 0 || 0 === parseFloat( first( style.animationIterationCount ) ) ) {
+			return '';
+		}
+		return name;
 	}
+
+	/**
+	 * Links Elementor Pro never animates: a "#" or "#fragment" anywhere in the address (the bare "#" too), same
+	 * pattern as its page-transitions script.
+	 */
+	var FRAGMENT = /.*#[\w\-/$.+()*@?~!&',;=:%]*$/;
+	// Shop links that act on the cart or the account instead of showing a page.
+	var SHOP_LINK = /\?(add-to-cart|remove_item|undo_item|product-page|elementor_wc_logout)=/;
 
 	var VAR_ENTRANCE = '--' + NAME + '-entrance-animation';
 	var VAR_EXIT = '--' + NAME + '-exit-animation';
-	// Extra time on top of the duration before an animation is treated as stuck.
+	// Extra time on top of the animation before it is treated as stuck.
 	var SAFETY_MARGIN = 400;
+	var PRELOADER_ATTRIBUTES = [ 'preloader-type', 'preloader-icon', 'preloader-image-url', 'preloader-animation-type' ];
 
 	class PageTransition extends window.HTMLElement {
 		constructor() {
@@ -178,30 +222,59 @@
 			this.onClick = this.onClick.bind( this );
 			this.onPageShow = this.onPageShow.bind( this );
 			this.onAnimationEnd = this.onAnimationEnd.bind( this );
+			this.onLoad = this.onLoad.bind( this );
+			// Whether an exit has started and not been undone: a second activation is ignored meanwhile.
+			this.busy = false;
+			// Name of the animation the pending enter or exit waits for.
+			this.expected = '';
+		}
+
+		static get observedAttributes() {
+			return PRELOADER_ATTRIBUTES;
+		}
+
+		attributeChangedCallback() {
+			// The editor changes the preloader attributes live; markup is rebuilt only once connected.
+			if ( this.shadowRoot ) {
+				this.render();
+			}
 		}
 
 		connectedCallback() {
-			if ( this.shadowRoot ) {
-				return;
+			var initial = ! this.shadowRoot;
+			if ( initial ) {
+				addOverlayStyles();
+				this.attachShadow( { mode: 'open' } );
+				this.render();
+				this.addEventListener( 'animationend', this.onAnimationEnd );
 			}
-			addOverlayStyles();
-			this.attachShadow( { mode: 'open' } );
-			this.render();
-
-			this.addEventListener( 'animationend', this.onAnimationEnd );
+			// Same function references: a moved element gets its page listeners back, never twice.
 			document.addEventListener( 'click', this.onClick );
 			window.addEventListener( 'pageshow', this.onPageShow );
+			if ( ! initial ) {
+				return;
+			}
 
 			if ( this.classList.contains( CLASS_ENTERING ) ) {
 				if ( 'complete' === document.readyState ) {
 					this.enter();
 				} else {
-					window.addEventListener( 'load', this.enter.bind( this ), { once: true } );
+					window.addEventListener( 'load', this.onLoad );
 				}
 			} else if ( this.classList.contains( CLASS_ENTERED ) ) {
 				// Editor preview prints the element already entered: settle it so
 				// it does not cover the canvas when there is nothing to animate.
 				this.settle();
+			}
+		}
+
+		/**
+		 * The page finished loading: uncover it, unless a link was already followed.
+		 */
+		onLoad() {
+			window.removeEventListener( 'load', this.onLoad );
+			if ( ! this.busy && this.classList.contains( CLASS_ENTERING ) ) {
+				this.enter();
 			}
 		}
 
@@ -212,11 +285,12 @@
 		settle() {
 			var self = this;
 			clearTimeout( this.enterTimer );
-			if ( ! hasAnimation( this, VAR_ENTRANCE ) ) {
+			this.expected = animationName( this, VAR_ENTRANCE );
+			if ( ! this.expected ) {
 				this.finish();
 				return;
 			}
-			var limit = toMs( window.getComputedStyle( this ).animationDuration ) + SAFETY_MARGIN;
+			var limit = animationSpan( window.getComputedStyle( this ) ) + SAFETY_MARGIN;
 			this.enterTimer = setTimeout( function () {
 				if ( self.classList.contains( CLASS_ENTERED ) ) {
 					self.finish();
@@ -227,6 +301,9 @@
 		disconnectedCallback() {
 			document.removeEventListener( 'click', this.onClick );
 			window.removeEventListener( 'pageshow', this.onPageShow );
+			window.removeEventListener( 'load', this.onLoad );
+			clearTimeout( this.enterTimer );
+			clearTimeout( this.exitTimer );
 		}
 
 		/**
@@ -239,10 +316,10 @@
 
 			if ( 'icon' === type ) {
 				var icon = this.getAttribute( 'preloader-icon' ) || '';
-				html += '<div class="preloader moving" part="preloader"><slot>' + ( icon ? '<i class="icon ' + this.escape( icon ) + '" aria-hidden="true"></i>' : '' ) + '</slot></div>';
+				html += '<div class="preloader" part="preloader"><div class="moving"><slot>' + ( icon ? '<i class="icon ' + this.escape( icon ) + '" aria-hidden="true"></i>' : '' ) + '</slot></div></div>';
 			} else if ( 'image' === type ) {
 				var url = this.getAttribute( 'preloader-image-url' );
-				html += url ? '<div class="preloader moving" part="preloader"><img src="' + this.escape( url ) + '" alt=""></div>' : '';
+				html += url ? '<div class="preloader" part="preloader"><div class="moving"><img src="' + this.escape( url ) + '" alt=""></div></div>' : '';
 			} else if ( 'animation' === type ) {
 				var loader = this.getAttribute( 'preloader-animation-type' ) || 'circle';
 				var spans = new Array( ( LOADER_SPANS[ loader ] || 1 ) + 1 ).join( '<span></span>' );
@@ -269,6 +346,8 @@
 		 * Uncovers the page.
 		 */
 		enter() {
+			window.removeEventListener( 'load', this.onLoad );
+			this.busy = false;
 			this.classList.remove( CLASS_ENTERING, CLASS_EXITING );
 			this.classList.add( CLASS_ENTERED );
 			this.settle();
@@ -276,6 +355,7 @@
 
 		finish() {
 			clearTimeout( this.enterTimer );
+			this.busy = false;
 			this.classList.remove( CLASS_ENTERED, CLASS_ENTERING );
 			this.classList.add( CLASS_DONE );
 		}
@@ -286,17 +366,22 @@
 		 * @param {Function} done Callback.
 		 */
 		exit( done ) {
+			// A page still loading must not be uncovered by its late load event.
+			window.removeEventListener( 'load', this.onLoad );
+			clearTimeout( this.enterTimer );
+			clearTimeout( this.exitTimer );
+			this.busy = true;
 			this.classList.remove( CLASS_DONE, CLASS_ENTERED, CLASS_ENTERING );
 			this.classList.add( CLASS_EXITING );
-			clearTimeout( this.exitTimer );
-			if ( ! hasAnimation( this, VAR_EXIT ) ) {
+			this.expected = animationName( this, VAR_EXIT );
+			if ( ! this.expected ) {
 				this.pendingExit = null;
 				done();
 				return;
 			}
 			var self = this;
 			this.pendingExit = done;
-			var limit = toMs( window.getComputedStyle( this ).animationDuration ) + SAFETY_MARGIN;
+			var limit = animationSpan( window.getComputedStyle( this ) ) + SAFETY_MARGIN;
 			this.exitTimer = setTimeout( function () {
 				self.runPendingExit();
 			}, limit );
@@ -311,8 +396,19 @@
 			}
 		}
 
+		/**
+		 * Whether an animationend event is the end of the animation being waited for: raised by the overlay
+		 * itself (not a child, not its ::before/::after) and carrying that animation's name.
+		 *
+		 * @param {AnimationEvent} event Event.
+		 * @return {boolean}
+		 */
+		isExpected( event ) {
+			return event.target === this && ! event.pseudoElement && ( ! this.expected || event.animationName === this.expected );
+		}
+
 		onAnimationEnd( event ) {
-			if ( event.target !== this ) {
+			if ( ! this.isExpected( event ) ) {
 				return;
 			}
 			if ( this.classList.contains( CLASS_ENTERED ) ) {
@@ -325,14 +421,20 @@
 		onPageShow( event ) {
 			if ( event.persisted ) {
 				clearTimeout( this.exitTimer );
+				clearTimeout( this.enterTimer );
+				window.removeEventListener( 'load', this.onLoad );
 				this.pendingExit = null;
+				this.busy = false;
 				this.classList.remove( CLASS_EXITING, CLASS_ENTERING, CLASS_ENTERED );
 				this.classList.add( CLASS_DONE );
 			}
 		}
 
 		/**
-		 * Whether a click on a link should play the exit animation.
+		 * Whether a click on a link should play the exit animation. Follows Elementor Pro's filters: no
+		 * animation for links with a fragment (including a bare "#"), without an address, to another tab,
+		 * to another site, that open a popup or a lightbox, shop cart actions, ones that opt out, or
+		 * ones that match the exclude pattern.
 		 *
 		 * @param {MouseEvent}        event Click.
 		 * @param {HTMLAnchorElement} link  Link.
@@ -342,13 +444,22 @@
 			if ( event.defaultPrevented || 0 !== event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey ) {
 				return false;
 			}
+			if ( ! link.getAttribute( 'href' ) || FRAGMENT.test( link.href ) ) {
+				return false;
+			}
+			if ( Object.prototype.hasOwnProperty.call( link.dataset, 'eDisablePageTransition' ) ) {
+				return false;
+			}
 			if ( ( link.target && '_self' !== link.target ) || link.hasAttribute( 'download' ) || 'yes' === link.getAttribute( 'data-elementor-open-lightbox' ) ) {
+				return false;
+			}
+			if ( 'true' === link.getAttribute( 'aria-haspopup' ) && 'false' === link.getAttribute( 'aria-expanded' ) ) {
 				return false;
 			}
 			if ( link.origin !== window.location.origin || ! /^https?:$/.test( link.protocol ) ) {
 				return false;
 			}
-			if ( link.hash && link.pathname === window.location.pathname && link.search === window.location.search ) {
+			if ( SHOP_LINK.test( link.href ) || ( link.parentElement && link.parentElement.classList.contains( 'woocommerce-MyAccount-navigation-link' ) ) ) {
 				return false;
 			}
 			var exclude = this.getAttribute( 'exclude' );
@@ -370,6 +481,10 @@
 				return;
 			}
 			event.preventDefault();
+			if ( this.busy ) {
+				// Already leaving (or previewing): the first activation decides, a second one does nothing.
+				return;
+			}
 			var href = link.href;
 			this.exit( function () {
 				window.location.href = href;
@@ -381,6 +496,9 @@
 		 */
 		animate() {
 			var self = this;
+			if ( this.busy ) {
+				return;
+			}
 			this.exit( function () {
 				self.enter();
 			} );
