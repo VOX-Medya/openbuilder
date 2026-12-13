@@ -4,12 +4,16 @@
  *
  * @package OpenBuilder
  */
+
 namespace OpenBuilder\Widgets\Assets;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+/**
+ * Meta boxes, nonces and cache clearing for the custom font and icon posts.
+ */
 final class Manager {
 	/** Register only after every plugin has had a chance to load Pro. */
 	public function register() {

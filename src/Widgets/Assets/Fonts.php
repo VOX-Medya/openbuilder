@@ -4,17 +4,27 @@
  *
  * @package OpenBuilder
  */
+
 namespace OpenBuilder\Widgets\Assets;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+/**
+ * Custom fonts: upload, validation, catalog and CSS output.
+ */
 final class Fonts {
 	const FILES      = 'elementor_font_files';
 	const FACE       = 'elementor_font_face';
 	const FONTS      = 'elementor_fonts_manager_fonts';
 	const TYPES      = 'elementor_fonts_manager_font_types';
+
+	/**
+	 * Fonts whose CSS was already enqueued, by name.
+	 *
+	 * @var array
+	 */
 	private $printed = array();
 
 	/**

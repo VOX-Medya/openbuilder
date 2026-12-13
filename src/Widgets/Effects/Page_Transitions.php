@@ -603,7 +603,7 @@ class Page_Transitions {
 	}
 
 	/**
-	 * instant.page is an ES module.
+	 * Marks the instant.page script as an ES module.
 	 *
 	 * @param string $tag    Script tag.
 	 * @param string $handle Handle.

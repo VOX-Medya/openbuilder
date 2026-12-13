@@ -242,6 +242,10 @@ class Email extends Action_Base {
 
 	/**
 	 * {@inheritdoc}
+	 *
+	 * @param \ElementorPro\Modules\Forms\Classes\Form_Record  $record  Form record.
+	 * @param \ElementorPro\Modules\Forms\Classes\Ajax_Handler $handler Ajax handler.
+	 * @throws \Exception When the email cannot be sent.
 	 */
 	public function run( $record, $handler ) {
 		$settings = $record->get( 'form_settings' );

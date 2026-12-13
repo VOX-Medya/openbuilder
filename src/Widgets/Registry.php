@@ -48,6 +48,11 @@ final class Registry {
 	 */
 	const CONTROL_REQUIREMENT = 'control:';
 
+	/**
+	 * Registered widget families, loaded on first use.
+	 *
+	 * @var array|null
+	 */
 	private static $families = null;
 
 	/**

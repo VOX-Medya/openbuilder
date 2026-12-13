@@ -4,12 +4,16 @@
  *
  * @package OpenBuilder
  */
+
 namespace OpenBuilder\Widgets\Assets;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+/**
+ * Imports a Fontello, IcoMoon or Fontastic icon archive.
+ */
 final class Icon_Importer {
 	/**
 	 * No archive paths are extracted; only selected, validated font files are written.
@@ -37,6 +41,8 @@ final class Icon_Importer {
 
 	/**
 	 * Aborts the import with an invalid archive error.
+	 *
+	 * @throws \RuntimeException Always.
 	 */
 	private function fail() {
 		throw new \RuntimeException( 'Invalid icon archive.' );
@@ -62,6 +68,8 @@ final class Icon_Importer {
 	 * @param mixed $zip     Zip.
 	 * @param mixed $post_id Post ID.
 	 * @return mixed
+	 * @throws \RuntimeException When the archive is invalid.
+	 * @throws \Throwable Rethrown after the extracted files are removed.
 	 */
 	private function read( $zip, $post_id ) {
 		if ( $zip->numFiles > 1000 ) { // phpcs:ignore WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase -- ZipArchive property name.

@@ -76,6 +76,7 @@ class Reading_Time extends \Elementor\Core\DynamicTags\Tag {
 				'label'       => __( 'Label Format', 'openbuilder' ),
 				'type'        => Controls_Manager::TEXT,
 				'default'     => '%d min read',
+				/* translators: %d: placeholder, replaced with the number of minutes. */
 				'description' => __( '%d is replaced with the number of minutes.', 'openbuilder' ),
 				'ai'          => array( 'active' => false ),
 			)

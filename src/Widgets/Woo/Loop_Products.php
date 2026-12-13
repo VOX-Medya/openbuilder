@@ -61,6 +61,8 @@ class Loop_Products {
 	}
 
 	/**
+	 * Adds the products option to the new template dialog.
+	 *
 	 * @param \Elementor\Controls_Stack $form New template dialog form.
 	 */
 	public function add_dialog_product_source( $form ) {
@@ -68,6 +70,8 @@ class Loop_Products {
 	}
 
 	/**
+	 * Adds the product taxonomy option to the new template dialog.
+	 *
 	 * @param \Elementor\Controls_Stack $form New template dialog form.
 	 */
 	public function add_dialog_taxonomy_source( $form ) {
@@ -75,6 +79,8 @@ class Loop_Products {
 	}
 
 	/**
+	 * Adds the products option to the loop item document settings.
+	 *
 	 * @param \Elementor\Controls_Stack $document Loop item document.
 	 */
 	public function add_document_product_source( $document ) {
@@ -82,6 +88,8 @@ class Loop_Products {
 	}
 
 	/**
+	 * Adds the product taxonomy option to the loop item document settings.
+	 *
 	 * @param \Elementor\Controls_Stack $document Loop item document.
 	 */
 	public function add_document_taxonomy_source( $document ) {

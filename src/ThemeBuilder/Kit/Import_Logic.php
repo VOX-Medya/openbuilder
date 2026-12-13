@@ -77,6 +77,7 @@ trait Import_Logic {
 	 *
 	 * @param array $data          Import data.
 	 * @param array $imported_data What earlier runners imported.
+	 * @throws \Exception When a template file is missing or invalid.
 	 */
 	public function import( array $data, array $imported_data ) {
 		$this->import_session_id = (string) $data['session_id'];
@@ -178,6 +179,7 @@ trait Import_Logic {
 	 * @param array      $template_data Contents of `templates/<id>`.
 	 * @return int New template ID.
 	 * @throws \Exception When the template cannot be created.
+	 * @throws \Throwable Rethrown after the partly imported post is removed.
 	 */
 	private function import_template( $id, array $settings, array $template_data ) {
 		// The post is tagged the moment WordPress inserts it, before any Elementor callback can throw.

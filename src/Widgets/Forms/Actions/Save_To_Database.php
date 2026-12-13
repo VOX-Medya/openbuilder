@@ -93,6 +93,10 @@ class Save_To_Database extends Action_Base {
 
 	/**
 	 * {@inheritdoc}
+	 *
+	 * @param \ElementorPro\Modules\Forms\Classes\Form_Record  $record  Form record.
+	 * @param \ElementorPro\Modules\Forms\Classes\Ajax_Handler $handler Ajax handler.
+	 * @throws \Exception When the submission cannot be saved.
 	 */
 	public function run( $record, $handler ) {
 		$meta    = $record->get_form_meta( array_merge( array( 'page_url', 'page_title' ), (array) $record->get_form_settings( 'submissions_metadata' ) ) );

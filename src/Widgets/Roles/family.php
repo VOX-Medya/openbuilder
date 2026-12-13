@@ -1,5 +1,10 @@
 <?php
-/** Role manager integration. @package OpenBuilder */
+/**
+ * Role manager integration.
+ *
+ * @package OpenBuilder
+ */
+
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }

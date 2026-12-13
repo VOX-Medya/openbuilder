@@ -59,7 +59,7 @@ return array(
 			'default' => 'File Download',
 		),
 	),
-	// note control cta_section_alert (alert) left out
+	// note control cta_section_alert (alert) left out.
 	array(
 		'control',
 		'cta_link_file',

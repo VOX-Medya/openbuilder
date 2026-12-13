@@ -1,6 +1,6 @@
 <?php
 /**
- * reCAPTCHA (checkbox) field.
+ * The reCAPTCHA (checkbox) field.
  *
  * @package OpenBuilder
  */

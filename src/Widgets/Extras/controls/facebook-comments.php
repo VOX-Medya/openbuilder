@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 return array(
 	array( 'section', 'section_content', array( 'label' => __( 'Content', 'openbuilder' ) ) ),
-	// note control app_deprecated (alert) left out
+	// note control app_deprecated (alert) left out.
 	array(
 		'control',
 		'comments_number',

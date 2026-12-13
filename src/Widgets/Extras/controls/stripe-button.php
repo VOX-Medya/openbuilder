@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 return array(
 	array( 'section', 'section_stripe_account', array( 'label' => __( 'Account', 'openbuilder' ) ) ),
-	// note control test_environment_msg (alert) left out
+	// note control test_environment_msg (alert) left out.
 	array(
 		'control',
 		'type',
@@ -450,7 +450,7 @@ return array(
 		),
 	),
 	array( 'update', 'sandbox_mode', array( 'frontend_available' => true ) ),
-	// note control sandbox_mode_on_notice (raw_html) left out
+	// note control sandbox_mode_on_notice (raw_html) left out.
 	array( 'remove', 'sandbox_email' ),
 	array(
 		'control',
@@ -474,7 +474,7 @@ return array(
 			'default'   => '',
 		),
 	),
-	// note control custom_error_on_notice (raw_html) left out
+	// note control custom_error_on_notice (raw_html) left out.
 	array(
 		'control',
 		'error_message_global',

@@ -95,7 +95,7 @@ class Taxonomy_Type extends Template_Type {
 	}
 
 	/**
-	 * get_terms() args.
+	 * Arguments for get_terms().
 	 *
 	 * @param array $settings Settings.
 	 * @return array

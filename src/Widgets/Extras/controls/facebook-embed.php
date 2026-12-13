@@ -16,7 +16,7 @@ return array(
 	array( 'section', 'section_content', array( 'label' => __( 'Content', 'openbuilder' ) ) ),
 	// note control app_id (alert) left out
 	// note control app_eu_message (alert) left out
-	// note control widget_exclusively_web (alert) left out
+	// note control widget_exclusively_web (alert) left out.
 	array(
 		'control',
 		'type',

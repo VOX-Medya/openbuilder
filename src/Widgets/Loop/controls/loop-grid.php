@@ -308,7 +308,7 @@ return array(
 		),
 	),
 	// HOOK op skipped: group related-query
-	// HOOK op skipped: group taxonomy-query
+	// HOOK op skipped: group taxonomy-query.
 	array( 'end_section' ),
 	array(
 		'section',

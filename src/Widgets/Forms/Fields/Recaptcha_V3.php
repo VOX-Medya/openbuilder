@@ -1,6 +1,6 @@
 <?php
 /**
- * reCAPTCHA v3 field.
+ * The reCAPTCHA v3 field.
  *
  * @package OpenBuilder
  */

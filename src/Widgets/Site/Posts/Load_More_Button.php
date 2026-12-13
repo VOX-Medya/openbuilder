@@ -31,7 +31,7 @@ trait Load_More_Button {
 	/**
 	 * Content controls of the button.
 	 *
-	 * @param array $condition Condition of every control.
+	 * @param array  $condition    Condition of every control.
 	 * @param string $default_text Default text.
 	 */
 	protected function add_button_content_controls( array $condition, $default_text ) {

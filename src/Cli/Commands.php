@@ -1,11 +1,19 @@
 <?php
-/** Local WP-CLI administration. @package OpenBuilder */
+/**
+ * Local WP-CLI administration.
+ *
+ * @package OpenBuilder
+ */
+
 namespace OpenBuilder\Cli;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+/**
+ * WP-CLI commands for modules, theme builder templates, caches and migration.
+ */
 class Commands {
 	/**
 	 * Registers the WP-CLI commands.

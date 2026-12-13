@@ -1,11 +1,19 @@
 <?php
-/** Content-only editing using Elementor's role manager. @package OpenBuilder */
+/**
+ * Content-only editing using Elementor's role manager.
+ *
+ * @package OpenBuilder
+ */
+
 namespace OpenBuilder\Widgets\Roles;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+/**
+ * Content-only editing for the roles chosen in Elementor's role manager.
+ */
 class Module {
 	// Elementor's ROLE_MANAGER_ADVANCED, shared with its advanced role controls.
 	const OPTION = 'elementor_role-manager';
@@ -261,6 +269,8 @@ class Module {
 
 	/**
 	 * Stops the save with a 403 error.
+	 *
+	 * @throws \Exception Always.
 	 */
 	private function reject() {
 		throw new \Exception( esc_html__( 'Content-only access does not allow changes to the design or structure.', 'openbuilder' ), 403 );

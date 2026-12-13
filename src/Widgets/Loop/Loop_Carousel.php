@@ -106,7 +106,7 @@ class Loop_Carousel extends Loop_Base {
 	/**
 	 * Each item is a slide.
 	 *
-	 * @param array                          $attributes Wrapper attributes.
+	 * @param array                         $attributes Wrapper attributes.
 	 * @param \Elementor\Core\Base\Document $document   Document.
 	 * @return array
 	 */

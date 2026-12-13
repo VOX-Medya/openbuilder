@@ -11,6 +11,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+/**
+ * Removes upsell prompts from the Elementor editor and admin screens.
+ */
 class Module {
 	/** Register through the widget family loader. */
 	public function register() {

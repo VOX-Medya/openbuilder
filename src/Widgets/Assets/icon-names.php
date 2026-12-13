@@ -6,6 +6,7 @@
  *
  * @package OpenBuilder
  */
+
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }

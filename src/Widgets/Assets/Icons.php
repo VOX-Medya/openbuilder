@@ -4,12 +4,16 @@
  *
  * @package OpenBuilder
  */
+
 namespace OpenBuilder\Widgets\Assets;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+/**
+ * Custom icon sets: import and editor integration.
+ */
 final class Icons {
 	const META   = 'elementor_custom_icon_set_config';
 	const OPTION = 'elementor_custom_icon_sets_config';

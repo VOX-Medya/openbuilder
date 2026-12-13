@@ -1264,10 +1264,10 @@ class Nav_Menu extends Widget_Base {
 	/**
 	 * Adds item classes and keyboard order to menu links.
 	 *
-	 * @param array    $atts  Link attributes.
-	 * @param \WP_Post $item  Menu item.
-	 * @param \stdClass $args Menu arguments.
-	 * @param int      $depth Item depth.
+	 * @param array     $atts  Link attributes.
+	 * @param \WP_Post  $item  Menu item.
+	 * @param \stdClass $args  Menu arguments.
+	 * @param int       $depth Item depth.
 	 * @return array
 	 */
 	public function filter_link_attributes( $atts, $item, $args, $depth ) {

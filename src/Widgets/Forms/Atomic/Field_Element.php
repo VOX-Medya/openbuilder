@@ -277,7 +277,7 @@ abstract class Field_Element extends Atomic_Widget_Base {
 	}
 
 	/**
-	 * px size value.
+	 * Builds a px size value.
 	 *
 	 * @param float  $size Size.
 	 * @param string $unit Unit.

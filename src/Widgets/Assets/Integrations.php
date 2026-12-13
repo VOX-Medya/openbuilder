@@ -4,12 +4,16 @@
  *
  * @package OpenBuilder
  */
+
 namespace OpenBuilder\Widgets\Assets;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+/**
+ * Settings for the Adobe Fonts and Font Awesome Pro kits.
+ */
 final class Integrations {
 	const ADOBE      = 'elementor_typekit-kit-id';
 	const ADOBE_DATA = 'elementor_typekit-data';

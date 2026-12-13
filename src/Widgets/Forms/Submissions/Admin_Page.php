@@ -353,12 +353,16 @@ class Admin_Page {
 			'delete'  => __( 'Submission deleted permanently.', 'openbuilder' ),
 		);
 		if ( $count ) {
-			/* translators: %s: number of submissions. */
 			$bulk = array(
+				/* translators: %s: number of submissions. */
 				'bulk-trash'   => _n( '%s submission moved to the trash.', '%s submissions moved to the trash.', $count, 'openbuilder' ),
+				/* translators: %s: number of submissions. */
 				'bulk-restore' => _n( '%s submission restored.', '%s submissions restored.', $count, 'openbuilder' ),
+				/* translators: %s: number of submissions. */
 				'bulk-delete'  => _n( '%s submission deleted permanently.', '%s submissions deleted permanently.', $count, 'openbuilder' ),
+				/* translators: %s: number of submissions. */
 				'bulk-read'    => _n( '%s submission marked as read.', '%s submissions marked as read.', $count, 'openbuilder' ),
+				/* translators: %s: number of submissions. */
 				'bulk-unread'  => _n( '%s submission marked as unread.', '%s submissions marked as unread.', $count, 'openbuilder' ),
 			);
 			if ( isset( $bulk[ $done ] ) ) {

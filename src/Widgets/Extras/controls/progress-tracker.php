@@ -60,7 +60,7 @@ return array(
 			'condition'          => array( 'relative_to' => 'selector' ),
 		),
 	),
-	// note control relative_to_description (raw_html) left out
+	// note control relative_to_description (raw_html) left out.
 	array(
 		'control',
 		'direction',
