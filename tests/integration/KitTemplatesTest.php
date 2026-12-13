@@ -379,7 +379,7 @@ class KitTemplatesTest extends TestCase {
 		$this->assertSame( array( 'type' => 'include', 'name' => 'general', 'sub_name' => '', 'sub_id' => '' ), $entry['ob_conditions'][0] );
 		$this->assertSame( 'exclude', $entry['ob_conditions'][1]['type'] );
 		$this->assertSame( (string) $page, $entry['ob_conditions'][2]['sub_id'] );
-		$this->assertSame( array( 'object' => 'post', 'type' => 'page', 'slug' => get_post_field( 'post_name', $page ) ), $entry['ob_conditions'][2]['ref'] );
+		$this->assertSame( array( 'object' => 'post', 'type' => 'page', 'slug' => get_post_field( 'post_name', $page ), 'path' => get_page_uri( $page ) ), $entry['ob_conditions'][2]['ref'] );
 
 		// The premium add-on reads only the first plain include condition.
 		$this->assertSame( array( array( 'type' => 'include', 'name' => 'general', 'sub_name' => '', 'sub_id' => '' ) ), $entry['conditions'] );
@@ -531,7 +531,7 @@ class KitTemplatesTest extends TestCase {
 		$this->assertCount( 2, $report['created'] );
 
 		$notes = $importer->get_import_session_metadata();
-		$this->assertSame( array(), $notes['previous_conditions'] );
+		$this->assertSame( array(), $notes['removed_conditions'] );
 		$this->assertCount( 1, $notes['skipped'] );
 		$this->assertSame( $new_header, $notes['skipped'][0]['template'] );
 		$this->assertSame( array( $owner ), $notes['skipped'][0]['held_by'] );
@@ -546,7 +546,7 @@ class KitTemplatesTest extends TestCase {
 		$this->assertSame( array( 'include/singular/page/' . $page, 'exclude/singular/page/1' ), $this->conditions_of( $other ), 'A footer is another location.' );
 
 		$notes = $importer->get_import_session_metadata();
-		$this->assertSame( array( $owner => array( 'include/singular/page/' . $page ) ), $notes['previous_conditions'] );
+		$this->assertSame( array( $owner => array( 'include/singular/page/' . $page ) ), $notes['removed_conditions'] );
 		$this->assertSame( array(), $notes['skipped'] );
 		$this->assertArrayHasKey( $moved, $this->manager->get_cache()->get_by_location( 'header' ) );
 
@@ -566,6 +566,170 @@ class KitTemplatesTest extends TestCase {
 		$this->assertNotNull( get_post( $new_header ), 'Another import session is left alone.' );
 		$this->assertArrayNotHasKey( $moved, $this->manager->get_cache()->get_by_location( 'header' ) );
 		$this->assertArrayHasKey( $owner, $this->manager->get_cache()->get_by_location( 'header' ) );
+	}
+
+	/**
+	 * Imports one header and returns the pieces the review tests need.
+	 *
+	 * @param string $session Session ID.
+	 * @param array  $custom  Customization.
+	 * @return array
+	 */
+	private function import_one_header( $session, array $custom = array(), array $conditions = array() ) {
+		$kit    = $this->template( 'header', 'OB kit one header ' . $session, $conditions );
+		$export = ( new Export_Runner() )->export_templates( array( $kit ) );
+		wp_delete_post( $kit, true );
+		$data     = $this->unpack( $export, $session, $custom );
+		$importer = new Import_Runner();
+		return array( $kit, $data, $importer, $importer->import( $data, array() ) );
+	}
+
+	public function test_revert_deletes_only_what_the_import_recorded() {
+		list( $kit, $data, $importer, $result ) = $this->import_one_header( 'obkit-rv1' );
+		$new   = $result['templates']['succeed'][ $kit ];
+		$notes = $importer->get_import_session_metadata();
+		$this->assertSame( array( $new ), $notes['created'] );
+
+		// A later duplicate inherits the session marker but is not part of the import.
+		$copy = $this->template( 'header', 'OB kit later duplicate' );
+		update_post_meta( $copy, '_elementor_import_session_id', 'obkit-rv1' );
+
+		$session = array( 'session_id' => 'obkit-rv1', 'runners' => array( KitModule::RUNNER_NAME => $notes ) );
+		( new Revert_Runner() )->revert( $session );
+		$this->assertNull( get_post( $new ) );
+		$this->assertNotNull( get_post( $copy ), 'A duplicate is not deleted.' );
+
+		// An empty ledger deletes nothing, even for tagged posts.
+		( new Revert_Runner() )->revert( array( 'session_id' => 'obkit-rv1', 'runners' => array( KitModule::RUNNER_NAME => array() ) ) );
+		$this->assertNotNull( get_post( $copy ) );
+
+		// A recorded post that lost the marker is also left alone.
+		delete_post_meta( $copy, '_elementor_import_session_id' );
+		( new Revert_Runner() )->revert( array( 'session_id' => 'obkit-rv1', 'runners' => array( KitModule::RUNNER_NAME => array( 'created' => array( $copy ) ) ) ) );
+		$this->assertNotNull( get_post( $copy ) );
+	}
+
+	public function test_a_failing_template_import_leaves_no_orphan_and_no_callback() {
+		$kit    = $this->template( 'header', 'OB kit failing header' );
+		$ok     = $this->template( 'footer', 'OB kit surviving footer' );
+		$export = ( new Export_Runner() )->export_templates( array( $kit, $ok ) );
+		wp_delete_post( $kit, true );
+		wp_delete_post( $ok, true );
+		$data = $this->unpack( $export, 'obkit-fail' );
+
+		$thrower = function ( $document ) {
+			if ( 'header' === $document->get_name() ) {
+				throw new \Error( 'widget import exploded' );
+			}
+		};
+		add_action( 'elementor/document/after_save', $thrower );
+		$importer = new Import_Runner();
+		$result   = $importer->import( $data, array() );
+		remove_action( 'elementor/document/after_save', $thrower );
+
+		$this->assertArrayHasKey( $kit, $result['templates']['failed'] );
+		$this->assertArrayHasKey( $ok, $result['templates']['succeed'] );
+		$this->assertFalse( has_filter( 'elementor/template_library/import_images/new_attachment' ) );
+		$orphans = get_posts( array( 'post_type' => 'elementor_library', 'title' => 'OB kit failing header', 'post_status' => 'any', 'fields' => 'ids' ) );
+		$this->assertSame( array(), $orphans, 'The half-made template is removed.' );
+		$notes = $importer->get_import_session_metadata();
+		$this->assertSame( array( $result['templates']['succeed'][ $ok ] ), $notes['created'], 'Finished templates stay revertable.' );
+	}
+
+	public function test_malformed_template_files_fail_one_template_only() {
+		$kit    = $this->template( 'header', 'OB kit broken file' );
+		$ok     = $this->template( 'footer', 'OB kit fine file' );
+		$export = ( new Export_Runner() )->export_templates( array( $kit, $ok ) );
+		wp_delete_post( $kit, true );
+		wp_delete_post( $ok, true );
+		$data = $this->unpack( $export, 'obkit-bad' );
+		file_put_contents( $data['extracted_directory_path'] . 'templates/' . $kit . '.json', '{not json' );
+
+		$importer = new Import_Runner();
+		$result   = $importer->import( $data, array() );
+		$this->assertArrayHasKey( $kit, $result['templates']['failed'] );
+		$this->assertArrayHasKey( $ok, $result['templates']['succeed'] );
+		$this->assertCount( 1, $importer->get_import_session_metadata()['created'] );
+	}
+
+	public function test_a_failed_override_write_restores_the_owner_and_reports_it() {
+		$page  = $this->page( 'ob-kit-failwrite' );
+		$owner = $this->template( 'header', 'OB kit failwrite owner', array( 'include/singular/page/' . $page ) );
+		$block = function ( $check, $object_id, $key ) use ( $owner ) {
+			return ( '_elementor_conditions' === $key && (int) $object_id !== $owner ) ? false : $check;
+		};
+		$kit    = $this->template( 'header', 'OB kit failwrite kit', array( 'include/singular/page/' . $page ) );
+		$export = ( new Export_Runner() )->export_templates( array( $kit ) );
+		wp_delete_post( $kit, true );
+		$data = $this->unpack( $export, 'obkit-fw', array( 'templates' => array( 'themeBuilder' => array( 'overrideConditions' => array( (string) $kit ) ) ) ) );
+
+		add_filter( 'update_post_metadata', $block, 10, 3 );
+		$importer = new Import_Runner();
+		$result   = $importer->import( $data, array() );
+		remove_filter( 'update_post_metadata', $block, 10 );
+
+		$this->assertSame( array( 'include/singular/page/' . $page ), $this->conditions_of( $owner ), 'The owner keeps its place.' );
+		$this->assertArrayHasKey( $kit, $result['templates']['failed'] );
+		$this->assertSame( array(), $importer->get_import_session_metadata()['removed_conditions'] );
+		$this->assertSame( array(), $this->conditions_of( $result['templates']['succeed'][ $kit ] ) );
+	}
+
+	public function test_conditions_and_location_in_kit_meta_are_ignored() {
+		$kit    = $this->template( 'popup', 'OB kit meta popup' );
+		$export = ( new Export_Runner() )->export_templates( array( $kit ) );
+		wp_delete_post( $kit, true );
+		$export['files'][0]['data']['metadata']['_elementor_conditions'] = array( 'include/general' );
+		$export['files'][0]['data']['metadata']['_elementor_location']   = 'bogus';
+		$data   = $this->unpack( $export, 'obkit-meta' );
+		$result = ( new Import_Runner() )->import( $data, array() );
+		$new    = $result['templates']['succeed'][ $kit ];
+		$this->assertSame( array(), $this->conditions_of( $new ), 'Conditions only come from the validated manifest.' );
+		$this->assertNotSame( 'bogus', get_post_meta( $new, '_elementor_location', true ) );
+	}
+
+	public function test_revert_keeps_conditions_an_admin_added_after_the_import() {
+		$page  = $this->page( 'ob-kit-keepedit' );
+		$owner = $this->template( 'header', 'OB kit keepedit owner', array( 'include/singular/page/' . $page ) );
+		list( $kit, , $importer, $result ) = $this->import_one_header( 'obkit-ke', array( 'templates' => array( 'themeBuilder' => array( 'overrideConditions' => array() ) ) ), array( 'include/singular/page/' . $page ) );
+		// The helper exports its own template; override it by id after the fact.
+		$importer = new Import_Runner();
+		$export   = ( new Export_Runner() )->export_templates( array( $owner ) );
+		$data     = $this->unpack( $export, 'obkit-ke2', array( 'templates' => array( 'themeBuilder' => array( 'overrideConditions' => array( (string) $owner ) ) ) ) );
+		$this->manager->save_conditions( $owner, array( 'include/singular/page/' . $page ) );
+		$result = $importer->import( $data, array() );
+		$this->assertSame( array(), $this->conditions_of( $owner ), 'The import moved the place.' );
+
+		// An admin gives the old owner another condition afterwards.
+		$this->manager->save_conditions( $owner, array( 'exclude/singular/page/1' ) );
+		( new Revert_Runner() )->revert( array( 'session_id' => 'obkit-ke2', 'runners' => array( KitModule::RUNNER_NAME => $importer->get_import_session_metadata() ) ) );
+
+		$this->assertEqualsCanonicalizing( array( 'exclude/singular/page/1', 'include/singular/page/' . $page ), $this->conditions_of( $owner ) );
+	}
+
+	public function test_pages_with_the_same_slug_resolve_by_full_path() {
+		$parent_a = $this->page( 'ob-kit-pa' );
+		$parent_b = $this->page( 'ob-kit-pb' );
+		$slug     = 'ob-kit-contact-' . strtolower( wp_generate_password( 5, false, false ) );
+		$child    = function ( $parent ) use ( $slug ) {
+			$id = wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_title' => 'OB kit child', 'post_name' => $slug, 'post_parent' => $parent ) );
+			$this->posts[] = $id;
+			return $id;
+		};
+		$a    = $child( $parent_a );
+		$b    = $child( $parent_b );
+		$refs = new \OpenBuilder\ThemeBuilder\Kit\Condition_Refs( $this->manager );
+
+		$entries = $refs->describe_all( array( 'include/singular/page/' . $b ) );
+		$this->assertStringContainsString( '/' . $slug, $entries[0]['ref']['path'] );
+		$found = $refs->resolve_all( $entries );
+		$this->assertSame( array( 'include/singular/page/' . $b ), $found['conditions'], 'The second page, not the first.' );
+
+		// A Pro-written kit only has the slug: two matches are ambiguous and reported, not guessed.
+		unset( $entries[0]['ref']['path'] );
+		$ambiguous = $refs->resolve_all( $entries );
+		$this->assertSame( array(), $ambiguous['conditions'] );
+		$this->assertCount( 1, $ambiguous['unresolved'] );
+		$this->assertNotSame( $a, $b );
 	}
 
 	public function test_conditions_are_remapped_when_the_import_runs() {

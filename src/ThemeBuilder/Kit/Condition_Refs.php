@@ -239,6 +239,7 @@ class Condition_Refs {
 					'object' => 'post',
 					'type'   => $post->post_type,
 					'slug'   => $post->post_name,
+					'path'   => is_post_type_hierarchical( $post->post_type ) ? get_page_uri( $post ) : $post->post_name,
 				);
 			}
 		} elseif ( 'term' === $kind ) {
@@ -312,16 +313,26 @@ class Condition_Refs {
 		if ( empty( $ref['slug'] ) || empty( $ref['type'] ) || ! post_type_exists( (string) $ref['type'] ) ) {
 			return 0;
 		}
+		$type = (string) $ref['type'];
+		// Hierarchical types may reuse a slug under different parents: the full path decides.
+		if ( ! empty( $ref['path'] ) && is_post_type_hierarchical( $type ) ) {
+			$page = get_page_by_path( (string) $ref['path'], OBJECT, $type );
+			return $page ? (int) $page->ID : 0;
+		}
 		$ids = get_posts(
 			array(
-				'post_type'        => (string) $ref['type'],
+				'post_type'        => $type,
 				'name'             => sanitize_title( (string) $ref['slug'] ),
 				'post_status'      => 'any',
-				'numberposts'      => 1,
+				'numberposts'      => 2,
 				'fields'           => 'ids',
 				'suppress_filters' => true,
 			)
 		);
+		// Two posts with the same slug and no path to tell them apart: do not guess.
+		if ( count( $ids ) > 1 ) {
+			return 0;
+		}
 		return $ids ? (int) $ids[0] : 0;
 	}
 }

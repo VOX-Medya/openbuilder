@@ -7,7 +7,6 @@
 
 namespace OpenBuilder\ThemeBuilder\Kit;
 
-use Elementor\Core\Base\Document;
 use Elementor\TemplateLibrary\Source_Local;
 use OpenBuilder\ThemeBuilder\Module as ThemeBuilder;
 
@@ -45,33 +44,28 @@ trait Revert_Logic {
 		$conditions = ThemeBuilder::instance()->get_conditions_manager();
 		$metadata   = isset( $data['runners'][ static::get_name() ] ) && is_array( $data['runners'][ static::get_name() ] ) ? $data['runners'][ static::get_name() ] : array();
 
-		$query = new \WP_Query(
-			array(
-				'post_type'      => Source_Local::CPT,
-				'post_status'    => array( 'any', 'trash' ),
-				'posts_per_page' => -1,
-				'fields'         => 'ids',
-				'meta_query'     => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query
-					array(
-						'key'   => Document::TYPE_META_KEY,
-						'value' => Module::document_types(),
-					),
-					array(
-						'key'   => static::META_KEY_ELEMENTOR_IMPORT_SESSION_ID,
-						'value' => $data['session_id'],
-					),
-				),
-			)
-		);
-
-		foreach ( $query->posts as $post_id ) {
-			wp_delete_post( $post_id, true );
+		// Only what the import recorded as created, and only while it still carries this session's marker:
+		// a later duplicate inherits the marker but was never created by the import.
+		$created = isset( $metadata['created'] ) && is_array( $metadata['created'] ) ? array_map( 'intval', $metadata['created'] ) : array();
+		foreach ( $created as $post_id ) {
+			$post = get_post( $post_id );
+			if ( $post && Source_Local::CPT === $post->post_type
+				&& (string) get_post_meta( $post_id, static::META_KEY_ELEMENTOR_IMPORT_SESSION_ID, true ) === (string) $data['session_id'] ) {
+				wp_delete_post( $post_id, true );
+			}
 		}
 
-		$previous = isset( $metadata['previous_conditions'] ) && is_array( $metadata['previous_conditions'] ) ? $metadata['previous_conditions'] : array();
-		foreach ( $previous as $template_id => $saved ) {
-			if ( get_post( (int) $template_id ) ) {
-				$conditions->save_conditions( (int) $template_id, (array) $saved );
+		// Give back only the condition strings the import took away; edits made since stay.
+		$removed = isset( $metadata['removed_conditions'] ) && is_array( $metadata['removed_conditions'] ) ? $metadata['removed_conditions'] : array();
+		foreach ( $removed as $template_id => $strings ) {
+			if ( ! get_post( (int) $template_id ) ) {
+				continue;
+			}
+			$current = get_post_meta( (int) $template_id, '_elementor_conditions', true );
+			$current = is_array( $current ) ? $current : array();
+			$merged  = array_values( array_unique( array_merge( $current, (array) $strings ) ) );
+			if ( $merged !== $current ) {
+				$conditions->save_conditions( (int) $template_id, $merged );
 			}
 		}
 
