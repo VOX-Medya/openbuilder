@@ -164,7 +164,7 @@ class Store_Hooks {
 	 */
 	public function notice_styles() {
 		if ( $this->styled_notices() ) {
-			wp_enqueue_style( 'e-woocommerce-notices', OPENBUILDER_URL . 'assets/css/widgets/woocommerce-notices.css', array(), OPENBUILDER_VERSION );
+			wp_enqueue_style( 'e-woocommerce-notices', \OpenBuilder\Support\Assets::src( 'assets/css/widgets/woocommerce-notices.css' ), array(), OPENBUILDER_VERSION );
 		}
 	}
 

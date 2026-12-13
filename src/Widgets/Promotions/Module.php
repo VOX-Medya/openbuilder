@@ -313,7 +313,7 @@ class Module {
 	 * @param mixed $context Context.
 	 */
 	private function enqueue_assets( $context ) {
-		wp_enqueue_style( 'openbuilder-promotions-' . $context, esc_url( OPENBUILDER_URL . 'assets/css/promotions-' . $context . '.css' ), array(), OPENBUILDER_VERSION );
-		wp_enqueue_script( 'openbuilder-promotions', esc_url( OPENBUILDER_URL . 'assets/js/promotions-ui.js' ), array(), OPENBUILDER_VERSION, true );
+		wp_enqueue_style( 'openbuilder-promotions-' . $context, esc_url( \OpenBuilder\Support\Assets::src( 'assets/css/promotions-' . $context . '.css' ) ), array(), OPENBUILDER_VERSION );
+		wp_enqueue_script( 'openbuilder-promotions', esc_url( \OpenBuilder\Support\Assets::src( 'assets/js/promotions-ui.js' ) ), array(), OPENBUILDER_VERSION, true );
 	}
 }

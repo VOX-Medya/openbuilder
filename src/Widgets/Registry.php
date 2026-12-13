@@ -345,7 +345,7 @@ final class Registry {
 		if ( $responsive && is_readable( self::templates_path() . $file ) ) {
 			return \Elementor\Plugin::$instance->frontend->get_frontend_file( $file, 'custom-ob-', self::templates_path() . $file )->get_url();
 		}
-		return OPENBUILDER_URL . 'assets/css/widgets/' . $file;
+		return \OpenBuilder\Support\Assets::src( 'assets/css/widgets/' . $file );
 	}
 
 	/**
@@ -382,7 +382,7 @@ final class Registry {
 				}
 				wp_register_script(
 					$handle,
-					OPENBUILDER_URL . 'assets/' . $script['file'],
+					\OpenBuilder\Support\Assets::src( 'assets/' . $script['file'] ),
 					isset( $script['deps'] ) ? $script['deps'] : array( 'jquery', 'elementor-frontend' ),
 					isset( $script['version'] ) ? $script['version'] : OPENBUILDER_VERSION,
 					true

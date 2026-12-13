@@ -143,7 +143,7 @@ class Hidden extends Field_Element {
 	public function register_frontend_handlers() {
 		wp_register_script(
 			self::SCRIPT_HANDLE,
-			OPENBUILDER_URL . 'assets/js/frontend/forms-atomic-hidden.js',
+			\OpenBuilder\Support\Assets::src( 'assets/js/frontend/forms-atomic-hidden.js' ),
 			array(),
 			OPENBUILDER_VERSION,
 			true

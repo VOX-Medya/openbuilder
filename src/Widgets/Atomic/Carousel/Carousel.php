@@ -287,6 +287,6 @@ class Carousel extends Atomic_Element_Base {
 	 * Registers the front end handler.
 	 */
 	public function register_frontend_handlers() {
-		wp_register_script( Module::SCRIPT_HANDLE, OPENBUILDER_URL . 'assets/js/frontend/atomic-carousel.js', array(), OPENBUILDER_VERSION, true );
+		wp_register_script( Module::SCRIPT_HANDLE, \OpenBuilder\Support\Assets::src( 'assets/js/frontend/atomic-carousel.js' ), array(), OPENBUILDER_VERSION, true );
 	}
 }

@@ -139,9 +139,9 @@ class Module {
 		if ( ! current_user_can( 'publish_posts' ) ) {
 			return;
 		}
-		wp_register_script( 'openbuilder-conditions-picker', OPENBUILDER_URL . 'assets/js/conditions-picker.js', array( 'wp-i18n' ), OPENBUILDER_VERSION, true );
-		wp_enqueue_script( 'openbuilder-template-conditions', OPENBUILDER_URL . 'assets/js/editor/template-conditions.js', array( 'elementor-editor', 'wp-api-fetch', 'wp-i18n', 'openbuilder-conditions-picker' ), OPENBUILDER_VERSION, true );
-		wp_enqueue_script( 'openbuilder-preview-settings', OPENBUILDER_URL . 'assets/js/editor/preview-settings.js', array( 'elementor-editor' ), OPENBUILDER_VERSION, true );
+		wp_register_script( 'openbuilder-conditions-picker', \OpenBuilder\Support\Assets::src( 'assets/js/conditions-picker.js' ), array( 'wp-i18n' ), OPENBUILDER_VERSION, true );
+		wp_enqueue_script( 'openbuilder-template-conditions', \OpenBuilder\Support\Assets::src( 'assets/js/editor/template-conditions.js' ), array( 'elementor-editor', 'wp-api-fetch', 'wp-i18n', 'openbuilder-conditions-picker' ), OPENBUILDER_VERSION, true );
+		wp_enqueue_script( 'openbuilder-preview-settings', \OpenBuilder\Support\Assets::src( 'assets/js/editor/preview-settings.js' ), array( 'elementor-editor' ), OPENBUILDER_VERSION, true );
 		wp_add_inline_script(
 			'openbuilder-template-conditions',
 			'window.openBuilderTemplateConditions = ' . wp_json_encode(
@@ -158,7 +158,7 @@ class Module {
 	 * Editor: styles of that dialog.
 	 */
 	public function enqueue_editor_conditions_style() {
-		wp_enqueue_style( 'openbuilder-template-conditions', OPENBUILDER_URL . 'assets/css/editor-template-conditions.css', array(), OPENBUILDER_VERSION );
+		wp_enqueue_style( 'openbuilder-template-conditions', \OpenBuilder\Support\Assets::src( 'assets/css/editor-template-conditions.css' ), array(), OPENBUILDER_VERSION );
 	}
 
 	/**

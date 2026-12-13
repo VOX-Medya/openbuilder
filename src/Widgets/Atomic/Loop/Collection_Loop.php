@@ -187,7 +187,7 @@ class Collection_Loop extends Part {
 		}
 		wp_register_script(
 			self::SCRIPT_HANDLE,
-			OPENBUILDER_URL . 'assets/js/frontend/collection-loop.js',
+			\OpenBuilder\Support\Assets::src( 'assets/js/frontend/collection-loop.js' ),
 			$deps,
 			OPENBUILDER_VERSION,
 			true

@@ -40,7 +40,7 @@ class Interactions {
 	public function register_script() {
 		wp_register_script(
 			self::SCRIPT_HANDLE,
-			OPENBUILDER_URL . 'assets/js/frontend/interactions.js',
+			\OpenBuilder\Support\Assets::src( 'assets/js/frontend/interactions.js' ),
 			array( 'motion-js', 'elementor-interactions-shared-utils' ),
 			OPENBUILDER_VERSION,
 			true

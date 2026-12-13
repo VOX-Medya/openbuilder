@@ -112,14 +112,14 @@ class Display_Conditions {
 
 	/** Enqueues the standalone editor and its condition schema. */
 	public function enqueue_editor_script() {
-		wp_enqueue_script( 'ob-display-conditions-editor', OPENBUILDER_URL . 'assets/js/frontend/display-conditions-editor.js', array( 'elementor-editor', 'wp-i18n' ), OPENBUILDER_VERSION, true );
+		wp_enqueue_script( 'ob-display-conditions-editor', \OpenBuilder\Support\Assets::src( 'assets/js/frontend/display-conditions-editor.js' ), array( 'elementor-editor', 'wp-i18n' ), OPENBUILDER_VERSION, true );
 		wp_set_script_translations( 'ob-display-conditions-editor', 'openbuilder' );
 		wp_localize_script( 'ob-display-conditions-editor', 'obDisplayConditions', $this->editor_schema() );
 	}
 
 	/** Enqueues editor-only styles. */
 	public function enqueue_editor_style() {
-		wp_enqueue_style( 'ob-display-conditions-editor', OPENBUILDER_URL . 'assets/css/display-conditions-editor.css', array( 'elementor-editor' ), OPENBUILDER_VERSION );
+		wp_enqueue_style( 'ob-display-conditions-editor', \OpenBuilder\Support\Assets::src( 'assets/css/display-conditions-editor.css' ), array( 'elementor-editor' ), OPENBUILDER_VERSION );
 	}
 
 	/**

@@ -87,7 +87,7 @@ class Module {
 
 		wp_enqueue_script(
 			self::SCRIPT,
-			OPENBUILDER_URL . 'assets/js/editor/library-tab.js',
+			\OpenBuilder\Support\Assets::src( 'assets/js/editor/library-tab.js' ),
 			array( 'elementor-editor', 'jquery', 'wp-i18n' ),
 			OPENBUILDER_VERSION,
 			true
@@ -104,7 +104,7 @@ class Module {
 
 		wp_enqueue_style(
 			self::SCRIPT,
-			OPENBUILDER_URL . 'assets/css/library-tab.css',
+			\OpenBuilder\Support\Assets::src( 'assets/css/library-tab.css' ),
 			array(),
 			OPENBUILDER_VERSION
 		);

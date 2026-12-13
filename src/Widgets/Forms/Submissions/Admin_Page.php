@@ -112,8 +112,8 @@ class Admin_Page {
 	 */
 	public function enqueue( $hook ) {
 		if ( $hook && $hook === $this->hook ) {
-			wp_enqueue_style( 'openbuilder-admin', OPENBUILDER_URL . 'assets/css/admin.css', array(), OPENBUILDER_VERSION );
-			wp_enqueue_script( 'openbuilder-submissions', OPENBUILDER_URL . 'assets/js/submissions-admin.js', array(), OPENBUILDER_VERSION, true );
+			wp_enqueue_style( 'openbuilder-admin', \OpenBuilder\Support\Assets::src( 'assets/css/admin.css' ), array(), OPENBUILDER_VERSION );
+			wp_enqueue_script( 'openbuilder-submissions', \OpenBuilder\Support\Assets::src( 'assets/js/submissions-admin.js' ), array(), OPENBUILDER_VERSION, true );
 		}
 	}
 

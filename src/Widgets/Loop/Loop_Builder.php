@@ -112,14 +112,14 @@ class Loop_Builder {
 		// Registers mega menu, nested carousel and off-canvas as nested element types.
 		wp_enqueue_script(
 			'ob-nested-elements-editor',
-			OPENBUILDER_URL . 'assets/js/frontend/nested-elements-editor.js',
+			\OpenBuilder\Support\Assets::src( 'assets/js/frontend/nested-elements-editor.js' ),
 			array( 'elementor-editor', 'wp-i18n' ),
 			OPENBUILDER_VERSION,
 			true
 		);
 		wp_enqueue_script(
 			'ob-loop-editor',
-			OPENBUILDER_URL . 'assets/js/frontend/loop-editor.js',
+			\OpenBuilder\Support\Assets::src( 'assets/js/frontend/loop-editor.js' ),
 			array( 'elementor-editor', 'ob-site-query-control' ),
 			OPENBUILDER_VERSION,
 			true
@@ -150,7 +150,7 @@ class Loop_Builder {
 	 * Empty state and document handles belong only to the editor preview.
 	 */
 	public function enqueue_editor_style() {
-		wp_enqueue_style( 'ob-loop-editor', OPENBUILDER_URL . 'assets/css/loop-editor.css', array(), OPENBUILDER_VERSION );
+		wp_enqueue_style( 'ob-loop-editor', \OpenBuilder\Support\Assets::src( 'assets/css/loop-editor.css' ), array(), OPENBUILDER_VERSION );
 	}
 
 	/**

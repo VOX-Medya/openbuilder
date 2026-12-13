@@ -121,7 +121,7 @@ class Module {
 	 */
 	public function enqueue_editor() {
 		if ( $this->is_restricted() ) {
-			wp_enqueue_script( 'openbuilder-roles-content', OPENBUILDER_URL . 'assets/js/editor/roles-content.js', array( 'elementor-editor' ), OPENBUILDER_VERSION, true );
+			wp_enqueue_script( 'openbuilder-roles-content', \OpenBuilder\Support\Assets::src( 'assets/js/editor/roles-content.js' ), array( 'elementor-editor' ), OPENBUILDER_VERSION, true );
 		}
 	}
 

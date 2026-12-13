@@ -599,7 +599,7 @@ class Page_Transitions {
 		wp_enqueue_script( 'instant-page', OPENBUILDER_URL . 'assets/lib/instant-page/instant-page.min.js', array(), '5.1.0', true );
 		add_filter( 'script_loader_tag', array( $this, 'module_type' ), 10, 2 );
 
-		wp_enqueue_script( 'page-transitions', OPENBUILDER_URL . 'assets/js/frontend/effects-page-transitions.js', array(), OPENBUILDER_VERSION, false );
+		wp_enqueue_script( 'page-transitions', \OpenBuilder\Support\Assets::src( 'assets/js/frontend/effects-page-transitions.js' ), array(), OPENBUILDER_VERSION, false );
 	}
 
 	/**

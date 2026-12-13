@@ -34,7 +34,7 @@ class Frontend {
 	public static function register_script() {
 		wp_register_script(
 			self::HANDLE,
-			OPENBUILDER_URL . 'assets/js/frontend/openbuilder-frontend.js',
+			\OpenBuilder\Support\Assets::src( 'assets/js/frontend/openbuilder-frontend.js' ),
 			array( 'jquery', 'elementor-frontend-modules' ),
 			OPENBUILDER_VERSION,
 			true

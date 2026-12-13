@@ -111,7 +111,7 @@ final class Manager {
 			return;
 		}
 		wp_enqueue_media();
-		wp_enqueue_script( 'openbuilder-assets-admin', OPENBUILDER_URL . 'assets/js/assets-admin.js', array( 'jquery', 'media-views' ), OPENBUILDER_VERSION, true );
+		wp_enqueue_script( 'openbuilder-assets-admin', \OpenBuilder\Support\Assets::src( 'assets/js/assets-admin.js' ), array( 'jquery', 'media-views' ), OPENBUILDER_VERSION, true );
 		wp_localize_script(
 			'openbuilder-assets-admin',
 			'openbuilderAssets',
@@ -120,7 +120,7 @@ final class Manager {
 				'select' => __( 'Select font file', 'openbuilder' ),
 			)
 		);
-		wp_enqueue_style( 'openbuilder-assets-admin', OPENBUILDER_URL . 'assets/css/assets-admin.css', array(), OPENBUILDER_VERSION );
+		wp_enqueue_style( 'openbuilder-assets-admin', \OpenBuilder\Support\Assets::src( 'assets/css/assets-admin.css' ), array(), OPENBUILDER_VERSION );
 	}
 
 	/** Register custom editing views. */

@@ -246,7 +246,7 @@ class Module {
 	 * Editor helper: gives new form fields a unique ID and loads the lists of mailing services.
 	 */
 	public function enqueue_editor_script() {
-		wp_enqueue_script( 'ob-forms-editor', OPENBUILDER_URL . 'assets/js/frontend/forms-editor.js', array( 'elementor-editor', 'wp-i18n' ), OPENBUILDER_VERSION, true );
+		wp_enqueue_script( 'ob-forms-editor', \OpenBuilder\Support\Assets::src( 'assets/js/frontend/forms-editor.js' ), array( 'elementor-editor', 'wp-i18n' ), OPENBUILDER_VERSION, true );
 		wp_localize_script(
 			'ob-forms-editor',
 			'obFormsEditor',

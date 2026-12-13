@@ -99,7 +99,7 @@ class Query_Module {
 	public function enqueue_editor_script() {
 		wp_enqueue_script(
 			'ob-site-query-control',
-			OPENBUILDER_URL . 'assets/js/frontend/site-editor-query-control.js',
+			\OpenBuilder\Support\Assets::src( 'assets/js/frontend/site-editor-query-control.js' ),
 			array( 'elementor-editor' ),
 			OPENBUILDER_VERSION,
 			true

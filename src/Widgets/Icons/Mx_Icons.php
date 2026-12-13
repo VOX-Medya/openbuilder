@@ -45,13 +45,13 @@ final class Mx_Icons {
 
 		wp_enqueue_style(
 			'openbuilder-mx-icons-editor',
-			OPENBUILDER_URL . 'assets/css/mx-icons-editor.css',
+			\OpenBuilder\Support\Assets::src( 'assets/css/mx-icons-editor.css' ),
 			array(),
 			OPENBUILDER_VERSION
 		);
 		wp_enqueue_script(
 			$handle,
-			OPENBUILDER_URL . 'assets/js/frontend/mx-icons-renderer.js',
+			\OpenBuilder\Support\Assets::src( 'assets/js/frontend/mx-icons-renderer.js' ),
 			array(),
 			OPENBUILDER_VERSION,
 			true
