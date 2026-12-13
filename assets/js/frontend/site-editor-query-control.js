@@ -66,11 +66,17 @@
 					return;
 				}
 
-				this.addControlSpinner();
+				// The control view has no spinner helper of its own: show one beside the title while the titles load.
+				var $spinner = $( '<span class="elementor-control-spinner"><i class="eicon-spinner eicon-animation-spin"></i>&nbsp;</span>' );
+				this.$el.find( '.elementor-control-title' ).first().after( $spinner );
 
 				window.elementorCommon.ajax.addRequest( 'openbuilder_query_titles', {
 					data: $.extend( this.requestData(), { id: Array.isArray( ids ) ? ids : [ ids ] } ),
+					error: function () {
+						$spinner.remove();
+					},
 					success: function ( labels ) {
+						$spinner.remove();
 						self.titlesLoaded = true;
 						self.model.set( 'options', labels );
 						self.render();
