@@ -1,0 +1,174 @@
+/** Editor preview only: loop template workflow. */
+.e-loop-empty-view__wrapper:has(.ob-loop-cta) {
+	min-height: 280px;
+	background: transparent;
+}
+.ob-loop-cta {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 20px;
+	font-family: sans-serif;
+}
+.ob-loop-cta__content,
+.ob-loop-cta__placeholder {
+	border: 1px dashed #a4afb7;
+	border-radius: 4px;
+	background: #f5f5f5;
+	min-height: 280px;
+}
+.ob-loop-cta__content {
+	padding: 24px;
+	text-align: center;
+	color: #515962;
+}
+.ob-loop-cta__content h3 {
+	font-size: 18px;
+	margin: 16px 0 12px;
+}
+.ob-loop-cta__content p {
+	font-size: 13px;
+	line-height: 1.5;
+}
+.ob-loop-cta__create {
+	padding: 10px 16px;
+	border: 0;
+	border-radius: 3px;
+	background: #93003c;
+	color: #fff;
+	cursor: pointer;
+}
+.ob-loop-back {
+	position: absolute;
+	inset-block-start: 0;
+	inset-inline-start: 0;
+	z-index: 100;
+	border: 0;
+	padding: 8px 12px;
+	background: #93003c;
+	color: #fff;
+	cursor: pointer;
+}
+[data-elementor-type="loop-item"]:has(> .ob-loop-back) {
+	position: relative;
+}
+@media (max-width: 767px) {
+	.ob-loop-cta { grid-template-columns: 1fr; }
+	.ob-loop-cta__placeholder { display: none; }
+}
+
+/* In-place loop item editing — Pro preview parity */
+.elementor-editor-preview .elementor-edit-area-active[data-elementor-type="loop-item"] .elementor-element-overlay,
+.elementor-editor-preview .elementor-edit-area-active[data-elementor-type="loop-item"] .elementor-empty,
+.elementor-editor-preview .elementor-edit-area-active[data-elementor-type="loop-item"] .elementor-add-section,
+.elementor-editor-preview .elementor-edit-area-active[data-elementor-type="loop-item"] .elementor-add-section-inline,
+.elementor-editor-preview .elementor-edit-area-active[data-elementor-type="loop-item"] .elementor-empty-view,
+.elementor-editor-preview .elementor-edit-area-active[data-elementor-type="loop-item"] .elementor-widget-empty {
+	display: initial;
+}
+
+.elementor-loop-container > div.elementor-edit-area-active:first-of-type {
+	border: 2px solid #5eead4;
+}
+
+div[class*="elementor-widget-loop"] .elementor-edit-area-active[data-editable-elementor-document],
+div[class*="elementor-widget-loop"] .elementor-edit-area-active.swiper-slide-active,
+div[class*="elementor-widget-loop"] .elementor-edit-area-active.e-loop-first-edit:first-of-type {
+	border: 2px solid #5eead4;
+}
+
+div[class*="elementor-widget-loop"] .elementor-edit-area-active .elementor-document-save-back-handle,
+div[class*="elementor-widget-loop"] .elementor-edit-area-active .ob-loop-back {
+	display: inline-flex;
+	align-items: center;
+	line-height: initial;
+	white-space: nowrap;
+}
+
+div[class*="elementor-widget-loop"] #elementor-add-new-section {
+	margin-block: 30px;
+	margin-inline: auto;
+}
+
+div[class*="elementor-widget-loop"] .elementor-add-section-inner {
+	padding-block: 15px;
+	padding-inline: 0;
+}
+
+.elementor-edit-area-active[data-elementor-type="loop-item"] .elementor-section-wrap:not(:empty) + #elementor-add-new-section {
+	display: none;
+}
+
+/* Clear the default 25px empty wrap so the add-section area can size correctly. */
+.elementor-edit-area-active[data-elementor-type="loop-item"] .elementor-section-wrap:empty {
+	min-height: 0;
+}
+
+.elementor-editor-active [class*="elementor-widget-loop"] .elementor:not([data-editable-elementor-document]):not(.e-loop-alternate-template):hover {
+	box-shadow: none;
+}
+
+.elementor-editor-active [class*="elementor-widget-loop"]:hover .elementor-document-handle:not(.elementor-document-save-back-handle) {
+	display: flex;
+	line-height: initial;
+	white-space: nowrap;
+}
+
+.elementor-editor-active [class*="elementor-widget-loop"]:hover .elementor-document-handle:not(.elementor-document-save-back-handle)::before {
+	display: block;
+}
+
+.elementor-editor-active [class*="elementor-widget-loop"]:hover .elementor-document-handle:not(.elementor-document-save-back-handle) .elementor-document-handle__inner {
+	display: flex;
+}
+
+.elementor-editor-active [class*="elementor-widget-loop"]:hover .e-loop-alternate-template {
+	box-shadow: 0 0 0 1px #9da5ae;
+}
+
+.e-loop-template-canvas {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 100vh;
+}
+
+.e-loop-template-canvas [data-elementor-type="loop-item"].e-loop-item {
+	max-width: var(--preview-width, 410px);
+	width: var(--preview-width, 410px);
+}
+
+.e-loop-template-canvas [data-elementor-type="loop-item"].e-loop-item #elementor-add-new-section {
+	width: var(--preview-width, 410px);
+}
+
+/* Back handle: Pro-like pill at the item's top-start corner */
+.elementor.elementor-edit-area-active > .ob-loop-back.elementor-document-save-back-handle {
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
+	position: absolute;
+	inset-block-start: 0;
+	inset-inline-start: 0;
+	inset-block-end: auto;
+	z-index: 2147483620;
+	margin: 0;
+	border: 0;
+	border-start-start-radius: 0;
+	border-start-end-radius: 0;
+	border-end-start-radius: 0;
+	border-end-end-radius: 3px;
+	padding-block: 8px;
+	padding-inline: 12px 14px;
+	background: var(--e-a-color-primary, #f3bafd);
+	color: var(--e-p-border-global-invert, #0c0d0e);
+	font-family: Roboto, Arial, Helvetica, sans-serif;
+	font-size: 12px;
+	line-height: 14px;
+	cursor: pointer;
+	white-space: nowrap;
+}
+
+.ob-loop-back .eicon-arrow-left,
+.ob-loop-back .eicon-arrow-right {
+	margin-inline-end: 5px;
+}

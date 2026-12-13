@@ -1,0 +1,22 @@
+{#- OpenBuilder atomic date picker. Markup kept identical to saved pages. -#}
+{%- set classes = settings.classes | merge( [ base_styles.base, 'e-default-input' ] ) | join(' ') | trim %}
+{%- set id_attr = settings._cssid is not empty ? 'id=' ~ settings._cssid | e('html_attr') : '' %}
+{%- set interactions_attr = interactions is not empty ? 'data-interactions=' ~ interactions | json_encode | e('html_attr') : '' %}
+{%- set required_attr = settings.required ? 'required' : '' %}
+{%- set agent_attr = settings['webmcp-param-description'] is not empty ? 'toolparamdescription="' ~ settings['webmcp-param-description'] | e('html_attr') ~ '"' : '' %}
+{%- set field_name = settings._cssid is not empty ? settings._cssid : id %}
+{%- set name_attr = 'name=' ~ field_name | e('html_attr') %}
+{%- set min_attr = settings.min_max.min is not empty ? 'min=' ~ settings.min_max.min | e('html_attr') : '' %}
+{%- set max_attr = settings.min_max.max is not empty ? 'max=' ~ settings.min_max.max | e('html_attr') : '' %}
+<input type="date"
+	{{ id_attr }}
+	{{ name_attr }}
+	class="{{ classes }}"	
+	data-interaction-id="{{ interaction_id | default(id) }}"
+	{{ settings.attributes | raw }} 
+	{{ interactions_attr }}
+	{{ required_attr }}
+	{{ agent_attr | raw }}
+	{{ min_attr | raw }}
+	{{ max_attr | raw }}
+/>

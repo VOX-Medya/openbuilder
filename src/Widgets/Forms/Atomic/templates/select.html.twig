@@ -1,0 +1,25 @@
+{#- OpenBuilder atomic select. Markup kept identical to saved pages. -#}
+{% set classes = settings.classes | merge( [ base_styles.base, 'e-default-select' ] ) | join(' ') | trim %}
+{% set id_attr = settings._cssid is not empty ? 'id=' ~ settings._cssid | e('html_attr') : '' %}
+{% set interactions_attr = interactions is not empty ? 'data-interactions=' ~ interactions | json_encode | e('html_attr') : '' %}
+{% set required_attr = settings.required ? 'required' : '' %}
+{% set agent_attr = settings['webmcp-param-description'] is not empty ? 'toolparamdescription="' ~ settings['webmcp-param-description'] | e('html_attr') ~ '"' : '' %}
+{% set multiple_attr = settings.multiple ? 'multiple' : '' %}
+{% set field_name = settings.name is not empty ? settings.name : ( settings._cssid is not empty ? settings._cssid : id ) %}
+{% set name_attr = 'name=' ~ field_name | e('html_attr') %}
+<select 
+	{{ id_attr }}
+	{{ name_attr }}
+	class="{{ classes }}"
+	data-interaction-id="{{ interaction_id | default(id) }}"
+	{{ settings.attributes | raw }} 
+	{{ interactions_attr }}
+	{{ required_attr }}
+	{{ agent_attr | raw }}
+	{{ multiple_attr }}
+>
+	{% for option in settings.options %}
+		{% set option_value = option.value is empty ? option.key : option.value %}
+		<option value="{{ option_value }}"{{ settings.value is not empty and option_value == settings.value ? ' selected' : '' }}>{{ option.key }}</option>
+	{% endfor %}
+</select>

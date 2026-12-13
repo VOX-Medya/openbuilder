@@ -1,0 +1,933 @@
+/**
+ * OpenBuilder popups.
+ *
+ * Popup templates are printed hidden in the footer with their settings in
+ * `data-elementor-settings`. This script turns each one into a modal (Elementor's
+ * dialog "lightbox" widget, id `elementor-popup-modal-{id}`, which the popup CSS
+ * targets), checks the timing rules, starts the triggers and handles the
+ * `popup:open` / `popup:close` link actions and the form "Popup" action.
+ *
+ * Visitor counters are kept in Elementor's front end storage under the keys
+ * existing popups already use (`pageViews`, `sessions`, `popup_{id}_times`...),
+ * so counts carry over.
+ */
+( function ( $, window, document ) {
+	'use strict';
+
+	var pageStart = Date.now();
+	var popped = false; // A popup was shown on this page (for "only one popup per page").
+
+	function frontend() {
+		return window.elementorFrontend;
+	}
+
+	function i18n( key, fallback ) {
+		var config = window.OpenBuilderFrontendConfig || {};
+		return ( config.i18n && config.i18n[ key ] ) || fallback;
+	}
+
+	/* ---------- Storage (same format as Elementor's front end storage) ---------- */
+
+	var store = {
+		area: function ( session ) {
+			try {
+				return session ? window.sessionStorage : window.localStorage;
+			} catch ( e ) {
+				return null;
+			}
+		},
+
+		read: function ( session ) {
+			var area = this.area( session );
+			var data = {};
+			if ( area ) {
+				try {
+					data = JSON.parse( area.getItem( 'elementor' ) ) || {};
+				} catch ( e ) {
+					data = {};
+				}
+			}
+			if ( ! data.__expiration ) {
+				data.__expiration = {};
+			}
+			return data;
+		},
+
+		write: function ( data, session ) {
+			var area = this.area( session );
+			if ( area ) {
+				try {
+					area.setItem( 'elementor', JSON.stringify( data ) );
+				} catch ( e ) {}
+			}
+		},
+
+		get: function ( key, options ) {
+			options = options || {};
+			var fe = frontend();
+			if ( fe && fe.storage && 'function' === typeof fe.storage.get ) {
+				return fe.storage.get( key, options );
+			}
+			var data = this.read( options.session );
+			var expires = data.__expiration[ key ];
+			if ( expires && expires < Date.now() ) {
+				delete data[ key ];
+				delete data.__expiration[ key ];
+				this.write( data, options.session );
+			}
+			return data[ key ];
+		},
+
+		set: function ( key, value, options ) {
+			options = options || {};
+			var fe = frontend();
+			if ( fe && fe.storage && 'function' === typeof fe.storage.set ) {
+				fe.storage.set( key, value, options );
+				return;
+			}
+			var data = this.read( options.session );
+			data[ key ] = value;
+			if ( options.lifetimeInSeconds ) {
+				data.__expiration[ key ] = Date.now() + ( options.lifetimeInSeconds * 1000 );
+			}
+			this.write( data, options.session );
+		},
+	};
+
+	/* ---------- Visits ---------- */
+
+	function countVisit() {
+		var views = store.get( 'pageViews' ) || 0;
+		store.set( 'pageViews', views + 1 );
+
+		if ( ! store.get( 'activeSession', { session: true } ) ) {
+			store.set( 'activeSession', true, { session: true } );
+			store.set( 'sessions', ( store.get( 'sessions' ) || 0 ) + 1 );
+		}
+	}
+
+	/* ---------- Browser detection (for the "browsers" rule) ---------- */
+
+	function browserFlags() {
+		var env = frontend() && frontend().utils && frontend().utils.environment;
+		if ( env ) {
+			return env;
+		}
+		var ua = window.navigator.userAgent;
+		var isEdge = /Edg(e|A|iOS)?\//.test( ua );
+		var isIE = /Trident|MSIE/.test( ua );
+		var isFirefox = /Firefox|FxiOS/.test( ua );
+		var isChrome = ! isEdge && /Chrome|CriOS/.test( ua ) && ! /OPR\//.test( ua );
+		return {
+			ie: isIE,
+			edge: isEdge,
+			firefox: isFirefox,
+			chrome: isChrome,
+			safari: ! isChrome && ! isEdge && ! isFirefox && /Safari/.test( ua ),
+		};
+	}
+
+	/* ---------- Timing rules ---------- */
+
+	var periods = {
+		day: 86400,
+		week: 604800,
+		month: 2628288,
+	};
+
+	function parseWallTime( value ) {
+		if ( ! value ) {
+			return null;
+		}
+		var parts = String( value ).match( /^(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{1,2}):(\d{2})(?::(\d{2}))?)?/ );
+		if ( ! parts ) {
+			return null;
+		}
+		return new Date( +parts[ 1 ], parts[ 2 ] - 1, +parts[ 3 ], +( parts[ 4 ] || 0 ), +( parts[ 5 ] || 0 ), +( parts[ 6 ] || 0 ) );
+	}
+
+	var timingRules = {
+		page_views: function ( settings, popup ) {
+			var views = store.get( 'pageViews' ) || 0;
+			var start = popup.getStorage( 'page_views_initialPageViews' );
+			if ( ! start ) {
+				popup.setStorage( 'page_views_initialPageViews', views );
+				start = views;
+			}
+			return views - start >= settings.page_views_views;
+		},
+
+		sessions: function ( settings, popup ) {
+			var sessions = store.get( 'sessions' ) || 0;
+			var start = popup.getStorage( 'sessions_initialSessions' );
+			if ( ! start ) {
+				popup.setStorage( 'sessions_initialSessions', sessions );
+				start = sessions;
+			}
+			return sessions - start >= settings.sessions_sessions;
+		},
+
+		url: function ( settings ) {
+			var url = settings.url_url || '';
+			var action = settings.url_action;
+			var referrer = document.referrer;
+
+			if ( 'regex' === action ) {
+				try {
+					return new RegExp( url ).test( referrer );
+				} catch ( e ) {
+					return false;
+				}
+			}
+
+			var found = -1 !== referrer.indexOf( url );
+			return 'hide' === action ? ! found : found;
+		},
+
+		sources: function ( settings ) {
+			var sources = settings.sources_sources || [];
+			if ( 3 <= sources.length ) {
+				return true;
+			}
+
+			var referrer = document.referrer.replace( /https?:\/\/(?:www\.)?/, '' );
+			var host = window.location.host.replace( 'www.', '' );
+
+			if ( 0 === referrer.indexOf( host ) ) {
+				return -1 !== sources.indexOf( 'internal' );
+			}
+			if ( -1 !== sources.indexOf( 'external' ) ) {
+				return true;
+			}
+			if ( -1 !== sources.indexOf( 'search' ) ) {
+				return /^(google|yahoo|bing|yandex|baidu)\./.test( referrer );
+			}
+			return false;
+		},
+
+		logged_in: function ( settings ) {
+			var user = frontend().config.user;
+			if ( ! user ) {
+				return true; // Visitor is not logged in.
+			}
+			if ( 'all' === settings.logged_in_users ) {
+				return false;
+			}
+			var roles = user.roles || [];
+			return ! ( settings.logged_in_roles || [] ).some( function ( role ) {
+				return -1 !== roles.indexOf( role );
+			} );
+		},
+
+		devices: function ( settings ) {
+			return -1 !== ( settings.devices_devices || [] ).indexOf( frontend().getCurrentDeviceMode() );
+		},
+
+		times: function ( settings, popup ) {
+			return ( popup.getTimesCount() || 0 ) < settings.times_times;
+		},
+
+		browsers: function ( settings ) {
+			if ( 'all' === settings.browsers_browsers ) {
+				return true;
+			}
+			var flags = browserFlags();
+			return ( settings.browsers_browsers_options || [] ).some( function ( name ) {
+				return !! flags[ name ];
+			} );
+		},
+
+		schedule: function ( settings ) {
+			var start = parseWallTime( settings.schedule_start_date );
+			var end = parseWallTime( settings.schedule_end_date );
+			if ( ! start && ! end ) {
+				return true;
+			}
+
+			var now = new Date();
+			if ( 'site' === settings.schedule_timezone ) {
+				// The site's clock when the page was built, moved forward by the time since.
+				var server = parseWallTime( settings.schedule_server_datetime );
+				if ( server ) {
+					now = new Date( server.getTime() + ( Date.now() - pageStart ) );
+				}
+			}
+
+			return ( ! start || now >= start ) && ( ! end || now <= end );
+		},
+	};
+
+	function timingAllows( timing, popup ) {
+		var allowed = true;
+		timing = timing || {};
+		$.each( timingRules, function ( name, rule ) {
+			if ( timing[ name ] && ! rule( timing, popup ) ) {
+				allowed = false;
+			}
+		} );
+		return allowed;
+	}
+
+	/* ---------- Triggers ---------- */
+
+	// Each trigger starts watching and returns a function that stops it.
+	var triggerTypes = {
+		page_load: function ( settings, fire ) {
+			var timer = setTimeout( fire, ( parseFloat( settings.page_load_delay ) || 0 ) * 1000 );
+			return function () {
+				clearTimeout( timer );
+			};
+		},
+
+		scrolling: function ( settings, fire ) {
+			var last = window.scrollY || window.pageYOffset;
+			var onScroll = function () {
+				var current = window.scrollY || window.pageYOffset;
+				var direction = current > last ? 'down' : 'up';
+				last = current;
+
+				if ( direction !== settings.scrolling_direction ) {
+					return;
+				}
+				if ( 'up' === direction ) {
+					fire();
+					return;
+				}
+
+				var full = $( document ).height() - window.innerHeight;
+				var percent = full > 0 ? ( current / full ) * 100 : 100;
+				if ( percent >= settings.scrolling_offset ) {
+					fire();
+				}
+			};
+			$( window ).on( 'scroll', onScroll );
+			return function () {
+				$( window ).off( 'scroll', onScroll );
+			};
+		},
+
+		scrolling_to: function ( settings, fire ) {
+			var $target;
+			try {
+				$target = $( settings.scrolling_to_selector );
+			} catch ( e ) {
+				return function () {};
+			}
+			if ( ! $target.length ) {
+				return function () {};
+			}
+
+			if ( 'IntersectionObserver' in window ) {
+				var observer = new window.IntersectionObserver( function ( entries ) {
+					entries.forEach( function ( entry ) {
+						if ( entry.isIntersecting ) {
+							fire();
+						}
+					} );
+				} );
+				observer.observe( $target[ 0 ] );
+				return function () {
+					observer.disconnect();
+				};
+			}
+
+			var check = function () {
+				var rect = $target[ 0 ].getBoundingClientRect();
+				if ( rect.top < window.innerHeight && rect.bottom > 0 ) {
+					fire();
+				}
+			};
+			$( window ).on( 'scroll', check );
+			check();
+			return function () {
+				$( window ).off( 'scroll', check );
+			};
+		},
+
+		click: function ( settings, fire ) {
+			var clicks = 0;
+			var needed = parseInt( settings.click_times, 10 ) || 1;
+			var onClick = function () {
+				clicks++;
+				if ( clicks >= needed ) {
+					fire();
+				}
+			};
+			$( document.body ).on( 'click', onClick );
+			return function () {
+				$( document.body ).off( 'click', onClick );
+			};
+		},
+
+		inactivity: function ( settings, fire ) {
+			var timer = null;
+			var events = 'keydown mousemove mousedown scroll touchstart wheel';
+			var restart = function () {
+				clearTimeout( timer );
+				timer = setTimeout( fire, ( parseFloat( settings.inactivity_time ) || 0 ) * 1000 );
+			};
+			$( document ).on( events, restart );
+			restart();
+			return function () {
+				clearTimeout( timer );
+				$( document ).off( events, restart );
+			};
+		},
+
+		exit_intent: function ( settings, fire ) {
+			var onLeave = function ( event ) {
+				if ( event.clientY <= 0 ) {
+					fire();
+				}
+			};
+			$( document ).on( 'mouseleave', onLeave );
+			return function () {
+				$( document ).off( 'mouseleave', onLeave );
+			};
+		},
+
+		adblock_detection: function ( settings, fire ) {
+			var timer = setTimeout( function () {
+				var bait = document.createElement( 'div' );
+				bait.className = 'adsbox ad-banner ad-placement pub_300x250 text-ad textAd';
+				bait.setAttribute( 'aria-hidden', 'true' );
+				bait.style.cssText = 'position:absolute;left:-9999px;top:-9999px;width:1px;height:1px;';
+				bait.innerHTML = '&nbsp;';
+				document.body.appendChild( bait );
+
+				setTimeout( function () {
+					var style = window.getComputedStyle ? window.getComputedStyle( bait ) : null;
+					var blocked = ! bait.offsetHeight || ! bait.parentNode || ( style && ( 'none' === style.display || 'hidden' === style.visibility ) );
+					if ( bait.parentNode ) {
+						bait.parentNode.removeChild( bait );
+					}
+					if ( blocked ) {
+						fire();
+					}
+				}, 100 );
+			}, ( parseFloat( settings.adblock_detection_delay ) || 0 ) * 1000 );
+			return function () {
+				clearTimeout( timer );
+			};
+		},
+	};
+
+	function startTriggers( triggers, fire ) {
+		var stops = [];
+		var stopAll = function () {
+			while ( stops.length ) {
+				stops.pop()();
+			}
+		};
+		var once = function () {
+			stopAll();
+			fire();
+		};
+
+		$.each( triggerTypes, function ( name, start ) {
+			if ( triggers && triggers[ name ] ) {
+				stops.push( start( triggers, once ) );
+			}
+		} );
+
+		return stopAll;
+	}
+
+	/* ---------- Dialog library ---------- */
+
+	var dialogReady = null;
+
+	function loadDialog() {
+		if ( window.DialogsManager ) {
+			return $.Deferred().resolve().promise();
+		}
+		if ( dialogReady ) {
+			return dialogReady;
+		}
+
+		var deferred = $.Deferred();
+		var fe = frontend();
+		var loader = fe && fe.utils && fe.utils.assetsLoader;
+		var fallback = function () {
+			var config = window.elementorFrontendConfig || {};
+			var base = config.urls && config.urls.assets;
+			if ( ! base ) {
+				deferred.reject();
+				return;
+			}
+			var script = document.createElement( 'script' );
+			script.src = base + 'lib/dialog/dialog.min.js';
+			script.onload = function () {
+				deferred.resolve();
+			};
+			script.onerror = function () {
+				deferred.reject();
+			};
+			document.body.appendChild( script );
+		};
+
+		if ( loader && 'function' === typeof loader.load ) {
+			try {
+				Promise.resolve( loader.load( 'script', 'dialog' ) ).then(
+					function () {
+						if ( window.DialogsManager ) {
+							deferred.resolve();
+						} else {
+							fallback();
+						}
+					},
+					fallback
+				);
+			} catch ( e ) {
+				fallback();
+			}
+		} else {
+			fallback();
+		}
+
+		dialogReady = deferred.promise();
+		return dialogReady;
+	}
+
+	/* ---------- Close icon ---------- */
+
+	function closeIcon() {
+		var fe = frontend();
+		var features = ( fe && fe.config && fe.config.experimentalFeatures ) || {};
+		if ( features.e_font_icon_svg ) {
+			return '<svg aria-hidden="true" class="e-font-icon-svg e-eicon-close" viewBox="0 0 1000 1000" xmlns="http://www.w3.org/2000/svg"><path d="M742 167L500 408 258 167C246 154 233 150 217 150 196 150 179 158 167 167 154 179 150 196 150 212 150 229 154 242 171 254L408 500 167 742C138 771 138 800 167 829 196 858 225 858 254 829L496 587 738 829C750 842 767 846 783 846 800 846 817 842 829 829 842 817 846 804 846 783 846 767 842 750 829 737L588 500 833 258C863 229 863 200 833 171 804 137 775 137 742 167Z"></path></svg>';
+		}
+		return '<i class="eicon-close"></i>';
+	}
+
+	/* ---------- Keyboard focus ---------- */
+
+	var focusable = 'a[href], area[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), iframe, [tabindex]:not([tabindex="-1"]), [contenteditable="true"]';
+
+	function trapFocus( $widget ) {
+		var onKey = function ( event ) {
+			if ( 'Tab' !== event.key ) {
+				return;
+			}
+			var $items = $widget.find( focusable ).filter( ':visible' );
+			if ( ! $items.length ) {
+				event.preventDefault();
+				return;
+			}
+			var first = $items[ 0 ];
+			var last = $items[ $items.length - 1 ];
+			if ( event.shiftKey && document.activeElement === first ) {
+				event.preventDefault();
+				last.focus();
+			} else if ( ! event.shiftKey && document.activeElement === last ) {
+				event.preventDefault();
+				first.focus();
+			}
+		};
+		$widget.on( 'keydown.obPopupFocus', onKey );
+	}
+
+	/* ---------- Popup document ---------- */
+
+	function createPopupClass() {
+		var Base = window.elementorModules.frontend.Document;
+
+		// A native subclass works whether the base is a class or a constructor function.
+		return class extends Base {
+			bindEvents() {
+				var selector = this.getDocumentSettings( 'open_selector' );
+				if ( selector ) {
+					var self = this;
+					$( document.body ).on( 'click', selector, function ( event ) {
+						event.preventDefault();
+						self.showModal( event );
+					} );
+				}
+			}
+
+			runElementsHandlers() {
+				// Widgets start when the popup opens (see showModal), not while hidden.
+				if ( this.isEdit || this.handlersAllowed ) {
+					super.runElementsHandlers( ...arguments );
+				}
+			}
+
+			onInit() {
+				super.onInit( ...arguments );
+
+				var self = this;
+				this.closeTimer = null;
+
+				if ( this.isEdit ) {
+					loadDialog().done( function () {
+						self.showModal();
+					} );
+					return;
+				}
+
+				this.$element.show().remove();
+				this.elementHTML = this.$element[ 0 ].outerHTML;
+
+				var fe = frontend();
+				if ( fe.isEditMode() ) {
+					return;
+				}
+
+				if ( fe.isWPPreviewMode() && fe.config.post && +fe.config.post.id === +this.getSettings( 'id' ) ) {
+					loadDialog().done( function () {
+						self.showModal();
+					} );
+					return;
+				}
+
+				if ( timingAllows( this.getDocumentSettings( 'timing' ), this ) ) {
+					this.stopTriggers = startTriggers( this.getDocumentSettings( 'triggers' ), function () {
+						self.showModal( null, true );
+					} );
+				}
+			}
+
+			onSettingsChange( model ) {
+				var changed = Object.keys( model.changed || {} )[ 0 ] || '';
+				if ( -1 !== changed.indexOf( 'entrance_animation' ) ) {
+					this.setEntranceAnimation();
+				}
+				if ( 'exit_animation' === changed ) {
+					this.setExitAnimation();
+				}
+				if ( 'close_button_position' === changed ) {
+					this.placeCloseButton();
+				}
+			}
+
+			getStorage( key, options ) {
+				return store.get( 'popup_' + this.getSettings( 'id' ) + '_' + key, options );
+			}
+
+			setStorage( key, value, options ) {
+				store.set( 'popup_' + this.getSettings( 'id' ) + '_' + key, value, options );
+			}
+
+			timesOptions() {
+				var period = ( this.getDocumentSettings( 'timing' ) || {} ).times_period;
+				if ( 'session' === period ) {
+					return { session: true };
+				}
+				return periods[ period ] ? { lifetimeInSeconds: periods[ period ] } : {};
+			}
+
+			getTimesCount() {
+				return this.getStorage( 'times', this.timesOptions() );
+			}
+
+			countTimes() {
+				var options = this.timesOptions();
+				var count = this.getStorage( 'times', options ) || 0;
+				if ( count && options.lifetimeInSeconds ) {
+					// Keep the period that started with the first impression.
+					delete options.lifetimeInSeconds;
+				}
+				this.setStorage( 'times', count + 1, options );
+			}
+
+			disable() {
+				this.setStorage( 'disable', true );
+			}
+
+			getModal() {
+				if ( ! this.modal ) {
+					this.modal = this.createModal();
+				}
+				return this.modal;
+			}
+
+			createModal() {
+				var self = this;
+				var fe = frontend();
+				var settings = this.getDocumentSettings();
+				var id = this.getSettings( 'id' );
+				var className = 'elementor-popup-modal';
+
+				if ( settings.classes ) {
+					className += ' ' + settings.classes;
+				}
+
+				var notify = function ( type ) {
+					var name = 'elementor/popup/' + type;
+					$( document ).trigger( name, [ id, self ] );
+					if ( 'function' === typeof window.CustomEvent ) {
+						window.dispatchEvent( new window.CustomEvent( name, { detail: { id: id, instance: self } } ) );
+					}
+				};
+
+				var modal = fe.getDialogsManager().createWidget( 'lightbox', {
+					id: 'elementor-popup-modal-' + id,
+					className: className,
+					closeButton: true,
+					closeButtonClass: 'eicon-close',
+					closeButtonOptions: {
+						iconElement: closeIcon(),
+						attributes: {
+							role: 'button',
+							tabindex: 0,
+							'aria-label': i18n( 'popupClose', 'Close' ),
+						},
+					},
+					preventScroll: ! this.isEdit && !! settings.prevent_scroll,
+					onShow: function () {
+						notify( 'show' );
+					},
+					onHide: function () {
+						notify( 'hide' );
+					},
+					effects: {
+						hide: function () {
+							var timing = self.getDocumentSettings( 'timing' ) || {};
+							if ( timing.times && 'close' === timing.times_count ) {
+								self.countTimes();
+							}
+							self.setExitAnimation();
+						},
+						show: 'show',
+					},
+					hide: {
+						auto: ! this.isEdit && !! settings.close_automatically,
+						autoDelay: ( parseFloat( settings.close_automatically ) || 0 ) * 1000,
+						onBackgroundClick: ! this.isEdit && ! settings.prevent_close_on_background_click,
+						onOutsideClick: ! this.isEdit && ! settings.prevent_close_on_background_click,
+						onEscKeyPress: ! this.isEdit && ! settings.prevent_close_on_esc_key,
+						ignore: '.flatpickr-calendar',
+					},
+					position: {
+						enable: false,
+					},
+				} );
+
+				modal.getElements( 'widgetContent' ).addClass( 'animated' );
+				modal.getElements( 'widget' ).attr( { role: 'dialog', 'aria-modal': 'true' } );
+
+				this.modal = modal;
+				this.placeCloseButton();
+
+				return modal;
+			}
+
+			placeCloseButton() {
+				var modal = this.getModal();
+				var outside = 'outside' === this.getDocumentSettings( 'close_button_position' );
+				modal.getElements( 'closeButton' ).appendTo( modal.getElements( outside ? 'widget' : 'widgetContent' ) );
+			}
+
+			showModal( event, automatic ) {
+				var self = this;
+				var fe = frontend();
+				var settings = this.getDocumentSettings();
+
+				if ( ! this.isEdit && ! fe.isWPPreviewMode() ) {
+					if ( this.getStorage( 'disable' ) ) {
+						return;
+					}
+					if ( automatic && popped && settings.avoid_multiple_popups ) {
+						return;
+					}
+				}
+
+				loadDialog().done( function () {
+					self.openModal( settings );
+				} );
+			}
+
+			openModal( settings ) {
+				var fe = frontend();
+
+				if ( ! this.isEdit ) {
+					// A fresh copy each time, so widgets start clean.
+					this.$element = $( this.elementHTML );
+					this.elements.$elements = this.$element.find( this.getSettings( 'selectors.elements' ) );
+				}
+
+				var modal = this.getModal();
+				var $close = modal.getElements( 'closeButton' );
+
+				this.lastFocus = document.activeElement;
+				modal.setMessage( this.$element ).show();
+
+				if ( ! this.isEdit ) {
+					if ( settings.close_button_delay ) {
+						$close.hide();
+						clearTimeout( this.closeTimer );
+						this.closeTimer = setTimeout( function () {
+							$close.show();
+						}, settings.close_button_delay * 1000 );
+					}
+
+					this.handlersAllowed = true;
+					this.runElementsHandlers();
+					this.handlersAllowed = false;
+
+					if ( 'yes' === settings.a11y_navigation ) {
+						var $widget = modal.getElements( 'widget' );
+						$widget.off( 'keydown.obPopupFocus' );
+						trapFocus( $widget );
+						var $first = $widget.find( '.dialog-message' ).find( focusable ).filter( ':visible' ).first();
+						( $first.length ? $first : $close ).trigger( 'focus' );
+					}
+				}
+
+				this.setEntranceAnimation();
+
+				var timing = settings.timing || {};
+				if ( ! ( timing.times && 'close' === timing.times_count ) ) {
+					this.countTimes();
+				}
+
+				popped = true;
+				fe.popupPopped = true;
+			}
+
+			setEntranceAnimation() {
+				var $content = this.getModal().getElements( 'widgetContent' );
+				var settings = this.getDocumentSettings();
+				var animation = frontend().getCurrentDeviceSetting( settings, 'entrance_animation' );
+
+				if ( this.currentAnimation ) {
+					$content.removeClass( this.currentAnimation );
+				}
+				this.currentAnimation = animation;
+
+				if ( ! animation ) {
+					return;
+				}
+
+				var duration = settings.entrance_animation_duration ? settings.entrance_animation_duration.size : 0;
+				$content.addClass( animation );
+				setTimeout( function () {
+					$content.removeClass( animation );
+				}, duration * 1000 );
+			}
+
+			setExitAnimation() {
+				var self = this;
+				var modal = this.getModal();
+				var settings = this.getDocumentSettings();
+				var $content = modal.getElements( 'widgetContent' );
+				var animation = frontend().getCurrentDeviceSetting( settings, 'exit_animation' );
+				var duration = animation && settings.entrance_animation_duration ? settings.entrance_animation_duration.size : 0;
+
+				setTimeout( function () {
+					if ( animation ) {
+						$content.removeClass( animation + ' reverse' );
+					}
+					if ( ! self.isEdit ) {
+						self.$element.remove();
+						modal.getElements( 'widget' ).hide().off( 'keydown.obPopupFocus' );
+						if ( self.lastFocus && self.lastFocus.focus ) {
+							try {
+								self.lastFocus.focus();
+							} catch ( e ) {}
+						}
+					}
+				}, duration * 1000 );
+
+				if ( animation ) {
+					$content.addClass( animation + ' reverse' );
+				}
+			}
+		};
+	}
+
+	/* ---------- Actions: links and forms ---------- */
+
+	function getPopup( id ) {
+		var manager = frontend().documentsManager;
+		return manager && manager.documents ? manager.documents[ id ] : null;
+	}
+
+	function showPopup( settings, event ) {
+		var popup = getPopup( settings.id );
+		if ( ! popup || ! popup.getModal ) {
+			return;
+		}
+		if ( settings.toggle && popup.modal && popup.modal.isVisible() ) {
+			popup.modal.hide();
+			return;
+		}
+		popup.showModal( event );
+	}
+
+	function closePopup( settings, event ) {
+		var id = event && event.target ? $( event.target ).closest( '[data-elementor-type="popup"]' ).data( 'elementorId' ) : null;
+		var popup = id ? getPopup( id ) : null;
+		if ( ! popup || ! popup.modal ) {
+			return;
+		}
+		popup.modal.hide();
+		if ( settings.do_not_show_again ) {
+			popup.disable();
+		}
+	}
+
+	function addUrlActions() {
+		var urlActions = frontend().utils && frontend().utils.urlActions;
+		if ( ! urlActions || urlActions.obPopups ) {
+			return;
+		}
+		urlActions.obPopups = true;
+		urlActions.addAction( 'popup:open', showPopup );
+		urlActions.addAction( 'popup:close', closePopup );
+	}
+
+	// Form widget "Popup" action (the response carries `popup`).
+	$( document ).on( 'submit_success', '.elementor-form', function ( event, data ) {
+		if ( ! data || ! data.popup ) {
+			return;
+		}
+		if ( 'open' === data.popup.action ) {
+			showPopup( data.popup, event );
+			return;
+		}
+		setTimeout( function () {
+			closePopup( data.popup, event );
+		}, 1000 );
+	} );
+
+	/* ---------- Start ---------- */
+
+	function setup() {
+		var fe = frontend();
+		if ( ! fe || ! window.elementorModules || ! window.elementorModules.frontend || ! window.elementorModules.frontend.Document ) {
+			return;
+		}
+		// elementorFrontend.init() creates the hooks on DOM ready, after this footer script ran.
+		// It fires elementor/frontend/init right after, before the documents manager is built.
+		if ( ! fe.hooks ) {
+			$( window ).one( 'elementor/frontend/init', setup );
+			return;
+		}
+
+		var PopupDocument = createPopupClass();
+
+		fe.hooks.addAction( 'elementor/frontend/documents-manager/init-classes', function ( manager ) {
+			manager.addDocumentClass( 'popup', PopupDocument );
+		} );
+
+		if ( fe.utils && fe.utils.urlActions ) {
+			addUrlActions();
+		}
+		if ( 'function' === typeof fe.on ) {
+			fe.on( 'components:init', addUrlActions );
+		}
+		$( window ).on( 'elementor/frontend/init', addUrlActions );
+
+		if ( ! fe.isEditMode() && ! fe.isWPPreviewMode() ) {
+			countVisit();
+		}
+
+		window.openBuilderPopups = {
+			show: showPopup,
+			close: closePopup,
+		};
+	}
+
+	setup();
+}( jQuery, window, document ) );

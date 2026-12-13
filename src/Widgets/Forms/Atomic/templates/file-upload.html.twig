@@ -1,0 +1,26 @@
+{#- OpenBuilder atomic file upload. Markup kept identical to saved pages. -#}
+{%- set classes = settings.classes | merge( [ base_styles.base, 'e-default-input' ] ) | join(' ') | trim %}
+{%- set id_attr = settings._cssid is not empty ? 'id=' ~ settings._cssid | e('html_attr') : '' %}
+{%- set interactions_attr = interactions is not empty ? 'data-interactions=' ~ interactions | json_encode | e('html_attr') : '' %}
+{%- set required_attr = settings.required ? 'required' : '' %}
+{%- set agent_attr = settings['webmcp-param-description'] is not empty ? 'toolparamdescription="' ~ settings['webmcp-param-description'] | e('html_attr') ~ '"' : '' %}
+{%- set multiple_attr = settings.multiple ? 'multiple' : '' %}
+{%- set accept_attr = settings['file-types'] is not empty ? 'accept=' ~ settings['file-types'] | e('html_attr') : '' %}
+{%- set field_name = settings.name is not empty ? settings.name : ( settings._cssid is not empty ? settings._cssid : id ) %}
+{%- set name_attr = settings.multiple ? 'name=' ~ ( field_name ~ '[]' ) | e('html_attr') : 'name=' ~ field_name | e('html_attr') %}
+<input
+	{{ id_attr }}
+	{{ name_attr }}
+	class="{{ classes }}"
+	type="file"
+	data-interaction-id="{{ interaction_id | default(id) }}"
+	data-max-file-size="{{ settings['max-file-size'] }}"
+	data-max-files="{{ settings['max-files'] }}"
+	data-attachment-type="{{ settings['attachment-type'] | e('html_attr') }}"
+	{{ settings.attributes | raw }}
+	{{ interactions_attr }}
+	{{ accept_attr | raw }}
+	{{ required_attr }}
+	{{ agent_attr | raw }}
+	{{ multiple_attr }}
+/>

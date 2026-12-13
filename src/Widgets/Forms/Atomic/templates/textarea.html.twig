@@ -1,0 +1,32 @@
+{#- OpenBuilder atomic textarea. Markup kept identical to saved pages. -#}
+{% set classes = settings.classes | merge( [ base_styles.base, 'e-default-textarea' ] ) | join(' ') | trim %}
+{% set id_attr = settings._cssid is not empty ? 'id=' ~ settings._cssid | e('html_attr') : '' %}
+{% set interactions_attr = interactions is not empty ? 'data-interactions=' ~ interactions | json_encode | e('html_attr') : '' %}
+{% set placeholder_attr = settings.placeholder is not empty ? 'placeholder=' ~ settings.placeholder | e('html_attr') : '' %}
+{% set required_attr = settings.required ? 'required' : '' %}
+{% set agent_attr = settings['webmcp-param-description'] is not empty ? 'toolparamdescription="' ~ settings['webmcp-param-description'] | e('html_attr') ~ '"' : '' %}
+{% set readonly_attr = settings.readonly ? 'readonly' : '' %}
+{% set rows_attr = settings.rows is not empty ? 'rows=' ~ settings.rows | e('html_attr') : '' %}
+{% set min_len = settings.length.min is defined and settings.length.min is not empty ? settings.length.min : settings.minlength %}
+{% set max_len = settings.length.max is defined and settings.length.max is not empty ? settings.length.max : settings.maxlength %}
+{% set minlength_attr = min_len is not empty ? 'minlength=' ~ min_len | e('html_attr') : '' %}
+{% set maxlength_attr = max_len is not empty ? 'maxlength=' ~ max_len | e('html_attr') : '' %}
+{% set resizable_attr = settings.resizable ? 'data-resizable' : '' %}
+{% set field_name = settings.name is not empty ? settings.name : ( settings._cssid is not empty ? settings._cssid : id ) %}
+{% set name_attr = 'name=' ~ field_name | e('html_attr') %}
+<textarea	
+	{{ id_attr }}
+	{{ name_attr }}
+	class="{{ classes }}"
+	data-interaction-id="{{ interaction_id | default(id) }}"
+	{{ settings.attributes | raw }}
+	{{ interactions_attr }}
+	{{ placeholder_attr | raw }}
+	{{ required_attr }}
+	{{ agent_attr | raw }}
+	{{ readonly_attr }}
+	{{ rows_attr }}
+	{{ minlength_attr }}
+	{{ maxlength_attr }}
+	{{ resizable_attr }}
+>{{ settings.value }}</textarea>

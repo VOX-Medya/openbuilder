@@ -1,0 +1,26 @@
+{#- OpenBuilder atomic hidden field. Markup kept identical to saved pages. -#}
+{%- set classes = settings.classes | join(' ') | trim %}
+{%- set id_attr = settings._cssid is not empty ? 'id=' ~ settings._cssid | e('html_attr') : '' %}
+{%- set field_name = settings._cssid is not empty ? settings._cssid : id %}
+{%- set name_attr = 'name=' ~ field_name | e('html_attr') %}
+{%- set field_label = settings.label is not empty ? settings.label : 'Hidden' %}
+{%- set url_param = settings.request_param %}
+<input type="hidden"
+	{{ id_attr }}
+	{{ name_attr }}
+	class="{{ classes }}"
+	data-interaction-id="{{ interaction_id | default(id) }}"
+	{% if url_param is not empty %}
+	data-id="{{ id }}"
+	data-e-type="{{ type }}"
+	data-request-param="{{ url_param.name | e('html_attr') }}"
+	{% if url_param.before is not empty %}data-request-before="{{ url_param.before | e('html_attr') }}"{% endif %}
+	{% if url_param.after is not empty %}data-request-after="{{ url_param.after | e('html_attr') }}"{% endif %}
+	{% if url_param.fallback is not empty %}data-request-fallback="{{ url_param.fallback | e('html_attr') }}"{% endif %}
+	{% endif %}
+	{# The form handler reads the field label from aria-label. #}
+	aria-label="{{ field_label | e('html_attr') }}"
+	{# A URL parameter is filled in the browser, so cached pages never carry another visitor's value. #}
+	value="{{ url_param is not empty ? '' : settings.value | e('html_attr') }}"
+	{{ settings.attributes | raw }}
+/>

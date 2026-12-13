@@ -1,0 +1,7 @@
+/**
+ * OpenBuilder: WooCommerce product price widget styles.
+ */
+.woocommerce .elementor-product-price-block-yes.elementor-widget-woocommerce-product-price .price del,
+.woocommerce .elementor-product-price-block-yes.elementor-widget-woocommerce-product-price .price ins {
+	display: block;
+}

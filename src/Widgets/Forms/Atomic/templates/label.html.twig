@@ -1,0 +1,14 @@
+{#- OpenBuilder atomic label. Markup kept identical to saved pages. -#}
+{% set classes = settings.classes | merge( [ base_styles.base, 'e-default-label' ] ) | join(' ') | trim %}
+{% set id_attr = settings._cssid is not empty ? 'id=' ~ settings._cssid | e('html_attr') : '' %}
+{% set for_attr = settings['input-id'] is not empty ? 'for=' ~ settings['input-id'] | e('html_attr') : '' %}
+{% set interactions_attr = interactions is not empty ? 'data-interactions=' ~ interactions | json_encode | e('html_attr') : '' %}
+{% set inline_tags = '<b><strong><sup><sub><s><em><i><u><a><del><span><br>' %}
+<label 
+	{{ id_attr }}
+	class="{{ classes }}"
+	{{ for_attr }}
+	data-interaction-id="{{ interaction_id | default(id) }}"
+	{{ settings.attributes | raw }}
+	{{ interactions_attr }}
+>{{ settings.text | striptags(inline_tags) | raw }}</label>

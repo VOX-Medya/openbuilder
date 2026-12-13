@@ -1,0 +1,32 @@
+/* Loaded only in the Elementor editor, with Elementor Pro absent. */
+#elementor-panel-get-pro-elements,
+#elementor-panel-get-pro-elements-sticky,
+.elementor-panel-editor-sticky-promotion,
+#elementor-icons-manager__promotion,
+#elementor-navigator__footer__promotion,
+.elementor-tags-list__teaser,
+.elementor-control-scrolling_effects_pro,
+.elementor-control-mouse_effects_pro,
+.elementor-control-sticky_pro,
+.elementor-control-motion_effects_promotion_divider,
+.elementor-control-display_conditions_pro,
+.elementor-control-custom_css_pro,
+.elementor-control-custom_attributes_pro,
+.elementor-control-page_transitions_teaser,
+.e-promotion-react-wrapper[data-promotion="display_conditions_promotion"],
+.e-promotion-react-wrapper[data-promotion="scrolling_effects_promotion"],
+.e-promotion-react-wrapper[data-promotion="mouse_effects_promotion"],
+.e-promotion-react-wrapper[data-promotion="sticky_promotion"],
+.e-atomic-form-promotion-wrapper,
+.e-collection-loop-promotion-wrapper,
+.e-atomic-carousel-promotion-wrapper,
+[data-test="header-upgrade-button"],
+[data-ob-promotion-hidden] {
+	display: none !important;
+}
+
+/* Hide only the sales message, not an unrelated editor notice. */
+#e-notice-bar:has(a[href*="go-pro-editor-notice-bar"]),
+.elementor-panel-heading-promotion:has(a[href*="go-pro-section-"]) {
+	display: none !important;
+}

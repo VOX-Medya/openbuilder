@@ -1,0 +1,13 @@
+{#- OpenBuilder atomic submit button. Markup kept identical to saved pages. -#}
+{% set classes = settings.classes | merge( [ base_styles.base, 'e-default-button' ] ) | join(' ') | trim %}
+{% set id_attr = settings._cssid is not empty ? 'id=' ~ settings._cssid | e('html_attr') : '' %}
+{% set interactions_attr = interactions is not empty ? 'data-interactions=' ~ interactions | json_encode | e('html_attr') : '' %}
+{%- set inline_tags = '<b><strong><sup><sub><s><em><i><u><del><span><br>' %}
+<button 
+	{{ id_attr }}
+	class="{{ classes }}"
+	type="submit"
+	data-interaction-id="{{ interaction_id | default(id) }}"
+	{{ settings.attributes | raw }}
+	{{ interactions_attr }}
+>{{ settings.text | striptags(inline_tags) | raw }}</button>

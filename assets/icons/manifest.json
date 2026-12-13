@@ -1,0 +1,194 @@
+{
+	"logo": {
+		"source": "magic-star",
+		"variant": "Bulk"
+	},
+	"dashboard": {
+		"source": "category",
+		"variant": "Bulk"
+	},
+	"theme-builder": {
+		"source": "layer",
+		"variant": "Bulk"
+	},
+	"header": {
+		"source": "element-3",
+		"variant": "Bulk"
+	},
+	"footer": {
+		"source": "element-4",
+		"variant": "Bulk"
+	},
+	"single": {
+		"source": "document-text",
+		"variant": "Bulk"
+	},
+	"archive": {
+		"source": "archive-book",
+		"variant": "Bulk"
+	},
+	"search": {
+		"source": "search-normal",
+		"variant": "Linear"
+	},
+	"error-404": {
+		"source": "danger-triangle",
+		"variant": "Bulk"
+	},
+	"section": {
+		"source": "grid-5",
+		"variant": "Bulk"
+	},
+	"modules": {
+		"source": "element-plus",
+		"variant": "Bulk"
+	},
+	"migration": {
+		"source": "convert-card",
+		"variant": "Bulk"
+	},
+	"settings": {
+		"source": "setting-2",
+		"variant": "Bulk"
+	},
+	"health": {
+		"source": "health",
+		"variant": "Bulk"
+	},
+	"shield": {
+		"source": "shield-tick",
+		"variant": "Bulk"
+	},
+	"info": {
+		"source": "info-circle",
+		"variant": "Bulk"
+	},
+	"warning": {
+		"source": "warning-2",
+		"variant": "Bulk"
+	},
+	"check": {
+		"source": "tick-circle",
+		"variant": "Bulk"
+	},
+	"close": {
+		"source": "close-circle",
+		"variant": "Bulk"
+	},
+	"edit": {
+		"source": "edit-2",
+		"variant": "Linear"
+	},
+	"trash": {
+		"source": "trash",
+		"variant": "Linear"
+	},
+	"eye": {
+		"source": "eye",
+		"variant": "Linear"
+	},
+	"add": {
+		"source": "add-circle",
+		"variant": "Bulk"
+	},
+	"link": {
+		"source": "link-2",
+		"variant": "Linear"
+	},
+	"global": {
+		"source": "global",
+		"variant": "Bulk"
+	},
+	"brush": {
+		"source": "brush-2",
+		"variant": "Bulk"
+	},
+	"code": {
+		"source": "code-1",
+		"variant": "Bulk"
+	},
+	"form": {
+		"source": "clipboard-text",
+		"variant": "Bulk"
+	},
+	"popup": {
+		"source": "message-text",
+		"variant": "Bulk"
+	},
+	"tag": {
+		"source": "ticket-star",
+		"variant": "Bulk"
+	},
+	"widget": {
+		"source": "box",
+		"variant": "Bulk"
+	},
+	"rocket": {
+		"source": "rocket-2",
+		"variant": "Bulk"
+	},
+	"refresh": {
+		"source": "refresh-2",
+		"variant": "Linear"
+	},
+	"heart": {
+		"source": "heart",
+		"variant": "Bulk"
+	},
+	"book": {
+		"source": "book",
+		"variant": "Bulk"
+	},
+	"lamp": {
+		"source": "lamp-charge",
+		"variant": "Bulk"
+	},
+	"wordpress": {
+		"source": "monitor",
+		"variant": "Bulk"
+	},
+	"toggle-on": {
+		"source": "toggle-on",
+		"variant": "Bulk"
+	},
+	"toggle-off": {
+		"source": "toggle-off",
+		"variant": "Linear"
+	},
+	"arrow-right": {
+		"source": "arrow-right",
+		"variant": "Linear"
+	},
+	"star": {
+		"source": "star-1",
+		"variant": "Bulk"
+	},
+	"sparkle": {
+		"source": "magicpen",
+		"variant": "Bulk"
+	},
+	"copy": {
+		"source": "copy",
+		"variant": "Linear"
+	},
+	"filter": {
+		"source": "filter",
+		"variant": "Linear"
+	},
+	"include": {
+		"source": "add-square",
+		"variant": "Bulk"
+	},
+	"exclude": {
+		"source": "minus-square",
+		"variant": "Bulk"
+	},
+	"clock": {
+		"source": "clock",
+		"variant": "Bulk"
+	},
+	"user": {
+		"source": "user",
+		"variant": "Bulk"
+	}
+}

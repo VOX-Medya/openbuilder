@@ -1,0 +1,89 @@
+<?php
+/**
+ * Template widget: shows a saved template inside a page.
+ *
+ * @package OpenBuilder
+ */
+
+namespace OpenBuilder\Library\Widgets;
+
+use Elementor\Controls_Manager;
+use Elementor\Widget_Base;
+use OpenBuilder\Library\Module;
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+/**
+ * Same name (`template`) and setting (`template_id`) as the widget it replaces.
+ */
+class Template extends Widget_Base {
+
+	public function get_name() {
+		return 'template';
+	}
+
+	public function get_title() {
+		return esc_html__( 'Template', 'openbuilder' );
+	}
+
+	public function get_icon() {
+		return 'eicon-document-file';
+	}
+
+	public function get_categories() {
+		return array( 'openbuilder' );
+	}
+
+	public function get_keywords() {
+		return array( 'template', 'library', 'block', 'page', 'saved' );
+	}
+
+	public function is_reload_preview_required() {
+		return false;
+	}
+
+	/**
+	 * Controls.
+	 */
+	protected function register_controls() {
+		$this->start_controls_section(
+			'section_template',
+			array( 'label' => esc_html__( 'Template', 'openbuilder' ) )
+		);
+
+		$this->add_control(
+			'template_id',
+			array(
+				'label'       => esc_html__( 'Choose Template', 'openbuilder' ),
+				'type'        => Controls_Manager::SELECT2,
+				'label_block' => true,
+				'options'     => is_admin() || \Elementor\Plugin::$instance->editor->is_edit_mode() ? Module::template_options() : array(),
+			)
+		);
+
+		$this->end_controls_section();
+	}
+
+	/**
+	 * Front end output.
+	 */
+	protected function render() {
+		$template_id = $this->get_settings( 'template_id' );
+
+		if ( empty( $template_id ) || 'publish' !== get_post_status( $template_id ) ) {
+			return;
+		}
+
+		?>
+		<div class="elementor-template">
+			<?php
+			echo \Elementor\Plugin::$instance->frontend->get_builder_content_for_display( $template_id ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Builder output.
+			?>
+		</div>
+		<?php
+	}
+
+	public function render_plain_content() {}
+}

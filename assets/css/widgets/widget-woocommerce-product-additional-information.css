@@ -1,0 +1,6 @@
+/**
+ * OpenBuilder: WooCommerce product additional information widget styles.
+ */
+.elementor-widget-woocommerce-product-additional-information:not(.elementor-show-heading-yes) h2 {
+	display: none;
+}

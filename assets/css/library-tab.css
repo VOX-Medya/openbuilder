@@ -1,0 +1,114 @@
+.ob-library-browser {
+	padding: 20px;
+}
+
+.ob-library-toolbar {
+	display: flex;
+	gap: 12px;
+	margin-bottom: 18px;
+}
+
+.ob-library-toolbar select,
+.ob-library-toolbar input {
+	min-height: 36px;
+	padding: 6px 10px;
+}
+
+.ob-library-toolbar select {
+	min-width: 190px;
+}
+
+.ob-library-toolbar input {
+	flex: 1;
+}
+
+.ob-library-content {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(280px, 42%);
+	gap: 20px;
+	align-items: start;
+}
+
+.ob-library-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+	gap: 14px;
+}
+
+.ob-library-card {
+	padding: 8px;
+	border: 1px solid #d5d8dc;
+	border-radius: 4px;
+	background: #fff;
+	color: #1d2327;
+	cursor: pointer;
+	text-align: start;
+}
+
+.ob-library-card.is-selected {
+	border-color: #2271b1;
+	box-shadow: 0 0 0 1px #2271b1;
+}
+
+.ob-library-card img {
+	display: block;
+	width: 100%;
+	aspect-ratio: 16 / 10;
+	object-fit: cover;
+	margin-bottom: 8px;
+}
+
+.ob-library-card span {
+	display: block;
+	font-weight: 600;
+}
+
+.ob-library-preview {
+	overflow: hidden;
+	border: 1px solid #d5d8dc;
+	border-radius: 4px;
+	background: #fff;
+}
+
+.ob-library-preview > img {
+	display: block;
+	width: 100%;
+	max-height: 420px;
+	object-fit: contain;
+	background: #f0f0f1;
+}
+
+.ob-library-preview__details {
+	padding: 16px;
+}
+
+.ob-library-preview__details h2 {
+	margin: 0 0 8px;
+}
+
+.ob-library-preview__details p {
+	margin: 0 0 16px;
+}
+
+.ob-library-empty,
+.ob-library-status,
+.ob-library-error {
+	padding: 16px;
+}
+
+.ob-library-error {
+	color: #b32d2e;
+}
+
+@media (max-width: 782px) {
+	.ob-library-content {
+		grid-template-columns: 1fr;
+	}
+}
+
+/* Our tab has its own filters: hide Elementor's toolbar and footer banner there. */
+.ob-library-active #elementor-template-library-toolbar,
+.ob-library-active #elementor-template-library-footer-banner { display: none !important; }
+.ob-library-toolbar { display: flex; gap: 12px; align-items: center; }
+.ob-library-toolbar .ob-library-category { flex: 0 0 240px; width: 240px; }
+.ob-library-toolbar .ob-library-search { flex: 1 1 auto; min-width: 200px; height: 36px; padding: 0 12px; border: 1px solid #d5d8dc; border-radius: 3px; }

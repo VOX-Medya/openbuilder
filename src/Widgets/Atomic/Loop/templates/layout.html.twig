@@ -1,0 +1,12 @@
+{% import 'elementor/macros' as m %}
+{%- set ctx = loop_context | default({}) -%}
+{%- set nothing_found = ctx.has_items is defined and ctx.has_items is same as(false) -%}
+
+<div class="{{ m.render_base_classes(id, base_styles, settings, ['e-default-div']) }} {{ editor_classes | default('') }}"
+    id="e-collection-loop-layout-{{ id }}"
+    role="list"
+    {%- if nothing_found %} style="display: none;"{% endif %}
+    {{- ' ' }}{{ m.render_data_attributes(id, type, interaction_id) }}
+    {{- m.render_custom_attributes(settings, editor_attributes) }}>
+    <!-- elementor-children-placeholder -->
+</div>

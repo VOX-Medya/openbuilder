@@ -1,0 +1,26 @@
+{#- OpenBuilder atomic input. Attribute lines keep their order: saved pages and styles rely on it. -#}
+{%- set classes = settings.classes | merge( [ base_styles.base, 'e-default-input' ] ) | join(' ') | trim %}
+{%- set field_id = settings._cssid is not empty ? 'id=' ~ settings._cssid | e('html_attr') : '' %}
+{%- set field_name = settings.name is not empty ? settings.name : ( settings._cssid is not empty ? settings._cssid : id ) %}
+{%- set interactions_attr = interactions is not empty ? 'data-interactions=' ~ interactions | json_encode | e('html_attr') : '' %}
+{%- set placeholder_attr = settings.placeholder is not empty ? 'placeholder=' ~ settings.placeholder | e('html_attr') : '' %}
+{%- set value_attr = settings.value is not empty ? 'value=' ~ settings.value | e('html_attr') : '' %}
+{%- set agent_attr = settings['webmcp-param-description'] is not empty ? 'toolparamdescription="' ~ settings['webmcp-param-description'] | e('html_attr') ~ '"' : '' %}
+{%- set autocomplete = settings.autocomplete ? ( settings.type in [ 'text', 'number', 'password' ] ? 'on' : settings.type ) : 'off' %}
+{%- set name_attr = 'name=' ~ field_name | e('html_attr') %}
+{%- set autocomplete_attr = 'autocomplete=' ~ autocomplete | e('html_attr') %}
+<input 
+	{{ field_id }}
+	{{ name_attr }}
+	class="{{ classes }}"
+	type="{{ settings.type }}"
+	data-interaction-id="{{ interaction_id | default(id) }}"
+	{{ settings.attributes | raw }} 
+	{{ interactions_attr }}
+	{{ placeholder_attr | raw }}
+	{{ value_attr | raw }}
+	{{ settings.required ? 'required' : '' }}
+	{{ agent_attr | raw }}
+	{{ settings.readonly ? 'readonly' : '' }}
+	{{ autocomplete_attr }}
+/>

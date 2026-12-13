@@ -1,0 +1,528 @@
+<?php
+/**
+ * Data and helpers available to admin views.
+ *
+ * @package OpenBuilder
+ */
+
+namespace OpenBuilder\Admin;
+
+use OpenBuilder\Environment;
+use OpenBuilder\Modules;
+use OpenBuilder\Plugin;
+use OpenBuilder\Support\Icons;
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+/**
+ * Passed to view templates as `$ob`.
+ */
+class ViewContext {
+
+	/**
+	 * Module registry.
+	 *
+	 * @var Modules
+	 */
+	public $modules;
+
+	/**
+	 * Current page slug.
+	 *
+	 * @var string
+	 */
+	public $page;
+
+	/**
+	 * Page list.
+	 *
+	 * @var array
+	 */
+	public $pages;
+
+	/**
+	 * Constructor.
+	 *
+	 * @param Modules $modules Module registry.
+	 * @param string  $page    Current page.
+	 * @param array   $pages   Page list.
+	 */
+	public function __construct( Modules $modules, $page, array $pages ) {
+		$this->modules = $modules;
+		$this->page    = $page;
+		$this->pages   = $pages;
+	}
+
+	/**
+	 * Includes a view.
+	 *
+	 * @param string $view View name relative to views/admin.
+	 */
+	public function render( $view ) {
+		$file = OPENBUILDER_PATH . 'views/admin/' . $view . '.php';
+		if ( ! is_readable( $file ) ) {
+			return;
+		}
+		$ob = $this; // phpcs:ignore VariableAnalysis.CodeAnalysis.VariableAnalysis.UnusedVariable -- Used in the view.
+		include $file;
+	}
+
+	/**
+	 * Prints an icon.
+	 *
+	 * @param string $name  Icon alias.
+	 * @param string $class Extra classes.
+	 * @param int    $size  Size.
+	 */
+	public function icon( $name, $class = '', $size = 20 ) {
+		Icons::render( $name, $class, $size );
+	}
+
+	/**
+	 * URL of an OpenBuilder page.
+	 *
+	 * @param string $slug Page slug.
+	 * @param array  $args Extra args.
+	 * @return string
+	 */
+	public function url( $slug, $args = array() ) {
+		return add_query_arg( array_merge( array( 'page' => $slug ), $args ), admin_url( 'admin.php' ) );
+	}
+
+	/**
+	 * Whether an OpenBuilder admin page is registered in this request.
+	 *
+	 * The page of a feature that is not running (the premium add-on is active,
+	 * or the feature did not start) is not registered, and a link to it ends on
+	 * WordPress's "not allowed to access this page" screen.
+	 *
+	 * @param string $slug Page slug.
+	 * @return bool
+	 */
+	public function has_page( $slug ) {
+		if ( empty( $GLOBALS['submenu']['openbuilder'] ) || ! is_array( $GLOBALS['submenu']['openbuilder'] ) ) {
+			return false;
+		}
+		return in_array( $slug, array_column( $GLOBALS['submenu']['openbuilder'], 2 ), true );
+	}
+
+	/**
+	 * Left-nav / feature entries the current user can see.
+	 *
+	 * @return array<int, array<string, mixed>>
+	 */
+	public function nav_items() {
+		$items = array(
+			array(
+				'id'          => 'openbuilder',
+				'label'       => __( 'Dashboard', 'openbuilder' ),
+				'url'         => $this->url( 'openbuilder' ),
+				'cap'         => 'edit_posts',
+				'icon'        => 'dashicons-admin-home',
+				'module'      => null,
+				'description' => __( 'Status, shortcuts and every OpenBuilder feature in one place.', 'openbuilder' ),
+			),
+		);
+
+		if ( $this->modules->is_active( 'theme-builder' ) ) {
+			$items[] = array(
+				'id'          => 'openbuilder-theme-builder',
+				'label'       => __( 'Theme Builder', 'openbuilder' ),
+				'url'         => $this->url( 'openbuilder-theme-builder' ),
+				'cap'         => 'publish_posts',
+				'icon'        => 'dashicons-welcome-widgets-menus',
+				'module'      => 'theme-builder',
+				'description' => __( 'Headers, footers, single and archive templates with display conditions.', 'openbuilder' ),
+			);
+		}
+
+		if ( $this->modules->is_active( 'popups' ) && $this->modules->is_active( 'theme-builder' ) && class_exists( '\OpenBuilder\Widgets\Popups\Module' ) ) {
+			$items[] = array(
+				'id'          => 'popups',
+				'label'       => __( 'Popups', 'openbuilder' ),
+				'url'         => \OpenBuilder\Widgets\Popups\Module::admin_url(),
+				'cap'         => 'publish_posts',
+				'icon'        => 'dashicons-external',
+				'module'      => 'popups',
+				'description' => __( 'Popup templates with triggers and display rules — free, no premium add-on.', 'openbuilder' ),
+			);
+		}
+
+		if ( $this->modules->is_active( 'custom-code' ) ) {
+			$items[] = array(
+				'id'          => 'custom-code',
+				'label'       => __( 'Custom Code', 'openbuilder' ),
+				'url'         => admin_url( 'edit.php?post_type=elementor_snippet' ),
+				'cap'         => 'manage_options',
+				'icon'        => 'dashicons-editor-code',
+				'module'      => 'custom-code',
+				'description' => __( 'Head and body snippets with conditions, without a paid add-on.', 'openbuilder' ),
+			);
+		}
+
+		if ( $this->modules->is_active( 'forms' ) && $this->has_page( 'openbuilder-submissions' ) ) {
+			$items[] = array(
+				'id'          => 'openbuilder-submissions',
+				'label'       => __( 'Form Submissions', 'openbuilder' ),
+				'url'         => $this->url( 'openbuilder-submissions' ),
+				'cap'         => 'manage_options',
+				'icon'        => 'dashicons-email-alt',
+				'module'      => 'forms',
+				'description' => __( 'Read and manage entries collected by your free Form widget.', 'openbuilder' ),
+			);
+		}
+
+		if ( post_type_exists( 'elementor_font' ) ) {
+			$items[] = array(
+				'id'          => 'custom-fonts',
+				'label'       => __( 'Custom Fonts', 'openbuilder' ),
+				'url'         => admin_url( 'edit.php?post_type=elementor_font' ),
+				'cap'         => 'manage_options',
+				'icon'        => 'dashicons-editor-textcolor',
+				'module'      => null,
+				'description' => __( 'Upload and use your own fonts in the editor.', 'openbuilder' ),
+			);
+		}
+
+		if ( post_type_exists( 'elementor_icons' ) ) {
+			$items[] = array(
+				'id'          => 'custom-icons',
+				'label'       => __( 'Custom Icons', 'openbuilder' ),
+				'url'         => admin_url( 'edit.php?post_type=elementor_icons' ),
+				'cap'         => 'manage_options',
+				'icon'        => 'dashicons-star-filled',
+				'module'      => null,
+				'description' => __( 'Register custom icon sets for widgets and buttons.', 'openbuilder' ),
+			);
+		}
+
+		if ( isset( $GLOBALS['submenu']['openbuilder'] ) && in_array( 'openbuilder-asset-settings', array_column( $GLOBALS['submenu']['openbuilder'], 2 ), true ) ) {
+			$items[] = array(
+				'id'          => 'openbuilder-asset-settings',
+				'label'       => __( 'Font & Icon Settings', 'openbuilder' ),
+				'url'         => $this->url( 'openbuilder-asset-settings' ),
+				'cap'         => 'manage_options',
+				'icon'        => 'dashicons-admin-settings',
+				'module'      => null,
+			);
+		}
+
+		$items[] = array(
+			'id'          => 'display-conditions',
+			'label'       => __( 'Display Conditions', 'openbuilder' ),
+			'url'         => $this->url( 'openbuilder-modules' ) . '#ob-display-conditions',
+			'cap'         => 'manage_options',
+			'icon'        => 'dashicons-visibility',
+			'module'      => null,
+			'always_on'   => true,
+			'description' => __( 'Show or hide any element by user, date, archive and other rules — free.', 'openbuilder' ),
+		);
+
+		$items[] = array(
+			'id'          => 'openbuilder-modules',
+			'label'       => __( 'Modules', 'openbuilder' ),
+			'url'         => $this->url( 'openbuilder-modules' ),
+			'cap'         => 'manage_options',
+			'icon'        => 'dashicons-admin-generic',
+			'module'      => null,
+			'description' => __( 'Switch individual OpenBuilder features on or off.', 'openbuilder' ),
+		);
+
+		$items[] = array(
+			'id'          => 'openbuilder-migration',
+			'label'       => __( 'Migration', 'openbuilder' ),
+			'url'         => $this->url( 'openbuilder-migration' ),
+			'cap'         => 'manage_options',
+				'icon'        => 'dashicons-update',
+			'module'      => null,
+			'description' => __( 'Scan your site for premium widgets and see what OpenBuilder already covers.', 'openbuilder' ),
+		);
+
+		$visible = array();
+		foreach ( $items as $item ) {
+			if ( ! empty( $item['cap'] ) && ! current_user_can( $item['cap'] ) ) {
+				continue;
+			}
+			$visible[] = $item;
+		}
+		return $visible;
+	}
+
+	/**
+	 * Whether a nav item is the current screen.
+	 *
+	 * @param array $item Nav item.
+	 * @return bool
+	 */
+	public function is_nav_active( array $item ) {
+		return isset( $item['id'] ) && $item['id'] === $this->page;
+	}
+
+	/**
+	 * Dashboard feature cards (modules plus nav-only features).
+	 *
+	 * @return array<int, array<string, mixed>>
+	 */
+	public function feature_cards() {
+		$cards = array();
+		$defs  = $this->modules->definitions();
+
+		$screen_urls = array(
+			'theme-builder'    => $this->url( 'openbuilder-theme-builder' ),
+			'template-library' => admin_url( 'edit.php?post_type=elementor_library&tabs_group=library' ),
+			'forms'            => $this->has_page( 'openbuilder-submissions' ) ? $this->url( 'openbuilder-submissions' ) : $this->url( 'openbuilder-modules' ),
+			'popups'           => class_exists( '\OpenBuilder\Widgets\Popups\Module' ) ? \OpenBuilder\Widgets\Popups\Module::admin_url() : '',
+			'custom-code'      => admin_url( 'edit.php?post_type=elementor_snippet' ),
+		);
+
+		foreach ( $defs as $slug => $module ) {
+			$cards[] = array(
+				'id'          => $slug,
+				'title'       => $module['title'],
+				'description' => $module['description'],
+				'icon'        => isset( $module['icon'] ) ? $module['icon'] : 'widget',
+				'tone'        => isset( $module['tone'] ) ? $module['tone'] : 'lavender',
+				'active'      => $this->modules->is_active( $slug ),
+				'planned'     => isset( $module['status'] ) && 'planned' === $module['status'],
+				'url'         => isset( $screen_urls[ $slug ] ) ? $screen_urls[ $slug ] : $this->url( 'openbuilder-modules' ),
+				'toggle'      => true,
+			);
+		}
+
+		$cards[] = array(
+			'id'          => 'display-conditions',
+			'title'       => __( 'Display Conditions', 'openbuilder' ),
+			'description' => __( 'Show or hide any element by user, date, archive and other rules — free.', 'openbuilder' ),
+			'icon'        => 'filter',
+			'tone'        => 'sky',
+			'active'      => true,
+			'planned'     => false,
+			'url'         => $this->url( 'openbuilder-modules' ) . '#ob-display-conditions',
+			'toggle'      => false,
+		);
+
+		return $cards;
+	}
+
+	/**
+	 * Whether Elementor is ready.
+	 *
+	 * @return bool
+	 */
+	public function elementor_ready() {
+		return Environment::is_elementor_loaded();
+	}
+
+	/**
+	 * Working mode.
+	 *
+	 * @return string
+	 */
+	public function mode() {
+		return $this->elementor_ready() ? Environment::mode() : '';
+	}
+
+	/**
+	 * Mode badge data: label, tone, icon, description.
+	 *
+	 * @return array
+	 */
+	public function mode_info() {
+		switch ( $this->mode() ) {
+			case Environment::MODE_COEXIST:
+				return array(
+					'label' => __( 'Running next to the premium add-on', 'openbuilder' ),
+					'tone'  => 'sky',
+					'icon'  => 'info',
+					'text'  => __( 'The premium add-on is active, so OpenBuilder keeps its compatibility layer off and does not touch your templates. Switch the add-on off whenever you are ready; OpenBuilder takes over from the same data.', 'openbuilder' ),
+				);
+			case Environment::MODE_MIGRATION:
+				return array(
+					'label' => __( 'Taking over saved templates', 'openbuilder' ),
+					'tone'  => 'mint',
+					'icon'  => 'check',
+					'text'  => __( 'Your site has templates saved with the premium add-on. OpenBuilder renders them as they are. Nothing was converted, so you can switch the add-on back on at any time.', 'openbuilder' ),
+				);
+			case Environment::MODE_CLEAN:
+				return array(
+					'label' => __( 'Fresh start', 'openbuilder' ),
+					'tone'  => 'lavender',
+					'icon'  => 'sparkle',
+					'text'  => __( 'No premium templates found. Create headers, footers and other templates in the Theme Builder. They use the standard format, so nothing is locked in.', 'openbuilder' ),
+				);
+		}
+
+		return array(
+			'label' => __( 'Elementor is not active', 'openbuilder' ),
+			'tone'  => 'peach',
+			'icon'  => 'warning',
+			'text'  => __( 'OpenBuilder works on top of the free Elementor plugin. Install and activate Elementor to get started.', 'openbuilder' ),
+		);
+	}
+
+	/**
+	 * Whether the theme builder runs in this request.
+	 *
+	 * @return bool
+	 */
+	public function theme_builder_active() {
+		$compat = Plugin::instance()->compat();
+		return $compat && $compat->has_theme_builder();
+	}
+
+	/**
+	 * Templates grouped by type.
+	 *
+	 * @return array<string, \WP_Post[]>
+	 */
+	public function templates_by_type() {
+		$types  = array_keys( $this->document_types() );
+		$posts  = get_posts(
+			array(
+				'post_type'      => 'elementor_library',
+				'post_status'    => array( 'publish', 'draft', 'private' ),
+				'posts_per_page' => 200,
+				'orderby'        => 'date',
+				'order'          => 'DESC',
+				'meta_query'     => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_query_meta_query
+					array(
+						'key'     => '_elementor_template_type',
+						'value'   => $types,
+						'compare' => 'IN',
+					),
+				),
+			)
+		);
+		$groups = array();
+		foreach ( $posts as $post ) {
+			$type              = get_post_meta( $post->ID, '_elementor_template_type', true );
+			$groups[ $type ][] = $post;
+		}
+		return $groups;
+	}
+
+	/**
+	 * Template type tabs: type => label, icon, tone.
+	 *
+	 * @return array
+	 */
+	public function template_tabs() {
+		return array(
+			'header'         => array( __( 'Header', 'openbuilder' ), 'header', 'lavender' ),
+			'footer'         => array( __( 'Footer', 'openbuilder' ), 'footer', 'sky' ),
+			'single-post'    => array( __( 'Single Post', 'openbuilder' ), 'single', 'mint' ),
+			'single-page'    => array( __( 'Single Page', 'openbuilder' ), 'single', 'mint' ),
+			'single'         => array( __( 'Single', 'openbuilder' ), 'single', 'mint' ),
+			'archive'        => array( __( 'Archive', 'openbuilder' ), 'archive', 'peach' ),
+			'search-results' => array( __( 'Search Results', 'openbuilder' ), 'search', 'lemon' ),
+			'error-404'      => array( __( 'Error 404', 'openbuilder' ), 'error-404', 'rose' ),
+			'section'        => array( __( 'Section', 'openbuilder' ), 'section', 'lavender' ),
+			'popup'          => array( __( 'Popups', 'openbuilder' ), 'popup', 'peach' ),
+		);
+	}
+
+	/**
+	 * Human labels for a template's conditions.
+	 *
+	 * @param int $post_id Template ID.
+	 * @return array[] Each: type, label.
+	 */
+	public function condition_chips( $post_id ) {
+		$module     = \OpenBuilder\ThemeBuilder\Module::instance();
+		$manager    = $module->get_conditions_manager();
+		$document   = $module->get_document( $post_id );
+		$chips      = array();
+		if ( ! $document ) {
+			return $chips;
+		}
+		foreach ( $manager->get_document_conditions( $document ) as $parsed ) {
+			$name      = $parsed['sub_name'] ? $parsed['sub_name'] : $parsed['name'];
+			$condition = $manager->get_condition( $name );
+			$label     = $condition ? ( $parsed['sub_id'] ? $condition->get_label() . ' #' . $parsed['sub_id'] : $condition->get_all_label() ) : $name;
+			if ( $parsed['sub_id'] ) {
+				$label = $this->describe_object( $condition, (int) $parsed['sub_id'], $label );
+			}
+			$chips[] = array(
+				'type'  => 'exclude' === $parsed['type'] ? 'exclude' : 'include',
+				'label' => $label,
+			);
+		}
+		return $chips;
+	}
+
+	/**
+	 * Replaces "#42" with the object's name when possible.
+	 *
+	 * @param \OpenBuilder\ThemeBuilder\Conditions\Condition|false $condition Condition.
+	 * @param int                                                  $id        Object ID.
+	 * @param string                                               $fallback  Fallback label.
+	 * @return string
+	 */
+	private function describe_object( $condition, $id, $fallback ) {
+		if ( ! $condition ) {
+			return $fallback;
+		}
+		$name = '';
+		switch ( $condition->get_id_object() ) {
+			case 'post':
+				$name = get_the_title( $id );
+				break;
+			case 'term':
+				$term = get_term( $id );
+				$name = $term && ! is_wp_error( $term ) ? $term->name : '';
+				break;
+			case 'author':
+				$user = get_userdata( $id );
+				$name = $user ? $user->display_name : '';
+				break;
+		}
+		return $name ? $condition->get_label() . ': ' . $name : $fallback;
+	}
+
+	/**
+	 * Elementor edit URL of a template.
+	 *
+	 * @param int $post_id Template ID.
+	 * @return string
+	 */
+	public function edit_url( $post_id ) {
+		$document = \Elementor\Plugin::$instance->documents->get( $post_id );
+		return $document ? $document->get_edit_url() : get_edit_post_link( $post_id, 'raw' );
+	}
+
+	/**
+	 * Create URL for a template type.
+	 *
+	 * @param string $type Template type.
+	 * @return string
+	 */
+	public function create_url( $type ) {
+		$types = $this->document_types();
+		if ( ! isset( $types[ $type ] ) ) {
+			return '';
+		}
+		$class = $types[ $type ];
+		return $class::get_create_url();
+	}
+
+	/**
+	 * Template types shown on the Theme Builder screen, type => document class.
+	 *
+	 * @return array<string, string>
+	 */
+	public function document_types() {
+		$types = \OpenBuilder\ThemeBuilder\Module::DOCUMENT_TYPES;
+		if ( class_exists( \OpenBuilder\Widgets\Popups\Document::class ) && \Elementor\Plugin::$instance->documents->get_document_type( 'popup', false ) ) {
+			$types['popup'] = \OpenBuilder\Widgets\Popups\Document::class;
+		}
+
+		/**
+		 * Filters the template types listed on the Theme Builder screen.
+		 *
+		 * @param array $types Type => document class.
+		 */
+		return apply_filters( 'openbuilder/theme_builder/document_types', $types );
+	}
+}

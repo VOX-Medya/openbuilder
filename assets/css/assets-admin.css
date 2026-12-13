@@ -1,0 +1,6 @@
+.ob-font-row { border: 1px solid #c3c4c7; padding: 16px; margin: 0 0 20px; }
+.ob-font-row legend { font-weight: 600; padding: 0 6px; }
+.ob-font-row label { display: inline-block; margin-right: 12px; }
+.ob-font-row input[type="number"] { width: 85px; }
+.ob-font-file label { min-width: 80%; }
+.ob-font-file input[type="url"] { width: 85%; }

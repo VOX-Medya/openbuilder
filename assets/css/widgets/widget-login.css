@@ -1,0 +1,5 @@
+/* OpenBuilder: login widget. */
+.elementor-login .elementor-lost-password,
+.elementor-login .elementor-remember-me {
+	font-size: .85em;
+}

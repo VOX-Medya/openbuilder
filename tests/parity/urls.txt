@@ -1,0 +1,12 @@
+home /
+post1 /first-story/
+post2 /second-story/
+page1 /about-us/
+page2 /about-us/contact/
+built /built-page/
+cat /category/news/
+subcat /category/news/local/
+search /?s=story
+e404 /no-such-page-here/
+author /author/admin/
+date /2026/03/

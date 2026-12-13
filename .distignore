@@ -1,0 +1,17 @@
+# Files and folders that stay out of a release zip (wp dist-archive reads this file).
+/.distignore
+/.gitignore
+/.git
+/.github
+/.DS_Store
+/.phpunit.result.cache
+/composer.json
+/composer.lock
+/phpcs.xml.dist
+/phpunit.xml.dist
+/vendor
+/node_modules
+/tests
+/tools
+/docs/LOCAL-TEST-PROMPT.md
+*.fable-tmp

@@ -1,0 +1,65 @@
+{
+  "content": [
+    {
+      "id": "obcta001",
+      "elType": "container",
+      "isInner": false,
+      "settings": {
+        "content_width": "boxed",
+        "flex_direction": "row",
+        "justify_content": "space-between",
+        "align_items": "center",
+        "padding": {
+          "unit": "px",
+          "top": "36",
+          "right": "40",
+          "bottom": "36",
+          "left": "40",
+          "isLinked": false
+        },
+        "background_background": "classic",
+        "background_color": "#17324d"
+      },
+      "elements": [
+        {
+          "id": "obctatxt",
+          "elType": "widget",
+          "widgetType": "heading",
+          "isInner": false,
+          "settings": {
+            "title": "Ready for your next step?",
+            "header_size": "h3",
+            "title_color": "#ffffff"
+          },
+          "elements": []
+        },
+        {
+          "id": "obctabtn",
+          "elType": "widget",
+          "widgetType": "button",
+          "isInner": false,
+          "settings": {
+            "text": "Get started",
+            "link": {
+              "url": "#"
+            },
+            "button_text_color": "#17324d",
+            "background_color": "#ffffff",
+            "border_radius": {
+              "unit": "px",
+              "top": "4",
+              "right": "4",
+              "bottom": "4",
+              "left": "4",
+              "isLinked": true
+            }
+          },
+          "elements": []
+        }
+      ]
+    }
+  ],
+  "page_settings": {},
+  "type": "section",
+  "title": "Call to Action - Basic"
+}

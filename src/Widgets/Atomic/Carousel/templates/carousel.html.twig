@@ -1,0 +1,30 @@
+{#- OpenBuilder carousel root. Markup and layout variables match saved pages. -#}
+{% import 'elementor/macros' as m %}
+{% set labels = carousel_i18n | default({}) %}
+{% set fade = 'fade' == settings.transition_type %}
+{% set per_view = settings.slides_per_view %}
+{% set per_view_is_map = per_view is iterable or per_view.desktop is defined %}
+{% if per_view_is_map %}
+	{% set desktop_per_view = per_view.desktop is defined and per_view.desktop is not null ? per_view.desktop : 3 %}
+{% else %}
+	{% set desktop_per_view = per_view is not null ? per_view : 3 %}
+{% endif %}
+{% set vars = ['--e-carousel-slides-per-view: ' ~ (fade ? 1 : desktop_per_view)] %}
+{% if fade %}
+	{% set vars = vars | merge(['--e-carousel-spv-desktop: 1']) %}
+{% elseif per_view_is_map %}
+	{% for breakpoint, value in per_view %}
+		{% if value is not null %}
+			{% set vars = vars | merge(['--e-carousel-spv-' ~ breakpoint ~ ': ' ~ value]) %}
+		{% endif %}
+	{% endfor %}
+{% endif %}
+{% set vars = vars | merge(['--e-carousel-slide-align: ' ~ (settings.equal_height ? 'stretch' : 'flex-start')]) %}
+{% set classes = ['e-carousel'] %}
+{% if settings.autoplay and settings.show_autoplay_button %}
+	{% set state = autoplay_initial_state | default(settings.autoplay_state) %}
+	{% set classes = classes | merge(['e-carousel--autoplay-' ~ ('paused' == state ? 'paused' : 'playing')]) %}
+{% endif %}
+{% set js_labels = { slide_roledescription: labels.slide_roledescription | default('slide'), slide_position: labels.slide_position | default('%1$d of %2$d'), go_to_slide: labels.go_to_slide | default('Go to slide %d') } %}
+{% set name = settings.carousel_name | trim | default(labels.carousel_name | default('Carousel')) %}
+<div class="{{ m.render_base_classes(id, base_styles, settings, classes, 'div') }} {{ editor_classes | default('') }}" {{ m.render_data_attributes(id, type, interaction_id) }} {{ m.render_interactions(interactions) }} data-e-settings="{{ settings | json_encode | e('html_attr') }}" data-e-carousel-labels="{{ js_labels | json_encode | e('html_attr') }}" style="{{ vars | join('; ') }}" role="region" aria-roledescription="{{ labels.carousel_roledescription | default('carousel') | e }}" aria-label="{{ name | e }}"{{ m.render_custom_attributes(settings, editor_attributes) }}><!-- elementor-children-placeholder --></div>

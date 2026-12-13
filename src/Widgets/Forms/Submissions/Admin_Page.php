@@ -1,0 +1,379 @@
+<?php
+/**
+ * Form submissions screen under the OpenBuilder menu.
+ *
+ * @package OpenBuilder
+ */
+
+namespace OpenBuilder\Widgets\Forms\Submissions;
+
+use OpenBuilder\Support\Icons;
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+/**
+ * Lists, shows, trashes, restores and deletes stored submissions.
+ */
+class Admin_Page {
+
+	const SLUG       = 'openbuilder-submissions';
+	const PARENT     = 'openbuilder';
+	const CAPABILITY = 'manage_options';
+	const ACTION     = 'openbuilder_submission';
+	const PER_PAGE   = 20;
+
+	/**
+	 * Screen hook.
+	 *
+	 * @var string
+	 */
+	private $hook = '';
+
+	/**
+	 * Hooks into WordPress.
+	 */
+	public function register() {
+		add_action( 'admin_menu', array( $this, 'add_menu' ), 40 );
+		add_action( 'admin_post_' . self::ACTION, array( $this, 'handle_action' ) );
+		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue' ) );
+		add_filter( 'admin_body_class', array( $this, 'body_class' ) );
+	}
+
+	/**
+	 * Adds the submenu.
+	 */
+	public function add_menu() {
+		$this->hook = (string) add_submenu_page(
+			self::PARENT,
+			__( 'Submissions', 'openbuilder' ),
+			__( 'Submissions', 'openbuilder' ),
+			self::CAPABILITY,
+			self::SLUG,
+			array( $this, 'render' )
+		);
+	}
+
+	/**
+	 * Shared admin stylesheet on this screen.
+	 *
+	 * @param string $hook Screen hook.
+	 */
+	public function enqueue( $hook ) {
+		if ( $hook && $hook === $this->hook ) {
+			wp_enqueue_style( 'openbuilder-admin', OPENBUILDER_URL . 'assets/css/admin.css', array(), OPENBUILDER_VERSION );
+		}
+	}
+
+	/**
+	 * Scopes the stylesheet.
+	 *
+	 * @param string $classes Body classes.
+	 * @return string
+	 */
+	public function body_class( $classes ) {
+		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+		if ( $screen && $this->hook && $screen->id === $this->hook ) {
+			$classes .= ' openbuilder-admin';
+		}
+		return $classes;
+	}
+
+	/**
+	 * Screen URL.
+	 *
+	 * @param array $args Query args.
+	 * @return string
+	 */
+	private function url( $args = array() ) {
+		return add_query_arg( array_merge( array( 'page' => self::SLUG ), $args ), admin_url( 'admin.php' ) );
+	}
+
+	/**
+	 * Link that runs a row action.
+	 *
+	 * @param string $do Action (trash, restore, delete).
+	 * @param int    $id Submission ID.
+	 * @return string
+	 */
+	private function action_url( $do, $id ) {
+		return wp_nonce_url(
+			add_query_arg(
+				array(
+					'action' => self::ACTION,
+					'do'     => $do,
+					'id'     => (int) $id,
+				),
+				admin_url( 'admin-post.php' )
+			),
+			self::ACTION . '_' . $do . '_' . (int) $id
+		);
+	}
+
+	/**
+	 * Runs trash, restore or delete, then goes back to the list.
+	 */
+	public function handle_action() {
+		if ( ! current_user_can( self::CAPABILITY ) ) {
+			wp_die( esc_html__( 'You do not have permission to do this.', 'openbuilder' ), 403 );
+		}
+		$do = isset( $_GET['do'] ) ? sanitize_key( wp_unslash( $_GET['do'] ) ) : '';
+		$id = isset( $_GET['id'] ) ? absint( $_GET['id'] ) : 0;
+		check_admin_referer( self::ACTION . '_' . $do . '_' . $id );
+
+		if ( $id && Query::tables_exist() ) {
+			if ( 'trash' === $do ) {
+				Query::set_trash( $id, true );
+			} elseif ( 'restore' === $do ) {
+				Query::set_trash( $id, false );
+			} elseif ( 'delete' === $do ) {
+				Query::delete_submission( $id );
+			}
+		}
+		wp_safe_redirect( $this->url( array( 'status' => 'delete' === $do ? 'trash' : 'all', 'done' => $do ) ) );
+		exit;
+	}
+
+	/**
+	 * Renders the screen.
+	 */
+	public function render() {
+		if ( ! current_user_can( self::CAPABILITY ) ) {
+			wp_die( esc_html__( 'You do not have permission to view this page.', 'openbuilder' ) );
+		}
+		Icons::print_sprite();
+		echo '<div class="ob-app"><main class="ob-page ob-submissions">';
+
+		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- Read-only screen state.
+		$id = isset( $_GET['submission'] ) ? absint( $_GET['submission'] ) : 0;
+		if ( isset( $_GET['done'] ) ) {
+			$this->notice( sanitize_key( wp_unslash( $_GET['done'] ) ) );
+		}
+		// phpcs:enable
+
+		if ( ! Query::tables_exist() ) {
+			$this->head( __( 'Submissions', 'openbuilder' ), __( 'Form entries appear here once a form with "Collect submissions" receives one.', 'openbuilder' ) );
+			echo '<div class="ob-card ob-empty">' . Icons::get( 'form', '', 28 ) . '<p>' . esc_html__( 'No submissions yet.', 'openbuilder' ) . '</p></div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Icon markup is escaped by Icons::get().
+		} elseif ( $id ) {
+			$this->render_single( $id );
+		} else {
+			$this->render_list();
+		}
+		echo '</main></div>';
+	}
+
+	/**
+	 * Page heading.
+	 *
+	 * @param string $title    Title.
+	 * @param string $subtitle Text under it.
+	 * @param string $aside    Extra markup on the right (already escaped).
+	 */
+	private function head( $title, $subtitle = '', $aside = '' ) {
+		echo '<div class="ob-page__head"><div><h1>' . esc_html( $title ) . '</h1>';
+		if ( '' !== $subtitle ) {
+			echo '<p class="ob-muted">' . esc_html( $subtitle ) . '</p>';
+		}
+		echo '</div>' . $aside . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Built from escaped parts.
+	}
+
+	/**
+	 * Result notice after an action.
+	 *
+	 * @param string $done Action that ran.
+	 */
+	private function notice( $done ) {
+		$texts = array(
+			'trash'   => __( 'Submission moved to the trash.', 'openbuilder' ),
+			'restore' => __( 'Submission restored.', 'openbuilder' ),
+			'delete'  => __( 'Submission deleted permanently.', 'openbuilder' ),
+		);
+		if ( isset( $texts[ $done ] ) ) {
+			echo '<div class="ob-notice ob-tone--mint">' . Icons::get( 'check', '', 18 ) . '<span>' . esc_html( $texts[ $done ] ) . '</span></div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Icon markup is escaped by Icons::get().
+		}
+	}
+
+	/**
+	 * The list with status filter, search and pages.
+	 */
+	private function render_list() {
+		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- Read-only filters.
+		$status = isset( $_GET['status'] ) && 'trash' === $_GET['status'] ? 'trash' : 'all';
+		$search = isset( $_GET['s'] ) ? sanitize_text_field( wp_unslash( $_GET['s'] ) ) : '';
+		$paged  = isset( $_GET['paged'] ) ? max( 1, absint( $_GET['paged'] ) ) : 1;
+		// phpcs:enable
+
+		$counts = Query::count_by_status();
+		$result = Query::get_submissions(
+			array(
+				'status'   => $status,
+				'search'   => $search,
+				'page'     => $paged,
+				'per_page' => self::PER_PAGE,
+			)
+		);
+		$values = Query::get_values( wp_list_pluck( $result['rows'], 'id' ) );
+
+		$search_form  = '<form method="get" class="ob-submissions__search">';
+		$search_form .= '<input type="hidden" name="page" value="' . esc_attr( self::SLUG ) . '">';
+		$search_form .= '<input type="hidden" name="status" value="' . esc_attr( $status ) . '">';
+		$search_form .= '<label class="screen-reader-text" for="ob-submissions-search">' . esc_html__( 'Search submissions', 'openbuilder' ) . '</label>';
+		$search_form .= '<input type="search" id="ob-submissions-search" name="s" value="' . esc_attr( $search ) . '" placeholder="' . esc_attr__( 'Search', 'openbuilder' ) . '">';
+		$search_form .= '<button type="submit" class="ob-button ob-button--soft">' . Icons::get( 'search', '', 16 ) . '<span>' . esc_html__( 'Search', 'openbuilder' ) . '</span></button></form>';
+
+		$this->head( __( 'Submissions', 'openbuilder' ), __( 'Entries sent through your forms.', 'openbuilder' ) );
+
+		echo '<div class="ob-submissions__toolbar">';
+		echo '<nav class="ob-chips" aria-label="' . esc_attr__( 'Filter by status', 'openbuilder' ) . '">';
+		foreach ( array(
+			'all'   => __( 'All', 'openbuilder' ),
+			'trash' => __( 'Trash', 'openbuilder' ),
+		) as $key => $label ) {
+			printf(
+				'<a class="ob-chip%1$s" href="%2$s"%3$s>%4$s <span class="ob-count">%5$s</span></a>',
+				$key === $status ? ' ob-chip--include' : '',
+				esc_url( $this->url( array( 'status' => $key ) ) ),
+				$key === $status ? ' aria-current="page"' : '',
+				esc_html( $label ),
+				esc_html( number_format_i18n( $counts[ $key ] ) )
+			);
+		}
+		echo '</nav>' . $search_form . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Built from escaped parts.
+
+		if ( empty( $result['rows'] ) ) {
+			echo '<div class="ob-card ob-empty">' . Icons::get( 'form', '', 28 ) . '<p>' . esc_html( '' !== $search ? __( 'No submissions match your search.', 'openbuilder' ) : __( 'No submissions here.', 'openbuilder' ) ) . '</p></div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Icon markup is escaped by Icons::get().
+			return;
+		}
+
+		echo '<section class="ob-card ob-submissions__table"><table class="ob-table"><thead><tr>';
+		foreach ( array( __( 'Main field', 'openbuilder' ), __( 'Form', 'openbuilder' ), __( 'Page', 'openbuilder' ), __( 'Date', 'openbuilder' ), __( 'Actions', 'openbuilder' ) ) as $th ) {
+			echo '<th scope="col">' . esc_html( $th ) . '</th>';
+		}
+		echo '</tr></thead><tbody>';
+		foreach ( $result['rows'] as $row ) {
+			$id   = (int) $row['id'];
+			$main = '';
+			foreach ( isset( $values[ $id ] ) ? $values[ $id ] : array() as $value ) {
+				if ( '' === $main && '' !== (string) $value['value'] ) {
+					$main = (string) $value['value'];
+				}
+			}
+			$view = $this->url( array( 'submission' => $id ) );
+			echo '<tr>';
+			echo '<td><a href="' . esc_url( $view ) . '"><strong>' . esc_html( '' !== $main ? wp_html_excerpt( $main, 60, '…' ) : '#' . $id ) . '</strong></a>';
+			if ( empty( $row['is_read'] ) && 'trash' !== $status ) {
+				echo ' <span class="ob-pill ob-pill--lemon">' . esc_html__( 'New', 'openbuilder' ) . '</span>';
+			}
+			echo '</td>';
+			echo '<td>' . esc_html( (string) $row['form_name'] ) . '</td>';
+			echo '<td>' . ( $row['referer'] ? '<a href="' . esc_url( $row['referer'] ) . '">' . esc_html( $row['referer_title'] ? $row['referer_title'] : $row['referer'] ) . '</a>' : '' ) . '</td>';
+			echo '<td>' . esc_html( mysql2date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), $row['created_at'] ) ) . '</td>';
+			echo '<td class="ob-template__actions">' . $this->row_actions( $id, 'trash' === $status, $view ) . '</td>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Built from escaped parts.
+			echo '</tr>';
+		}
+		echo '</tbody></table></section>';
+
+		$pages = (int) ceil( $result['total'] / self::PER_PAGE );
+		if ( $pages > 1 ) {
+			echo '<nav class="ob-actions" aria-label="' . esc_attr__( 'Pages', 'openbuilder' ) . '">';
+			echo paginate_links( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Core escapes the links.
+				array(
+					'base'    => add_query_arg( 'paged', '%#%', $this->url( array( 'status' => $status, 's' => $search ) ) ),
+					'format'  => '',
+					'current' => $paged,
+					'total'   => $pages,
+				)
+			);
+			echo '</nav>';
+		}
+	}
+
+	/**
+	 * Icon buttons of a row.
+	 *
+	 * @param int    $id       Submission ID.
+	 * @param bool   $in_trash Whether it is in the trash.
+	 * @param string $view     View URL.
+	 * @return string
+	 */
+	private function row_actions( $id, $in_trash, $view ) {
+		$button = function ( $url, $icon, $label, $class = '' ) {
+			return sprintf( '<a class="ob-icon-button%1$s" href="%2$s" title="%3$s" aria-label="%3$s">%4$s</a>', $class, esc_url( $url ), esc_attr( $label ), Icons::get( $icon, '', 18 ) );
+		};
+		$out = '' !== $view ? $button( $view, 'eye', __( 'View', 'openbuilder' ) ) : '';
+		if ( $in_trash ) {
+			$out .= $button( $this->action_url( 'restore', $id ), 'refresh', __( 'Restore', 'openbuilder' ) );
+			$out .= $button( $this->action_url( 'delete', $id ), 'trash', __( 'Delete permanently', 'openbuilder' ), ' ob-icon-button--danger' );
+		} else {
+			$out .= $button( $this->action_url( 'trash', $id ), 'trash', __( 'Move to trash', 'openbuilder' ), ' ob-icon-button--danger' );
+		}
+		return $out;
+	}
+
+	/**
+	 * One submission: values, details and action log.
+	 *
+	 * @param int $id Submission ID.
+	 */
+	private function render_single( $id ) {
+		$row = Query::get_submission( $id );
+		if ( ! $row ) {
+			$this->head( __( 'Submission not found', 'openbuilder' ) );
+			echo '<p><a class="ob-button ob-button--ghost" href="' . esc_url( $this->url() ) . '">' . esc_html__( 'Back to submissions', 'openbuilder' ) . '</a></p>';
+			return;
+		}
+		if ( empty( $row['is_read'] ) ) {
+			Query::mark_read( $id );
+		}
+
+		$labels = array();
+		foreach ( Snapshots::get( (int) $row['post_id'] ) as $form ) {
+			if ( isset( $form['id'], $form['fields'] ) && $form['id'] === $row['element_id'] && is_array( $form['fields'] ) ) {
+				foreach ( $form['fields'] as $field ) {
+					if ( isset( $field['id'] ) ) {
+						$labels[ $field['id'] ] = isset( $field['label'] ) && '' !== $field['label'] ? $field['label'] : $field['id'];
+					}
+				}
+			}
+		}
+
+		$in_trash = Query::STATUS_TRASH === $row['status'];
+		$back     = '<div class="ob-actions"><a class="ob-button ob-button--ghost" href="' . esc_url( $this->url( array( 'status' => $in_trash ? 'trash' : 'all' ) ) ) . '">' . Icons::get( 'arrow-right', '', 16 ) . '<span>' . esc_html__( 'Back', 'openbuilder' ) . '</span></a>' . $this->row_actions( $id, $in_trash, '' ) . '</div>';
+		/* translators: %d: submission number. */
+		$this->head( sprintf( __( 'Submission #%d', 'openbuilder' ), $id ), (string) $row['form_name'], $back );
+
+		echo '<section class="ob-grid ob-grid--2"><article class="ob-card"><div class="ob-card__head"><span class="ob-badge-icon ob-tone--lavender">' . Icons::get( 'form', '', 20 ) . '</span><h2>' . esc_html__( 'Fields', 'openbuilder' ) . '</h2></div><table class="ob-table"><tbody>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Icon markup is escaped by Icons::get().
+		foreach ( $row['values'] as $value ) {
+			$label = isset( $labels[ $value['key'] ] ) ? $labels[ $value['key'] ] : $value['key'];
+			$text  = (string) $value['value'];
+			$cell  = wp_http_validate_url( $text ) ? '<a href="' . esc_url( $text ) . '">' . esc_html( $text ) . '</a>' : nl2br( esc_html( $text ) );
+			echo '<tr><th scope="row">' . esc_html( $label ) . '</th><td>' . $cell . '</td></tr>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped above.
+		}
+		echo '</tbody></table></article>';
+
+		$details = array(
+			__( 'Date', 'openbuilder' )       => mysql2date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), $row['created_at'] ),
+			__( 'Page', 'openbuilder' )       => $row['referer_title'] ? $row['referer_title'] : $row['referer'],
+			__( 'User', 'openbuilder' )       => $row['user_id'] ? ( get_userdata( (int) $row['user_id'] ) ? get_userdata( (int) $row['user_id'] )->display_name : '#' . $row['user_id'] ) : __( 'Guest', 'openbuilder' ),
+			__( 'IP address', 'openbuilder' ) => $row['user_ip'],
+			__( 'Browser', 'openbuilder' )    => $row['user_agent'],
+		);
+		echo '<article class="ob-card"><div class="ob-card__head"><span class="ob-badge-icon ob-tone--sky">' . Icons::get( 'info', '', 20 ) . '</span><h2>' . esc_html__( 'Details', 'openbuilder' ) . '</h2></div><ul class="ob-feature-list">'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Icon markup is escaped by Icons::get().
+		foreach ( $details as $label => $value ) {
+			if ( '' !== (string) $value ) {
+				echo '<li><span>' . esc_html( $label ) . '</span><span>' . esc_html( (string) $value ) . '</span></li>';
+			}
+		}
+		echo '</ul>';
+		if ( ! empty( $row['log'] ) ) {
+			echo '<h3>' . esc_html__( 'Actions', 'openbuilder' ) . '</h3><ul class="ob-feature-list">';
+			foreach ( $row['log'] as $entry ) {
+				$ok = 'success' === $entry['status'];
+				echo '<li><span>' . esc_html( $entry['action_label'] ) . ( $entry['log'] ? ' <span class="ob-muted">' . esc_html( $entry['log'] ) . '</span>' : '' ) . '</span><span class="ob-pill ' . ( $ok ? 'ob-tone--mint' : 'ob-tone--rose' ) . '">' . esc_html( $ok ? __( 'Done', 'openbuilder' ) : __( 'Failed', 'openbuilder' ) ) . '</span></li>';
+			}
+			echo '</ul>';
+		}
+		echo '</article></section>';
+	}
+}

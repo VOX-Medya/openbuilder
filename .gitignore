@@ -1,0 +1,7 @@
+.DS_Store
+.phpunit.result.cache
+/vendor/
+/node_modules/
+*.fable-tmp
+# Internal test prompt, kept local
+/docs/LOCAL-TEST-PROMPT.md

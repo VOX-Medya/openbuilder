@@ -1,0 +1,15 @@
+/* Loaded only in WordPress admin, with Elementor Pro absent. */
+body.wp-admin #e-conversion-banner,
+body.wp-admin .elementor-pro-connect-promotion,
+body.wp-admin [data-test="header-upgrade-button"],
+body.wp-admin [data-ob-promotion-hidden],
+#e-app [data-ob-promotion-hidden],
+body.wp-admin #adminmenu a[href$="page=go_elementor_pro"],
+body.wp-admin #adminmenu a[href$="page=elementor-one-upgrade"] {
+	display: none !important;
+}
+
+/* Keep the free account connection and the rest of the top bar. */
+body.wp-admin #e-admin-top-bar-root a:has(.eicon-upgrade-crown) {
+	display: none !important;
+}

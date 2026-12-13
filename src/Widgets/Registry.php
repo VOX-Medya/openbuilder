@@ -1,0 +1,306 @@
+<?php
+/**
+ * Widget families: discovers and loads widget groups and their assets.
+ *
+ * @package OpenBuilder
+ */
+
+namespace OpenBuilder\Widgets;
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+/**
+ * Each folder in src/Widgets with a family.php file is one family. The file
+ * returns an array:
+ *
+ *  - widgets: widget class names.
+ *  - styles:  handle => array( file, responsive?, rtl?, deps? ). Files live in
+ *             assets/css/widgets. Handles match the names saved pages expect.
+ *  - scripts: handle => array( file, deps?, version? ). Files live in assets/js
+ *             or assets/lib.
+ *  - boot:    class names with a register() method (features, hooks).
+ *  - module:  optional module slug that switches the family on and off.
+ *
+ * Families only add files, so they can be built side by side.
+ */
+final class Registry {
+
+	/**
+	 * Loaded family configurations.
+	 *
+	 * @var array<string, array>|null
+	 */
+	/**
+	 * Prefix of the transient that caches Elementor's remote info feed
+	 * (Elementor\Api::TRANSIENT_KEY_PREFIX).
+	 */
+	const INFO_TRANSIENT_PREFIX = 'elementor_remote_info_api_data_';
+
+	private static $families = null;
+
+	/**
+	 * Names of the widgets this plugin registered in this request.
+	 *
+	 * @var array<string, true>
+	 */
+	private static $own_widgets = array();
+
+	/**
+	 * Family configurations keyed by folder name.
+	 *
+	 * @return array<string, array>
+	 */
+	public static function families() {
+		if ( null !== self::$families ) {
+			return self::$families;
+		}
+
+		self::$families = array();
+		$files          = glob( __DIR__ . '/*/family.php' );
+		sort( $files );
+		foreach ( (array) $files as $file ) {
+			$config = include $file;
+			if ( is_array( $config ) && ! empty( $config['module'] ) && ! ( new \OpenBuilder\Modules() )->is_active( $config['module'] ) ) {
+				continue; // Switched off on the Modules screen.
+			}
+			if ( is_array( $config ) ) {
+				self::$families[ basename( dirname( $file ) ) ] = $config + array(
+					'widgets' => array(),
+					'styles'  => array(),
+					'scripts' => array(),
+					'boot'    => array(),
+				);
+			}
+		}
+
+		/**
+		 * Filters the widget families.
+		 *
+		 * @param array $families Family configurations.
+		 */
+		self::$families = apply_filters( 'openbuilder/widgets/families', self::$families );
+
+		return self::$families;
+	}
+
+	/**
+	 * Saved widget names this plugin renders, for the migration scan.
+	 *
+	 * @return string[]
+	 */
+	public static function widget_names() {
+		$names = array();
+		foreach ( self::families() as $family ) {
+			foreach ( $family['widgets'] as $name => $class ) {
+				$names[] = is_string( $name ) ? $name : self::name_from_class( $class );
+			}
+		}
+		return array_values( array_unique( array_filter( $names ) ) );
+	}
+
+	/**
+	 * Widget name from a class without instantiating Elementor objects.
+	 *
+	 * @param string $class Class name.
+	 * @return string
+	 */
+	private static function name_from_class( $class ) {
+		if ( defined( $class . '::NAME' ) ) {
+			return constant( $class . '::NAME' );
+		}
+		return '';
+	}
+
+	/**
+	 * Hooks into WordPress and Elementor.
+	 */
+	public function register() {
+		foreach ( self::families() as $family ) {
+			foreach ( $family['boot'] as $class ) {
+				if ( class_exists( $class ) ) {
+					( new $class() )->register();
+				}
+			}
+		}
+
+		add_action( 'elementor/widgets/register', array( $this, 'register_widgets' ) );
+		add_filter( 'elementor/widgets/is_widget_enabled', array( $this, 'skip_promotion_placeholder' ), 20, 2 ); // After Elementor's element manager filter, which ignores the value it gets.
+		add_action( 'elementor/widgets/register', array( $this, 'collect_own_widgets' ), 9999 );
+		if ( defined( 'ELEMENTOR_VERSION' ) ) {
+			add_filter( 'transient_' . self::INFO_TRANSIENT_PREFIX . ELEMENTOR_VERSION, array( $this, 'drop_promotion_widgets' ) );
+		}
+		add_action( 'elementor/frontend/after_register_styles', array( $this, 'register_styles' ) );
+		add_action( 'elementor/frontend/before_register_scripts', array( $this, 'register_scripts' ) );
+		add_filter( 'elementor/core/breakpoints/get_stylesheet_template', array( $this, 'responsive_templates' ) );
+	}
+
+	/**
+	 * Registers widgets.
+	 *
+	 * @param \Elementor\Widgets_Manager $widgets Widgets manager.
+	 */
+	public function register_widgets( $widgets ) {
+		foreach ( self::families() as $family ) {
+			foreach ( $family['widgets'] as $class ) {
+				if ( class_exists( $class ) ) {
+					$widgets->register( new $class() );
+				}
+			}
+		}
+	}
+
+	/**
+	 * Keeps the free plugin's "upgrade" placeholders from replacing real widgets.
+	 *
+	 * Without the add-on, Elementor registers an empty Pro_Widget_Promotion for
+	 * every add-on widget name it gets from its remote info feed. That runs on the
+	 * same hook as ours, after it, and would overwrite the widget registered under
+	 * that name, so saved pages would render empty widgets. A placeholder is only
+	 * skipped when a real widget already holds its name.
+	 *
+	 * @param bool                   $enabled Whether the widget gets registered.
+	 * @param \Elementor\Widget_Base $widget  Widget being registered.
+	 * @return bool
+	 */
+	public function skip_promotion_placeholder( $enabled, $widget ) {
+		if ( ! $enabled || ! $widget instanceof \Elementor\Modules\Promotions\Widgets\Pro_Widget_Promotion ) {
+			return $enabled;
+		}
+		$existing = \Elementor\Plugin::$instance->widgets_manager->get_widget_types( $widget->get_name() );
+		return ! $existing || $existing instanceof \Elementor\Modules\Promotions\Widgets\Pro_Widget_Promotion;
+	}
+
+	/**
+	 * Remembers every widget this plugin registered, from any module (theme
+	 * elements, template, breadcrumbs, forms and the widget families).
+	 *
+	 * @param \Elementor\Widgets_Manager $widgets Widgets manager.
+	 */
+	public function collect_own_widgets( $widgets ) {
+		foreach ( $widgets->get_widget_types() as $name => $widget ) {
+			if ( 0 === strpos( get_class( $widget ), 'OpenBuilder\\' ) ) {
+				self::$own_widgets[ $name ] = true;
+			}
+		}
+	}
+
+	/**
+	 * Removes the widgets this plugin provides from the free plugin's list of
+	 * "Pro" widgets.
+	 *
+	 * Elementor reads that list from its cached remote info feed. Widgets on it
+	 * get a locked "upgrade" view in the editor panel and canvas instead of their
+	 * own view, so nested widgets (mega menu, nested carousel, off-canvas) could
+	 * not hold child containers and every real widget showed as a Pro teaser.
+	 *
+	 * @param mixed $data Cached feed data.
+	 * @return mixed
+	 */
+	public function drop_promotion_widgets( $data ) {
+		if ( ! is_array( $data ) || empty( $data['pro_widgets'] ) || ! is_array( $data['pro_widgets'] ) ) {
+			return $data;
+		}
+		$own = self::$own_widgets;
+		foreach ( self::families() as $family ) {
+			foreach ( array_keys( $family['widgets'] ) as $name ) {
+				$own[ $name ] = true;
+			}
+		}
+		$data['pro_widgets'] = array_values(
+			array_filter(
+				$data['pro_widgets'],
+				static function ( $widget ) use ( $own ) {
+					return ! ( is_array( $widget ) && isset( $widget['name'] ) && isset( $own[ $widget['name'] ] ) );
+				}
+			)
+		);
+		return $data;
+	}
+
+	/**
+	 * Registers widget stylesheets under the handles saved pages use.
+	 */
+	public function register_styles() {
+		$custom_breakpoints = \Elementor\Plugin::$instance->breakpoints->has_custom_breakpoints();
+		$rtl                = is_rtl();
+
+		foreach ( self::families() as $family ) {
+			foreach ( $family['styles'] as $handle => $style ) {
+				$file = $style['file'];
+				// Right-to-left copy built by tools/derive-rtl.mjs; a style can opt out with 'rtl' => false.
+				if ( $rtl && ( ! isset( $style['rtl'] ) || $style['rtl'] ) ) {
+					$rtl_file = preg_replace( '/(\.min)?\.css$/', '-rtl$1.css', $file );
+					if ( is_readable( OPENBUILDER_PATH . 'assets/css/widgets/' . $rtl_file ) ) {
+						$file = $rtl_file;
+					}
+				}
+				wp_register_style(
+					$handle,
+					self::style_url( $file, ! empty( $style['responsive'] ) && $custom_breakpoints ),
+					isset( $style['deps'] ) ? $style['deps'] : array(),
+					OPENBUILDER_VERSION
+				);
+			}
+		}
+	}
+
+	/**
+	 * URL of a widget stylesheet, or of its generated copy when the site uses
+	 * custom breakpoints.
+	 *
+	 * @param string $file       File name in assets/css/widgets.
+	 * @param bool   $responsive Whether to use the breakpoint-aware copy.
+	 * @return string
+	 */
+	public static function style_url( $file, $responsive ) {
+		if ( $responsive && is_readable( self::templates_path() . $file ) ) {
+			return \Elementor\Plugin::$instance->frontend->get_frontend_file( $file, 'custom-ob-', self::templates_path() . $file )->get_url();
+		}
+		return OPENBUILDER_URL . 'assets/css/widgets/' . $file;
+	}
+
+	/**
+	 * Folder of widget stylesheet templates with breakpoint placeholders.
+	 *
+	 * @return string
+	 */
+	private static function templates_path() {
+		return OPENBUILDER_PATH . 'assets/css/widgets/templates/';
+	}
+
+	/**
+	 * Adds responsive widget stylesheets to the files Elementor regenerates
+	 * when breakpoints change.
+	 *
+	 * @param array $templates File name => path.
+	 * @return array
+	 */
+	public function responsive_templates( $templates ) {
+		foreach ( (array) glob( self::templates_path() . '*.css' ) as $path ) {
+			$templates[ 'custom-ob-' . basename( $path ) ] = $path;
+		}
+		return $templates;
+	}
+
+	/**
+	 * Registers widget scripts.
+	 */
+	public function register_scripts() {
+		foreach ( self::families() as $family ) {
+			foreach ( $family['scripts'] as $handle => $script ) {
+				if ( wp_script_is( $handle, 'registered' ) ) {
+					continue;
+				}
+				wp_register_script(
+					$handle,
+					OPENBUILDER_URL . 'assets/' . $script['file'],
+					isset( $script['deps'] ) ? $script['deps'] : array( 'jquery', 'elementor-frontend' ),
+					isset( $script['version'] ) ? $script['version'] : OPENBUILDER_VERSION,
+					true
+				);
+			}
+		}
+	}
+}

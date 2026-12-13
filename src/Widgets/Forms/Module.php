@@ -1,0 +1,250 @@
+<?php
+/**
+ * Forms feature: field types, actions after submit and the submit endpoint.
+ *
+ * @package OpenBuilder
+ */
+
+namespace OpenBuilder\Widgets\Forms;
+
+use Elementor\Controls_Manager;
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+/**
+ * Central registry for the form widget: knows the field types, the actions
+ * and wires the AJAX endpoint saved forms post to.
+ */
+class Module {
+
+	/**
+	 * Control type of the fields repeater. Saved data is a plain repeater.
+	 */
+	const FIELDS_REPEATER = Controls_Manager::REPEATER;
+
+	/**
+	 * Option that turns the submissions store off ('1' = off), shared with
+	 * the premium add-on so the site keeps its choice.
+	 */
+	const SUBMISSIONS_DISABLED_OPTION = 'elementor_form-submissions';
+
+	/**
+	 * Instance.
+	 *
+	 * @var Module|null
+	 */
+	private static $instance = null;
+
+	/**
+	 * Field handlers by type.
+	 *
+	 * @var Fields\Field_Base[]|null
+	 */
+	private $fields = null;
+
+	/**
+	 * Actions registry.
+	 *
+	 * @var Actions\Registry|null
+	 */
+	private $actions = null;
+
+	/**
+	 * Returns the instance.
+	 *
+	 * @return Module
+	 */
+	public static function instance() {
+		if ( null === self::$instance ) {
+			self::$instance = new self();
+		}
+		return self::$instance;
+	}
+
+	/**
+	 * Hooks into WordPress.
+	 */
+	public function register() {
+		if ( Ajax_Handler::is_form_submitted() ) {
+			$handler = new Ajax_Handler();
+			add_action( 'wp_ajax_' . Ajax_Handler::ACTION, array( $handler, 'ajax_send_form' ) );
+			add_action( 'wp_ajax_nopriv_' . Ajax_Handler::ACTION, array( $handler, 'ajax_send_form' ) );
+		}
+
+		add_action( 'elementor/controls/register', array( $this, 'register_controls' ) );
+		add_action( 'elementor/frontend/before_register_scripts', array( $this, 'register_recaptcha_scripts' ) );
+		add_action( 'elementor/editor/after_enqueue_scripts', array( $this, 'enqueue_editor_script' ) );
+
+		if ( $this->submissions_enabled() ) {
+			add_action( 'admin_init', array( Submissions\Migration::class, 'install' ) );
+			add_action( 'wp_scheduled_delete', array( Submissions\Query::class, 'delete_old_trash' ) );
+		}
+	}
+
+	/**
+	 * Registers the field mapping control.
+	 *
+	 * @param \Elementor\Controls_Manager $controls Controls manager.
+	 */
+	public function register_controls( $controls ) {
+		$controls->register( new Fields_Map_Control() );
+	}
+
+	/**
+	 * Whether submissions are collected.
+	 *
+	 * @return bool
+	 */
+	public function submissions_enabled() {
+		return '1' !== get_option( self::SUBMISSIONS_DISABLED_OPTION );
+	}
+
+	/**
+	 * Field handlers by type.
+	 *
+	 * @return Fields\Field_Base[]
+	 */
+	public function fields() {
+		if ( null === $this->fields ) {
+			$this->fields = array();
+			$list         = array(
+				new Fields\Time(),
+				new Fields\Date(),
+				new Fields\Tel(),
+				new Fields\Number(),
+				new Fields\Acceptance(),
+				new Fields\Upload(),
+				new Fields\Step(),
+				new Fields\Recaptcha(),
+				new Fields\Recaptcha_V3(),
+				new Fields\Honeypot(),
+			);
+
+			/**
+			 * Filters the form field handlers.
+			 *
+			 * @param Fields\Field_Base[] $list Handlers.
+			 */
+			foreach ( apply_filters( 'openbuilder/forms/fields', $list ) as $field ) {
+				$this->fields[ $field->get_type() ] = $field;
+			}
+		}
+		return $this->fields;
+	}
+
+	/**
+	 * Handler of one field type.
+	 *
+	 * @param string $type Field type.
+	 * @return Fields\Field_Base|null
+	 */
+	public function field( $type ) {
+		$fields = $this->fields();
+		return isset( $fields[ $type ] ) ? $fields[ $type ] : null;
+	}
+
+	/**
+	 * Actions registry.
+	 *
+	 * @return Actions\Registry
+	 */
+	public function actions() {
+		if ( null === $this->actions ) {
+			$this->actions = new Actions\Registry();
+		}
+		return $this->actions;
+	}
+
+	/**
+	 * Actions a new form starts with.
+	 *
+	 * @return string[]
+	 */
+	public function default_submit_actions() {
+		$actions = array( 'email' );
+		if ( $this->submissions_enabled() ) {
+			$actions[] = 'save-to-database';
+		}
+		return $actions;
+	}
+
+	/**
+	 * Main post of the document being rendered.
+	 *
+	 * @return int
+	 */
+	public static function current_post_id() {
+		$documents = \Elementor\Plugin::$instance->documents;
+		if ( isset( $documents ) && $documents->get_current() ) {
+			return $documents->get_current()->get_main_id();
+		}
+		return get_the_ID();
+	}
+
+	/**
+	 * Finds an element by ID in document data.
+	 *
+	 * @param array  $elements Elements.
+	 * @param string $id       Element ID.
+	 * @return array|false
+	 */
+	public static function find_element( $elements, $id ) {
+		foreach ( (array) $elements as $element ) {
+			if ( isset( $element['id'] ) && $id === $element['id'] ) {
+				return $element;
+			}
+			if ( ! empty( $element['elements'] ) ) {
+				$found = self::find_element( $element['elements'], $id );
+				if ( $found ) {
+					return $found;
+				}
+			}
+		}
+		return false;
+	}
+
+	/**
+	 * Site domain without "www.".
+	 *
+	 * @return string
+	 */
+	public static function site_domain() {
+		return str_ireplace( 'www.', '', (string) wp_parse_url( home_url(), PHP_URL_HOST ) );
+	}
+
+	/**
+	 * Visitor IP address.
+	 *
+	 * @return string
+	 */
+	public static function client_ip() {
+		$keys = array( 'HTTP_CLIENT_IP', 'HTTP_X_FORWARDED_FOR', 'HTTP_X_FORWARDED', 'HTTP_X_CLUSTER_CLIENT_IP', 'HTTP_FORWARDED_FOR', 'HTTP_FORWARDED', 'REMOTE_ADDR' );
+		foreach ( $keys as $key ) {
+			$value = isset( $_SERVER[ $key ] ) ? sanitize_text_field( wp_unslash( $_SERVER[ $key ] ) ) : '';
+			if ( $value && filter_var( $value, FILTER_VALIDATE_IP ) ) {
+				return $value;
+			}
+		}
+		return '127.0.0.1';
+	}
+
+	/**
+	 * Registers the Google reCAPTCHA loader under the handles saved pages use.
+	 */
+	public function register_recaptcha_scripts() {
+		foreach ( array( 'elementor-recaptcha-api', 'elementor-recaptcha_v3-api' ) as $handle ) {
+			if ( ! wp_script_is( $handle, 'registered' ) ) {
+				wp_register_script( $handle, 'https://www.google.com/recaptcha/api.js?render=explicit', array(), null, true ); // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion -- external API.
+			}
+		}
+	}
+
+	/**
+	 * Editor helper: gives new form fields a unique ID.
+	 */
+	public function enqueue_editor_script() {
+		wp_enqueue_script( 'ob-forms-editor', OPENBUILDER_URL . 'assets/js/frontend/forms-editor.js', array( 'elementor-editor' ), OPENBUILDER_VERSION, true );
+	}
+}

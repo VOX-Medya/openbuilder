@@ -1,0 +1,4 @@
+/* OpenBuilder: sticky elements. */
+.elementor-sticky--active{z-index:99}
+.e-con.elementor-sticky--active{z-index:var(--z-index,99)}
+.elementor-sticky__spacer .e-n-menu .e-n-menu-content{display:none}

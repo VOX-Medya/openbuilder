@@ -1,0 +1,566 @@
+<?php
+/**
+ * Admin screens.
+ *
+ * @package OpenBuilder
+ */
+
+namespace OpenBuilder\Admin;
+
+use OpenBuilder\Environment;
+use OpenBuilder\Modules;
+use OpenBuilder\Support\Icons;
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+/**
+ * Registers the OpenBuilder menu, assets and REST routes.
+ */
+class Admin {
+
+	const SLUG = 'openbuilder';
+
+	/**
+	 * Module registry.
+	 *
+	 * @var Modules
+	 */
+	private $modules;
+
+	/**
+	 * Screen hooks of our pages.
+	 *
+	 * @var string[]
+	 */
+	private $hooks = array();
+
+	/**
+	 * Constructor.
+	 *
+	 * @param Modules $modules Module registry.
+	 */
+	public function __construct( Modules $modules ) {
+		$this->modules = $modules;
+	}
+
+	/**
+	 * Hooks into WordPress.
+	 */
+	public function register() {
+		add_action( 'admin_menu', array( $this, 'register_menu' ), 30 );
+		add_action( 'admin_menu', array( $this, 'finalize_menu' ), 999 );
+		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue' ) );
+		add_filter( 'plugin_action_links_' . plugin_basename( OPENBUILDER_FILE ), array( $this, 'action_links' ) );
+		add_filter( 'admin_body_class', array( $this, 'body_class' ) );
+		add_action( 'in_admin_header', array( $this, 'render_shell_nav' ) );
+		// Run after Elementor's library source adds elementor_library at priority 10.
+		add_filter( 'elementor/editor-one/menu/elementor_post_types', array( $this, 'release_post_types' ), 100 );
+		add_filter( 'parent_file', array( $this, 'parent_file' ), 100 );
+		add_filter( 'submenu_file', array( $this, 'submenu_file' ), 100 );
+	}
+
+	/**
+	 * Pages rendered by render_page(): slug => [title, capability, view].
+	 *
+	 * @return array
+	 */
+	private function pages() {
+		$pages = array(
+			self::SLUG => array( __( 'Dashboard', 'openbuilder' ), 'edit_posts', 'dashboard' ),
+		);
+
+		if ( $this->modules->is_active( 'theme-builder' ) ) {
+			$pages[ self::SLUG . '-theme-builder' ] = array( __( 'Theme Builder', 'openbuilder' ), 'publish_posts', 'theme-builder' );
+		}
+
+		$pages[ self::SLUG . '-modules' ]   = array( __( 'Modules', 'openbuilder' ), 'manage_options', 'modules' );
+		$pages[ self::SLUG . '-migration' ] = array( __( 'Migration', 'openbuilder' ), 'manage_options', 'migration' );
+
+		return $pages;
+	}
+
+	/**
+	 * Adds the top-level menu and core submenus.
+	 */
+	public function register_menu() {
+		$this->hooks[] = add_menu_page(
+			__( 'OpenBuilder', 'openbuilder' ),
+			__( 'OpenBuilder', 'openbuilder' ),
+			'edit_posts',
+			self::SLUG,
+			array( $this, 'render_page' ),
+			$this->menu_icon(),
+			58.6
+		);
+
+		foreach ( $this->pages() as $slug => $page ) {
+			$this->hooks[] = add_submenu_page( self::SLUG, $page[0], $page[0], $page[1], $slug, array( $this, 'render_page' ) );
+		}
+	}
+
+	/**
+	 * Without the add-on, OpenBuilder owns the fonts, icons and custom code
+	 * screens. Elementor's admin shell would otherwise claim them (its top bar,
+	 * its menu highlighted, the list cut off), so they are left out of its list.
+	 *
+	 * @param array $post_types Post type => menu slugs.
+	 * @return array
+	 */
+	public function release_post_types( $post_types ) {
+		if ( defined( 'ELEMENTOR_PRO_VERSION' ) || ! is_array( $post_types ) ) {
+			return $post_types;
+		}
+		unset( $post_types['elementor_font'], $post_types['elementor_icons'], $post_types['elementor_snippet'] );
+		global $pagenow;
+		// Release only the popup list, never Elementor's own Templates or editor.
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only screen detection.
+		$post_type = isset( $_GET['post_type'] ) ? sanitize_key( wp_unslash( $_GET['post_type'] ) ) : '';
+		if ( 'edit.php' === $pagenow && 'elementor_library' === $post_type && $this->is_popups_list_screen() && $this->modules->is_active( 'popups' ) ) {
+			unset( $post_types['elementor_library'] );
+		}
+		return $post_types;
+	}
+
+	/**
+	 * Keep WordPress's menu selection with the owner of the OB layout.
+	 *
+	 * @param string $parent Parent menu slug.
+	 * @return string
+	 */
+	public function parent_file( $parent ) {
+		$screen = get_current_screen();
+		return $screen && ( in_array( $screen->id, $this->hooks, true ) || $this->is_shell_screen( $screen ) ) ? self::SLUG : $parent;
+	}
+
+	/**
+	 * Select the matching WordPress submenu on native post type lists too.
+	 *
+	 * @param string|null $submenu Submenu slug.
+	 * @return string|null
+	 */
+	public function submenu_file( $submenu ) {
+		$screen = get_current_screen();
+		if ( ! $screen || ! $this->is_shell_screen( $screen ) ) {
+			return $submenu;
+		}
+		if ( $this->is_submissions_screen( $screen ) || $this->is_asset_settings_screen( $screen ) ) {
+			return $this->detect_nav_id( $screen );
+		}
+		if ( 'edit-elementor_library' === $screen->id ) {
+			return \OpenBuilder\Widgets\Popups\Module::admin_url( true );
+		}
+		return 'edit.php?post_type=' . $screen->post_type;
+	}
+
+	/**
+	 * Places OpenBuilder under Elementor and normalises the submenu order.
+	 */
+	public function finalize_menu() {
+		$this->reposition_top_level();
+		$this->register_extra_submenus();
+		$this->reorder_submenus();
+	}
+
+	/**
+	 * Moves the OpenBuilder top-level item to a free float key right after Elementor.
+	 */
+	private function reposition_top_level() {
+		global $menu;
+
+		if ( ! is_array( $menu ) ) {
+			return;
+		}
+
+		$elementor_pos   = null;
+		$elementor_home  = null;
+		$elementor_classic = null;
+		$openbuilder_pos = null;
+		$openbuilder_item = null;
+
+		foreach ( $menu as $position => $item ) {
+			if ( ! is_array( $item ) || empty( $item[2] ) ) {
+				continue;
+			}
+			if ( 'elementor-home' === $item[2] ) {
+				$elementor_home = $position;
+			} elseif ( 'elementor' === $item[2] ) {
+				$elementor_classic = $position;
+			} elseif ( self::SLUG === $item[2] ) {
+				$openbuilder_pos  = $position;
+				$openbuilder_item = $item;
+			}
+		}
+
+		if ( null === $openbuilder_pos || null === $openbuilder_item ) {
+			return;
+		}
+
+		// Prefer the visible Elementor 4.4 home menu, then the classic slug.
+		$elementor_pos = null !== $elementor_home ? $elementor_home : $elementor_classic;
+		if ( null === $elementor_pos ) {
+			return;
+		}
+
+		$new_pos = (string) ( (float) $elementor_pos + 0.0001 );
+		while ( isset( $menu[ $new_pos ] ) ) {
+			$new_pos = (string) ( (float) $new_pos + 0.0001 );
+		}
+
+		unset( $menu[ $openbuilder_pos ] );
+		$menu[ $new_pos ] = $openbuilder_item;
+	}
+
+	/**
+	 * Registers nav-only entries that have no dedicated registrar yet.
+	 */
+	private function register_extra_submenus() {
+		if ( post_type_exists( 'elementor_font' ) && current_user_can( 'manage_options' ) ) {
+			add_submenu_page(
+				self::SLUG,
+				__( 'Custom Fonts', 'openbuilder' ),
+				__( 'Custom Fonts', 'openbuilder' ),
+				'manage_options',
+				'edit.php?post_type=elementor_font'
+			);
+		}
+
+		if ( post_type_exists( 'elementor_icons' ) && current_user_can( 'manage_options' ) ) {
+			add_submenu_page(
+				self::SLUG,
+				__( 'Custom Icons', 'openbuilder' ),
+				__( 'Custom Icons', 'openbuilder' ),
+				'manage_options',
+				'edit.php?post_type=elementor_icons'
+			);
+		}
+
+		if ( current_user_can( 'manage_options' ) ) {
+			add_submenu_page(
+				self::SLUG,
+				__( 'Display Conditions', 'openbuilder' ),
+				__( 'Display Conditions', 'openbuilder' ),
+				'manage_options',
+				'admin.php?page=' . self::SLUG . '-modules#ob-display-conditions'
+			);
+		}
+	}
+
+	/**
+	 * Reorders OpenBuilder submenus to the product feature order.
+	 */
+	private function reorder_submenus() {
+		global $submenu;
+
+		if ( empty( $submenu[ self::SLUG ] ) || ! is_array( $submenu[ self::SLUG ] ) ) {
+			return;
+		}
+
+		$desired = $this->submenu_slug_order();
+		$by_slug = array();
+
+		foreach ( $submenu[ self::SLUG ] as $item ) {
+			if ( empty( $item[2] ) ) {
+				continue;
+			}
+			$by_slug[ $this->normalize_menu_slug( $item[2] ) ] = $item;
+		}
+
+		// Prefer the friendlier label for form submissions.
+		$submissions_key = $this->normalize_menu_slug( 'openbuilder-submissions' );
+		if ( isset( $by_slug[ $submissions_key ] ) ) {
+			$by_slug[ $submissions_key ][0] = __( 'Form Submissions', 'openbuilder' );
+		}
+
+		$ordered  = array();
+		$used     = array();
+		foreach ( $desired as $slug ) {
+			$key = $this->normalize_menu_slug( $slug );
+			if ( isset( $by_slug[ $key ] ) ) {
+				$ordered[] = $by_slug[ $key ];
+				$used[ $key ] = true;
+			}
+		}
+
+		// Keep Settings / Tools (or any unknown item) after the known list.
+		foreach ( $by_slug as $key => $item ) {
+			if ( isset( $used[ $key ] ) ) {
+				continue;
+			}
+			$title = isset( $item[0] ) ? wp_strip_all_tags( $item[0] ) : '';
+			$slug  = isset( $item[2] ) ? (string) $item[2] : '';
+			if ( preg_match( '/settings|tools/i', $title . ' ' . $slug ) ) {
+				$ordered[] = $item;
+				$used[ $key ] = true;
+			}
+		}
+		foreach ( $by_slug as $key => $item ) {
+			if ( ! isset( $used[ $key ] ) ) {
+				$ordered[] = $item;
+			}
+		}
+
+		$submenu[ self::SLUG ] = $ordered;
+	}
+
+	/**
+	 * Preferred submenu slug order.
+	 *
+	 * @return string[]
+	 */
+	private function submenu_slug_order() {
+		$order = array( self::SLUG );
+
+		if ( $this->modules->is_active( 'theme-builder' ) ) {
+			$order[] = self::SLUG . '-theme-builder';
+		}
+		if ( $this->modules->is_active( 'popups' ) && $this->modules->is_active( 'theme-builder' ) && class_exists( '\OpenBuilder\Widgets\Popups\Module' ) ) {
+			$order[] = \OpenBuilder\Widgets\Popups\Module::admin_url( true );
+		}
+		if ( $this->modules->is_active( 'custom-code' ) ) {
+			$order[] = 'edit.php?post_type=elementor_snippet';
+		}
+		if ( $this->modules->is_active( 'forms' ) ) {
+			$order[] = 'openbuilder-submissions';
+		}
+		if ( post_type_exists( 'elementor_font' ) ) {
+			$order[] = 'edit.php?post_type=elementor_font';
+		}
+		if ( post_type_exists( 'elementor_icons' ) ) {
+			$order[] = 'edit.php?post_type=elementor_icons';
+		}
+		$order[] = self::SLUG . '-asset-settings';
+
+		$order[] = 'admin.php?page=' . self::SLUG . '-modules#ob-display-conditions';
+		$order[] = self::SLUG . '-modules';
+		$order[] = self::SLUG . '-migration';
+
+		return $order;
+	}
+
+	/**
+	 * Normalises a menu slug for comparison (strip domain, decode, lower).
+	 *
+	 * @param string $slug Menu slug or URL.
+	 * @return string
+	 */
+	private function normalize_menu_slug( $slug ) {
+		$slug = rawurldecode( (string) $slug );
+		$slug = preg_replace( '#^https?://[^/]+/wp-admin/#', '', $slug );
+		$slug = preg_replace( '#^admin\.php\?page=#', '', $slug );
+		return $slug;
+	}
+
+	/**
+	 * Menu icon as a data URI, built from the bundled logo icon.
+	 *
+	 * @return string
+	 */
+	private function menu_icon() {
+		$svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#a7aaad"><path d="M16.75 2.5 18 5l2.5 1.25L18 7.5 16.75 10 15.5 7.5 13 6.25 15.5 5z"/><path opacity=".55" d="M8.5 6 10.4 10l4 1.9-4 1.9L8.5 18l-1.9-4.2L2.5 11.9l4.1-1.9z"/><path d="M17.5 14l1 2 2 1-2 1-1 2-1-2-2-1 2-1z"/></svg>';
+		return 'data:image/svg+xml;base64,' . base64_encode( $svg ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode -- Menu icon data URI.
+	}
+
+	/**
+	 * Settings link on the plugins screen.
+	 *
+	 * @param array $links Links.
+	 * @return array
+	 */
+	public function action_links( $links ) {
+		array_unshift(
+			$links,
+			sprintf( '<a href="%s">%s</a>', esc_url( admin_url( 'admin.php?page=' . self::SLUG ) ), esc_html__( 'Dashboard', 'openbuilder' ) )
+		);
+		return $links;
+	}
+
+	/**
+	 * Marks our screens so the stylesheet can scope itself.
+	 *
+	 * @param string $classes Body classes.
+	 * @return string
+	 */
+	public function body_class( $classes ) {
+		$screen = get_current_screen();
+		if ( ! $screen ) {
+			return $classes;
+		}
+		if ( in_array( $screen->id, $this->hooks, true ) ) {
+			$classes .= ' openbuilder-admin';
+		} elseif ( $this->is_shell_screen( $screen ) ) {
+			$classes .= ' openbuilder-admin openbuilder-admin--shell';
+			if ( 'edit' === $screen->base ) {
+				$classes .= ' openbuilder-admin--list';
+			}
+		}
+		return $classes;
+	}
+
+	/**
+	 * Loads CSS and JS on our pages and CPT shells.
+	 *
+	 * @param string $hook Screen hook.
+	 */
+	public function enqueue( $hook ) {
+		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+		$our_page = in_array( $hook, $this->hooks, true );
+		$shell    = $screen && $this->is_shell_screen( $screen );
+
+		if ( ! $our_page && ! $shell ) {
+			return;
+		}
+
+		wp_enqueue_style( 'openbuilder-admin', OPENBUILDER_URL . 'assets/css/admin.css', array(), OPENBUILDER_VERSION );
+
+		if ( $our_page || $shell ) {
+			wp_enqueue_script( 'openbuilder-admin', OPENBUILDER_URL . 'assets/js/admin.js', array( 'wp-api-fetch', 'wp-i18n' ), OPENBUILDER_VERSION, true );
+			wp_set_script_translations( 'openbuilder-admin', 'openbuilder', OPENBUILDER_PATH . 'languages' );
+
+			$config = array(
+				'restNamespace' => 'openbuilder/v1',
+				'adminUrl'      => admin_url(),
+				'mode'          => Environment::is_elementor_loaded() ? Environment::mode() : '',
+			);
+
+			$compat = \OpenBuilder\Plugin::instance()->compat();
+			if ( $compat && $compat->has_theme_builder() && class_exists( '\OpenBuilder\ThemeBuilder\Module' ) ) {
+				$config['conditions'] = \OpenBuilder\ThemeBuilder\Module::instance()->get_conditions_manager()->get_conditions_config();
+			}
+
+			wp_add_inline_script( 'openbuilder-admin', 'window.openBuilderConfig = ' . wp_json_encode( $config ) . ';', 'before' );
+		}
+	}
+
+	/**
+	 * Left nav on CPT list screens and the submissions page (outside render_page).
+	 */
+	public function render_shell_nav() {
+		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+		if ( ! $screen || ! $this->is_shell_screen( $screen ) ) {
+			return;
+		}
+
+		$context = new ViewContext( $this->modules, $this->detect_nav_id( $screen ), $this->pages() );
+		Icons::print_sprite();
+		echo '<div class="ob-shell-nav" id="ob-shell-nav">';
+		$context->render( 'partials/nav' );
+		echo '</div>';
+	}
+
+	/**
+	 * Whether the current screen gets the injected left nav shell.
+	 *
+	 * @param \WP_Screen $screen Screen.
+	 * @return bool
+	 */
+	private function is_shell_screen( $screen ) {
+		if ( ! $screen || in_array( $screen->id, $this->hooks, true ) ) {
+			return false;
+		}
+
+		if ( $this->is_submissions_screen( $screen ) || $this->is_asset_settings_screen( $screen ) ) {
+			return true;
+		}
+
+		if ( 'edit-elementor_snippet' === $screen->id ) {
+			return $this->modules->is_active( 'custom-code' );
+		}
+		if ( 'edit-elementor_font' === $screen->id || 'edit-elementor_icons' === $screen->id ) {
+			return true;
+		}
+		if ( 'edit-elementor_library' === $screen->id ) {
+			return $this->is_popups_list_screen() && $this->modules->is_active( 'popups' );
+		}
+
+		return false;
+	}
+
+	/**
+	 * Form submissions admin screen.
+	 *
+	 * @param \WP_Screen|null $screen Screen.
+	 * @return bool
+	 */
+	private function is_submissions_screen( $screen ) {
+		return $screen && false !== strpos( $screen->id, 'openbuilder-submissions' );
+	}
+
+	/**
+	 * Font and icon integration settings, registered by the assets module.
+	 *
+	 * @param \WP_Screen|null $screen Screen.
+	 * @return bool
+	 */
+	private function is_asset_settings_screen( $screen ) {
+		return $screen && 'openbuilder_page_openbuilder-asset-settings' === $screen->id;
+	}
+
+	/**
+	 * Popup template list (Elementor library filtered to popups).
+	 *
+	 * @return bool
+	 */
+	private function is_popups_list_screen() {
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only screen detection.
+		$type = isset( $_GET['elementor_library_type'] ) ? sanitize_key( wp_unslash( $_GET['elementor_library_type'] ) ) : '';
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only screen detection.
+		$tabs = isset( $_GET['tabs_group'] ) ? sanitize_key( wp_unslash( $_GET['tabs_group'] ) ) : '';
+		return 'popup' === $type || 'popup' === $tabs;
+	}
+
+	/**
+	 * Nav item id for the current shell screen.
+	 *
+	 * @param \WP_Screen $screen Screen.
+	 * @return string
+	 */
+	private function detect_nav_id( $screen ) {
+		if ( $this->is_asset_settings_screen( $screen ) ) {
+			return 'openbuilder-asset-settings';
+		}
+		if ( $this->is_submissions_screen( $screen ) ) {
+			return 'openbuilder-submissions';
+		}
+		if ( 'edit-elementor_snippet' === $screen->id ) {
+			return 'custom-code';
+		}
+		if ( 'edit-elementor_font' === $screen->id ) {
+			return 'custom-fonts';
+		}
+		if ( 'edit-elementor_icons' === $screen->id ) {
+			return 'custom-icons';
+		}
+		if ( 'edit-elementor_library' === $screen->id && $this->is_popups_list_screen() ) {
+			return 'popups';
+		}
+		return self::SLUG;
+	}
+
+	/**
+	 * Renders the current page.
+	 */
+	public function render_page() {
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only page routing.
+		$slug  = isset( $_GET['page'] ) ? sanitize_key( wp_unslash( $_GET['page'] ) ) : self::SLUG;
+		$pages = $this->pages();
+		if ( ! isset( $pages[ $slug ] ) ) {
+			$slug = self::SLUG;
+		}
+
+		if ( ! current_user_can( $pages[ $slug ][1] ) ) {
+			wp_die( esc_html__( 'You do not have permission to view this page.', 'openbuilder' ) );
+		}
+
+		$view    = $pages[ $slug ][2];
+		$context = new ViewContext( $this->modules, $slug, $pages );
+
+		Icons::print_sprite();
+		echo '<div class="ob-app">';
+		$context->render( 'partials/nav' );
+		echo '<div class="ob-app__main">';
+		$context->render( $view );
+		echo '</div></div>';
+	}
+}

@@ -1,0 +1,25 @@
+{#- OpenBuilder atomic checkbox. Markup kept identical to saved pages. -#}
+{% set classes = settings.classes | merge( [ base_styles.base, 'e-default-input' ] ) | join(' ') | trim %}
+{% set id_attr = settings._cssid is not empty ? 'id=' ~ settings._cssid | e('html_attr') : '' %}
+{% set interactions_attr = interactions is not empty ? 'data-interactions=' ~ interactions | json_encode | e('html_attr') : '' %}
+{% set placeholder_attr = settings.placeholder is not empty ? 'placeholder=' ~ settings.placeholder | e('html_attr') : '' %}
+{% set required_attr = settings.required ? 'required' : '' %}
+{% set agent_attr = settings['webmcp-param-description'] is not empty ? 'toolparamdescription="' ~ settings['webmcp-param-description'] | e('html_attr') ~ '"' : '' %}
+{% set checked_attr = settings.checked ? 'checked' : '' %}
+{% set field_name = settings.name is not empty ? settings.name : ( settings._cssid is not empty ? settings._cssid : id ) %}
+{% set name_attr = 'name=' ~ field_name | e('html_attr') %}
+{% set value_attr = settings.value is not empty ? 'value=' ~ settings.value | e('html_attr') : '' %}
+<input 
+	{{ id_attr }}
+	{{ name_attr }}
+	{{ value_attr | raw }}
+	class="{{ classes }}"
+	type="checkbox"
+	data-interaction-id="{{ interaction_id | default(id) }}"
+	{{ settings.attributes | raw }} 
+	{{ interactions_attr }}
+	{{ placeholder_attr | raw }}
+	{{ required_attr }}
+	{{ agent_attr | raw }}
+	{{ checked_attr }}
+/>
