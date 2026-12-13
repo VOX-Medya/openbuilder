@@ -259,7 +259,10 @@ class Email extends Action_Base {
 		foreach ( $fields as $key => $default ) {
 			$id      = $this->get_control_id( $key );
 			$setting = isset( $settings[ $id ] ) ? trim( (string) $settings[ $id ] ) : '';
-			$setting = $record->replace_setting_shortcodes( $setting );
+			if ( 'email_content' !== $key ) {
+				// The message is filled in by content(), after its own shortcodes ran.
+				$setting = $record->replace_setting_shortcodes( $setting );
+			}
 			if ( ! empty( $setting ) ) {
 				$fields[ $key ] = $setting;
 			}
@@ -328,7 +331,12 @@ class Email extends Action_Base {
 	}
 
 	/**
-	 * Expands shortcodes and [all-fields].
+	 * Expands shortcodes, [all-fields] and the field tags.
+	 *
+	 * The template's own shortcodes run first, with the field tags set aside,
+	 * and what visitors typed goes in afterwards: text a visitor sends must
+	 * never be run as a shortcode (it could print private content into the
+	 * email, for example through a template shortcode in a confirmation).
 	 *
 	 * @param string                                 $content Template.
 	 * @param \OpenBuilder\Widgets\Forms\Form_Record $record  Record.
@@ -336,7 +344,34 @@ class Email extends Action_Base {
 	 * @return string
 	 */
 	private function content( $content, $record, $br ) {
+		$tags    = array();
+		$salt    = wp_generate_password( 12, false );
+		$content = preg_replace_callback(
+			'/\[field[^]]*id="\w+"[^]]*\]/',
+			function ( $matches ) use ( &$tags, $salt ) {
+				$key          = '%%obfield' . $salt . count( $tags ) . '%%';
+				$tags[ $key ] = $matches[0];
+				return $key;
+			},
+			$content
+		);
 		$content = do_shortcode( $content );
+		$content = $this->all_fields( $content, $record, $br );
+		foreach ( $tags as $key => $tag ) {
+			$content = str_replace( $key, $record->replace_setting_shortcodes( $tag ), $content );
+		}
+		return $content;
+	}
+
+	/**
+	 * Replaces [all-fields] by the list of fields.
+	 *
+	 * @param string                                 $content Template.
+	 * @param \OpenBuilder\Widgets\Forms\Form_Record $record  Record.
+	 * @param string                                 $br      Line break.
+	 * @return string
+	 */
+	private function all_fields( $content, $record, $br ) {
 		if ( false === strpos( $content, '[all-fields]' ) ) {
 			return $content;
 		}
