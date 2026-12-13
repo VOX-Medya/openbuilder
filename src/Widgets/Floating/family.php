@@ -23,12 +23,21 @@ foreach ( array( 2, 3, 4, 5, 6, 7 ) as $ob_number ) {
 }
 
 return array(
-	'widgets' => $ob_floating,
-	'scripts' => array(
+	'widgets'  => $ob_floating,
+	'scripts'  => array(
 		'ob-floating-buttons' => array(
 			'file' => 'js/frontend/floating-buttons.js',
 			'deps' => array( 'openbuilder-frontend', 'jquery', 'elementor-frontend' ),
 		),
 	),
-	'boot'    => array( \OpenBuilder\Widgets\Floating\Boot::class ),
+	'boot'     => array( \OpenBuilder\Widgets\Floating\Boot::class ),
+	// Elementor added these modules in 3.23 and 3.24; older versions skip the widgets.
+	'requires' => array(
+		'OpenBuilder\Widgets\Floating\Contact_Buttons_Var_' => array(
+			'Elementor\Modules\FloatingButtons\Base\Widget_Contact_Button_Base',
+			'control:hover_animation_contact_buttons',
+		),
+		'OpenBuilder\Widgets\Floating\Floating_Bars_Var_' => 'Elementor\Modules\FloatingButtons\Base\Widget_Floating_Bars_Base',
+		'OpenBuilder\Widgets\Floating\Link_In_Bio_Var_'   => 'Elementor\Modules\LinkInBio\Base\Widget_Link_In_Bio_Base',
+	),
 );

@@ -21,6 +21,10 @@ if ( ! defined( 'ABSPATH' ) ) {
  *  - scripts: handle => array( file, deps?, version? ). Files live in assets/js
  *             or assets/lib.
  *  - boot:    class names with a register() method (features, hooks).
+ *  - requires: class name prefix => Elementor class (or list of them) the widgets starting
+ *             with that prefix extend or need. Older Elementor versions lack some of those classes, so the
+ *             widget is skipped instead of failing while it loads. A value starting with
+ *             "control:" names a control type that has to be registered instead.
  *  - module:  module slug that switches the family on and off. Without this key the
  *             family follows "widgets"; an empty string means it is always on.
  *
@@ -38,6 +42,11 @@ final class Registry {
 	 * (Elementor\Api::TRANSIENT_KEY_PREFIX).
 	 */
 	const INFO_TRANSIENT_PREFIX = 'elementor_remote_info_api_data_';
+
+	/**
+	 * Prefix of a "requires" value that names a control type, not a class.
+	 */
+	const CONTROL_REQUIREMENT = 'control:';
 
 	private static $families = null;
 
@@ -156,11 +165,43 @@ final class Registry {
 	public function register_widgets( $widgets ) {
 		foreach ( self::families() as $family ) {
 			foreach ( $family['widgets'] as $class ) {
-				if ( class_exists( $class ) ) {
+				if ( self::requirements_met( $family, $class ) && class_exists( $class ) ) {
 					$widgets->register( new $class() );
 				}
 			}
 		}
+	}
+
+	/**
+	 * Whether the Elementor classes a widget class builds on exist in the
+	 * running Elementor version. Checked before the widget class loads, because
+	 * loading a class whose parent is missing is a fatal error.
+	 *
+	 * @param array  $family Family configuration.
+	 * @param string $class  Widget class name.
+	 * @return bool
+	 */
+	public static function requirements_met( $family, $class ) {
+		if ( empty( $family['requires'] ) || ! is_array( $family['requires'] ) ) {
+			return true;
+		}
+		foreach ( $family['requires'] as $prefix => $list ) {
+			if ( 0 !== strpos( $class, $prefix ) ) {
+				continue;
+			}
+			foreach ( (array) $list as $needed ) {
+				if ( 0 === strpos( $needed, self::CONTROL_REQUIREMENT ) ) {
+					// A control type; Elementor registers some only while a feature is on.
+					$plugin = \Elementor\Plugin::$instance;
+					if ( ! $plugin->controls_manager->get_control( substr( $needed, strlen( self::CONTROL_REQUIREMENT ) ) ) ) {
+						return false;
+					}
+				} elseif ( ! class_exists( $needed ) ) {
+					return false;
+				}
+			}
+		}
+		return true;
 	}
 
 	/**
@@ -254,8 +295,37 @@ final class Registry {
 					isset( $style['deps'] ) ? $style['deps'] : array(),
 					OPENBUILDER_VERSION
 				);
+				if ( ! empty( $style['page_asset'] ) ) {
+					self::add_loader_asset( $handle );
+				}
 			}
 		}
+	}
+
+	/**
+	 * Tells Elementor's page assets loader about a style that widget controls
+	 * list as a page asset. Elementor before 3.24 builds an entry without a
+	 * source for names it does not know and warns when it enqueues it.
+	 *
+	 * @param string $handle Registered style handle.
+	 */
+	private static function add_loader_asset( $handle ) {
+		$loader = isset( \Elementor\Plugin::$instance->assets_loader ) ? \Elementor\Plugin::$instance->assets_loader : null;
+		$style  = wp_styles()->query( $handle, 'registered' );
+		if ( ! $loader || ! $style || ! method_exists( $loader, 'add_assets' ) || version_compare( ELEMENTOR_VERSION, '3.24.0', '>=' ) ) {
+			return;
+		}
+		$loader->add_assets(
+			array(
+				'styles' => array(
+					$handle => array(
+						'src'          => $style->src,
+						'version'      => $style->ver,
+						'dependencies' => $style->deps,
+					),
+				),
+			)
+		);
 	}
 
 	/**
