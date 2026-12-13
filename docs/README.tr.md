@@ -80,11 +80,12 @@ Hiçbir şey dönüştürülmediği için istediğiniz zaman geri dönebilirsini
 
 ## Diller
 
-- İngilizce (kaynak) ve Türkçe (tam, 3.926 metin).
-- Diğer bütün dillerde, OpenBuilder'ın Elementor ile ortak olan etiketleri
-  Elementor'un kendi dil paketinden alınır. Böylece editör ilk günden kısmen
-  çevrilmiş olur. OpenBuilder'a özgü metinler o dillerde şimdilik İngilizce
-  kalır.
+- İngilizce (kaynak) ve Türkçe (tam, 3.991 metin).
+- Almanca, İspanyolca ve Fransızca: OpenBuilder'a özgü metinler (3.623) makine
+  destekli çevrildi; henüz ana dili bu dil olan biri tarafından gözden
+  geçirilmedi. Elementor ile ortak etiketler Elementor'un dil paketinden gelir.
+- Diğer bütün dillerde ortak etiketler Elementor'un dil paketinden alınır.
+  OpenBuilder'a özgü metinler o dillerde şimdilik İngilizce kalır.
 - Yeni bir dil eklemek için `languages/openbuilder.pot` dosyasını çevirin.
   Ayrıntılar: [Çeviriler](developers.tr.md#çeviriler).
 

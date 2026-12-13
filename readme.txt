@@ -43,4 +43,4 @@ The declared minimum is Elementor 3.20.0 (`OPENBUILDER_MIN_ELEMENTOR`). Some wid
 * Email marketing form actions (Mailchimp, ActiveCampaign, GetResponse, ConvertKit, MailerLite, Drip, MailPoet), filters, bulk actions and CSV export of form submissions, display conditions inside the editor.
 * Kit export, import and revert of theme templates with display conditions, including legacy import screens and location conflict choices.
 * Full-width admin screens with one slim header, shared empty states and readable condition chips.
-* Translation ready. Turkish included; other languages borrow shared labels from Elementor's language pack.
+* Translation ready. Turkish included. German, Spanish and French are machine-assisted translations that no native speaker has reviewed yet. Labels shared with Elementor come from Elementor's language pack.

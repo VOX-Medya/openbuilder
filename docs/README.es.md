@@ -83,11 +83,14 @@ Puedes volver atrás en cualquier momento, porque no se convierte nada.
 
 ## Idiomas
 
-- Inglés (idioma de origen) y turco (completo, 3.926 textos).
-- En los demás idiomas, las etiquetas que OpenBuilder comparte con Elementor se
-  toman del paquete de idioma de Elementor, así que el editor está traducido en
-  parte desde el primer día. Los textos propios de OpenBuilder siguen en inglés
-  por ahora.
+- Inglés (idioma de origen) y turco (completo, 3.991 textos).
+- Alemán, español y francés: los textos propios de OpenBuilder (3.623) son
+  traducciones asistidas por máquina que ningún hablante nativo ha revisado
+  todavía. Las etiquetas compartidas con Elementor vienen de su paquete de
+  idioma.
+- En los demás idiomas, las etiquetas compartidas se toman del paquete de
+  idioma de Elementor. Los textos propios de OpenBuilder siguen en inglés por
+  ahora.
 - Para añadir un idioma, traduce `languages/openbuilder.pot`. Consulta
   [Translations](developers.md#translations).
 

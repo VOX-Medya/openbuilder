@@ -83,11 +83,14 @@ Der Weg zurück ist jederzeit möglich, weil nichts umgewandelt wird.
 
 ## Sprachen
 
-- Englisch (Ausgangssprache) und Türkisch (vollständig, 3.926 Texte).
-- In allen anderen Sprachen werden Beschriftungen, die OpenBuilder mit
-  Elementor gemeinsam hat, aus dem Sprachpaket von Elementor übernommen. Der
-  Editor ist dadurch vom ersten Tag an teilweise übersetzt. Die
-  OpenBuilder-eigenen Texte bleiben vorerst englisch.
+- Englisch (Ausgangssprache) und Türkisch (vollständig, 3.991 Texte).
+- Deutsch, Spanisch und Französisch: Die OpenBuilder-eigenen Texte (3.623) sind
+  maschinengestützt übersetzt und noch von keinem Muttersprachler geprüft.
+  Beschriftungen, die OpenBuilder mit Elementor teilt, kommen aus dem
+  Sprachpaket von Elementor.
+- In allen anderen Sprachen kommen die gemeinsamen Beschriftungen aus dem
+  Sprachpaket von Elementor. Die OpenBuilder-eigenen Texte bleiben dort vorerst
+  englisch.
 - Für eine neue Sprache `languages/openbuilder.pot` übersetzen. Siehe
   [Translations](developers.md#translations).
 

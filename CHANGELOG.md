@@ -68,4 +68,5 @@ Changed and fixed in the finishing pass:
 - WooCommerce: product exclusions use the terms saved by the picker, and loop add-to-cart buttons use the selected quantity.
 - Network deactivation clears the cache on every site. Head snippets that need jQuery receive it before they run.
 - Navigation menu anchor items become active as their sections scroll into view.
-- Coding standards: PHP formatting updated across source files, views and templates; generated translation files excluded from checks.
+- Translations: hard-coded English in the call to action, gallery and checkout controls and in carousel and payment messages is translatable. The Turkish translation covers all 3,991 strings, with a context for the date filter's From and To. German, Spanish and French translations of OpenBuilder's own texts (3,623 strings) are machine-assisted and not yet reviewed by native speakers.
+- Coding standards: PHP formatting, docblocks and documented security decisions across source files, views and templates; the ruleset allows Elementor-style hook names.
