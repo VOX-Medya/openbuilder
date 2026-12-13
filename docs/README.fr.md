@@ -17,14 +17,15 @@ OpenBuilder est un projet indépendant, sans lien avec Elementor Ltd.
 ## État
 
 Version 0.1.0, en développement, non publiée. Vérifiée avec WordPress 7.2,
-PHP 8.3 et Elementor 4.4.3, avec 166 tests d'intégration.
+PHP 8.3 et Elementor 4.4.3, avec 176 tests d'intégration.
 
 ## Ce que vous obtenez
 
 - **Constructeur de thème :** modèles d'en-tête, de pied de page, de contenu
   unique, d'archive, de résultats de recherche, de page 404, de section, de
   produit, d'archive de produits et d'élément de boucle, avec conditions
-  d'affichage et emplacements du thème.
+  d'affichage et emplacements du thème. Les conditions se modifient sur
+  l'écran du constructeur de thème ou dans l'éditeur.
 - **Widgets :** les 113 noms de widgets classiques de l'extension payante,
   widgets WooCommerce compris, avec les mêmes clés de réglages.
 - **Formulaires :** widget de formulaire, types de champs et formulaires en
@@ -32,7 +33,7 @@ PHP 8.3 et Elementor 4.4.3, avec 166 tests d'intégration.
   webhook, Slack, Discord, journal d'activité, CF7DB, popup, collecte des
   envois et les services d'e-mail marketing Mailchimp, ActiveCampaign,
   GetResponse, ConvertKit, MailerLite, Drip et MailPoet. Un écran des envois
-  avec export CSV.
+  avec filtres, actions groupées et export CSV.
 - **Popups :** déclencheurs, règles de temps et conditions d'affichage.
 - **Boucle :** modèles de boucle, Loop Grid, Loop Carousel, filtre de taxonomie
   et recherche.
@@ -80,7 +81,7 @@ Vous pouvez revenir en arrière à tout moment, puisque rien n'est converti.
 
 ## Langues
 
-- Anglais (langue source) et turc (complet, 3 906 textes).
+- Anglais (langue source) et turc (complet, 3 926 textes).
 - Dans toutes les autres langues, les libellés qu'OpenBuilder partage avec
   Elementor sont repris du pack de langue d'Elementor ; l'éditeur est donc en
   partie traduit dès le premier jour. Les textes propres à OpenBuilder restent
@@ -100,13 +101,14 @@ Vous pouvez revenir en arrière à tout moment, puisque rien n'est converti.
 
 ## Limites connues
 
-- Pas de fenêtre de conditions de publication dans l'éditeur (les conditions
-  se règlent sur l'écran du constructeur de thème) ni d'éditeur de conditions
-  sur l'écran de modification du code personnalisé.
-- Pas d'import ni d'export de kits de modèles, pas de Notes et pas de parcours
-  de modification des widgets globaux.
-- Envois de formulaires : pas encore d'actions groupées, de filtres par
-  formulaire ou par date, ni de routes REST.
+- La fenêtre de conditions d'un modèle s'ouvre dans l'éditeur depuis les
+  réglages du modèle. Elle n'est pas dans le menu Publier et n'est pas proposée
+  après la première publication.
+- Pas d'import ni d'export de kits de modèles (Elementor n'inclut les modèles
+  dans un kit que si son extension payante est active), pas de Notes et pas de
+  parcours de modification des widgets globaux.
+- Les routes REST de l'extension payante pour les envois de formulaires ne sont
+  pas reproduites. Celles d'OpenBuilder sont sous `openbuilder/v1/submissions`.
 - Les actions d'e-mail marketing sont couvertes par des tests avec des réponses
   simulées des services. Elles n'ont pas encore été exécutées avec de vrais
   comptes.

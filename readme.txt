@@ -30,5 +30,5 @@ OpenBuilder is an independent project. It is not affiliated with or endorsed by 
 
 = 0.1.0 =
 * First development release: theme builder with display conditions, widgets, forms, popups, loop templates, dynamic tags, custom code, custom fonts and icons, admin screens and migration check.
-* Email marketing form actions (Mailchimp, ActiveCampaign, GetResponse, ConvertKit, MailerLite, Drip, MailPoet), CSV export of form submissions.
+* Email marketing form actions (Mailchimp, ActiveCampaign, GetResponse, ConvertKit, MailerLite, Drip, MailPoet), filters, bulk actions and CSV export of form submissions, display conditions inside the editor.
 * Translation ready. Turkish included; other languages borrow shared labels from Elementor's language pack.

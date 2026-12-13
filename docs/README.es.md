@@ -17,20 +17,22 @@ OpenBuilder es un proyecto independiente y no está afiliado a Elementor Ltd.
 ## Estado
 
 Versión 0.1.0, en desarrollo, sin publicar. Comprobado con WordPress 7.2,
-PHP 8.3 y Elementor 4.4.3, con 166 pruebas de integración.
+PHP 8.3 y Elementor 4.4.3, con 176 pruebas de integración.
 
 ## Qué incluye
 
 - **Maquetador de temas:** plantillas de cabecera, pie, entrada individual,
   archivo, resultados de búsqueda, 404, sección, producto, archivo de productos
   y elemento de bucle, con condiciones de visualización y ubicaciones del tema.
+  Las condiciones se editan en la pantalla del maquetador o dentro del editor.
 - **Widgets:** los 113 nombres de widgets clásicos del complemento de pago,
   incluidos los de WooCommerce, con las mismas claves de ajustes.
 - **Formularios:** widget de formulario, tipos de campo y formularios de varios
   pasos. Acciones tras el envío: correo, correo 2, redirección, webhook, Slack,
   Discord, registro de actividad, CF7DB, popup, guardar envíos y los servicios
   de email marketing Mailchimp, ActiveCampaign, GetResponse, ConvertKit,
-  MailerLite, Drip y MailPoet. Una pantalla de envíos con exportación a CSV.
+  MailerLite, Drip y MailPoet. Una pantalla de envíos con filtros,
+  acciones en lote y exportación a CSV.
 - **Popups:** disparadores, reglas de tiempo y condiciones de visualización.
 - **Bucle:** plantillas de bucle, Loop Grid, Loop Carousel, filtro de taxonomía
   y búsqueda.
@@ -78,7 +80,7 @@ Puedes volver atrás en cualquier momento, porque no se convierte nada.
 
 ## Idiomas
 
-- Inglés (idioma de origen) y turco (completo, 3.906 textos).
+- Inglés (idioma de origen) y turco (completo, 3.926 textos).
 - En los demás idiomas, las etiquetas que OpenBuilder comparte con Elementor se
   toman del paquete de idioma de Elementor, así que el editor está traducido en
   parte desde el primer día. Los textos propios de OpenBuilder siguen en inglés
@@ -98,13 +100,14 @@ Puedes volver atrás en cualquier momento, porque no se convierte nada.
 
 ## Carencias conocidas
 
-- No hay diálogo de condiciones de publicación dentro del editor (las
-  condiciones se definen en la pantalla del maquetador de temas) ni editor de
-  condiciones en la pantalla de edición de código personalizado.
-- No hay importación ni exportación de kits de plantillas, ni Notas, ni flujo
-  de edición de widgets globales.
-- Envíos de formularios: todavía sin acciones en lote, sin filtros por
-  formulario o fecha y sin rutas REST.
+- El diálogo de condiciones de una plantilla se abre en el editor desde los
+  ajustes de la plantilla. No está en el menú Publicar ni se ofrece tras la
+  primera publicación.
+- No hay importación ni exportación de kits de plantillas (Elementor solo
+  incluye plantillas en un kit mientras su complemento de pago está activo),
+  ni Notas, ni flujo de edición de widgets globales.
+- No se reproducen las rutas REST del complemento de pago para los envíos de
+  formularios. Las rutas de OpenBuilder están en `openbuilder/v1/submissions`.
 - Las acciones de email marketing están cubiertas por pruebas con respuestas
   simuladas de los servicios. Aún no se han ejecutado con cuentas reales.
 - El objeto `elementorProFrontend` para el código de popups aún no se ha

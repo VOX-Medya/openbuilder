@@ -34,7 +34,9 @@ Fixed after the cross-review of 13 December 2026:
 Added and fixed after the cross-review, second pass:
 
 - Forms: the email marketing actions (Mailchimp, ActiveCampaign, GetResponse, ConvertKit, MailerLite, Drip, MailPoet) now send the submission to the service. API keys are read from Elementor > Settings > Integrations; lists and fields load in the editor. The atomic form has a Mailchimp action.
-- Form submissions: CSV export of the current filter, with cells that start with a formula character made harmless.
+- Form submissions: filters by form and date, bulk actions (trash, restore, delete, mark read and unread), CSV export of the current filter with cells that start with a formula character made harmless, and REST routes under `openbuilder/v1/submissions`.
+- Theme templates: display conditions are edited inside the editor (template settings > Display Conditions), and the preview item is searched by name instead of typed as an ID.
+- Custom code: conditions are picked with the same rule picker instead of typed as text.
 - Custom code written for the premium add-on keeps running: its form, theme condition and popup hooks are fired under their original names, and its base classes are answered (module "pro-hooks").
 - Module switches now really switch: a switched-off module no longer registers its widgets. Effects and display conditions, and custom code, have their own modules.
 - The editor experiments that saved content relies on (mega menu, loop collections, theme builder, atomic forms) are reported as active.
@@ -42,6 +44,6 @@ Added and fixed after the cross-review, second pass:
 - Custom fonts and icon sets: the catalogue is cached per request, and an icon set's files are removed with the set.
 - The old submissions address of the premium add-on redirects to OpenBuilder's screen; leftover upgrade teasers in the editor are removed.
 - Admin screens: lists use the full width as cards, and the add and edit screens of custom fonts, icons and code sit in the same frame as the other OpenBuilder screens. The empty "Display Conditions" page is gone.
-- Translations: the plugin is translatable, scripts included. Turkish is complete (3,906 strings). In other languages, labels shared with Elementor come from Elementor's language pack.
+- Translations: the plugin is translatable, scripts included. Turkish is complete (3,926 strings). In other languages, labels shared with Elementor come from Elementor's language pack.
 - Documentation: README in English, Turkish, German, Spanish and French; a developer guide in English and Turkish.
-- Tests: 166 integration tests (106 before).
+- Tests: 176 integration tests (106 before).

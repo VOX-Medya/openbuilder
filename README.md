@@ -16,20 +16,21 @@ OpenBuilder is an independent project and is not affiliated with Elementor Ltd.
 ## Status
 
 Version 0.1.0, in development, not released. Checked on WordPress 7.2, PHP 8.3
-and Elementor 4.4.3, with 166 integration tests.
+and Elementor 4.4.3, with 176 integration tests.
 
 ## What you get
 
 - **Theme Builder:** header, footer, single, archive, search results, 404,
   section, product, product archive and loop item templates, with display
-  conditions and theme locations.
+  conditions and theme locations. Conditions are edited on the Theme Builder screen or
+  inside the editor.
 - **Widgets:** the 113 classic premium widget names, WooCommerce widgets
   included, with the same control keys.
 - **Forms:** form widget, field types and multi-step forms. Actions after
   submit: email, email 2, redirect, webhook, Slack, Discord, activity log,
   CF7DB, popup, Collect Submissions and the email marketing services Mailchimp,
   ActiveCampaign, GetResponse, ConvertKit, MailerLite, Drip and MailPoet. A
-  submissions screen with CSV export.
+  submissions screen with filters, bulk actions and CSV export.
 - **Popups:** triggers, timing rules and display conditions.
 - **Loop:** loop templates, Loop Grid, Loop Carousel, taxonomy filter and
   search.
@@ -73,7 +74,7 @@ You can switch back at any time, because nothing is converted.
 
 ## Languages
 
-- English (source) and Turkish (complete, 3,906 strings).
+- English (source) and Turkish (complete, 3,926 strings).
 - In every other language, labels that OpenBuilder shares with Elementor are
   taken from Elementor's own language pack, so the editor is partly translated
   from the first day. OpenBuilder's own texts stay in English there for now.
@@ -92,12 +93,14 @@ You can switch back at any time, because nothing is converted.
 
 ## Known gaps
 
-- No publish-conditions dialog inside the editor (conditions are set on the
-  Theme Builder screen) and no condition editor on the Custom Code edit screen.
-- No kit import and export of templates, no Notes and no global widget editing
-  flow.
-- Form submissions: no bulk actions, no filters by form or date and no REST
-  routes yet.
+- The conditions dialog of a template opens from the template's settings in
+  the editor. It is not in the Publish menu and is not offered after the first
+  publish.
+- No kit import and export of templates (Elementor only carries templates in a
+  kit while its premium add-on is active), no Notes and no global widget
+  editing flow.
+- The premium add-on's own REST paths for form submissions are not mirrored.
+  OpenBuilder's routes are under `openbuilder/v1/submissions`.
 - The email marketing actions are covered by tests with simulated service
   answers. They have not been run against live accounts yet.
 - The `elementorProFrontend` object for popup code has not been clicked through

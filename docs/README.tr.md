@@ -16,20 +16,22 @@ OpenBuilder bağımsız bir projedir ve Elementor Ltd. ile bir bağı yoktur.
 ## Durum
 
 Sürüm 0.1.0, geliştirme aşamasında, henüz yayımlanmadı. WordPress 7.2, PHP 8.3
-ve Elementor 4.4.3 üzerinde, 166 entegrasyon testiyle denendi.
+ve Elementor 4.4.3 üzerinde, 176 entegrasyon testiyle denendi.
 
 ## Neler var
 
 - **Tema Oluşturucu:** üst kısım, alt kısım, tekil, arşiv, arama sonuçları,
   404, bölüm, ürün, ürün arşivi ve döngü öğesi şablonları; görüntüleme
-  koşulları ve tema konumlarıyla birlikte.
+  koşulları ve tema konumlarıyla birlikte. Koşullar Tema Oluşturucu ekranından
+  ya da editörün içinden düzenlenir.
 - **Bileşenler:** ücretli eklentinin 113 klasik bileşen adı, WooCommerce
   bileşenleri dahil, aynı ayar anahtarlarıyla.
 - **Formlar:** form bileşeni, alan türleri ve çok adımlı formlar. Gönderim
   sonrası eylemler: e-posta, e-posta 2, yönlendirme, webhook, Slack, Discord,
   etkinlik günlüğü, CF7DB, açılır pencere, kayıt toplama ve e-posta pazarlama
   servisleri Mailchimp, ActiveCampaign, GetResponse, ConvertKit, MailerLite,
-  Drip ve MailPoet. CSV dışa aktarımı olan bir form kayıtları ekranı.
+  Drip ve MailPoet. Süzgeçleri, toplu işlemleri ve CSV dışa aktarımı olan bir form kayıtları
+  ekranı.
 - **Açılır pencereler:** tetikleyiciler, zamanlama kuralları ve görüntüleme
   koşulları.
 - **Döngü:** döngü şablonları, Döngü Izgarası, Döngü Karuseli, taksonomi
@@ -75,7 +77,7 @@ Hiçbir şey dönüştürülmediği için istediğiniz zaman geri dönebilirsini
 
 ## Diller
 
-- İngilizce (kaynak) ve Türkçe (tam, 3.906 metin).
+- İngilizce (kaynak) ve Türkçe (tam, 3.926 metin).
 - Diğer bütün dillerde, OpenBuilder'ın Elementor ile ortak olan etiketleri
   Elementor'un kendi dil paketinden alınır. Böylece editör ilk günden kısmen
   çevrilmiş olur. OpenBuilder'a özgü metinler o dillerde şimdilik İngilizce
@@ -95,12 +97,13 @@ Hiçbir şey dönüştürülmediği için istediğiniz zaman geri dönebilirsini
 
 ## Bilinen eksikler
 
-- Editörün içinde yayın koşulları penceresi yok (koşullar Tema Oluşturucu
-  ekranından ayarlanır); Özel Kod düzenleme ekranında koşul düzenleyici yok.
-- Şablonlar için kit içe ve dışa aktarımı, Notlar ve genel bileşen düzenleme
-  akışı yok.
-- Form kayıtları: toplu işlemler, forma ya da tarihe göre süzme ve REST
-  uçları henüz yok.
+- Bir şablonun koşul penceresi editörde şablonun ayarlarından açılır. Yayımla
+  menüsünde yer almaz ve ilk yayımlamadan sonra kendiliğinden sunulmaz.
+- Şablonlar için kit içe ve dışa aktarımı yok (Elementor şablonları kit'e
+  yalnızca kendi ücretli eklentisi etkinken alır); Notlar ve genel bileşen
+  düzenleme akışı da yok.
+- Ücretli eklentinin form kayıtları için kendi REST yolları sunulmuyor.
+  OpenBuilder'ın uçları `openbuilder/v1/submissions` altındadır.
 - E-posta pazarlama eylemleri, servis yanıtlarının taklit edildiği testlerle
   denendi. Gerçek hesaplarla henüz çalıştırılmadı.
 - Açılır pencere kodları için sunulan `elementorProFrontend` nesnesi henüz

@@ -85,6 +85,26 @@ The commands are available while the premium add-on is not active.
     wp openbuilder cache clear
     wp openbuilder migrate status
 
+## Form submissions over REST
+
+For users who may open the submissions screen (`manage_options`):
+
+    GET    /wp-json/openbuilder/v1/submissions          status, search, form, after, before, page, per_page
+    GET    /wp-json/openbuilder/v1/submissions/forms    the forms that have submissions
+    GET    /wp-json/openbuilder/v1/submissions/<id>     one submission with its values and action log
+    POST   /wp-json/openbuilder/v1/submissions/<id>     status (new, trash) or is_read
+    DELETE /wp-json/openbuilder/v1/submissions/<id>     to the trash; force=true deletes for good
+
+`form` is "post ID:element ID" as returned by `/forms`; `after` and `before` are dates written as
+`2026-12-31`. The list leaves the visitor's address and browser out; one submission includes them.
+
+## Template conditions
+
+The rule picker (`assets/js/conditions-picker.js`) is shared by the Theme Builder screen, the custom
+code screen and the editor. Conditions are read and saved through
+`/wp-json/openbuilder/v1/templates/<id>/conditions`; in the editor the dialog opens from the
+template's settings (event `openbuilder:conditions:open` on `elementor.channels.editor`).
+
 ## Email marketing services
 
 The form actions for Mailchimp, ActiveCampaign, GetResponse, ConvertKit,

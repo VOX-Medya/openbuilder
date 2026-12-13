@@ -64,6 +64,27 @@ Komutlar, ücretli eklenti etkin değilken kullanılabilir.
     wp openbuilder cache clear
     wp openbuilder migrate status
 
+## REST ile form kayıtları
+
+Form kayıtları ekranını açabilen kullanıcılar (`manage_options`) için:
+
+    GET    /wp-json/openbuilder/v1/submissions          status, search, form, after, before, page, per_page
+    GET    /wp-json/openbuilder/v1/submissions/forms    kaydı olan formlar
+    GET    /wp-json/openbuilder/v1/submissions/<id>     tek kayıt, değerleri ve eylem günlüğüyle
+    POST   /wp-json/openbuilder/v1/submissions/<id>     status (new, trash) ya da is_read
+    DELETE /wp-json/openbuilder/v1/submissions/<id>     çöpe taşır; force=true kalıcı olarak siler
+
+`form`, `/forms` ucunun döndürdüğü "yazı kimliği:öğe kimliği" değeridir; `after` ve `before`
+`2026-12-31` biçiminde tarihlerdir. Listede ziyaretçinin adresi ve tarayıcısı yer almaz; tek kayıtta
+yer alır.
+
+## Şablon koşulları
+
+Kural seçici (`assets/js/conditions-picker.js`) Tema Oluşturucu ekranında, özel kod ekranında ve
+editörde ortaktır. Koşullar `/wp-json/openbuilder/v1/templates/<id>/conditions` üzerinden okunur ve
+kaydedilir; editörde pencere şablonun ayarlarından açılır (`elementor.channels.editor` üzerinde
+`openbuilder:conditions:open` olayı).
+
 ## E-posta pazarlama servisleri
 
 Mailchimp, ActiveCampaign, GetResponse, ConvertKit, MailerLite (Classic ve yeni

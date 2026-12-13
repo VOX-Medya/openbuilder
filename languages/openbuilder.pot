@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-13T02:05:50+00:00\n"
+"POT-Creation-Date: 2026-12-13T02:50:45+00:00\n"
 "Project-Id-Version: OpenBuilder 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/VOX-Medya/openbuilder/issues\n"
 "X-Domain: openbuilder\n"
@@ -81,8 +81,8 @@ msgstr ""
 msgid "Form Submissions"
 msgstr ""
 
-#: src/Admin/Admin.php:582
-#: src/Widgets/Forms/Submissions/Admin_Page.php:178
+#: src/Admin/Admin.php:583
+#: src/Widgets/Forms/Submissions/Admin_Page.php:235
 msgid "You do not have permission to view this page."
 msgstr ""
 
@@ -305,7 +305,7 @@ msgid "Letter case"
 msgstr ""
 
 #: src/DynamicTags/Advanced_Output.php:45
-#: src/ThemeBuilder/Module.php:232
+#: src/ThemeBuilder/Module.php:263
 #: src/ThemeBuilder/Widgets/Site_Logo.php:91
 #: src/ThemeBuilder/Widgets/Site_Logo.php:105
 #: src/Widgets/Atomic/Carousel/Carousel.php:154
@@ -466,8 +466,8 @@ msgid "Media"
 msgstr ""
 
 #: src/DynamicTags/Module.php:93
-#: src/Widgets/Forms/Submissions/Admin_Page.php:298
-#: src/Widgets/Forms/Submissions/Admin_Page.php:418
+#: src/Widgets/Forms/Submissions/Admin_Page.php:413
+#: src/Widgets/Forms/Submissions/Admin_Page.php:535
 #: src/Widgets/Loop/Loop_Builder.php:103
 #: src/Widgets/Popups/Module.php:200
 #: src/Widgets/Tags/Module.php:101
@@ -1727,8 +1727,8 @@ msgid "Location Settings"
 msgstr ""
 
 #: src/ThemeBuilder/Documents/Section.php:86
-#: src/Widgets/Effects/Custom_Code_Admin.php:128
-#: src/Widgets/Effects/Custom_Code_Admin.php:218
+#: src/Widgets/Effects/Custom_Code_Admin.php:150
+#: src/Widgets/Effects/Custom_Code_Admin.php:235
 #: src/Widgets/Tags/Contact_URL.php:99
 #: src/Widgets/Tags/Contact_URL.php:102
 msgid "Location"
@@ -1763,15 +1763,41 @@ msgstr ""
 msgid "Preview Dynamic Content as"
 msgstr ""
 
-#: src/ThemeBuilder/Documents/Theme_Document.php:349
+#: src/ThemeBuilder/Documents/Theme_Document.php:352
+#: src/Widgets/Loop/Taxonomy/Taxonomy_Loop_Provider.php:230
+#: src/Widgets/Site/Post_Comments.php:111
+#: src/Widgets/Site/Query/Group_Control_Query.php:134
+#: src/Widgets/Site/Query/Group_Control_Query.php:205
+#: src/Widgets/Site/Query/Group_Control_Related.php:78
+#: src/Widgets/Site/Sitemap.php:346
+#: src/Widgets/Tags/Internal_URL.php:108
+#: src/Widgets/Woo/controls/Group_Control_Posts.php:72
+msgid "Search & Select"
+msgstr ""
+
+#: src/ThemeBuilder/Documents/Theme_Document.php:352
 msgid "Preview ID"
 msgstr ""
 
-#: src/ThemeBuilder/Documents/Theme_Document.php:360
+#: src/ThemeBuilder/Documents/Theme_Document.php:368
 msgid "Search Term"
 msgstr ""
 
-#: src/ThemeBuilder/Documents/Theme_Document.php:380
+#: src/ThemeBuilder/Documents/Theme_Document.php:379
+#: src/Widgets/Effects/Display_Conditions.php:99
+#: assets/js/frontend/display-conditions-editor.js:193
+msgid "Display Conditions"
+msgstr ""
+
+#: src/ThemeBuilder/Documents/Theme_Document.php:388
+msgid "Where this template shows"
+msgstr ""
+
+#: src/ThemeBuilder/Documents/Theme_Document.php:389
+msgid "Edit conditions"
+msgstr ""
+
+#: src/ThemeBuilder/Documents/Theme_Document.php:409
 #: src/Widgets/Site/Author_Box.php:234
 #: src/Widgets/Site/Breadcrumbs.php:111
 msgid "HTML Tag"
@@ -1797,7 +1823,7 @@ msgstr ""
 msgid "Select..."
 msgstr ""
 
-#: src/ThemeBuilder/Module.php:219
+#: src/ThemeBuilder/Module.php:250
 msgid "Instances"
 msgstr ""
 
@@ -2298,9 +2324,9 @@ msgstr ""
 #: src/ThemeBuilder/Widgets/Post_Content.php:220
 #: src/Widgets/Effects/Display_Conditions.php:220
 #: src/Widgets/Extras/controls/lottie.php:138
-#: src/Widgets/Forms/Submissions/Admin_Page.php:298
-#: src/Widgets/Forms/Submissions/Admin_Page.php:405
-#: src/Widgets/Forms/Submissions/Export.php:63
+#: src/Widgets/Forms/Submissions/Admin_Page.php:413
+#: src/Widgets/Forms/Submissions/Admin_Page.php:522
+#: src/Widgets/Forms/Submissions/Export.php:66
 #: src/Widgets/Site/Posts/Skins/Full_Content_Trait.php:247
 #: src/Widgets/Site/Posts/Skins/Skin_Base.php:1108
 msgid "Page"
@@ -2780,7 +2806,7 @@ msgstr ""
 #: src/Widgets/Forms/Atomic/Field_Element.php:213
 #: src/Widgets/Forms/Atomic/Honeypot.php:175
 #: src/Widgets/Forms/Form.php:534
-#: src/Widgets/Forms/Submissions/Export.php:63
+#: src/Widgets/Forms/Submissions/Export.php:66
 #: src/Widgets/Loop/Taxonomy/Taxonomy_Loop_Provider.php:246
 #: src/Widgets/Site/Sitemap.php:190
 #: src/Widgets/Tags/User_Info.php:70
@@ -6879,7 +6905,7 @@ msgid "Threads"
 msgstr ""
 
 #: src/Widgets/Creative/controls/share-buttons.php:73
-#: src/Widgets/Forms/Submissions/Admin_Page.php:352
+#: src/Widgets/Forms/Submissions/Admin_Page.php:469
 #: src/Widgets/Woo/controls/woocommerce-product-meta.php:23
 msgid "View"
 msgstr ""
@@ -7276,7 +7302,7 @@ msgstr ""
 #: src/Widgets/Creative/controls/table-of-contents.php:56
 #: src/Widgets/Loop/Taxonomy/Taxonomy_Loop_Provider.php:205
 #: src/Widgets/Site/Query/Group_Control_Query.php:129
-#: assets/js/admin.js:177
+#: assets/js/conditions-picker.js:87
 msgid "Include"
 msgstr ""
 
@@ -7294,7 +7320,7 @@ msgstr ""
 #: src/Widgets/Site/Query/Group_Control_Query.php:183
 #: src/Widgets/Site/Sitemap.php:332
 #: src/Widgets/Woo/controls/wc-products.php:68
-#: assets/js/admin.js:178
+#: assets/js/conditions-picker.js:88
 msgid "Exclude"
 msgstr ""
 
@@ -7895,43 +7921,49 @@ msgid "Code"
 msgstr ""
 
 #: src/Widgets/Effects/Custom_Code_Admin.php:83
-msgid "Where it runs"
-msgstr ""
-
-#: src/Widgets/Effects/Custom_Code_Admin.php:111
-msgid "HTML, scripts, styles or meta tags. The code is printed exactly as written."
-msgstr ""
-
-#: src/Widgets/Effects/Custom_Code_Admin.php:136
-#: src/Widgets/Effects/Custom_Code_Admin.php:219
-msgid "Priority"
-msgstr ""
-
-#: src/Widgets/Effects/Custom_Code_Admin.php:142
-msgid "1 prints first."
-msgstr ""
-
-#: src/Widgets/Effects/Custom_Code_Admin.php:145
-msgid "Load jQuery before this code"
-msgstr ""
-
-#: src/Widgets/Effects/Custom_Code_Admin.php:148
-#: src/Widgets/Effects/Custom_Code_Admin.php:220
+#: src/Widgets/Effects/Custom_Code_Admin.php:132
+#: src/Widgets/Effects/Custom_Code_Admin.php:237
 #: views/admin/theme-builder.php:100
 msgid "Conditions"
 msgstr ""
 
-#: src/Widgets/Effects/Custom_Code_Admin.php:150
+#: src/Widgets/Effects/Custom_Code_Admin.php:84
+msgid "Where it runs"
+msgstr ""
+
+#: src/Widgets/Effects/Custom_Code_Admin.php:112
+msgid "HTML, scripts, styles or meta tags. The code is printed exactly as written."
+msgstr ""
+
+#: src/Widgets/Effects/Custom_Code_Admin.php:127
+msgid "Choose the pages this code runs on. With no condition it runs on every page."
+msgstr ""
+
+#: src/Widgets/Effects/Custom_Code_Admin.php:129
+#: views/admin/theme-builder.php:124
+#: assets/js/editor/template-conditions.js:101
+msgid "Add a condition"
+msgstr ""
+
+#: src/Widgets/Effects/Custom_Code_Admin.php:134
 msgid "One rule per line, for example include/general, include/singular/page/12 or exclude/archive. Empty: every page."
 msgstr ""
 
-#: src/Widgets/Effects/Custom_Code_Admin.php:246
-msgid "Every page"
+#: src/Widgets/Effects/Custom_Code_Admin.php:158
+#: src/Widgets/Effects/Custom_Code_Admin.php:236
+msgid "Priority"
 msgstr ""
 
-#: src/Widgets/Effects/Display_Conditions.php:99
-#: assets/js/frontend/display-conditions-editor.js:193
-msgid "Display Conditions"
+#: src/Widgets/Effects/Custom_Code_Admin.php:164
+msgid "1 prints first."
+msgstr ""
+
+#: src/Widgets/Effects/Custom_Code_Admin.php:167
+msgid "Load jQuery before this code"
+msgstr ""
+
+#: src/Widgets/Effects/Custom_Code_Admin.php:263
+msgid "Every page"
 msgstr ""
 
 #: src/Widgets/Effects/Display_Conditions.php:99
@@ -7970,7 +8002,7 @@ msgstr ""
 
 #: src/Widgets/Effects/Display_Conditions.php:177
 #: src/Widgets/Effects/Display_Conditions.php:179
-#: src/Widgets/Forms/Submissions/Admin_Page.php:327
+#: src/Widgets/Forms/Submissions/Admin_Page.php:444
 #: src/Widgets/Loop/Search.php:149
 #: src/Widgets/Site/Sitemap.php:253
 #: views/admin/migration.php:61
@@ -8132,7 +8164,7 @@ msgid "Dynamic tag or custom field key"
 msgstr ""
 
 #: src/Widgets/Effects/Display_Conditions.php:221
-#: src/Widgets/Forms/Submissions/Admin_Page.php:406
+#: src/Widgets/Forms/Submissions/Admin_Page.php:523
 msgid "User"
 msgstr ""
 
@@ -8141,9 +8173,9 @@ msgstr ""
 #: src/Widgets/Forms/Atomic/Submit_Handler.php:1026
 #: src/Widgets/Forms/Form.php:159
 #: src/Widgets/Forms/Form_Record.php:297
-#: src/Widgets/Forms/Submissions/Admin_Page.php:298
-#: src/Widgets/Forms/Submissions/Admin_Page.php:404
-#: src/Widgets/Forms/Submissions/Export.php:63
+#: src/Widgets/Forms/Submissions/Admin_Page.php:413
+#: src/Widgets/Forms/Submissions/Admin_Page.php:521
+#: src/Widgets/Forms/Submissions/Export.php:66
 #: src/Widgets/Site/Posts/Skins/Skin_Base.php:415
 #: src/Widgets/Site/Post_Info.php:179
 #: src/Widgets/Site/Query/Group_Control_Query.php:263
@@ -9830,14 +9862,14 @@ msgid "Afn"
 msgstr ""
 
 #: src/Widgets/Extras/controls/stripe-button.php:150
-#: src/Widgets/Forms/Submissions/Admin_Page.php:278
+#: src/Widgets/Forms/Submissions/Admin_Page.php:368
 #: src/Widgets/Loop/Search.php:146
 #: src/Widgets/Loop/Taxonomy/Taxonomy_Loop_Provider.php:303
 #: src/Widgets/Site/Posts/Portfolio.php:555
 #: src/Widgets/Site/Query/Group_Control_Query.php:267
 #: src/Widgets/Site/Sitemap.php:229
 #: views/admin/theme-builder.php:52
-#: assets/js/admin.js:189
+#: assets/js/conditions-picker.js:99
 msgid "All"
 msgstr ""
 
@@ -11386,8 +11418,8 @@ msgstr ""
 #: src/Widgets/Forms/Form.php:41
 #: src/Widgets/Forms/Form.php:993
 #: src/Widgets/Forms/Login.php:250
-#: src/Widgets/Forms/Submissions/Admin_Page.php:298
-#: src/Widgets/Forms/Submissions/Export.php:63
+#: src/Widgets/Forms/Submissions/Admin_Page.php:413
+#: src/Widgets/Forms/Submissions/Export.php:66
 msgid "Form"
 msgstr ""
 
@@ -12518,7 +12550,7 @@ msgid "Links hover color"
 msgstr ""
 
 #: src/Widgets/Forms/Login.php:337
-#: src/Widgets/Forms/Submissions/Admin_Page.php:394
+#: src/Widgets/Forms/Submissions/Admin_Page.php:511
 msgid "Fields"
 msgstr ""
 
@@ -12536,44 +12568,96 @@ msgstr ""
 msgid "Remember Me"
 msgstr ""
 
-#: src/Widgets/Forms/Submissions/Admin_Page.php:65
 #: src/Widgets/Forms/Submissions/Admin_Page.php:66
-#: src/Widgets/Forms/Submissions/Admin_Page.php:191
-#: src/Widgets/Forms/Submissions/Admin_Page.php:273
+#: src/Widgets/Forms/Submissions/Admin_Page.php:67
+#: src/Widgets/Forms/Submissions/Admin_Page.php:248
+#: src/Widgets/Forms/Submissions/Admin_Page.php:363
 msgid "Submissions"
 msgstr ""
 
-#: src/Widgets/Forms/Submissions/Admin_Page.php:134
 #: src/Widgets/Forms/Submissions/Admin_Page.php:154
+#: src/Widgets/Forms/Submissions/Admin_Page.php:196
+#: src/Widgets/Forms/Submissions/Admin_Page.php:211
 msgid "You do not have permission to do this."
 msgstr ""
 
-#: src/Widgets/Forms/Submissions/Admin_Page.php:191
+#: src/Widgets/Forms/Submissions/Admin_Page.php:248
 msgid "Form entries appear here once a form with \"Collect submissions\" receives one."
 msgstr ""
 
-#: src/Widgets/Forms/Submissions/Admin_Page.php:192
+#: src/Widgets/Forms/Submissions/Admin_Page.php:249
 msgid "No submissions yet."
 msgstr ""
 
-#: src/Widgets/Forms/Submissions/Admin_Page.php:223
+#: src/Widgets/Forms/Submissions/Admin_Page.php:281
 msgid "Submission moved to the trash."
 msgstr ""
 
-#: src/Widgets/Forms/Submissions/Admin_Page.php:224
+#: src/Widgets/Forms/Submissions/Admin_Page.php:282
 msgid "Submission restored."
 msgstr ""
 
-#: src/Widgets/Forms/Submissions/Admin_Page.php:225
+#: src/Widgets/Forms/Submissions/Admin_Page.php:283
 msgid "Submission deleted permanently."
 msgstr ""
 
-#: src/Widgets/Forms/Submissions/Admin_Page.php:256
+#: src/Widgets/Forms/Submissions/Admin_Page.php:288
+#, php-format
+msgid "%s submission moved to the trash."
+msgid_plural "%s submissions moved to the trash."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Widgets/Forms/Submissions/Admin_Page.php:289
+#, php-format
+msgid "%s submission restored."
+msgid_plural "%s submissions restored."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Widgets/Forms/Submissions/Admin_Page.php:290
+#, php-format
+msgid "%s submission deleted permanently."
+msgid_plural "%s submissions deleted permanently."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Widgets/Forms/Submissions/Admin_Page.php:291
+#, php-format
+msgid "%s submission marked as read."
+msgid_plural "%s submissions marked as read."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Widgets/Forms/Submissions/Admin_Page.php:292
+#, php-format
+msgid "%s submission marked as unread."
+msgid_plural "%s submissions marked as unread."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Widgets/Forms/Submissions/Admin_Page.php:331
+msgid "Filter by form"
+msgstr ""
+
+#: src/Widgets/Forms/Submissions/Admin_Page.php:332
+msgid "All forms"
+msgstr ""
+
+#: src/Widgets/Forms/Submissions/Admin_Page.php:339
+msgid "From date"
+msgstr ""
+
+#: src/Widgets/Forms/Submissions/Admin_Page.php:340
+msgid "To date"
+msgstr ""
+
+#: src/Widgets/Forms/Submissions/Admin_Page.php:345
 msgid "Search submissions"
 msgstr ""
 
-#: src/Widgets/Forms/Submissions/Admin_Page.php:257
-#: src/Widgets/Forms/Submissions/Admin_Page.php:258
+#: src/Widgets/Forms/Submissions/Admin_Page.php:346
+#: src/Widgets/Forms/Submissions/Admin_Page.php:347
 #: src/Widgets/Loop/Search.php:67
 #: src/Widgets/Site/Search_Form.php:156
 #: src/Widgets/Site/Search_Form.php:192
@@ -12585,94 +12669,134 @@ msgstr ""
 msgid "Search"
 msgstr ""
 
-#: src/Widgets/Forms/Submissions/Admin_Page.php:271
+#: src/Widgets/Forms/Submissions/Admin_Page.php:350
+msgid "Clear filters"
+msgstr ""
+
+#: src/Widgets/Forms/Submissions/Admin_Page.php:361
 msgid "Export CSV"
 msgstr ""
 
-#: src/Widgets/Forms/Submissions/Admin_Page.php:273
+#: src/Widgets/Forms/Submissions/Admin_Page.php:363
 msgid "Entries sent through your forms."
 msgstr ""
 
-#: src/Widgets/Forms/Submissions/Admin_Page.php:276
+#: src/Widgets/Forms/Submissions/Admin_Page.php:366
 msgid "Filter by status"
 msgstr ""
 
-#: src/Widgets/Forms/Submissions/Admin_Page.php:279
+#: src/Widgets/Forms/Submissions/Admin_Page.php:369
 msgid "Trash"
 msgstr ""
 
-#: src/Widgets/Forms/Submissions/Admin_Page.php:293
+#: src/Widgets/Forms/Submissions/Admin_Page.php:383
 msgid "No submissions match your search."
 msgstr ""
 
-#: src/Widgets/Forms/Submissions/Admin_Page.php:293
+#: src/Widgets/Forms/Submissions/Admin_Page.php:383
 msgid "No submissions here."
 msgstr ""
 
-#: src/Widgets/Forms/Submissions/Admin_Page.php:298
-msgid "Main field"
-msgstr ""
-
-#: src/Widgets/Forms/Submissions/Admin_Page.php:314
-msgid "New"
-msgstr ""
-
-#: src/Widgets/Forms/Submissions/Admin_Page.php:354
+#: src/Widgets/Forms/Submissions/Admin_Page.php:389
+#: src/Widgets/Forms/Submissions/Admin_Page.php:471
 msgid "Restore"
 msgstr ""
 
-#: src/Widgets/Forms/Submissions/Admin_Page.php:355
+#: src/Widgets/Forms/Submissions/Admin_Page.php:390
+#: src/Widgets/Forms/Submissions/Admin_Page.php:472
 msgid "Delete permanently"
 msgstr ""
 
-#: src/Widgets/Forms/Submissions/Admin_Page.php:357
+#: src/Widgets/Forms/Submissions/Admin_Page.php:393
+#: src/Widgets/Forms/Submissions/Admin_Page.php:474
 msgid "Move to trash"
 msgstr ""
 
-#: src/Widgets/Forms/Submissions/Admin_Page.php:370
+#: src/Widgets/Forms/Submissions/Admin_Page.php:394
+msgid "Mark as read"
+msgstr ""
+
+#: src/Widgets/Forms/Submissions/Admin_Page.php:395
+msgid "Mark as unread"
+msgstr ""
+
+#: src/Widgets/Forms/Submissions/Admin_Page.php:398
+msgid "Delete the selected submissions permanently? This cannot be undone."
+msgstr ""
+
+#: src/Widgets/Forms/Submissions/Admin_Page.php:404
+#: src/Widgets/Forms/Submissions/Admin_Page.php:405
+msgid "Bulk actions"
+msgstr ""
+
+#: src/Widgets/Forms/Submissions/Admin_Page.php:409
+#: src/Widgets/Woo/Checkout.php:300
+msgid "Apply"
+msgstr ""
+
+#: src/Widgets/Forms/Submissions/Admin_Page.php:412
+msgid "Select all"
+msgstr ""
+
+#: src/Widgets/Forms/Submissions/Admin_Page.php:413
+msgid "Main field"
+msgstr ""
+
+#. translators: %d: submission number.
+#: src/Widgets/Forms/Submissions/Admin_Page.php:428
+#, php-format
+msgid "Select submission #%d"
+msgstr ""
+
+#: src/Widgets/Forms/Submissions/Admin_Page.php:431
+msgid "New"
+msgstr ""
+
+#: src/Widgets/Forms/Submissions/Admin_Page.php:487
+#: src/Widgets/Forms/Submissions/Rest.php:294
 msgid "Submission not found"
 msgstr ""
 
-#: src/Widgets/Forms/Submissions/Admin_Page.php:371
+#: src/Widgets/Forms/Submissions/Admin_Page.php:488
 msgid "Back to submissions"
 msgstr ""
 
-#: src/Widgets/Forms/Submissions/Admin_Page.php:390
+#: src/Widgets/Forms/Submissions/Admin_Page.php:507
 #: src/Widgets/Loop/Loop_Builder.php:135
 msgid "Back"
 msgstr ""
 
 #. translators: %d: submission number.
-#: src/Widgets/Forms/Submissions/Admin_Page.php:392
+#: src/Widgets/Forms/Submissions/Admin_Page.php:509
 #, php-format
 msgid "Submission #%d"
 msgstr ""
 
-#: src/Widgets/Forms/Submissions/Admin_Page.php:406
+#: src/Widgets/Forms/Submissions/Admin_Page.php:523
 msgid "Guest"
 msgstr ""
 
-#: src/Widgets/Forms/Submissions/Admin_Page.php:407
+#: src/Widgets/Forms/Submissions/Admin_Page.php:524
 msgid "IP address"
 msgstr ""
 
-#: src/Widgets/Forms/Submissions/Admin_Page.php:408
+#: src/Widgets/Forms/Submissions/Admin_Page.php:525
 msgid "Browser"
 msgstr ""
 
-#: src/Widgets/Forms/Submissions/Admin_Page.php:410
+#: src/Widgets/Forms/Submissions/Admin_Page.php:527
 msgid "Details"
 msgstr ""
 
-#: src/Widgets/Forms/Submissions/Admin_Page.php:421
+#: src/Widgets/Forms/Submissions/Admin_Page.php:538
 msgid "Done"
 msgstr ""
 
-#: src/Widgets/Forms/Submissions/Admin_Page.php:421
+#: src/Widgets/Forms/Submissions/Admin_Page.php:538
 msgid "Failed"
 msgstr ""
 
-#: src/Widgets/Forms/Submissions/Export.php:63
+#: src/Widgets/Forms/Submissions/Export.php:66
 msgid "Page address"
 msgstr ""
 
@@ -14326,6 +14450,7 @@ msgstr ""
 
 #: src/Widgets/Loop/Loop_Builder.php:133
 #: views/admin/theme-builder.php:129
+#: assets/js/editor/template-conditions.js:99
 #: assets/js/frontend/display-conditions-editor.js:196
 msgid "Save"
 msgstr ""
@@ -14542,17 +14667,6 @@ msgstr ""
 #: src/Widgets/Loop/Taxonomy/Taxonomy_Loop_Provider.php:216
 #: src/Widgets/Site/Query/Group_Control_Query.php:139
 msgid "Include By"
-msgstr ""
-
-#: src/Widgets/Loop/Taxonomy/Taxonomy_Loop_Provider.php:230
-#: src/Widgets/Site/Post_Comments.php:111
-#: src/Widgets/Site/Query/Group_Control_Query.php:134
-#: src/Widgets/Site/Query/Group_Control_Query.php:205
-#: src/Widgets/Site/Query/Group_Control_Related.php:78
-#: src/Widgets/Site/Sitemap.php:346
-#: src/Widgets/Tags/Internal_URL.php:108
-#: src/Widgets/Woo/controls/Group_Control_Posts.php:72
-msgid "Search & Select"
 msgstr ""
 
 #: src/Widgets/Loop/Taxonomy/Taxonomy_Loop_Provider.php:241
@@ -14922,7 +15036,7 @@ msgid "Hide on"
 msgstr ""
 
 #: src/Widgets/Popups/Editor_Settings.php:150
-#: assets/js/admin.js:182
+#: assets/js/conditions-picker.js:92
 msgid "Where"
 msgstr ""
 
@@ -16347,10 +16461,6 @@ msgstr ""
 
 #: src/Widgets/Woo/Checkout.php:293
 msgid "If you have a coupon code, please apply it below."
-msgstr ""
-
-#: src/Widgets/Woo/Checkout.php:300
-msgid "Apply"
 msgstr ""
 
 #: src/Widgets/Woo/Conditions/Product_Archive.php:46
@@ -20363,15 +20473,13 @@ msgid "Not shown anywhere yet"
 msgstr ""
 
 #: views/admin/theme-builder.php:117
+#: assets/js/editor/template-conditions.js:106
 msgid "Where should this template show?"
 msgstr ""
 
-#: views/admin/theme-builder.php:124
-msgid "Add a condition"
-msgstr ""
-
 #: views/admin/theme-builder.php:128
-#: assets/js/frontend/display-conditions-editor.js:229
+#: assets/js/editor/template-conditions.js:102
+#: assets/js/frontend/display-conditions-editor.js:230
 msgid "Cancel"
 msgstr ""
 
@@ -20476,6 +20584,7 @@ msgid "Create a template"
 msgstr ""
 
 #: assets/js/admin.js:94
+#: assets/js/editor/template-conditions.js:52
 msgid "Something went wrong. Please try again."
 msgstr ""
 
@@ -20491,26 +20600,27 @@ msgstr ""
 msgid "Scanning…"
 msgstr ""
 
-#: assets/js/admin.js:176
-msgid "Include or exclude"
+#. translators: %s: template names.
+#: assets/js/admin.js:191
+#: assets/js/editor/template-conditions.js:75
+#, js-format
+msgid "Saved. These templates use the same condition, so the more specific one wins: %s"
 msgstr ""
 
-#: assets/js/admin.js:188
-msgid "Which"
-msgstr ""
-
-#: assets/js/admin.js:189
-msgid "Specific item"
-msgstr ""
-
-#: assets/js/admin.js:251
+#: assets/js/conditions-picker.js:70
 msgid "Remove condition"
 msgstr ""
 
-#. translators: %s: template names.
-#: assets/js/admin.js:303
-#, js-format
-msgid "Saved. These templates use the same condition, so the more specific one wins: %s"
+#: assets/js/conditions-picker.js:86
+msgid "Include or exclude"
+msgstr ""
+
+#: assets/js/conditions-picker.js:98
+msgid "Which"
+msgstr ""
+
+#: assets/js/conditions-picker.js:99
+msgid "Specific item"
 msgstr ""
 
 #: assets/js/editor/library-tab.js:49
@@ -20535,6 +20645,10 @@ msgstr ""
 
 #: assets/js/editor/library-tab.js:67
 msgid "Search templates"
+msgstr ""
+
+#: assets/js/editor/template-conditions.js:82
+msgid "Conditions saved."
 msgstr ""
 
 #: assets/js/frontend/display-conditions-editor.js:35
@@ -20576,55 +20690,56 @@ msgstr ""
 msgid "OR"
 msgstr ""
 
-#: assets/js/frontend/display-conditions-editor.js:204
+#. translators: %d: number of the group.
+#: assets/js/frontend/display-conditions-editor.js:205
 #, js-format
 msgid "Group %d"
 msgstr ""
 
-#: assets/js/frontend/display-conditions-editor.js:206
+#: assets/js/frontend/display-conditions-editor.js:207
 msgid "AND"
 msgstr ""
 
-#: assets/js/frontend/display-conditions-editor.js:208
+#: assets/js/frontend/display-conditions-editor.js:209
 msgid "Condition"
 msgstr ""
 
-#: assets/js/frontend/display-conditions-editor.js:217
+#: assets/js/frontend/display-conditions-editor.js:218
 msgid "Comparator"
 msgstr ""
 
-#: assets/js/frontend/display-conditions-editor.js:221
+#: assets/js/frontend/display-conditions-editor.js:222
 msgid "Unknown condition. Its saved values will be preserved."
 msgstr ""
 
-#: assets/js/frontend/display-conditions-editor.js:222
+#: assets/js/frontend/display-conditions-editor.js:223
 msgid "Remove rule"
 msgstr ""
 
-#: assets/js/frontend/display-conditions-editor.js:224
+#: assets/js/frontend/display-conditions-editor.js:225
 msgid "Add rule"
 msgstr ""
 
-#: assets/js/frontend/display-conditions-editor.js:224
+#: assets/js/frontend/display-conditions-editor.js:225
 msgid "Remove group"
 msgstr ""
 
-#: assets/js/frontend/display-conditions-editor.js:228
+#: assets/js/frontend/display-conditions-editor.js:229
 msgid "Add OR group"
 msgstr ""
 
-#: assets/js/frontend/display-conditions-editor.js:230
+#: assets/js/frontend/display-conditions-editor.js:231
 msgid "All rules in a group must match. Any matching group displays the element. Current date, day and time use UTC; the Date Range and Weekday & Time conditions use the site timezone."
 msgstr ""
 
-#: assets/js/frontend/display-conditions-editor.js:232
+#: assets/js/frontend/display-conditions-editor.js:233
 msgid "Saved rules could not be read. Cancel to preserve them."
 msgstr ""
 
-#: assets/js/frontend/display-conditions-editor.js:236
+#: assets/js/frontend/display-conditions-editor.js:237
 msgid "Complete every rule: select at least one value and enter valid dates and times."
 msgstr ""
 
-#: assets/js/frontend/display-conditions-editor.js:243
+#: assets/js/frontend/display-conditions-editor.js:244
 msgid "Could not save conditions. Please try again."
 msgstr ""

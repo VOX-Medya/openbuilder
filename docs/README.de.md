@@ -18,13 +18,14 @@ Elementor Ltd.
 ## Stand
 
 Version 0.1.0, in Entwicklung, nicht veröffentlicht. Geprüft mit WordPress 7.2,
-PHP 8.3 und Elementor 4.4.3, mit 166 Integrationstests.
+PHP 8.3 und Elementor 4.4.3, mit 176 Integrationstests.
 
 ## Funktionen
 
 - **Theme Builder:** Vorlagen für Header, Footer, Einzelseite, Archiv,
   Suchergebnisse, 404, Abschnitt, Produkt, Produktarchiv und Loop-Element, mit
-  Anzeigebedingungen und Theme-Positionen.
+  Anzeigebedingungen und Theme-Positionen. Bedingungen werden auf der
+  Theme-Builder-Seite oder direkt im Editor bearbeitet.
 - **Widgets:** die 113 klassischen Widget-Namen der kostenpflichtigen
   Erweiterung, einschließlich der WooCommerce-Widgets, mit denselben
   Einstellungsschlüsseln.
@@ -32,7 +33,8 @@ PHP 8.3 und Elementor 4.4.3, mit 166 Integrationstests.
   nach dem Absenden: E-Mail, E-Mail 2, Weiterleitung, Webhook, Slack, Discord,
   Aktivitätsprotokoll, CF7DB, Popup, Einsendungen sammeln sowie die
   E-Mail-Marketing-Dienste Mailchimp, ActiveCampaign, GetResponse, ConvertKit,
-  MailerLite, Drip und MailPoet. Eine Übersicht der Einsendungen mit CSV-Export.
+  MailerLite, Drip und MailPoet. Eine Übersicht der Einsendungen mit Filtern,
+  Sammelaktionen und CSV-Export.
 - **Popups:** Auslöser, Zeitregeln und Anzeigebedingungen.
 - **Loop:** Loop-Vorlagen, Loop Grid, Loop Carousel, Taxonomie-Filter und Suche.
 - **Dynamische Tags:** die 59 Tag-Namen der kostenpflichtigen Erweiterung, ACF-
@@ -77,7 +79,7 @@ Der Weg zurück ist jederzeit möglich, weil nichts umgewandelt wird.
 
 ## Sprachen
 
-- Englisch (Ausgangssprache) und Türkisch (vollständig, 3.906 Texte).
+- Englisch (Ausgangssprache) und Türkisch (vollständig, 3.926 Texte).
 - In allen anderen Sprachen werden Beschriftungen, die OpenBuilder mit
   Elementor gemeinsam hat, aus dem Sprachpaket von Elementor übernommen. Der
   Editor ist dadurch vom ersten Tag an teilweise übersetzt. Die
@@ -97,13 +99,15 @@ Der Weg zurück ist jederzeit möglich, weil nichts umgewandelt wird.
 
 ## Bekannte Lücken
 
-- Kein Dialog für Veröffentlichungsbedingungen im Editor (Bedingungen werden
-  auf der Theme-Builder-Seite gesetzt) und kein Bedingungseditor auf der
-  Bearbeitungsseite für eigenen Code.
-- Kein Kit-Import und -Export von Vorlagen, keine Notizen und kein Ablauf zum
-  Bearbeiten globaler Widgets.
-- Einsendungen: noch keine Sammelaktionen, keine Filter nach Formular oder
-  Datum und keine REST-Routen.
+- Der Bedingungsdialog einer Vorlage öffnet sich im Editor über die
+  Einstellungen der Vorlage. Er steht nicht im Veröffentlichen-Menü und wird
+  nach dem ersten Veröffentlichen nicht automatisch angeboten.
+- Kein Kit-Import und -Export von Vorlagen (Elementor nimmt Vorlagen nur in
+  ein Kit auf, solange seine kostenpflichtige Erweiterung aktiv ist), keine
+  Notizen und kein Ablauf zum Bearbeiten globaler Widgets.
+- Die REST-Pfade der kostenpflichtigen Erweiterung für Einsendungen werden
+  nicht nachgebildet. Die Routen von OpenBuilder liegen unter
+  `openbuilder/v1/submissions`.
 - Die E-Mail-Marketing-Aktionen sind durch Tests mit simulierten Antworten der
   Dienste abgedeckt. Mit echten Konten wurden sie noch nicht ausgeführt.
 - Das Objekt `elementorProFrontend` für Popup-Code wurde noch nicht im Browser

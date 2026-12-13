@@ -201,6 +201,7 @@
 			groups.forEach( function ( group, groupIndex ) {
 				if ( groupIndex ) { body.appendChild( node( 'div', 'ob-dc-join', __( 'OR', 'openbuilder' ) ) ); }
 				var section = node( 'section', 'ob-dc-group' );
+				/* translators: %d: number of the group. */
 				section.setAttribute( 'aria-label', sprintf( __( 'Group %d', 'openbuilder' ), groupIndex + 1 ) ); body.appendChild( section );
 				group.forEach( function ( rule, rowIndex ) {
 					if ( rowIndex ) { section.appendChild( node( 'div', 'ob-dc-join', __( 'AND', 'openbuilder' ) ) ); }

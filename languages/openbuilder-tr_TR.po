@@ -4,8 +4,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OpenBuilder 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/VOX-Medya/openbuilder/issues\n"
-"POT-Creation-Date: 2026-12-13T02:05:50+00:00\n"
-"PO-Revision-Date: 2026-12-13T02:17:46+00:00\n"
+"POT-Creation-Date: 2026-12-13T02:50:45+00:00\n"
+"PO-Revision-Date: 2026-12-13T02:50:58+00:00\n"
 "Last-Translator: OpenBuilder contributors\n"
 "Language-Team: Turkish\n"
 "Language: tr_TR\n"
@@ -16,13 +16,9 @@ msgstr ""
 "X-Domain: openbuilder\n"
 
 #. Plugin Name of the plugin
-#: openbuilder.php:3
-#: src/Admin/Admin.php:97
-#: src/Admin/Admin.php:98
-#: src/Support/Categories.php:33
-#: src/Widgets/Library/Source.php:38
-#: views/admin/partials/nav.php:13
-#: views/admin/partials/nav.php:16
+#: openbuilder.php:3 src/Admin/Admin.php:97 src/Admin/Admin.php:98
+#: src/Support/Categories.php:33 src/Widgets/Library/Source.php:38
+#: views/admin/partials/nav.php:13 views/admin/partials/nav.php:16
 msgid "OpenBuilder"
 msgstr "OpenBuilder"
 
@@ -36,54 +32,41 @@ msgstr "Elementor için ücretsiz ve açık kaynaklı tema oluşturucu, formlar 
 msgid "OpenBuilder contributors"
 msgstr "OpenBuilder katkıcıları"
 
-#: src/Admin/Admin.php:79
-#: src/Admin/Admin.php:372
-#: src/Admin/ViewContext.php:120
+#: src/Admin/Admin.php:79 src/Admin/Admin.php:372 src/Admin/ViewContext.php:120
 msgid "Dashboard"
 msgstr "Pano"
 
-#: src/Admin/Admin.php:83
-#: src/Admin/ViewContext.php:132
-#: src/Modules.php:29
+#: src/Admin/Admin.php:83 src/Admin/ViewContext.php:132 src/Modules.php:29
 #: views/admin/theme-builder.php:33
 msgid "Theme Builder"
 msgstr "Tema Oluşturucu"
 
-#: src/Admin/Admin.php:86
-#: src/Admin/ViewContext.php:214
+#: src/Admin/Admin.php:86 src/Admin/ViewContext.php:214
 #: views/admin/modules.php:16
 msgid "Modules"
 msgstr "Modüller"
 
-#: src/Admin/Admin.php:87
-#: src/Admin/ViewContext.php:224
+#: src/Admin/Admin.php:87 src/Admin/ViewContext.php:224
 msgid "Migration"
 msgstr "Geçiş"
 
-#: src/Admin/Admin.php:230
-#: src/Admin/Admin.php:231
-#: src/Admin/ViewContext.php:180
-#: src/Widgets/Assets/Fonts.php:227
-#: src/Widgets/Assets/Manager.php:51
-#: src/Widgets/Assets/Manager.php:73
+#: src/Admin/Admin.php:230 src/Admin/Admin.php:231
+#: src/Admin/ViewContext.php:180 src/Widgets/Assets/Fonts.php:227
+#: src/Widgets/Assets/Manager.php:51 src/Widgets/Assets/Manager.php:73
 msgid "Custom Fonts"
 msgstr "Özel Yazı Tipleri"
 
-#: src/Admin/Admin.php:240
-#: src/Admin/Admin.php:241
-#: src/Admin/ViewContext.php:192
-#: src/Widgets/Assets/Manager.php:51
+#: src/Admin/Admin.php:240 src/Admin/Admin.php:241
+#: src/Admin/ViewContext.php:192 src/Widgets/Assets/Manager.php:51
 #: src/Widgets/Assets/Manager.php:73
 msgid "Custom Icons"
 msgstr "Özel Simgeler"
 
-#: src/Admin/Admin.php:272
-#: src/Admin/ViewContext.php:168
+#: src/Admin/Admin.php:272 src/Admin/ViewContext.php:168
 msgid "Form Submissions"
 msgstr "Form Kayıtları"
 
-#: src/Admin/Admin.php:582
-#: src/Widgets/Forms/Submissions/Admin_Page.php:178
+#: src/Admin/Admin.php:583 src/Widgets/Forms/Submissions/Admin_Page.php:235
 msgid "You do not have permission to view this page."
 msgstr "Bu sayfayı görüntüleme izniniz yok."
 
@@ -95,8 +78,7 @@ msgstr "Tema Oluşturucu şu anda çalışmıyor."
 msgid "This module cannot be switched."
 msgstr "Bu modül açılıp kapatılamaz."
 
-#: src/Admin/Rest.php:198
-#: src/Admin/Rest.php:223
+#: src/Admin/Rest.php:198 src/Admin/Rest.php:223
 msgid "This template has no display conditions."
 msgstr "Bu şablonun görüntüleme koşulu yok."
 
@@ -120,19 +102,14 @@ msgstr "Bu koşul tekil öğeleri hedeflemez."
 msgid "Status, shortcuts and every OpenBuilder feature in one place."
 msgstr "Durum, kısayollar ve tüm OpenBuilder özellikleri tek yerde."
 
-#: src/Admin/ViewContext.php:137
-#: src/Modules.php:30
+#: src/Admin/ViewContext.php:137 src/Modules.php:30
 msgid "Headers, footers, single and archive templates with display conditions."
 msgstr "Görüntüleme koşullarıyla üst kısım, alt kısım, tekil ve arşiv şablonları."
 
-#: src/Admin/ViewContext.php:144
-#: src/Admin/ViewContext.php:399
-#: src/Modules.php:78
-#: src/Widgets/Popups/Document.php:75
-#: src/Widgets/Popups/Menu_Item.php:51
-#: src/Widgets/Popups/Module.php:527
-#: src/Widgets/Popups/Module.php:541
-#: src/Widgets/Popups/Module.php:542
+#: src/Admin/ViewContext.php:144 src/Admin/ViewContext.php:399
+#: src/Modules.php:78 src/Widgets/Popups/Document.php:75
+#: src/Widgets/Popups/Menu_Item.php:51 src/Widgets/Popups/Module.php:527
+#: src/Widgets/Popups/Module.php:541 src/Widgets/Popups/Module.php:542
 msgid "Popups"
 msgstr "Açılır Pencereler"
 
@@ -140,8 +117,7 @@ msgstr "Açılır Pencereler"
 msgid "Popup templates with triggers and display rules — free, no premium add-on."
 msgstr "Tetikleyicileri ve görüntüleme kuralları olan açılır pencere şablonları. Ücretsiz, ücretli eklenti gerekmez."
 
-#: src/Admin/ViewContext.php:156
-#: src/Modules.php:92
+#: src/Admin/ViewContext.php:156 src/Modules.php:92
 #: src/Widgets/Effects/Custom_Code.php:107
 #: src/Widgets/Effects/Custom_Code_Admin.php:70
 #: src/Widgets/Effects/Custom_Code_Admin.php:71
@@ -165,8 +141,7 @@ msgstr "Kendi yazı tiplerinizi yükleyin ve editörde kullanın."
 msgid "Register custom icon sets for widgets and buttons."
 msgstr "Bileşenler ve düğmeler için özel simge setleri ekleyin."
 
-#: src/Admin/ViewContext.php:204
-#: src/Widgets/Assets/Integrations.php:30
+#: src/Admin/ViewContext.php:204 src/Widgets/Assets/Integrations.php:30
 #: views/assets/settings.php:13
 msgid "Font & Icon Settings"
 msgstr "Yazı Tipi ve Simge Ayarları"
@@ -211,8 +186,7 @@ msgstr "Elementor etkin değil"
 msgid "OpenBuilder works on top of the free Elementor plugin. Install and activate Elementor to get started."
 msgstr "OpenBuilder, ücretsiz Elementor eklentisinin üzerinde çalışır. Başlamak için Elementor'u kurup etkinleştirin."
 
-#: src/Admin/ViewContext.php:390
-#: src/ThemeBuilder/Documents/Header.php:40
+#: src/Admin/ViewContext.php:390 src/ThemeBuilder/Documents/Header.php:40
 #: src/ThemeBuilder/LocationsManager.php:196
 #: src/Widgets/Creative/controls/price-table.php:16
 #: src/Widgets/Creative/controls/price-table.php:225
@@ -221,8 +195,7 @@ msgstr "OpenBuilder, ücretsiz Elementor eklentisinin üzerinde çalışır. Ba�
 msgid "Header"
 msgstr "Üst Kısım"
 
-#: src/Admin/ViewContext.php:391
-#: src/ThemeBuilder/Documents/Footer.php:39
+#: src/Admin/ViewContext.php:391 src/ThemeBuilder/Documents/Footer.php:39
 #: src/ThemeBuilder/LocationsManager.php:202
 #: src/Widgets/Creative/controls/price-table.php:165
 #: src/Widgets/Creative/controls/price-table.php:581
@@ -230,18 +203,15 @@ msgstr "Üst Kısım"
 msgid "Footer"
 msgstr "Alt Kısım"
 
-#: src/Admin/ViewContext.php:392
-#: src/ThemeBuilder/Documents/Single_Post.php:30
+#: src/Admin/ViewContext.php:392 src/ThemeBuilder/Documents/Single_Post.php:30
 msgid "Single Post"
 msgstr "Tekil Yazı"
 
-#: src/Admin/ViewContext.php:393
-#: src/ThemeBuilder/Documents/Single_Page.php:30
+#: src/Admin/ViewContext.php:393 src/ThemeBuilder/Documents/Single_Page.php:30
 msgid "Single Page"
 msgstr "Tekil Sayfa"
 
-#: src/Admin/ViewContext.php:394
-#: src/Support/Categories.php:35
+#: src/Admin/ViewContext.php:394 src/Support/Categories.php:35
 #: src/ThemeBuilder/Documents/Single.php:30
 #: src/ThemeBuilder/Documents/Single_Base.php:37
 #: src/ThemeBuilder/Documents/Single_Base.php:110
@@ -251,24 +221,20 @@ msgstr "Tekil Sayfa"
 msgid "Single"
 msgstr "Tekil"
 
-#: src/Admin/ViewContext.php:395
-#: src/DynamicTags/Module.php:90
-#: src/Support/Categories.php:36
-#: src/ThemeBuilder/Documents/Archive.php:42
+#: src/Admin/ViewContext.php:395 src/DynamicTags/Module.php:90
+#: src/Support/Categories.php:36 src/ThemeBuilder/Documents/Archive.php:42
 #: src/ThemeBuilder/Documents/Archive.php:57
 #: src/ThemeBuilder/Documents/Archive.php:97
 #: src/ThemeBuilder/Documents/Search_Results.php:67
 #: src/ThemeBuilder/LocationsManager.php:209
 #: src/Widgets/Effects/Display_Conditions.php:220
-#: src/Widgets/Loop/Loop_Document.php:298
-#: src/Widgets/Tags/Module.php:98
+#: src/Widgets/Loop/Loop_Document.php:298 src/Widgets/Tags/Module.php:98
 #: src/Widgets/TagsPlus/Module.php:56
 #: src/Widgets/Woo/Documents/Product_Archive.php:129
 msgid "Archive"
 msgstr "Arşiv"
 
-#: src/Admin/ViewContext.php:396
-#: src/ThemeBuilder/Conditions/Search.php:44
+#: src/Admin/ViewContext.php:396 src/ThemeBuilder/Conditions/Search.php:44
 #: src/ThemeBuilder/Documents/Archive.php:92
 #: src/ThemeBuilder/Documents/Search_Results.php:30
 #: src/ThemeBuilder/Documents/Search_Results.php:37
@@ -278,14 +244,12 @@ msgstr "Arşiv"
 msgid "Search Results"
 msgstr "Arama Sonuçları"
 
-#: src/Admin/ViewContext.php:397
-#: src/ThemeBuilder/Documents/Error_404.php:30
+#: src/Admin/ViewContext.php:397 src/ThemeBuilder/Documents/Error_404.php:30
 #: src/ThemeBuilder/Documents/Error_404.php:37
 msgid "Error 404"
 msgstr "404 Hatası"
 
-#: src/Admin/ViewContext.php:398
-#: src/ThemeBuilder/Documents/Section.php:49
+#: src/Admin/ViewContext.php:398 src/ThemeBuilder/Documents/Section.php:49
 #: src/Widgets/Extras/controls/lottie.php:207
 #: src/Widgets/Extras/controls/video-playlist.php:64
 #: src/Widgets/Loop/controls/off-canvas.php:165
@@ -305,8 +269,7 @@ msgstr "HTML'i temizle"
 msgid "Letter case"
 msgstr "Harf biçimi"
 
-#: src/DynamicTags/Advanced_Output.php:45
-#: src/ThemeBuilder/Module.php:232
+#: src/DynamicTags/Advanced_Output.php:45 src/ThemeBuilder/Module.php:263
 #: src/ThemeBuilder/Widgets/Site_Logo.php:91
 #: src/ThemeBuilder/Widgets/Site_Logo.php:105
 #: src/Widgets/Atomic/Carousel/Carousel.php:154
@@ -331,23 +294,18 @@ msgstr "Harf biçimi"
 #: src/Widgets/Extras/controls/lottie.php:109
 #: src/Widgets/Extras/controls/progress-tracker.php:132
 #: src/Widgets/Extras/controls/progress-tracker.php:214
-#: src/Widgets/Forms/Form.php:868
-#: src/Widgets/Forms/Form.php:890
+#: src/Widgets/Forms/Form.php:868 src/Widgets/Forms/Form.php:890
 #: src/Widgets/Loop/controls/loop-carousel.php:183
 #: src/Widgets/Loop/controls/mega-menu.php:21
 #: src/Widgets/Loop/controls/nested-carousel.php:169
-#: src/Widgets/Loop/controls/search.php:244
-#: src/Widgets/Site/Author_Box.php:256
-#: src/Widgets/Site/Nav_Menu.php:236
-#: src/Widgets/Site/Nav_Menu.php:369
-#: src/Widgets/Site/Nav_Menu.php:480
-#: src/Widgets/Site/Posts/Posts_Base.php:110
+#: src/Widgets/Loop/controls/search.php:244 src/Widgets/Site/Author_Box.php:256
+#: src/Widgets/Site/Nav_Menu.php:236 src/Widgets/Site/Nav_Menu.php:369
+#: src/Widgets/Site/Nav_Menu.php:480 src/Widgets/Site/Posts/Posts_Base.php:110
 #: src/Widgets/Site/Posts/Skins/Skin_Base.php:150
 #: src/Widgets/Site/Posts/Skins/Skin_Cards.php:391
 #: src/Widgets/Site/Post_Info.php:371
 #: src/Widgets/Site/Query/Group_Control_Related.php:67
-#: src/Widgets/Site/Sitemap.php:489
-#: src/Widgets/Site/Sitemap.php:592
+#: src/Widgets/Site/Sitemap.php:489 src/Widgets/Site/Sitemap.php:592
 #: src/Widgets/Tags/Comments_Number.php:79
 #: src/Widgets/Tags/Current_Date_Time.php:63
 #: src/Widgets/Tags/Current_Date_Time.php:81
@@ -444,39 +402,32 @@ msgstr "Ondalık ayırıcı"
 msgid "Hide when empty"
 msgstr "Boşken gizle"
 
-#: src/DynamicTags/Module.php:89
-#: src/Widgets/Effects/Display_Conditions.php:220
+#: src/DynamicTags/Module.php:89 src/Widgets/Effects/Display_Conditions.php:220
 #: src/Widgets/Extras/controls/facebook-embed.php:25
-#: src/Widgets/Tags/Module.php:97
-#: src/Widgets/TagsPlus/Module.php:55
+#: src/Widgets/Tags/Module.php:97 src/Widgets/TagsPlus/Module.php:55
 msgid "Post"
 msgstr "Yazı"
 
-#: src/DynamicTags/Module.php:91
-#: src/Support/Categories.php:34
+#: src/DynamicTags/Module.php:91 src/Support/Categories.php:34
 #: src/ThemeBuilder/Documents/Header_Footer_Base.php:35
-#: src/Widgets/Tags/Module.php:99
-#: src/Widgets/TagsPlus/Module.php:57
+#: src/Widgets/Tags/Module.php:99 src/Widgets/TagsPlus/Module.php:57
 msgid "Site"
 msgstr "Site"
 
-#: src/DynamicTags/Module.php:92
-#: src/Widgets/Tags/Internal_URL.php:83
+#: src/DynamicTags/Module.php:92 src/Widgets/Tags/Internal_URL.php:83
 #: src/Widgets/Tags/Module.php:100
 msgid "Media"
 msgstr "Ortam"
 
 #: src/DynamicTags/Module.php:93
-#: src/Widgets/Forms/Submissions/Admin_Page.php:298
-#: src/Widgets/Forms/Submissions/Admin_Page.php:418
-#: src/Widgets/Loop/Loop_Builder.php:103
-#: src/Widgets/Popups/Module.php:200
+#: src/Widgets/Forms/Submissions/Admin_Page.php:413
+#: src/Widgets/Forms/Submissions/Admin_Page.php:535
+#: src/Widgets/Loop/Loop_Builder.php:103 src/Widgets/Popups/Module.php:200
 #: src/Widgets/Tags/Module.php:101
 msgid "Actions"
 msgstr "Eylemler"
 
-#: src/DynamicTags/Module.php:94
-#: src/Widgets/Loop/Search.php:177
+#: src/DynamicTags/Module.php:94 src/Widgets/Loop/Search.php:177
 #: src/Widgets/Site/Author_Box.php:520
 #: src/Widgets/Site/Posts/Skins/Skin_Base.php:414
 #: src/Widgets/Site/Post_Info.php:178
@@ -484,20 +435,16 @@ msgstr "Eylemler"
 #: src/Widgets/Site/Query/Group_Control_Query.php:171
 #: src/Widgets/Site/Query/Group_Control_Query.php:198
 #: src/Widgets/Site/Query/Group_Control_Query.php:227
-#: src/Widgets/Tags/Internal_URL.php:84
-#: src/Widgets/Tags/Module.php:102
+#: src/Widgets/Tags/Internal_URL.php:84 src/Widgets/Tags/Module.php:102
 #: src/Widgets/TagsPlus/Module.php:58
 #: src/Widgets/Woo/controls/Group_Control_Posts.php:83
 msgid "Author"
 msgstr "Yazar"
 
 #. translators: %s: number of comments.
-#: src/DynamicTags/Module.php:95
-#: src/Widgets/Site/Posts/Skins/Skin_Base.php:417
-#: src/Widgets/Site/Post_Comments.php:79
-#: src/Widgets/Site/Post_Info.php:181
-#: src/Widgets/Site/Post_Info.php:317
-#: src/Widgets/Tags/Module.php:103
+#: src/DynamicTags/Module.php:95 src/Widgets/Site/Posts/Skins/Skin_Base.php:417
+#: src/Widgets/Site/Post_Comments.php:79 src/Widgets/Site/Post_Info.php:181
+#: src/Widgets/Site/Post_Info.php:317 src/Widgets/Tags/Module.php:103
 msgid "Comments"
 msgstr "Yorumlar"
 
@@ -621,8 +568,7 @@ msgstr "Arşivler: %s"
 msgid "%1$s: %2$s"
 msgstr "%1$s: %2$s"
 
-#: src/DynamicTags/Module.php:207
-#: src/ThemeBuilder/Conditions/Archive.php:51
+#: src/DynamicTags/Module.php:207 src/ThemeBuilder/Conditions/Archive.php:51
 #: src/ThemeBuilder/Documents/Archive.php:49
 msgid "Archives"
 msgstr "Arşivler"
@@ -664,8 +610,7 @@ msgstr "Yazar Adresi"
 #: src/Widgets/Extras/controls/facebook-button.php:87
 #: src/Widgets/Extras/controls/facebook-comments.php:57
 #: src/Widgets/Extras/controls/facebook-page.php:21
-#: src/Widgets/Forms/Atomic/Input.php:91
-#: src/Widgets/Forms/Form.php:152
+#: src/Widgets/Forms/Atomic/Input.php:91 src/Widgets/Forms/Form.php:152
 #: src/Widgets/Popups/Display_Settings/Timing.php:114
 #: src/Widgets/TagsPlus/Post_Field_URL.php:68
 msgid "URL"
@@ -677,8 +622,7 @@ msgstr "URL"
 msgid "Author Archive"
 msgstr "Yazar Arşivi"
 
-#: src/DynamicTags/Tags/Author_URL.php:70
-#: src/Widgets/Tags/Author_Info.php:54
+#: src/DynamicTags/Tags/Author_URL.php:70 src/Widgets/Tags/Author_Info.php:54
 msgid "Author Website"
 msgstr "Yazarın Web Sitesi"
 
@@ -697,8 +641,7 @@ msgstr "Ana Sayfa Başlığını Göster"
 msgid "Post Date"
 msgstr "Yazı Tarihi"
 
-#: src/DynamicTags/Tags/Post_Date.php:60
-#: src/DynamicTags/Tags/Post_Time.php:60
+#: src/DynamicTags/Tags/Post_Date.php:60 src/DynamicTags/Tags/Post_Time.php:60
 #: src/Widgets/Creative/controls/media-carousel.php:31
 #: src/Widgets/Effects/Page_Transitions.php:261
 #: src/Widgets/Extras/controls/facebook-button.php:19
@@ -707,40 +650,30 @@ msgstr "Yazı Tarihi"
 #: src/Widgets/Extras/controls/progress-tracker.php:18
 #: src/Widgets/Extras/controls/stripe-button.php:19
 #: src/Widgets/Extras/controls/video-playlist.php:57
-#: src/Widgets/Forms/Atomic/Input.php:105
-#: src/Widgets/Forms/Form.php:195
-#: src/Widgets/Site/Post_Info.php:174
-#: src/Widgets/Site/Search_Form.php:174
-#: src/Widgets/Site/Sitemap.php:126
-#: src/Widgets/Tags/Contact_URL.php:75
-#: src/Widgets/Tags/Internal_URL.php:78
-#: src/Widgets/Tags/Lightbox.php:64
-#: src/Widgets/Tags/Request_Parameter.php:59
-#: views/assets/fonts.php:17
+#: src/Widgets/Forms/Atomic/Input.php:105 src/Widgets/Forms/Form.php:195
+#: src/Widgets/Site/Post_Info.php:174 src/Widgets/Site/Search_Form.php:174
+#: src/Widgets/Site/Sitemap.php:126 src/Widgets/Tags/Contact_URL.php:75
+#: src/Widgets/Tags/Internal_URL.php:78 src/Widgets/Tags/Lightbox.php:64
+#: src/Widgets/Tags/Request_Parameter.php:59 views/assets/fonts.php:17
 msgid "Type"
 msgstr "Tür"
 
-#: src/DynamicTags/Tags/Post_Date.php:63
-#: src/DynamicTags/Tags/Post_Time.php:63
+#: src/DynamicTags/Tags/Post_Date.php:63 src/DynamicTags/Tags/Post_Time.php:63
 msgid "Post Published"
 msgstr "Yayımlanma Tarihi"
 
-#: src/DynamicTags/Tags/Post_Date.php:64
-#: src/DynamicTags/Tags/Post_Time.php:64
+#: src/DynamicTags/Tags/Post_Date.php:64 src/DynamicTags/Tags/Post_Time.php:64
 msgid "Post Modified"
 msgstr "Güncellenme Tarihi"
 
-#: src/DynamicTags/Tags/Post_Date.php:73
-#: src/DynamicTags/Tags/Post_Time.php:73
-#: src/Widgets/Tags/Pods/Date.php:77
-#: src/Widgets/Tags/Toolset/Date.php:77
+#: src/DynamicTags/Tags/Post_Date.php:73 src/DynamicTags/Tags/Post_Time.php:73
+#: src/Widgets/Tags/Pods/Date.php:77 src/Widgets/Tags/Toolset/Date.php:77
 #: src/Widgets/Woo/Tags/Product_Price.php:47
 #: src/Widgets/Woo/Tags/Product_Rating.php:47
 msgid "Format"
 msgstr "Biçim"
 
-#: src/DynamicTags/Tags/Post_Date.php:76
-#: src/DynamicTags/Tags/Post_Time.php:76
+#: src/DynamicTags/Tags/Post_Date.php:76 src/DynamicTags/Tags/Post_Time.php:76
 #: src/ThemeBuilder/Documents/Theme_Page_Document.php:96
 #: src/Widgets/Creative/controls/call-to-action.php:303
 #: src/Widgets/Creative/controls/call-to-action.php:746
@@ -785,8 +718,7 @@ msgstr "Biçim"
 #: src/Widgets/Extras/controls/video-playlist.php:694
 #: src/Widgets/Extras/controls/video-playlist.php:755
 #: src/Widgets/Floating/controls/lib7-style-identity.php:38
-#: src/Widgets/Forms/Actions/Integration.php:70
-#: src/Widgets/Forms/Form.php:101
+#: src/Widgets/Forms/Actions/Integration.php:70 src/Widgets/Forms/Form.php:101
 #: src/Widgets/Loop/controls/loop-carousel.php:58
 #: src/Widgets/Loop/controls/loop-carousel.php:79
 #: src/Widgets/Loop/controls/loop-carousel.php:435
@@ -795,16 +727,11 @@ msgstr "Biçim"
 #: src/Widgets/Loop/controls/nested-carousel.php:58
 #: src/Widgets/Loop/controls/nested-carousel.php:75
 #: src/Widgets/Loop/controls/nested-carousel.php:415
-#: src/Widgets/Loop/Source_Controls.php:27
-#: src/Widgets/Site/Breadcrumbs.php:114
-#: src/Widgets/Site/Nav_Menu.php:501
-#: src/Widgets/Site/Post_Info.php:103
-#: src/Widgets/Site/Post_Info.php:195
-#: src/Widgets/Site/Post_Info.php:229
-#: src/Widgets/Site/Post_Info.php:372
-#: src/Widgets/Tags/Current_Date_Time.php:62
-#: src/Widgets/Tags/Current_Date_Time.php:80
-#: src/Widgets/Tags/Pods/Date.php:80
+#: src/Widgets/Loop/Source_Controls.php:27 src/Widgets/Site/Breadcrumbs.php:114
+#: src/Widgets/Site/Nav_Menu.php:501 src/Widgets/Site/Post_Info.php:103
+#: src/Widgets/Site/Post_Info.php:195 src/Widgets/Site/Post_Info.php:229
+#: src/Widgets/Site/Post_Info.php:372 src/Widgets/Tags/Current_Date_Time.php:62
+#: src/Widgets/Tags/Current_Date_Time.php:80 src/Widgets/Tags/Pods/Date.php:80
 #: src/Widgets/Tags/Toolset/Date.php:80
 #: src/Widgets/Woo/controls/wc-add-to-cart.php:43
 #: src/Widgets/Woo/controls/wc-add-to-cart.php:271
@@ -824,14 +751,12 @@ msgstr "Biçim"
 msgid "Default"
 msgstr "Varsayılan"
 
-#: src/DynamicTags/Tags/Post_Date.php:81
-#: src/Widgets/Tags/Pods/Date.php:85
+#: src/DynamicTags/Tags/Post_Date.php:81 src/Widgets/Tags/Pods/Date.php:85
 #: src/Widgets/Tags/Toolset/Date.php:85
 msgid "Human Readable"
 msgstr "Okunaklı"
 
-#: src/DynamicTags/Tags/Post_Date.php:82
-#: src/DynamicTags/Tags/Post_Time.php:80
+#: src/DynamicTags/Tags/Post_Date.php:82 src/DynamicTags/Tags/Post_Time.php:80
 #: src/Widgets/Creative/controls/blockquote.php:95
 #: src/Widgets/Creative/controls/gallery.php:142
 #: src/Widgets/Creative/controls/media-carousel.php:60
@@ -843,31 +768,22 @@ msgstr "Okunaklı"
 #: src/Widgets/Extras/controls/facebook-comments.php:41
 #: src/Widgets/Extras/controls/lottie.php:61
 #: src/Widgets/Extras/controls/lottie.php:85
-#: src/Widgets/Forms/Actions/Integration.php:71
-#: src/Widgets/Forms/Form.php:939
+#: src/Widgets/Forms/Actions/Integration.php:71 src/Widgets/Forms/Form.php:939
 #: src/Widgets/Loop/controls/off-canvas.php:76
-#: src/Widgets/Popups/Document.php:327
-#: src/Widgets/Site/Author_Box.php:186
-#: src/Widgets/Site/Post_Comments.php:101
-#: src/Widgets/Site/Post_Info.php:183
-#: src/Widgets/Site/Post_Info.php:200
-#: src/Widgets/Site/Post_Info.php:233
-#: src/Widgets/Site/Post_Info.php:337
-#: src/Widgets/Site/Post_Info.php:373
+#: src/Widgets/Popups/Document.php:327 src/Widgets/Site/Author_Box.php:186
+#: src/Widgets/Site/Post_Comments.php:101 src/Widgets/Site/Post_Info.php:183
+#: src/Widgets/Site/Post_Info.php:200 src/Widgets/Site/Post_Info.php:233
+#: src/Widgets/Site/Post_Info.php:337 src/Widgets/Site/Post_Info.php:373
 #: src/Widgets/Site/Query/Group_Control_Query.php:273
-#: src/Widgets/Tags/Current_Date_Time.php:68
-#: src/Widgets/Tags/Pods/Date.php:86
+#: src/Widgets/Tags/Current_Date_Time.php:68 src/Widgets/Tags/Pods/Date.php:86
 #: src/Widgets/Tags/Toolset/Date.php:86
 #: src/Widgets/Woo/controls/woocommerce-menu-cart.php:30
 msgid "Custom"
 msgstr "Özel"
 
-#: src/DynamicTags/Tags/Post_Date.php:91
-#: src/DynamicTags/Tags/Post_Time.php:89
-#: src/Widgets/Site/Post_Info.php:306
-#: src/Widgets/Tags/Current_Date_Time.php:94
-#: src/Widgets/Tags/Pods/Date.php:95
-#: src/Widgets/Tags/Toolset/Date.php:95
+#: src/DynamicTags/Tags/Post_Date.php:91 src/DynamicTags/Tags/Post_Time.php:89
+#: src/Widgets/Site/Post_Info.php:306 src/Widgets/Tags/Current_Date_Time.php:94
+#: src/Widgets/Tags/Pods/Date.php:95 src/Widgets/Tags/Toolset/Date.php:95
 msgid "Custom Format"
 msgstr "Özel Biçim"
 
@@ -1337,19 +1253,14 @@ msgstr "Öne Çıkan Görsel"
 
 #: src/DynamicTags/Tags/Post_Featured_Image.php:58
 #: src/Widgets/Site/Query/Group_Control_Related.php:64
-#: src/Widgets/Tags/Acf/Date_Time.php:75
-#: src/Widgets/Tags/Acf/Image.php:74
-#: src/Widgets/Tags/Acf/Url.php:71
-#: src/Widgets/Tags/Pods/Date_Time.php:75
-#: src/Widgets/Tags/Pods/Image.php:74
-#: src/Widgets/Tags/Pods/Url.php:71
-#: src/Widgets/Tags/Toolset/Image.php:74
-#: src/Widgets/Tags/Toolset/Url.php:71
+#: src/Widgets/Tags/Acf/Date_Time.php:75 src/Widgets/Tags/Acf/Image.php:74
+#: src/Widgets/Tags/Acf/Url.php:71 src/Widgets/Tags/Pods/Date_Time.php:75
+#: src/Widgets/Tags/Pods/Image.php:74 src/Widgets/Tags/Pods/Url.php:71
+#: src/Widgets/Tags/Toolset/Image.php:74 src/Widgets/Tags/Toolset/Url.php:71
 msgid "Fallback"
 msgstr "Yedek"
 
-#: src/DynamicTags/Tags/Post_ID.php:36
-#: src/Widgets/TagsPlus/Post_Source.php:44
+#: src/DynamicTags/Tags/Post_ID.php:36 src/Widgets/TagsPlus/Post_Source.php:44
 msgid "Post ID"
 msgstr "Yazı Kimliği"
 
@@ -1395,8 +1306,7 @@ msgstr "Site Adresi"
 msgid "Attributes"
 msgstr "Öznitelikler"
 
-#: src/Features/CustomAttributes.php:79
-#: src/Modules.php:57
+#: src/Features/CustomAttributes.php:79 src/Modules.php:57
 msgid "Custom Attributes"
 msgstr "Özel Öznitelikler"
 
@@ -1408,8 +1318,7 @@ msgstr "anahtar|değer"
 msgid "One attribute per line. Separate the name and the value with |."
 msgstr "Her satıra bir öznitelik. Adı ve değeri | ile ayırın."
 
-#: src/Features/CustomCss.php:57
-#: src/Modules.php:50
+#: src/Features/CustomCss.php:57 src/Modules.php:50
 msgid "Custom CSS"
 msgstr "Özel CSS"
 
@@ -1421,10 +1330,8 @@ msgstr "Kendi özel CSS'inizi ekleyin"
 msgid "Use \"selector\" to target this element, for example: selector .title { color: red; }"
 msgstr "Bu öğeyi hedeflemek için \"selector\" kullanın, örneğin: selector .title { color: red; }"
 
-#: src/Library/Module.php:95
-#: src/Widgets/Forms/Form.php:546
-#: src/Widgets/Tags/Shortcode.php:35
-#: src/Widgets/Tags/Shortcode.php:59
+#: src/Library/Module.php:95 src/Widgets/Forms/Form.php:546
+#: src/Widgets/Tags/Shortcode.php:35 src/Widgets/Tags/Shortcode.php:59
 msgid "Shortcode"
 msgstr "Kısa kod"
 
@@ -1462,10 +1369,8 @@ msgstr "Henüz kayıtlı şablon yok. Önce bir bölümü ya da sayfayı şablon
 #: src/Widgets/Site/Posts/Skins/Skin_Base.php:291
 #: src/Widgets/Site/Posts/Skins/Skin_Base.php:610
 #: src/Widgets/Site/Query/Group_Control_Query.php:303
-#: src/Widgets/Site/Sitemap.php:161
-#: src/Widgets/Site/Sitemap.php:175
-#: src/Widgets/Site/Sitemap.php:418
-#: src/Widgets/Tags/Contact_URL.php:100
+#: src/Widgets/Site/Sitemap.php:161 src/Widgets/Site/Sitemap.php:175
+#: src/Widgets/Site/Sitemap.php:418 src/Widgets/Tags/Contact_URL.php:100
 #: src/Widgets/Tags/Featured_Image_Data.php:90
 #: src/Widgets/TagsPlus/Post_Field.php:80
 #: src/Widgets/Woo/controls/wc-products.php:53
@@ -1479,16 +1384,13 @@ msgstr "Henüz kayıtlı şablon yok. Önce bir bölümü ya da sayfayı şablon
 msgid "Title"
 msgstr "Başlık"
 
-#: src/Library/Sidebar_Widget.php:107
-#: src/Library/Widgets/Template.php:28
+#: src/Library/Sidebar_Widget.php:107 src/Library/Widgets/Template.php:28
 #: src/Library/Widgets/Template.php:53
 msgid "Template"
 msgstr "Şablon"
 
-#: src/Library/Sidebar_Widget.php:109
-#: src/ThemeBuilder/Documents/Section.php:78
-#: src/Widgets/Forms/Atomic/Select.php:51
-#: src/Widgets/Forms/Form.php:155
+#: src/Library/Sidebar_Widget.php:109 src/ThemeBuilder/Documents/Section.php:78
+#: src/Widgets/Forms/Atomic/Select.php:51 src/Widgets/Forms/Form.php:155
 #: src/Widgets/Woo/Single_Elements.php:144
 msgid "Select"
 msgstr "Seç"
@@ -1502,8 +1404,7 @@ msgstr "Şablonu düzenle"
 msgid "Choose Template"
 msgstr "Şablon Seç"
 
-#: src/Modules.php:36
-#: src/Widgets/Effects/Display_Conditions.php:211
+#: src/Modules.php:36 src/Widgets/Effects/Display_Conditions.php:211
 msgid "Dynamic Tags"
 msgstr "Dinamik Etiketler"
 
@@ -1535,8 +1436,7 @@ msgstr "Kayıtlı Şablonlar"
 msgid "Template widget, template shortcode and the sidebar widget for saved templates."
 msgstr "Şablon bileşeni, şablon kısa kodu ve kayıtlı şablonlar için kenar çubuğu bileşeni."
 
-#: src/Modules.php:71
-#: src/Widgets/Woo/controls/woocommerce-my-account.php:491
+#: src/Modules.php:71 src/Widgets/Woo/controls/woocommerce-my-account.php:491
 msgid "Forms"
 msgstr "Formlar"
 
@@ -1588,8 +1488,7 @@ msgstr "OpenBuilder için Elementor %s ya da daha yeni bir sürüm gerekir. Lüt
 
 #: src/Support/Categories.php:39
 #: src/Widgets/Effects/Conditions/Ob_Conditions.php:589
-#: src/Widgets/Woo/Boot.php:112
-#: src/Widgets/Woo/Conditions/Woocommerce.php:39
+#: src/Widgets/Woo/Boot.php:112 src/Widgets/Woo/Conditions/Woocommerce.php:39
 #: src/Widgets/Woo/Documents/Product.php:98
 #: src/Widgets/Woo/Documents/Product_Archive.php:141
 #: src/Widgets/Woo/Settings/Site_Settings.php:56
@@ -1705,11 +1604,9 @@ msgstr "Üst Kısımlar"
 #: src/ThemeBuilder/Widgets/Post_Excerpt.php:91
 #: src/Widgets/Creative/controls/slides.php:212
 #: src/Widgets/Effects/Page_Transitions.php:417
-#: src/Widgets/Extras/controls/lottie.php:274
-#: src/Widgets/Forms/Form.php:478
+#: src/Widgets/Extras/controls/lottie.php:274 src/Widgets/Forms/Form.php:478
 #: src/Widgets/Loop/controls/loop-grid.php:554
-#: src/Widgets/Site/Nav_Menu.php:658
-#: src/Widgets/Site/Post_Info.php:474
+#: src/Widgets/Site/Nav_Menu.php:658 src/Widgets/Site/Post_Info.php:474
 #: src/Widgets/Site/Sitemap.php:472
 #: src/Widgets/Woo/controls/wc-add-to-cart.php:125
 #: src/Widgets/Woo/controls/woocommerce-my-account.php:195
@@ -1728,10 +1625,9 @@ msgid "Location Settings"
 msgstr "Konum Ayarları"
 
 #: src/ThemeBuilder/Documents/Section.php:86
-#: src/Widgets/Effects/Custom_Code_Admin.php:128
-#: src/Widgets/Effects/Custom_Code_Admin.php:218
-#: src/Widgets/Tags/Contact_URL.php:99
-#: src/Widgets/Tags/Contact_URL.php:102
+#: src/Widgets/Effects/Custom_Code_Admin.php:150
+#: src/Widgets/Effects/Custom_Code_Admin.php:235
+#: src/Widgets/Tags/Contact_URL.php:99 src/Widgets/Tags/Contact_URL.php:102
 msgid "Location"
 msgstr "Konum"
 
@@ -1764,17 +1660,41 @@ msgstr "Önizleme Ayarları"
 msgid "Preview Dynamic Content as"
 msgstr "Dinamik İçeriği Şu Olarak Önizle"
 
-#: src/ThemeBuilder/Documents/Theme_Document.php:349
+#: src/ThemeBuilder/Documents/Theme_Document.php:352
+#: src/Widgets/Loop/Taxonomy/Taxonomy_Loop_Provider.php:230
+#: src/Widgets/Site/Post_Comments.php:111
+#: src/Widgets/Site/Query/Group_Control_Query.php:134
+#: src/Widgets/Site/Query/Group_Control_Query.php:205
+#: src/Widgets/Site/Query/Group_Control_Related.php:78
+#: src/Widgets/Site/Sitemap.php:346 src/Widgets/Tags/Internal_URL.php:108
+#: src/Widgets/Woo/controls/Group_Control_Posts.php:72
+msgid "Search & Select"
+msgstr "Ara ve Seç"
+
+#: src/ThemeBuilder/Documents/Theme_Document.php:352
 msgid "Preview ID"
 msgstr "Önizleme Kimliği"
 
-#: src/ThemeBuilder/Documents/Theme_Document.php:360
+#: src/ThemeBuilder/Documents/Theme_Document.php:368
 msgid "Search Term"
 msgstr "Arama Terimi"
 
-#: src/ThemeBuilder/Documents/Theme_Document.php:380
-#: src/Widgets/Site/Author_Box.php:234
-#: src/Widgets/Site/Breadcrumbs.php:111
+#: src/ThemeBuilder/Documents/Theme_Document.php:379
+#: src/Widgets/Effects/Display_Conditions.php:99
+#: assets/js/frontend/display-conditions-editor.js:193
+msgid "Display Conditions"
+msgstr "Görüntüleme Koşulları"
+
+#: src/ThemeBuilder/Documents/Theme_Document.php:388
+msgid "Where this template shows"
+msgstr "Bu şablonun gösterildiği yerler"
+
+#: src/ThemeBuilder/Documents/Theme_Document.php:389
+msgid "Edit conditions"
+msgstr "Koşulları düzenle"
+
+#: src/ThemeBuilder/Documents/Theme_Document.php:409
+#: src/Widgets/Site/Author_Box.php:234 src/Widgets/Site/Breadcrumbs.php:111
 msgid "HTML Tag"
 msgstr "HTML Etiketi"
 
@@ -1798,7 +1718,7 @@ msgstr "Tam Genişlik"
 msgid "Select..."
 msgstr "Seçin..."
 
-#: src/ThemeBuilder/Module.php:219
+#: src/ThemeBuilder/Module.php:250
 msgid "Instances"
 msgstr "Kullanım Yerleri"
 
@@ -1813,18 +1733,15 @@ msgstr "Yazı İçeriği"
 #: src/Widgets/Creative/controls/call-to-action.php:192
 #: src/Widgets/Creative/controls/share-buttons.php:133
 #: src/Widgets/Creative/controls/testimonial-carousel.php:407
-#: src/Widgets/Forms/Form.php:1291
-#: src/Widgets/Forms/Login.php:147
+#: src/Widgets/Forms/Form.php:1291 src/Widgets/Forms/Login.php:147
 #: src/Widgets/Loop/controls/loop-grid.php:755
-#: src/Widgets/Site/Author_Box.php:339
-#: src/Widgets/Site/Breadcrumbs.php:101
+#: src/Widgets/Site/Author_Box.php:339 src/Widgets/Site/Breadcrumbs.php:101
 #: src/Widgets/Site/Nav_Menu.php:199
 #: src/Widgets/Site/Posts/Load_More_Button.php:175
 #: src/Widgets/Site/Posts/Posts_Base.php:192
 #: src/Widgets/Site/Posts/Posts_Base.php:294
 #: src/Widgets/Site/Posts/Skins/Skin_Base.php:478
-#: src/Widgets/Site/Post_Info.php:437
-#: src/Widgets/Site/Search_Form.php:251
+#: src/Widgets/Site/Post_Info.php:437 src/Widgets/Site/Search_Form.php:251
 #: src/Widgets/Woo/controls/variants/woocommerce-breadcrumb.php:16
 #: src/Widgets/Woo/controls/variants/woocommerce-breadcrumb.php:30
 #: src/Widgets/Woo/controls/woocommerce-breadcrumb.php:34
@@ -1849,8 +1766,7 @@ msgstr "Hizalama"
 #: src/Widgets/Extras/controls/hotspot.php:73
 #: src/Widgets/Extras/controls/video-playlist.php:449
 #: src/Widgets/Floating/controls/fb2-style.php:21
-#: src/Widgets/Forms/Form.php:762
-#: src/Widgets/Forms/Form.php:1295
+#: src/Widgets/Forms/Form.php:762 src/Widgets/Forms/Form.php:1295
 #: src/Widgets/Loop/controls/loop-carousel.php:251
 #: src/Widgets/Loop/controls/loop-carousel.php:289
 #: src/Widgets/Loop/controls/loop-carousel.php:358
@@ -1902,10 +1818,8 @@ msgstr "Hizalama"
 #: src/Widgets/Site/Nav_Menu.php:203
 #: src/Widgets/Site/Posts/Load_More_Button.php:81
 #: src/Widgets/Site/Posts/Load_More_Button.php:179
-#: src/Widgets/Site/Posts/Posts_Base.php:196
-#: src/Widgets/Site/Post_Info.php:441
-#: src/Widgets/Site/Search_Form.php:256
-#: src/Widgets/Tags/Contact_URL.php:103
+#: src/Widgets/Site/Posts/Posts_Base.php:196 src/Widgets/Site/Post_Info.php:441
+#: src/Widgets/Site/Search_Form.php:256 src/Widgets/Tags/Contact_URL.php:103
 #: src/Widgets/Woo/controls/variants/woocommerce-archive-description.php:19
 #: src/Widgets/Woo/controls/variants/woocommerce-archive-description.php:34
 #: src/Widgets/Woo/controls/variants/woocommerce-breadcrumb.php:19
@@ -1992,8 +1906,7 @@ msgstr "Başlangıç"
 #: src/Widgets/Extras/controls/lottie.php:47
 #: src/Widgets/Extras/controls/lottie.php:348
 #: src/Widgets/Extras/controls/progress-tracker.php:114
-#: src/Widgets/Forms/Form.php:1272
-#: src/Widgets/Forms/Form.php:1299
+#: src/Widgets/Forms/Form.php:1272 src/Widgets/Forms/Form.php:1299
 #: src/Widgets/Forms/Login.php:155
 #: src/Widgets/Loop/controls/loop-carousel.php:252
 #: src/Widgets/Loop/controls/loop-carousel.php:290
@@ -2048,20 +1961,16 @@ msgstr "Başlangıç"
 #: src/Widgets/Loop/controls/variants/nested-carousel.php:53
 #: src/Widgets/Loop/controls/variants/nested-carousel.php:88
 #: src/Widgets/Loop/controls/variants/nested-carousel.php:105
-#: src/Widgets/Popups/Document.php:370
-#: src/Widgets/Popups/Document.php:406
-#: src/Widgets/Site/Author_Box.php:347
-#: src/Widgets/Site/Breadcrumbs.php:92
-#: src/Widgets/Site/Nav_Menu.php:207
-#: src/Widgets/Site/Nav_Menu.php:355
+#: src/Widgets/Popups/Document.php:370 src/Widgets/Popups/Document.php:406
+#: src/Widgets/Site/Author_Box.php:347 src/Widgets/Site/Breadcrumbs.php:92
+#: src/Widgets/Site/Nav_Menu.php:207 src/Widgets/Site/Nav_Menu.php:355
 #: src/Widgets/Site/Nav_Menu.php:436
 #: src/Widgets/Site/Posts/Load_More_Button.php:152
 #: src/Widgets/Site/Posts/Load_More_Button.php:183
 #: src/Widgets/Site/Posts/Posts_Base.php:200
 #: src/Widgets/Site/Posts/Posts_Base.php:302
 #: src/Widgets/Site/Posts/Skins/Skin_Base.php:486
-#: src/Widgets/Site/Post_Info.php:445
-#: src/Widgets/Site/Search_Form.php:260
+#: src/Widgets/Site/Post_Info.php:445 src/Widgets/Site/Search_Form.php:260
 #: src/Widgets/Woo/controls/variants/woocommerce-archive-description.php:20
 #: src/Widgets/Woo/controls/variants/woocommerce-archive-description.php:35
 #: src/Widgets/Woo/controls/variants/woocommerce-breadcrumb.php:20
@@ -2147,8 +2056,7 @@ msgstr "Orta"
 #: src/Widgets/Extras/controls/hotspot.php:74
 #: src/Widgets/Extras/controls/video-playlist.php:450
 #: src/Widgets/Floating/controls/fb2-style.php:22
-#: src/Widgets/Forms/Form.php:766
-#: src/Widgets/Forms/Form.php:1303
+#: src/Widgets/Forms/Form.php:766 src/Widgets/Forms/Form.php:1303
 #: src/Widgets/Loop/controls/loop-carousel.php:253
 #: src/Widgets/Loop/controls/loop-carousel.php:291
 #: src/Widgets/Loop/controls/loop-carousel.php:360
@@ -2200,10 +2108,8 @@ msgstr "Orta"
 #: src/Widgets/Site/Nav_Menu.php:211
 #: src/Widgets/Site/Posts/Load_More_Button.php:85
 #: src/Widgets/Site/Posts/Load_More_Button.php:187
-#: src/Widgets/Site/Posts/Posts_Base.php:204
-#: src/Widgets/Site/Post_Info.php:449
-#: src/Widgets/Site/Search_Form.php:264
-#: src/Widgets/Tags/Contact_URL.php:104
+#: src/Widgets/Site/Posts/Posts_Base.php:204 src/Widgets/Site/Post_Info.php:449
+#: src/Widgets/Site/Search_Form.php:264 src/Widgets/Tags/Contact_URL.php:104
 #: src/Widgets/Woo/controls/variants/woocommerce-archive-description.php:21
 #: src/Widgets/Woo/controls/variants/woocommerce-archive-description.php:36
 #: src/Widgets/Woo/controls/variants/woocommerce-breadcrumb.php:21
@@ -2265,28 +2171,22 @@ msgstr "Bitiş"
 
 #: src/ThemeBuilder/Widgets/Post_Content.php:117
 #: src/ThemeBuilder/Widgets/Post_Excerpt.php:115
-#: src/Widgets/Creative/controls/gallery.php:97
-#: src/Widgets/Forms/Login.php:163
+#: src/Widgets/Creative/controls/gallery.php:97 src/Widgets/Forms/Login.php:163
 #: src/Widgets/Site/Posts/Posts_Base.php:310
 msgid "Justified"
 msgstr "İki Yana Yaslı"
 
 #: src/ThemeBuilder/Widgets/Post_Content.php:133
 #: src/ThemeBuilder/Widgets/Post_Excerpt.php:172
-#: src/Widgets/Site/Author_Box.php:619
-#: src/Widgets/Site/Breadcrumbs.php:160
-#: src/Widgets/Site/Nav_Menu.php:565
-#: src/Widgets/Site/Nav_Menu.php:578
-#: src/Widgets/Site/Nav_Menu.php:588
-#: src/Widgets/Site/Nav_Menu.php:615
+#: src/Widgets/Site/Author_Box.php:619 src/Widgets/Site/Breadcrumbs.php:160
+#: src/Widgets/Site/Nav_Menu.php:565 src/Widgets/Site/Nav_Menu.php:578
+#: src/Widgets/Site/Nav_Menu.php:588 src/Widgets/Site/Nav_Menu.php:615
 #: src/Widgets/Site/Nav_Menu.php:845
 #: src/Widgets/Site/Posts/Load_More_Button.php:232
 #: src/Widgets/Site/Posts/Load_More_Button.php:273
 #: src/Widgets/Site/Posts/Skins/Skin_Cards.php:156
-#: src/Widgets/Site/Post_Info.php:649
-#: src/Widgets/Site/Search_Form.php:345
-#: src/Widgets/Site/Search_Form.php:391
-#: src/Widgets/Site/Search_Form.php:501
+#: src/Widgets/Site/Post_Info.php:649 src/Widgets/Site/Search_Form.php:345
+#: src/Widgets/Site/Search_Form.php:391 src/Widgets/Site/Search_Form.php:501
 #: src/Widgets/Site/Search_Form.php:521
 msgid "Text Color"
 msgstr "Metin Rengi"
@@ -2299,9 +2199,9 @@ msgstr "Sayfalar:"
 #: src/ThemeBuilder/Widgets/Post_Content.php:220
 #: src/Widgets/Effects/Display_Conditions.php:220
 #: src/Widgets/Extras/controls/lottie.php:138
-#: src/Widgets/Forms/Submissions/Admin_Page.php:298
-#: src/Widgets/Forms/Submissions/Admin_Page.php:405
-#: src/Widgets/Forms/Submissions/Export.php:63
+#: src/Widgets/Forms/Submissions/Admin_Page.php:413
+#: src/Widgets/Forms/Submissions/Admin_Page.php:522
+#: src/Widgets/Forms/Submissions/Export.php:66
 #: src/Widgets/Site/Posts/Skins/Full_Content_Trait.php:247
 #: src/Widgets/Site/Posts/Skins/Skin_Base.php:1108
 msgid "Page"
@@ -2328,13 +2228,11 @@ msgstr "Sayfa"
 #: src/Widgets/Forms/Atomic/Date_Picker.php:120
 #: src/Widgets/Forms/Atomic/File_Upload.php:113
 #: src/Widgets/Forms/Atomic/Hidden.php:101
-#: src/Widgets/Forms/Atomic/Input.php:100
-#: src/Widgets/Forms/Atomic/Label.php:89
+#: src/Widgets/Forms/Atomic/Input.php:100 src/Widgets/Forms/Atomic/Label.php:89
 #: src/Widgets/Forms/Atomic/Recaptcha_Score.php:177
 #: src/Widgets/Forms/Atomic/Select.php:116
 #: src/Widgets/Forms/Atomic/Submit_Button.php:89
-#: src/Widgets/Forms/Atomic/Textarea.php:128
-#: src/Widgets/Forms/Form.php:190
+#: src/Widgets/Forms/Atomic/Textarea.php:128 src/Widgets/Forms/Form.php:190
 #: src/Widgets/Loop/controls/mega-menu.php:855
 #: src/Widgets/Site/Posts/Skins/Skin_Base.php:578
 #: src/Widgets/Tags/Internal_URL.php:81
@@ -2370,10 +2268,8 @@ msgstr "Paragraf Aralığı"
 #: src/Widgets/Effects/Scroll_Snap.php:146
 #: src/Widgets/Extras/controls/lottie.php:309
 #: src/Widgets/Extras/controls/video-playlist.php:505
-#: src/Widgets/Forms/Form.php:469
-#: src/Widgets/Forms/Form.php:1343
-#: src/Widgets/Forms/Login.php:353
-#: src/Widgets/Loop/controls/loop-grid.php:499
+#: src/Widgets/Forms/Form.php:469 src/Widgets/Forms/Form.php:1343
+#: src/Widgets/Forms/Login.php:353 src/Widgets/Loop/controls/loop-grid.php:499
 #: src/Widgets/Loop/controls/loop-grid.php:607
 #: src/Widgets/Loop/controls/mega-menu.php:397
 #: src/Widgets/Loop/controls/mega-menu.php:624
@@ -2381,12 +2277,9 @@ msgstr "Paragraf Aralığı"
 #: src/Widgets/Loop/controls/mega-menu.php:721
 #: src/Widgets/Loop/controls/search.php:290
 #: src/Widgets/Loop/controls/taxonomy-filter.php:236
-#: src/Widgets/Popups/Document.php:712
-#: src/Widgets/Site/Author_Box.php:612
-#: src/Widgets/Site/Breadcrumbs.php:169
-#: src/Widgets/Site/Nav_Menu.php:386
-#: src/Widgets/Site/Nav_Menu.php:561
-#: src/Widgets/Site/Nav_Menu.php:822
+#: src/Widgets/Popups/Document.php:712 src/Widgets/Site/Author_Box.php:612
+#: src/Widgets/Site/Breadcrumbs.php:169 src/Widgets/Site/Nav_Menu.php:386
+#: src/Widgets/Site/Nav_Menu.php:561 src/Widgets/Site/Nav_Menu.php:822
 #: src/Widgets/Site/Nav_Menu.php:1019
 #: src/Widgets/Site/Posts/Load_More_Button.php:225
 #: src/Widgets/Site/Posts/Posts_Base.php:381
@@ -2394,8 +2287,7 @@ msgstr "Paragraf Aralığı"
 #: src/Widgets/Site/Posts/Skins/Skin_Classic.php:110
 #: src/Widgets/Site/Post_Navigation.php:297
 #: src/Widgets/Site/Post_Navigation.php:361
-#: src/Widgets/Site/Search_Form.php:341
-#: src/Widgets/Site/Search_Form.php:497
+#: src/Widgets/Site/Search_Form.php:341 src/Widgets/Site/Search_Form.php:497
 #: src/Widgets/Site/Search_Form.php:592
 #: src/Widgets/Woo/controls/wc-add-to-cart.php:170
 #: src/Widgets/Woo/controls/wc-archive-products.php:441
@@ -2452,10 +2344,8 @@ msgstr "Bağlantı Rengi"
 #: src/Widgets/Creative/controls/slides.php:634
 #: src/Widgets/Creative/controls/table-of-contents.php:360
 #: src/Widgets/Extras/controls/hotspot.php:347
-#: src/Widgets/Extras/controls/lottie.php:318
-#: src/Widgets/Forms/Form.php:1407
-#: src/Widgets/Forms/Login.php:405
-#: src/Widgets/Loop/controls/loop-grid.php:508
+#: src/Widgets/Extras/controls/lottie.php:318 src/Widgets/Forms/Form.php:1407
+#: src/Widgets/Forms/Login.php:405 src/Widgets/Loop/controls/loop-grid.php:508
 #: src/Widgets/Loop/controls/loop-grid.php:635
 #: src/Widgets/Loop/controls/mega-menu.php:238
 #: src/Widgets/Loop/controls/mega-menu.php:484
@@ -2463,12 +2353,9 @@ msgstr "Bağlantı Rengi"
 #: src/Widgets/Loop/controls/mega-menu.php:687
 #: src/Widgets/Loop/controls/mega-menu.php:753
 #: src/Widgets/Loop/controls/taxonomy-filter.php:260
-#: src/Widgets/Popups/Document.php:742
-#: src/Widgets/Site/Author_Box.php:650
-#: src/Widgets/Site/Breadcrumbs.php:181
-#: src/Widgets/Site/Nav_Menu.php:396
-#: src/Widgets/Site/Nav_Menu.php:574
-#: src/Widgets/Site/Nav_Menu.php:827
+#: src/Widgets/Popups/Document.php:742 src/Widgets/Site/Author_Box.php:650
+#: src/Widgets/Site/Breadcrumbs.php:181 src/Widgets/Site/Nav_Menu.php:396
+#: src/Widgets/Site/Nav_Menu.php:574 src/Widgets/Site/Nav_Menu.php:827
 #: src/Widgets/Site/Nav_Menu.php:1042
 #: src/Widgets/Site/Posts/Load_More_Button.php:266
 #: src/Widgets/Site/Posts/Posts_Base.php:382
@@ -2476,8 +2363,7 @@ msgstr "Bağlantı Rengi"
 #: src/Widgets/Site/Posts/Skins/Skin_Classic.php:111
 #: src/Widgets/Site/Post_Navigation.php:309
 #: src/Widgets/Site/Post_Navigation.php:372
-#: src/Widgets/Site/Search_Form.php:517
-#: src/Widgets/Site/Search_Form.php:611
+#: src/Widgets/Site/Search_Form.php:517 src/Widgets/Site/Search_Form.php:611
 #: src/Widgets/Woo/controls/wc-add-to-cart.php:195
 #: src/Widgets/Woo/controls/wc-archive-products.php:470
 #: src/Widgets/Woo/controls/wc-archive-products.php:616
@@ -2518,8 +2404,7 @@ msgstr "Üzerine Gelince"
 msgid "Transition Duration"
 msgstr "Geçiş Süresi"
 
-#: src/ThemeBuilder/Widgets/Site_Logo.php:93
-#: src/Widgets/Site/Post_Info.php:358
+#: src/ThemeBuilder/Widgets/Site_Logo.php:93 src/Widgets/Site/Post_Info.php:358
 msgid "Custom URL"
 msgstr "Özel Adres"
 
@@ -2676,8 +2561,7 @@ msgstr "Noktalar"
 #: src/Widgets/Atomic/Carousel/Carousel.php:162
 #: src/Widgets/Atomic/Carousel/Child_Base.php:116
 #: src/Widgets/Atomic/Loop/Collection_Loop.php:129
-#: src/Widgets/Atomic/Loop/Layout.php:50
-#: src/Widgets/Atomic/Loop/Part.php:96
+#: src/Widgets/Atomic/Loop/Layout.php:50 src/Widgets/Atomic/Loop/Part.php:96
 #: src/Widgets/Creative/controls/gallery.php:29
 #: src/Widgets/Extras/controls/lottie.php:99
 #: src/Widgets/Extras/controls/paypal-button.php:171
@@ -2708,8 +2592,7 @@ msgstr "Eşit Yükseklik"
 #: src/Widgets/Creative/controls/reviews.php:302
 #: src/Widgets/Creative/controls/testimonial-carousel.php:214
 #: src/Widgets/Extras/controls/lottie.php:143
-#: src/Widgets/Loop/Loop_Builder.php:87
-#: src/Widgets/Loop/Loop_Builder.php:136
+#: src/Widgets/Loop/Loop_Builder.php:87 src/Widgets/Loop/Loop_Builder.php:136
 msgid "Loop"
 msgstr "Döngü"
 
@@ -2779,12 +2662,10 @@ msgstr "Oynat/Duraklat Denetimlerini Göster"
 #: src/Widgets/Atomic/Loop/Collection_Loop.php:134
 #: src/Widgets/Atomic/Loop/Part.php:101
 #: src/Widgets/Forms/Atomic/Field_Element.php:213
-#: src/Widgets/Forms/Atomic/Honeypot.php:175
-#: src/Widgets/Forms/Form.php:534
-#: src/Widgets/Forms/Submissions/Export.php:63
+#: src/Widgets/Forms/Atomic/Honeypot.php:175 src/Widgets/Forms/Form.php:534
+#: src/Widgets/Forms/Submissions/Export.php:66
 #: src/Widgets/Loop/Taxonomy/Taxonomy_Loop_Provider.php:246
-#: src/Widgets/Site/Sitemap.php:190
-#: src/Widgets/Tags/User_Info.php:70
+#: src/Widgets/Site/Sitemap.php:190 src/Widgets/Tags/User_Info.php:70
 #: src/Widgets/TagsPlus/Post_Field.php:86
 msgid "ID"
 msgstr "Kimlik"
@@ -2889,8 +2770,7 @@ msgstr "Boş durum"
 msgid "No items found"
 msgstr "Öğe bulunamadı"
 
-#: src/Widgets/Atomic/Loop/Item.php:37
-#: src/Widgets/Loop/Loop_Document.php:50
+#: src/Widgets/Atomic/Loop/Item.php:37 src/Widgets/Loop/Loop_Document.php:50
 msgid "Loop Item"
 msgstr "Döngü Öğesi"
 
@@ -2914,8 +2794,7 @@ msgstr "Sonraki sayfa"
 
 #: src/Widgets/Atomic/Loop/Pagination_Next.php:26
 #: src/Widgets/Atomic/Loop/Pagination_Next.php:40
-#: src/Widgets/Forms/Form.php:709
-#: src/Widgets/Forms/Form.php:719
+#: src/Widgets/Forms/Form.php:709 src/Widgets/Forms/Form.php:719
 #: src/Widgets/Loop/Nested_Carousel.php:305
 #: src/Widgets/Site/Post_Navigation.php:167
 #: src/Widgets/Site/Post_Navigation.php:527
@@ -2924,8 +2803,7 @@ msgstr "Sonraki"
 
 #: src/Widgets/Atomic/Loop/Pagination_Prev.php:26
 #: src/Widgets/Atomic/Loop/Pagination_Prev.php:40
-#: src/Widgets/Forms/Form.php:709
-#: src/Widgets/Forms/Form.php:719
+#: src/Widgets/Forms/Form.php:709 src/Widgets/Forms/Form.php:719
 #: src/Widgets/Loop/Nested_Carousel.php:300
 #: src/Widgets/Site/Post_Navigation.php:166
 msgid "Previous"
@@ -2933,8 +2811,7 @@ msgstr "Önceki"
 
 #: src/Widgets/Atomic/Loop/Post_Type.php:50
 #: src/Widgets/Effects/Display_Conditions.php:178
-#: src/Widgets/Loop/Loop_Document.php:387
-#: src/Widgets/Loop/Search.php:148
+#: src/Widgets/Loop/Loop_Document.php:387 src/Widgets/Loop/Search.php:148
 #: src/Widgets/Loop/Skins/Skin_Loop_Post.php:30
 #: src/Widgets/Site/Posts/Posts.php:34
 msgid "Posts"
@@ -3022,8 +2899,7 @@ msgstr "İşaretleyici"
 #: src/Widgets/Creative/controls/call-to-action.php:314
 #: src/Widgets/Creative/controls/flip-box.php:361
 #: src/Widgets/Creative/controls/share-buttons.php:112
-#: src/Widgets/Effects/Page_Transitions.php:303
-#: src/Widgets/Forms/Form.php:887
+#: src/Widgets/Effects/Page_Transitions.php:303 src/Widgets/Forms/Form.php:887
 #: src/Widgets/Site/Sitemap.php:481
 msgid "Circle"
 msgstr "Daire"
@@ -3047,8 +2923,7 @@ msgstr "Altı çizili"
 #: src/Widgets/Extras/controls/video-playlist.php:696
 #: src/Widgets/Extras/controls/video-playlist.php:757
 #: src/Widgets/Loop/controls/mega-menu.php:443
-#: src/Widgets/Site/Nav_Menu.php:662
-#: src/Widgets/Site/Post_Info.php:478
+#: src/Widgets/Site/Nav_Menu.php:662 src/Widgets/Site/Post_Info.php:478
 #: src/Widgets/Woo/controls/woocommerce-cart.php:299
 #: src/Widgets/Woo/controls/woocommerce-cart.php:585
 #: src/Widgets/Woo/controls/woocommerce-cart.php:939
@@ -3138,10 +3013,8 @@ msgstr "Döndürme tekrar gecikmesi"
 #: src/Widgets/Creative/controls/reviews.php:139
 #: src/Widgets/Creative/controls/slides.php:189
 #: src/Widgets/Loop/controls/loop-grid.php:368
-#: src/Widgets/Site/Author_Box.php:253
-#: src/Widgets/Site/Author_Box.php:271
-#: src/Widgets/Site/Post_Info.php:348
-#: src/Widgets/Tags/Comments_Number.php:75
+#: src/Widgets/Site/Author_Box.php:253 src/Widgets/Site/Author_Box.php:271
+#: src/Widgets/Site/Post_Info.php:348 src/Widgets/Tags/Comments_Number.php:75
 #: src/Widgets/Tags/Post_Terms.php:99
 #: src/Widgets/Woo/controls/wc-add-to-cart.php:60
 #: src/Widgets/Woo/controls/woocommerce-product-title.php:24
@@ -3452,17 +3325,13 @@ msgstr "Simge ve metin"
 #: src/Widgets/Creative/controls/share-buttons.php:77
 #: src/Widgets/Creative/controls/table-of-contents.php:102
 #: src/Widgets/Effects/Page_Transitions.php:266
-#: src/Widgets/Effects/Page_Transitions.php:275
-#: src/Widgets/Forms/Form.php:255
-#: src/Widgets/Forms/Form.php:745
-#: src/Widgets/Forms/Form.php:870
+#: src/Widgets/Effects/Page_Transitions.php:275 src/Widgets/Forms/Form.php:255
+#: src/Widgets/Forms/Form.php:745 src/Widgets/Forms/Form.php:870
 #: src/Widgets/Loop/controls/loop-grid.php:389
 #: src/Widgets/Site/Nav_Menu.php:493
 #: src/Widgets/Site/Posts/Load_More_Button.php:53
-#: src/Widgets/Site/Post_Info.php:368
-#: src/Widgets/Site/Post_Info.php:574
-#: src/Widgets/Site/Search_Form.php:178
-#: src/Widgets/Site/Search_Form.php:200
+#: src/Widgets/Site/Post_Info.php:368 src/Widgets/Site/Post_Info.php:574
+#: src/Widgets/Site/Search_Form.php:178 src/Widgets/Site/Search_Form.php:200
 #: src/Widgets/Woo/controls/woocommerce-menu-cart.php:18
 #: src/Widgets/Woo/Settings/Site_Settings.php:323
 msgid "Icon"
@@ -3474,14 +3343,10 @@ msgstr "Simge"
 #: src/Widgets/Creative/controls/share-buttons.php:57
 #: src/Widgets/Creative/controls/share-buttons.php:78
 #: src/Widgets/Floating/controls/fb3-coupon-style.php:22
-#: src/Widgets/Forms/Atomic/Input.php:91
-#: src/Widgets/Forms/Form.php:149
-#: src/Widgets/Forms/Form.php:869
-#: src/Widgets/Forms/Login.php:128
-#: src/Widgets/Site/Nav_Menu.php:242
-#: src/Widgets/Site/Post_Info.php:623
-#: src/Widgets/Site/Search_Form.php:179
-#: src/Widgets/Site/Search_Form.php:190
+#: src/Widgets/Forms/Atomic/Input.php:91 src/Widgets/Forms/Form.php:149
+#: src/Widgets/Forms/Form.php:869 src/Widgets/Forms/Login.php:128
+#: src/Widgets/Site/Nav_Menu.php:242 src/Widgets/Site/Post_Info.php:623
+#: src/Widgets/Site/Search_Form.php:179 src/Widgets/Site/Search_Form.php:190
 #: src/Widgets/Woo/controls/wc-add-to-cart.php:53
 #: src/Widgets/Woo/Tags/Product_Sale.php:47
 msgid "Text"
@@ -3496,8 +3361,7 @@ msgstr "Tweet düğmesi stili"
 #: src/Widgets/Floating/Contact_Buttons_Var_5.php:32
 #: src/Widgets/Floating/Link_In_Bio_Var_2.php:32
 #: src/Widgets/Site/Posts/Skins/Skin_Classic.php:33
-#: src/Widgets/Site/Search_Form.php:140
-#: src/Widgets/Woo/Skin_Classic.php:37
+#: src/Widgets/Site/Search_Form.php:140 src/Widgets/Woo/Skin_Classic.php:37
 msgid "Classic"
 msgstr "Klasik"
 
@@ -3551,17 +3415,14 @@ msgstr "Adres"
 #: src/Widgets/Extras/controls/lottie.php:46
 #: src/Widgets/Extras/controls/lottie.php:347
 #: src/Widgets/Extras/controls/progress-tracker.php:113
-#: src/Widgets/Forms/Form.php:1268
-#: src/Widgets/Forms/Login.php:151
+#: src/Widgets/Forms/Form.php:1268 src/Widgets/Forms/Login.php:151
 #: src/Widgets/Loop/controls/loop-carousel.php:185
 #: src/Widgets/Loop/controls/loop-grid.php:453
 #: src/Widgets/Loop/controls/loop-grid.php:567
 #: src/Widgets/Loop/controls/mega-menu.php:16
 #: src/Widgets/Loop/controls/nested-carousel.php:171
-#: src/Widgets/Popups/Document.php:402
-#: src/Widgets/Site/Author_Box.php:319
-#: src/Widgets/Site/Author_Box.php:343
-#: src/Widgets/Site/Breadcrumbs.php:92
+#: src/Widgets/Popups/Document.php:402 src/Widgets/Site/Author_Box.php:319
+#: src/Widgets/Site/Author_Box.php:343 src/Widgets/Site/Breadcrumbs.php:92
 #: src/Widgets/Site/Nav_Menu.php:432
 #: src/Widgets/Site/Posts/Load_More_Button.php:148
 #: src/Widgets/Site/Posts/Posts_Base.php:298
@@ -3610,17 +3471,14 @@ msgstr "Sol"
 #: src/Widgets/Extras/controls/lottie.php:48
 #: src/Widgets/Extras/controls/lottie.php:349
 #: src/Widgets/Extras/controls/progress-tracker.php:115
-#: src/Widgets/Forms/Form.php:1276
-#: src/Widgets/Forms/Login.php:159
+#: src/Widgets/Forms/Form.php:1276 src/Widgets/Forms/Login.php:159
 #: src/Widgets/Loop/controls/loop-carousel.php:186
 #: src/Widgets/Loop/controls/loop-grid.php:455
 #: src/Widgets/Loop/controls/loop-grid.php:569
 #: src/Widgets/Loop/controls/mega-menu.php:18
 #: src/Widgets/Loop/controls/nested-carousel.php:172
-#: src/Widgets/Popups/Document.php:410
-#: src/Widgets/Site/Author_Box.php:327
-#: src/Widgets/Site/Author_Box.php:351
-#: src/Widgets/Site/Breadcrumbs.php:92
+#: src/Widgets/Popups/Document.php:410 src/Widgets/Site/Author_Box.php:327
+#: src/Widgets/Site/Author_Box.php:351 src/Widgets/Site/Breadcrumbs.php:92
 #: src/Widgets/Site/Nav_Menu.php:440
 #: src/Widgets/Site/Posts/Load_More_Button.php:156
 #: src/Widgets/Site/Posts/Posts_Base.php:306
@@ -3683,13 +3541,11 @@ msgstr "Yazar boşluğu"
 #: src/Widgets/Creative/controls/share-buttons.php:26
 #: src/Widgets/Creative/controls/slides.php:203
 #: src/Widgets/Extras/controls/facebook-button.php:33
-#: src/Widgets/Forms/Login.php:124
-#: src/Widgets/Forms/Login.php:347
+#: src/Widgets/Forms/Login.php:124 src/Widgets/Forms/Login.php:347
 #: src/Widgets/Site/Author_Box.php:601
 #: src/Widgets/Site/Posts/Posts_Base.php:271
 #: src/Widgets/Site/Posts/Posts_Base.php:459
-#: src/Widgets/Site/Search_Form.php:164
-#: src/Widgets/Site/Search_Form.php:479
+#: src/Widgets/Site/Search_Form.php:164 src/Widgets/Site/Search_Form.php:479
 #: src/Widgets/Woo/controls/wc-add-to-cart.php:37
 #: src/Widgets/Woo/Settings/Site_Settings.php:453
 msgid "Button"
@@ -3766,12 +3622,9 @@ msgstr "Düğme geçiş süresi"
 #: src/Widgets/Creative/controls/blockquote.php:262
 #: src/Widgets/Creative/controls/table-of-contents.php:208
 #: src/Widgets/Creative/controls/testimonial-carousel.php:463
-#: src/Widgets/Forms/Form.php:1172
-#: src/Widgets/Forms/Form.php:1372
-#: src/Widgets/Forms/Form.php:1398
-#: src/Widgets/Forms/Form.php:1436
-#: src/Widgets/Forms/Form.php:1457
-#: src/Widgets/Forms/Login.php:427
+#: src/Widgets/Forms/Form.php:1172 src/Widgets/Forms/Form.php:1372
+#: src/Widgets/Forms/Form.php:1398 src/Widgets/Forms/Form.php:1436
+#: src/Widgets/Forms/Form.php:1457 src/Widgets/Forms/Login.php:427
 #: src/Widgets/Woo/controls/woocommerce-menu-cart.php:581
 #: src/Widgets/Woo/Settings/Site_Settings.php:526
 msgid "Border color"
@@ -3896,8 +3749,7 @@ msgstr "Ana görsel"
 #: src/Widgets/Creative/controls/share-buttons.php:94
 #: src/Widgets/Creative/controls/testimonial-carousel.php:382
 #: src/Widgets/Creative/controls/testimonial-carousel.php:419
-#: src/Widgets/Site/Post_Comments.php:87
-#: src/Widgets/Site/Search_Form.php:136
+#: src/Widgets/Site/Post_Comments.php:87 src/Widgets/Site/Search_Form.php:136
 msgid "Skin"
 msgstr "Görünüm"
 
@@ -3917,10 +3769,8 @@ msgstr "Kapak"
 #: src/Widgets/Loop/controls/loop-grid.php:16
 #: src/Widgets/Loop/controls/mega-menu.php:38
 #: src/Widgets/Loop/controls/off-canvas.php:16
-#: src/Widgets/Popups/Document.php:268
-#: src/Widgets/Site/Author_Box.php:315
-#: src/Widgets/Site/Nav_Menu.php:129
-#: src/Widgets/Site/Nav_Menu.php:180
+#: src/Widgets/Popups/Document.php:268 src/Widgets/Site/Author_Box.php:315
+#: src/Widgets/Site/Nav_Menu.php:129 src/Widgets/Site/Nav_Menu.php:180
 #: src/Widgets/Site/Posts/Portfolio.php:141
 #: src/Widgets/Site/Posts/Posts_Base.php:96
 #: src/Widgets/Site/Posts/Skins/Skin_Base.php:445
@@ -3935,8 +3785,7 @@ msgid "Layout"
 msgstr "Düzen"
 
 #: src/Widgets/Creative/controls/call-to-action.php:33
-#: src/Widgets/Forms/Form.php:665
-#: src/Widgets/Site/Author_Box.php:323
+#: src/Widgets/Forms/Form.php:665 src/Widgets/Site/Author_Box.php:323
 msgid "Above"
 msgstr "Üstte"
 
@@ -3973,8 +3822,7 @@ msgstr "Grafik öğesi"
 #: src/Widgets/Effects/Page_Transitions.php:291
 #: src/Widgets/Site/Author_Box.php:401
 #: src/Widgets/Site/Posts/Skins/Skin_Base.php:510
-#: src/Widgets/Tags/Lightbox.php:73
-#: src/Widgets/Tags/Lightbox.php:85
+#: src/Widgets/Tags/Lightbox.php:73 src/Widgets/Tags/Lightbox.php:85
 msgid "Image"
 msgstr "Görsel"
 
@@ -4062,16 +3910,13 @@ msgstr "Dikey konum"
 #: src/Widgets/Creative/controls/slides.php:500
 #: src/Widgets/Effects/Motion_Fx_Group.php:114
 #: src/Widgets/Effects/Motion_Fx_Group.php:229
-#: src/Widgets/Effects/Scroll_Snap.php:102
-#: src/Widgets/Effects/Sticky.php:88
+#: src/Widgets/Effects/Scroll_Snap.php:102 src/Widgets/Effects/Sticky.php:88
 #: src/Widgets/Extras/controls/hotspot.php:196
 #: src/Widgets/Extras/controls/hotspot.php:246
 #: src/Widgets/Extras/controls/hotspot.php:335
 #: src/Widgets/Extras/controls/stripe-button.php:263
-#: src/Widgets/Loop/controls/search.php:751
-#: src/Widgets/Popups/Document.php:369
-#: src/Widgets/Popups/Document.php:433
-#: src/Widgets/Site/Author_Box.php:414
+#: src/Widgets/Loop/controls/search.php:751 src/Widgets/Popups/Document.php:369
+#: src/Widgets/Popups/Document.php:433 src/Widgets/Site/Author_Box.php:414
 #: src/Widgets/Site/Posts/Skins/Skin_Base.php:147
 #: src/Widgets/Woo/controls/woocommerce-menu-cart.php:230
 #: src/Widgets/Woo/controls/woocommerce-menu-cart.php:247
@@ -4088,8 +3933,7 @@ msgstr "Üst"
 #: src/Widgets/Creative/controls/price-table.php:415
 #: src/Widgets/Creative/controls/slides.php:253
 #: src/Widgets/Creative/controls/slides.php:501
-#: src/Widgets/Popups/Document.php:437
-#: src/Widgets/Site/Author_Box.php:418
+#: src/Widgets/Popups/Document.php:437 src/Widgets/Site/Author_Box.php:418
 #: src/Widgets/Woo/controls/woocommerce-menu-cart.php:231
 msgid "Middle"
 msgstr "Orta"
@@ -4106,13 +3950,11 @@ msgstr "Orta"
 #: src/Widgets/Creative/controls/slides.php:502
 #: src/Widgets/Effects/Motion_Fx_Group.php:122
 #: src/Widgets/Effects/Motion_Fx_Group.php:228
-#: src/Widgets/Effects/Scroll_Snap.php:104
-#: src/Widgets/Effects/Sticky.php:89
+#: src/Widgets/Effects/Scroll_Snap.php:104 src/Widgets/Effects/Sticky.php:89
 #: src/Widgets/Extras/controls/hotspot.php:197
 #: src/Widgets/Extras/controls/hotspot.php:244
 #: src/Widgets/Extras/controls/hotspot.php:333
-#: src/Widgets/Loop/controls/search.php:752
-#: src/Widgets/Popups/Document.php:371
+#: src/Widgets/Loop/controls/search.php:752 src/Widgets/Popups/Document.php:371
 #: src/Widgets/Popups/Document.php:441
 #: src/Widgets/Woo/controls/woocommerce-menu-cart.php:232
 #: src/Widgets/Woo/controls/woocommerce-menu-cart.php:248
@@ -4122,8 +3964,7 @@ msgstr "Alt"
 
 #: src/Widgets/Creative/controls/call-to-action.php:218
 #: src/Widgets/Creative/controls/table-of-contents.php:242
-#: src/Widgets/Forms/Form.php:1624
-#: src/Widgets/Popups/Document.php:901
+#: src/Widgets/Forms/Form.php:1624 src/Widgets/Popups/Document.php:901
 #: src/Widgets/Site/Author_Box.php:731
 #: src/Widgets/Site/Posts/Load_More_Button.php:356
 #: src/Widgets/Site/Posts/Skins/Skin_Classic.php:87
@@ -4186,15 +4027,13 @@ msgstr "Simge şekli"
 #: src/Widgets/Creative/controls/call-to-action.php:315
 #: src/Widgets/Creative/controls/flip-box.php:362
 #: src/Widgets/Creative/controls/share-buttons.php:110
-#: src/Widgets/Forms/Form.php:888
-#: src/Widgets/Site/Sitemap.php:485
+#: src/Widgets/Forms/Form.php:888 src/Widgets/Site/Sitemap.php:485
 msgid "Square"
 msgstr "Kare"
 
 #: src/Widgets/Creative/controls/call-to-action.php:321
 #: src/Widgets/Creative/controls/flip-box.php:368
-#: src/Widgets/Forms/Form.php:786
-#: src/Widgets/Loop/controls/mega-menu.php:612
+#: src/Widgets/Forms/Form.php:786 src/Widgets/Loop/controls/mega-menu.php:612
 msgid "Icon spacing"
 msgstr "Simge aralığı"
 
@@ -4213,8 +4052,7 @@ msgstr "Simge ikincil rengi"
 #: src/Widgets/Creative/controls/media-carousel.php:559
 #: src/Widgets/Creative/controls/reviews.php:631
 #: src/Widgets/Creative/controls/share-buttons.php:194
-#: src/Widgets/Forms/Form.php:1606
-#: src/Widgets/Loop/controls/mega-menu.php:600
+#: src/Widgets/Forms/Form.php:1606 src/Widgets/Loop/controls/mega-menu.php:600
 msgid "Icon size"
 msgstr "Simge boyutu"
 
@@ -4509,8 +4347,7 @@ msgstr "Ekran"
 #: src/Widgets/Creative/controls/slides.php:134
 #: src/Widgets/Extras/controls/hotspot.php:302
 #: src/Widgets/Loop/controls/off-canvas.php:191
-#: src/Widgets/Popups/Document.php:458
-#: src/Widgets/Popups/Document.php:611
+#: src/Widgets/Popups/Document.php:458 src/Widgets/Popups/Document.php:611
 #: src/Widgets/Woo/controls/woocommerce-product-title.php:91
 msgid "Overlay"
 msgstr "Kaplama"
@@ -4575,10 +4412,8 @@ msgstr "Doygunluk"
 #: src/Widgets/Creative/controls/slides.php:141
 #: src/Widgets/Effects/Page_Transitions.php:428
 #: src/Widgets/Forms/Actions/Discord.php:75
-#: src/Widgets/Forms/Actions/Slack.php:77
-#: src/Widgets/Forms/Form.php:1107
-#: src/Widgets/Forms/Form.php:1687
-#: src/Widgets/Forms/Form.php:1738
+#: src/Widgets/Forms/Actions/Slack.php:77 src/Widgets/Forms/Form.php:1107
+#: src/Widgets/Forms/Form.php:1687 src/Widgets/Forms/Form.php:1738
 #: src/Widgets/Loop/controls/loop-carousel.php:491
 #: src/Widgets/Loop/controls/loop-carousel.php:516
 #: src/Widgets/Loop/controls/mega-menu.php:415
@@ -4639,14 +4474,10 @@ msgstr "Doygunluk"
 #: src/Widgets/Loop/controls/variants/mega-menu.php:627
 #: src/Widgets/Loop/controls/variants/mega-menu.php:641
 #: src/Widgets/Loop/controls/variants/mega-menu.php:654
-#: src/Widgets/Popups/Document.php:718
-#: src/Widgets/Popups/Document.php:748
-#: src/Widgets/Site/Author_Box.php:555
-#: src/Widgets/Site/Author_Box.php:657
-#: src/Widgets/Site/Breadcrumbs.php:185
-#: src/Widgets/Site/Nav_Menu.php:712
-#: src/Widgets/Site/Nav_Menu.php:1023
-#: src/Widgets/Site/Nav_Menu.php:1046
+#: src/Widgets/Popups/Document.php:718 src/Widgets/Popups/Document.php:748
+#: src/Widgets/Site/Author_Box.php:555 src/Widgets/Site/Author_Box.php:657
+#: src/Widgets/Site/Breadcrumbs.php:185 src/Widgets/Site/Nav_Menu.php:712
+#: src/Widgets/Site/Nav_Menu.php:1023 src/Widgets/Site/Nav_Menu.php:1046
 #: src/Widgets/Site/Posts/Archive_Posts.php:116
 #: src/Widgets/Site/Posts/Portfolio.php:394
 #: src/Widgets/Site/Posts/Portfolio.php:426
@@ -4656,17 +4487,14 @@ msgstr "Doygunluk"
 #: src/Widgets/Site/Posts/Skins/Skin_Base.php:644
 #: src/Widgets/Site/Posts/Skins/Skin_Base.php:675
 #: src/Widgets/Site/Posts/Skins/Skin_Base.php:697
-#: src/Widgets/Site/Post_Info.php:555
-#: src/Widgets/Site/Post_Info.php:582
+#: src/Widgets/Site/Post_Info.php:555 src/Widgets/Site/Post_Info.php:582
 #: src/Widgets/Site/Post_Navigation.php:301
 #: src/Widgets/Site/Post_Navigation.php:313
 #: src/Widgets/Site/Post_Navigation.php:365
 #: src/Widgets/Site/Post_Navigation.php:376
 #: src/Widgets/Site/Post_Navigation.php:442
-#: src/Widgets/Site/Search_Form.php:596
-#: src/Widgets/Site/Search_Form.php:615
-#: src/Widgets/Site/Sitemap.php:422
-#: src/Widgets/Site/Sitemap.php:442
+#: src/Widgets/Site/Search_Form.php:596 src/Widgets/Site/Search_Form.php:615
+#: src/Widgets/Site/Sitemap.php:422 src/Widgets/Site/Sitemap.php:442
 #: src/Widgets/Site/Sitemap.php:462
 #: src/Widgets/Woo/controls/woocommerce-product-title.php:96
 #: src/Widgets/Woo/Settings/Site_Settings.php:300
@@ -4780,26 +4608,21 @@ msgid "Redirect"
 msgstr "Yönlendir"
 
 #: src/Widgets/Creative/controls/countdown.php:123
-#: src/Widgets/Forms/Form.php:642
-#: src/Widgets/Forms/Form.php:654
+#: src/Widgets/Forms/Form.php:642 src/Widgets/Forms/Form.php:654
 #: src/Widgets/Forms/Login.php:107
 #: src/Widgets/Popups/Display_Settings/Timing.php:105
-#: src/Widgets/Popups/Document.php:460
-#: src/Widgets/Popups/Document.php:475
+#: src/Widgets/Popups/Document.php:460 src/Widgets/Popups/Document.php:475
 #: src/Widgets/Site/Author_Box.php:151
 #: src/Widgets/Site/Posts/Skins/Skin_Base.php:131
 #: src/Widgets/Site/Posts/Skins/Skin_Cards.php:282
-#: src/Widgets/Site/Post_Navigation.php:136
-#: src/Widgets/Site/Sitemap.php:361
+#: src/Widgets/Site/Post_Navigation.php:136 src/Widgets/Site/Sitemap.php:361
 #: src/Widgets/Woo/Tags/Product_Stock.php:51
 msgid "Hide"
 msgstr "Gizle"
 
 #: src/Widgets/Creative/controls/countdown.php:124
-#: src/Widgets/Forms/Actions/Email.php:84
-#: src/Widgets/Forms/Form.php:617
-#: src/Widgets/Forms/Form.php:618
-#: src/Widgets/Tags/Contact_URL.php:95
+#: src/Widgets/Forms/Actions/Email.php:84 src/Widgets/Forms/Form.php:617
+#: src/Widgets/Forms/Form.php:618 src/Widgets/Tags/Contact_URL.php:95
 msgid "Message"
 msgstr "İleti"
 
@@ -4825,8 +4648,7 @@ msgstr "Blok"
 
 #: src/Widgets/Creative/controls/countdown.php:154
 #: src/Widgets/Forms/Atomic/Recaptcha_Score.php:168
-#: src/Widgets/Forms/Form.php:497
-#: src/Widgets/Forms/Form.php:666
+#: src/Widgets/Forms/Form.php:497 src/Widgets/Forms/Form.php:666
 #: src/Widgets/Site/Post_Info.php:107
 #: src/Widgets/Woo/controls/woocommerce-menu-cart.php:880
 #: src/Widgets/Woo/controls/woocommerce-product-meta.php:29
@@ -4891,16 +4713,11 @@ msgid "Align"
 msgstr "Hizala"
 
 #: src/Widgets/Creative/controls/countdown.php:299
-#: src/Widgets/Extras/controls/lottie.php:355
-#: src/Widgets/Forms/Form.php:1054
-#: src/Widgets/Forms/Form.php:1140
-#: src/Widgets/Forms/Form.php:1362
-#: src/Widgets/Forms/Form.php:1395
-#: src/Widgets/Forms/Form.php:1426
-#: src/Widgets/Forms/Form.php:1454
-#: src/Widgets/Forms/Login.php:318
-#: src/Widgets/Forms/Login.php:357
-#: src/Widgets/Forms/Login.php:409
+#: src/Widgets/Extras/controls/lottie.php:355 src/Widgets/Forms/Form.php:1054
+#: src/Widgets/Forms/Form.php:1140 src/Widgets/Forms/Form.php:1362
+#: src/Widgets/Forms/Form.php:1395 src/Widgets/Forms/Form.php:1426
+#: src/Widgets/Forms/Form.php:1454 src/Widgets/Forms/Login.php:318
+#: src/Widgets/Forms/Login.php:357 src/Widgets/Forms/Login.php:409
 #: src/Widgets/Forms/Login.php:468
 #: src/Widgets/Woo/controls/woocommerce-archive-description.php:36
 #: src/Widgets/Woo/controls/woocommerce-breadcrumb.php:23
@@ -4959,10 +4776,8 @@ msgstr "Kutu ayarları"
 #: src/Widgets/Creative/controls/testimonial-carousel.php:143
 #: src/Widgets/Extras/controls/code-highlight.php:113
 #: src/Widgets/Extras/controls/facebook-page.php:66
-#: src/Widgets/Forms/Form.php:1703
-#: src/Widgets/Loop/controls/off-canvas.php:72
-#: src/Widgets/Popups/Document.php:321
-#: src/Widgets/Site/Nav_Menu.php:691
+#: src/Widgets/Forms/Form.php:1703 src/Widgets/Loop/controls/off-canvas.php:72
+#: src/Widgets/Popups/Document.php:321 src/Widgets/Site/Nav_Menu.php:691
 #: src/Widgets/Site/Post_Info.php:542
 msgid "Height"
 msgstr "Yükseklik"
@@ -4971,10 +4786,8 @@ msgstr "Yükseklik"
 #: src/Widgets/Creative/controls/price-list.php:300
 #: src/Widgets/Creative/controls/table-of-contents.php:230
 #: src/Widgets/Creative/controls/testimonial-carousel.php:446
-#: src/Widgets/Forms/Form.php:1198
-#: src/Widgets/Forms/Form.php:1493
-#: src/Widgets/Forms/Form.php:1707
-#: src/Widgets/Forms/Login.php:392
+#: src/Widgets/Forms/Form.php:1198 src/Widgets/Forms/Form.php:1493
+#: src/Widgets/Forms/Form.php:1707 src/Widgets/Forms/Login.php:392
 #: src/Widgets/Loop/controls/loop-grid.php:689
 #: src/Widgets/Loop/controls/nested-carousel.php:452
 #: src/Widgets/Loop/controls/off-canvas.php:182
@@ -5261,8 +5074,7 @@ msgid "Ideal row height"
 msgstr "İdeal satır yüksekliği"
 
 #: src/Widgets/Creative/controls/gallery.php:127
-#: src/Widgets/Site/Author_Box.php:443
-#: src/Widgets/Site/Author_Box.php:574
+#: src/Widgets/Site/Author_Box.php:443 src/Widgets/Site/Author_Box.php:574
 #: src/Widgets/Site/Post_Navigation.php:408
 msgid "Gap"
 msgstr "Boşluk"
@@ -5597,18 +5409,15 @@ msgstr "Galeri işaretçi rengi (üzerine gelince)"
 #: src/Widgets/Creative/controls/gallery.php:695
 #: src/Widgets/Creative/controls/table-of-contents.php:383
 #: src/Widgets/Extras/controls/video-playlist.php:615
-#: src/Widgets/Forms/Form.php:1644
-#: src/Widgets/Loop/controls/loop-grid.php:515
+#: src/Widgets/Forms/Form.php:1644 src/Widgets/Loop/controls/loop-grid.php:515
 #: src/Widgets/Loop/controls/mega-menu.php:525
 #: src/Widgets/Loop/controls/mega-menu.php:638
 #: src/Widgets/Loop/controls/mega-menu.php:694
 #: src/Widgets/Loop/controls/mega-menu.php:792
 #: src/Widgets/Loop/controls/search.php:785
 #: src/Widgets/Loop/controls/taxonomy-filter.php:284
-#: src/Widgets/Site/Nav_Menu.php:415
-#: src/Widgets/Site/Nav_Menu.php:611
-#: src/Widgets/Site/Nav_Menu.php:832
-#: src/Widgets/Site/Posts/Posts_Base.php:383
+#: src/Widgets/Site/Nav_Menu.php:415 src/Widgets/Site/Nav_Menu.php:611
+#: src/Widgets/Site/Nav_Menu.php:832 src/Widgets/Site/Posts/Posts_Base.php:383
 #: src/Widgets/Woo/controls/wc-archive-products.php:713
 #: src/Widgets/Woo/controls/wc-products.php:571
 #: src/Widgets/Woo/controls/woocommerce-archive-products.php:724
@@ -5722,10 +5531,8 @@ msgstr "Kaydırılacak slayt sayısı"
 #: src/Widgets/Loop/controls/variants/mega-menu.php:576
 #: src/Widgets/Loop/controls/variants/mega-menu.php:595
 #: src/Widgets/Loop/controls/variants/mega-menu.php:658
-#: src/Widgets/Loop/Loop_Document.php:345
-#: src/Widgets/Popups/Document.php:290
-#: src/Widgets/Site/Nav_Menu.php:674
-#: src/Widgets/Site/Post_Info.php:529
+#: src/Widgets/Loop/Loop_Document.php:345 src/Widgets/Popups/Document.php:290
+#: src/Widgets/Site/Nav_Menu.php:674 src/Widgets/Site/Post_Info.php:529
 #: src/Widgets/Site/Search_Form.php:559
 #: src/Widgets/Woo/Settings/Site_Settings.php:571
 msgid "Width"
@@ -5736,8 +5543,7 @@ msgstr "Genişlik"
 #: src/Widgets/Creative/controls/table-of-contents.php:125
 #: src/Widgets/Creative/controls/testimonial-carousel.php:163
 #: src/Widgets/Extras/controls/video-playlist.php:373
-#: src/Widgets/Forms/Form.php:915
-#: src/Widgets/Forms/Login.php:173
+#: src/Widgets/Forms/Form.php:915 src/Widgets/Forms/Login.php:173
 #: src/Widgets/Loop/controls/loop-grid.php:823
 #: src/Widgets/Woo/controls/woocommerce-cart.php:199
 #: src/Widgets/Woo/controls/woocommerce-menu-cart.php:356
@@ -5820,8 +5626,7 @@ msgstr "Etkileşimde duraklat"
 #: src/Widgets/Creative/controls/media-carousel.php:264
 #: src/Widgets/Creative/controls/reviews.php:341
 #: src/Widgets/Creative/controls/testimonial-carousel.php:253
-#: src/Widgets/Forms/Form.php:1307
-#: src/Widgets/Loop/controls/loop-grid.php:584
+#: src/Widgets/Forms/Form.php:1307 src/Widgets/Loop/controls/loop-grid.php:584
 #: src/Widgets/Loop/controls/variants/loop-grid.php:55
 #: src/Widgets/Loop/controls/variants/loop-grid.php:107
 #: src/Widgets/Site/Posts/Load_More_Button.php:191
@@ -6093,8 +5898,7 @@ msgstr "Slayt gösterisinde görünen slayt sayısı"
 #: src/Widgets/Forms/Actions/Integration.php:234
 #: src/Widgets/Forms/Actions/Integration.php:276
 #: src/Widgets/Forms/Actions/Integration.php:330
-#: src/Widgets/Site/Post_Info.php:403
-#: src/Widgets/Site/Sitemap.php:376
+#: src/Widgets/Site/Post_Info.php:403 src/Widgets/Site/Sitemap.php:376
 msgid "List"
 msgstr "Liste"
 
@@ -6108,8 +5912,7 @@ msgstr "Fiyat listesi"
 #: src/Widgets/Woo/controls/woocommerce-product-price.php:16
 #: src/Widgets/Woo/controls/woocommerce-product-related.php:50
 #: src/Widgets/Woo/controls/woocommerce-product-upsell.php:44
-#: src/Widgets/Woo/Mini_Cart.php:103
-#: src/Widgets/Woo/Single_Elements.php:148
+#: src/Widgets/Woo/Mini_Cart.php:103 src/Widgets/Woo/Single_Elements.php:148
 #: src/Widgets/Woo/Skins/Skin_Loop_Product.php:82
 msgid "Price"
 msgstr "Fiyat"
@@ -6185,8 +5988,7 @@ msgstr "Ayırıcı stili"
 #: src/Widgets/Extras/controls/video-playlist.php:695
 #: src/Widgets/Extras/controls/video-playlist.php:756
 #: src/Widgets/Loop/controls/mega-menu.php:442
-#: src/Widgets/Site/Nav_Menu.php:661
-#: src/Widgets/Site/Post_Info.php:477
+#: src/Widgets/Site/Nav_Menu.php:661 src/Widgets/Site/Post_Info.php:477
 #: src/Widgets/Woo/controls/woocommerce-cart.php:298
 #: src/Widgets/Woo/controls/woocommerce-cart.php:584
 #: src/Widgets/Woo/controls/woocommerce-cart.php:938
@@ -6226,8 +6028,7 @@ msgstr "Düz"
 #: src/Widgets/Extras/controls/video-playlist.php:697
 #: src/Widgets/Extras/controls/video-playlist.php:758
 #: src/Widgets/Loop/controls/mega-menu.php:444
-#: src/Widgets/Site/Nav_Menu.php:663
-#: src/Widgets/Site/Post_Info.php:479
+#: src/Widgets/Site/Nav_Menu.php:663 src/Widgets/Site/Post_Info.php:479
 #: src/Widgets/Woo/controls/woocommerce-cart.php:300
 #: src/Widgets/Woo/controls/woocommerce-cart.php:586
 #: src/Widgets/Woo/controls/woocommerce-cart.php:940
@@ -6267,8 +6068,7 @@ msgstr "Noktalı"
 #: src/Widgets/Extras/controls/video-playlist.php:698
 #: src/Widgets/Extras/controls/video-playlist.php:759
 #: src/Widgets/Loop/controls/mega-menu.php:445
-#: src/Widgets/Site/Nav_Menu.php:664
-#: src/Widgets/Site/Post_Info.php:480
+#: src/Widgets/Site/Nav_Menu.php:664 src/Widgets/Site/Post_Info.php:480
 #: src/Widgets/Woo/controls/woocommerce-cart.php:301
 #: src/Widgets/Woo/controls/woocommerce-cart.php:587
 #: src/Widgets/Woo/controls/woocommerce-cart.php:941
@@ -6660,11 +6460,9 @@ msgstr "Ek bilgi dış boşluğu"
 #: src/Widgets/Creative/controls/testimonial-carousel.php:51
 #: src/Widgets/Forms/Actions/Mailing_Services.php:880
 #: src/Widgets/Forms/Actions/Mailing_Services.php:920
-#: src/Widgets/Forms/Form.php:601
-#: src/Widgets/Forms/Form.php:602
+#: src/Widgets/Forms/Form.php:601 src/Widgets/Forms/Form.php:602
 #: src/Widgets/Loop/Taxonomy/Taxonomy_Loop_Provider.php:245
-#: src/Widgets/Site/Author_Box.php:221
-#: src/Widgets/Site/Author_Box.php:528
+#: src/Widgets/Site/Author_Box.php:221 src/Widgets/Site/Author_Box.php:528
 #: src/Widgets/Site/Sitemap.php:191
 #: src/Widgets/Woo/controls/wc-categories.php:88
 msgid "Name"
@@ -6859,14 +6657,10 @@ msgstr "WhatsApp"
 #: src/Widgets/Forms/Actions/Mailing_Services.php:767
 #: src/Widgets/Forms/Atomic/Input.php:91
 #: src/Widgets/Forms/Atomic/Submit_Handler.php:744
-#: src/Widgets/Forms/Form.php:150
-#: src/Widgets/Forms/Form.php:610
-#: src/Widgets/Forms/Form.php:611
-#: src/Widgets/Tags/Author_Info.php:69
-#: src/Widgets/Tags/Contact_URL.php:78
-#: src/Widgets/Tags/Contact_URL.php:93
-#: src/Widgets/Tags/User_Info.php:76
-#: src/Widgets/TagsPlus/User_Field.php:102
+#: src/Widgets/Forms/Form.php:150 src/Widgets/Forms/Form.php:610
+#: src/Widgets/Forms/Form.php:611 src/Widgets/Tags/Author_Info.php:69
+#: src/Widgets/Tags/Contact_URL.php:78 src/Widgets/Tags/Contact_URL.php:93
+#: src/Widgets/Tags/User_Info.php:76 src/Widgets/TagsPlus/User_Field.php:102
 #: src/Widgets/Woo/Checkout.php:237
 msgid "Email"
 msgstr "E-posta"
@@ -6880,7 +6674,7 @@ msgid "Threads"
 msgstr "Threads"
 
 #: src/Widgets/Creative/controls/share-buttons.php:73
-#: src/Widgets/Forms/Submissions/Admin_Page.php:352
+#: src/Widgets/Forms/Submissions/Admin_Page.php:469
 #: src/Widgets/Woo/controls/woocommerce-product-meta.php:23
 msgid "View"
 msgstr "Görünüm"
@@ -6996,8 +6790,7 @@ msgid "Share url"
 msgstr "Paylaşılacak adres"
 
 #: src/Widgets/Creative/controls/share-buttons.php:164
-#: src/Widgets/Forms/Form.php:680
-#: src/Widgets/Forms/Form.php:1253
+#: src/Widgets/Forms/Form.php:680 src/Widgets/Forms/Form.php:1253
 msgid "Buttons"
 msgstr "Düğmeler"
 
@@ -7048,8 +6841,7 @@ msgstr "Üzerine gelince ikincil renk"
 
 #: src/Widgets/Creative/controls/share-buttons.php:288
 #: src/Widgets/Creative/controls/testimonial-carousel.php:432
-#: src/Widgets/Forms/Form.php:1505
-#: src/Widgets/Forms/Login.php:392
+#: src/Widgets/Forms/Form.php:1505 src/Widgets/Forms/Login.php:392
 #: src/Widgets/Loop/controls/loop-grid.php:698
 #: src/Widgets/Woo/controls/wc-add-to-cart.php:256
 msgid "Text padding"
@@ -7058,14 +6850,10 @@ msgstr "Metin iç boşluğu"
 #: src/Widgets/Creative/controls/slides.php:34
 #: src/Widgets/Creative/controls/table-of-contents.php:202
 #: src/Widgets/Creative/controls/testimonial-carousel.php:424
-#: src/Widgets/Forms/Form.php:1159
-#: src/Widgets/Forms/Form.php:1353
-#: src/Widgets/Forms/Form.php:1391
-#: src/Widgets/Forms/Form.php:1417
-#: src/Widgets/Forms/Form.php:1453
-#: src/Widgets/Forms/Form.php:1696
-#: src/Widgets/Popups/Document.php:730
-#: src/Widgets/Popups/Document.php:759
+#: src/Widgets/Forms/Form.php:1159 src/Widgets/Forms/Form.php:1353
+#: src/Widgets/Forms/Form.php:1391 src/Widgets/Forms/Form.php:1417
+#: src/Widgets/Forms/Form.php:1453 src/Widgets/Forms/Form.php:1696
+#: src/Widgets/Popups/Document.php:730 src/Widgets/Popups/Document.php:759
 #: src/Widgets/Woo/controls/woocommerce-menu-cart.php:553
 msgid "Background color"
 msgstr "Arka plan rengi"
@@ -7141,8 +6929,7 @@ msgstr "Slayt açıklaması etiketi"
 msgid "Slider options"
 msgstr "Slayt gösterisi seçenekleri"
 
-#: src/Widgets/Creative/controls/slides.php:389
-#: src/Widgets/Forms/Form.php:279
+#: src/Widgets/Creative/controls/slides.php:389 src/Widgets/Forms/Form.php:279
 #: src/Widgets/Loop/controls/loop-carousel.php:184
 #: src/Widgets/Loop/controls/nested-carousel.php:170
 #: src/Widgets/Loop/controls/search.php:65
@@ -7257,8 +7044,7 @@ msgstr "Nokta rengi"
 #. translators: 1: breakpoint name, 2: comparison sign, 3: width in pixels.
 #, php-format
 #: src/Widgets/Creative/controls/table-of-contents.php:24
-#: src/Widgets/Loop/controls/mega-menu.php:30
-#: src/Widgets/Site/Nav_Menu.php:474
+#: src/Widgets/Loop/controls/mega-menu.php:30 src/Widgets/Site/Nav_Menu.php:474
 msgid "%1$s (%2$s %3$dpx)"
 msgstr "%1$s (%2$s %3$dpx)"
 
@@ -7277,7 +7063,7 @@ msgstr "HTML etiketi"
 #: src/Widgets/Creative/controls/table-of-contents.php:56
 #: src/Widgets/Loop/Taxonomy/Taxonomy_Loop_Provider.php:205
 #: src/Widgets/Site/Query/Group_Control_Query.php:129
-#: assets/js/admin.js:177
+#: assets/js/conditions-picker.js:87
 msgid "Include"
 msgstr "Dahil et"
 
@@ -7293,9 +7079,8 @@ msgstr "Kapsayıcı"
 #: src/Widgets/Creative/controls/table-of-contents.php:80
 #: src/Widgets/Loop/Taxonomy/Taxonomy_Loop_Provider.php:211
 #: src/Widgets/Site/Query/Group_Control_Query.php:183
-#: src/Widgets/Site/Sitemap.php:332
-#: src/Widgets/Woo/controls/wc-products.php:68
-#: assets/js/admin.js:178
+#: src/Widgets/Site/Sitemap.php:332 src/Widgets/Woo/controls/wc-products.php:68
+#: assets/js/conditions-picker.js:88
 msgid "Exclude"
 msgstr "Hariç tut"
 
@@ -7630,8 +7415,7 @@ msgid "Post meta or ACF field of the current post (loop item). Dates for the dat
 msgstr "Geçerli yazının (döngü öğesinin) yazı metası ya da ACF alanı. Tarih karşılaştırmaları AA-GG-YYYY biçimini kullanır; meta tarihleri yaygın biçimlerden çözümlenir."
 
 #: src/Widgets/Effects/Conditions/Ob_Conditions.php:529
-#: src/Widgets/Site/Sitemap.php:130
-#: src/Widgets/TagsPlus/Counter.php:99
+#: src/Widgets/Site/Sitemap.php:130 src/Widgets/TagsPlus/Counter.php:99
 msgid "Post Type"
 msgstr "Yazı Türü"
 
@@ -7640,8 +7424,7 @@ msgid "Post types"
 msgstr "Yazı türleri"
 
 #: src/Widgets/Effects/Conditions/Ob_Conditions.php:532
-#: src/Widgets/Tags/User_Info.php:78
-#: src/Widgets/TagsPlus/User_Field.php:107
+#: src/Widgets/Tags/User_Info.php:78 src/Widgets/TagsPlus/User_Field.php:107
 msgid "User Meta"
 msgstr "Kullanıcı Metası"
 
@@ -7772,8 +7555,7 @@ msgstr "Yönlendiren şunu içerir"
 #: src/Widgets/Woo/controls/woocommerce-product-related.php:64
 #: src/Widgets/Woo/controls/woocommerce-product-upsell.php:58
 #: src/Widgets/Woo/controls/woocommerce-products.php:236
-#: src/Widgets/Woo/Loop_Products.php:67
-#: src/Widgets/Woo/Loop_Products.php:81
+#: src/Widgets/Woo/Loop_Products.php:67 src/Widgets/Woo/Loop_Products.php:81
 #: src/Widgets/Woo/Products.php:45
 #: src/Widgets/Woo/Skins/Skin_Loop_Product.php:40
 msgid "Products"
@@ -7813,8 +7595,7 @@ msgstr "Ürün Stokta"
 #: src/Widgets/Effects/Conditions/Ob_Woo_Conditions.php:285
 #: src/Widgets/Effects/Display_Conditions.php:191
 #: src/Widgets/Effects/Display_Conditions.php:192
-#: src/Widgets/TagsPlus/Post_Field.php:88
-#: views/admin/dashboard.php:31
+#: src/Widgets/TagsPlus/Post_Field.php:88 views/admin/dashboard.php:31
 #: views/admin/migration.php:61
 msgid "Status"
 msgstr "Durum"
@@ -7896,44 +7677,50 @@ msgid "Code"
 msgstr "Kod"
 
 #: src/Widgets/Effects/Custom_Code_Admin.php:83
-msgid "Where it runs"
-msgstr "Çalıştığı yer"
-
-#: src/Widgets/Effects/Custom_Code_Admin.php:111
-msgid "HTML, scripts, styles or meta tags. The code is printed exactly as written."
-msgstr "HTML, betikler, stiller ya da meta etiketleri. Kod yazıldığı gibi basılır."
-
-#: src/Widgets/Effects/Custom_Code_Admin.php:136
-#: src/Widgets/Effects/Custom_Code_Admin.php:219
-msgid "Priority"
-msgstr "Öncelik"
-
-#: src/Widgets/Effects/Custom_Code_Admin.php:142
-msgid "1 prints first."
-msgstr "1 ilk basılır."
-
-#: src/Widgets/Effects/Custom_Code_Admin.php:145
-msgid "Load jQuery before this code"
-msgstr "Bu koddan önce jQuery'yi yükle"
-
-#: src/Widgets/Effects/Custom_Code_Admin.php:148
-#: src/Widgets/Effects/Custom_Code_Admin.php:220
+#: src/Widgets/Effects/Custom_Code_Admin.php:132
+#: src/Widgets/Effects/Custom_Code_Admin.php:237
 #: views/admin/theme-builder.php:100
 msgid "Conditions"
 msgstr "Koşullar"
 
-#: src/Widgets/Effects/Custom_Code_Admin.php:150
+#: src/Widgets/Effects/Custom_Code_Admin.php:84
+msgid "Where it runs"
+msgstr "Çalıştığı yer"
+
+#: src/Widgets/Effects/Custom_Code_Admin.php:112
+msgid "HTML, scripts, styles or meta tags. The code is printed exactly as written."
+msgstr "HTML, betikler, stiller ya da meta etiketleri. Kod yazıldığı gibi basılır."
+
+#: src/Widgets/Effects/Custom_Code_Admin.php:127
+msgid "Choose the pages this code runs on. With no condition it runs on every page."
+msgstr "Bu kodun çalışacağı sayfaları seçin. Koşul yoksa her sayfada çalışır."
+
+#: src/Widgets/Effects/Custom_Code_Admin.php:129
+#: views/admin/theme-builder.php:124
+#: assets/js/editor/template-conditions.js:101
+msgid "Add a condition"
+msgstr "Koşul ekle"
+
+#: src/Widgets/Effects/Custom_Code_Admin.php:134
 msgid "One rule per line, for example include/general, include/singular/page/12 or exclude/archive. Empty: every page."
 msgstr "Her satıra bir kural; örneğin include/general, include/singular/page/12 ya da exclude/archive. Boş: her sayfa."
 
-#: src/Widgets/Effects/Custom_Code_Admin.php:246
+#: src/Widgets/Effects/Custom_Code_Admin.php:158
+#: src/Widgets/Effects/Custom_Code_Admin.php:236
+msgid "Priority"
+msgstr "Öncelik"
+
+#: src/Widgets/Effects/Custom_Code_Admin.php:164
+msgid "1 prints first."
+msgstr "1 ilk basılır."
+
+#: src/Widgets/Effects/Custom_Code_Admin.php:167
+msgid "Load jQuery before this code"
+msgstr "Bu koddan önce jQuery'yi yükle"
+
+#: src/Widgets/Effects/Custom_Code_Admin.php:263
 msgid "Every page"
 msgstr "Her sayfa"
-
-#: src/Widgets/Effects/Display_Conditions.php:99
-#: assets/js/frontend/display-conditions-editor.js:193
-msgid "Display Conditions"
-msgstr "Görüntüleme Koşulları"
 
 #: src/Widgets/Effects/Display_Conditions.php:99
 #: views/admin/theme-builder.php:102
@@ -7971,9 +7758,8 @@ msgstr "Şu tarihte ya da sonrasında"
 
 #: src/Widgets/Effects/Display_Conditions.php:177
 #: src/Widgets/Effects/Display_Conditions.php:179
-#: src/Widgets/Forms/Submissions/Admin_Page.php:327
-#: src/Widgets/Loop/Search.php:149
-#: src/Widgets/Site/Sitemap.php:253
+#: src/Widgets/Forms/Submissions/Admin_Page.php:444
+#: src/Widgets/Loop/Search.php:149 src/Widgets/Site/Sitemap.php:253
 #: views/admin/migration.php:61
 msgid "Pages"
 msgstr "Sayfalar"
@@ -8133,24 +7919,22 @@ msgid "Dynamic tag or custom field key"
 msgstr "Dinamik etiket ya da özel alan anahtarı"
 
 #: src/Widgets/Effects/Display_Conditions.php:221
-#: src/Widgets/Forms/Submissions/Admin_Page.php:406
+#: src/Widgets/Forms/Submissions/Admin_Page.php:523
 msgid "User"
 msgstr "Kullanıcı"
 
 #: src/Widgets/Effects/Display_Conditions.php:221
 #: src/Widgets/Forms/Actions/Email.php:135
 #: src/Widgets/Forms/Atomic/Submit_Handler.php:1026
-#: src/Widgets/Forms/Form.php:159
-#: src/Widgets/Forms/Form_Record.php:297
-#: src/Widgets/Forms/Submissions/Admin_Page.php:298
-#: src/Widgets/Forms/Submissions/Admin_Page.php:404
-#: src/Widgets/Forms/Submissions/Export.php:63
+#: src/Widgets/Forms/Form.php:159 src/Widgets/Forms/Form_Record.php:297
+#: src/Widgets/Forms/Submissions/Admin_Page.php:413
+#: src/Widgets/Forms/Submissions/Admin_Page.php:521
+#: src/Widgets/Forms/Submissions/Export.php:66
 #: src/Widgets/Site/Posts/Skins/Skin_Base.php:415
 #: src/Widgets/Site/Post_Info.php:179
 #: src/Widgets/Site/Query/Group_Control_Query.php:263
 #: src/Widgets/Site/Query/Group_Control_Query.php:302
-#: src/Widgets/Site/Sitemap.php:174
-#: src/Widgets/TagsPlus/Post_Field.php:83
+#: src/Widgets/Site/Sitemap.php:174 src/Widgets/TagsPlus/Post_Field.php:83
 #: src/Widgets/Woo/controls/wc-products.php:52
 #: src/Widgets/Woo/controls/woocommerce-product-related.php:48
 #: src/Widgets/Woo/controls/woocommerce-product-upsell.php:42
@@ -8168,33 +7952,27 @@ msgstr "Kaydırma efektleri"
 
 #: src/Widgets/Effects/Motion_Fx_Group.php:51
 #: src/Widgets/Effects/Motion_Fx_Group.php:165
-#: src/Widgets/Effects/Scroll_Snap.php:82
-#: src/Widgets/Effects/Sticky.php:87
-#: src/Widgets/Forms/Login.php:109
-#: src/Widgets/Site/Nav_Menu.php:648
+#: src/Widgets/Effects/Scroll_Snap.php:82 src/Widgets/Effects/Sticky.php:87
+#: src/Widgets/Forms/Login.php:109 src/Widgets/Site/Nav_Menu.php:648
 #: src/Widgets/Site/Posts/Portfolio.php:188
 #: src/Widgets/Site/Posts/Portfolio.php:224
 #: src/Widgets/Site/Posts/Portfolio.php:284
 #: src/Widgets/Site/Posts/Posts_Base.php:233
 #: src/Widgets/Site/Posts/Skins/Skin_Base.php:161
-#: src/Widgets/Site/Post_Info.php:462
-#: views/admin/dashboard.php:76
+#: src/Widgets/Site/Post_Info.php:462 views/admin/dashboard.php:76
 msgid "Off"
 msgstr "Kapalı"
 
 #: src/Widgets/Effects/Motion_Fx_Group.php:52
 #: src/Widgets/Effects/Motion_Fx_Group.php:166
-#: src/Widgets/Effects/Scroll_Snap.php:81
-#: src/Widgets/Forms/Login.php:108
-#: src/Widgets/Popups/Editor_Settings.php:106
-#: src/Widgets/Site/Nav_Menu.php:649
+#: src/Widgets/Effects/Scroll_Snap.php:81 src/Widgets/Forms/Login.php:108
+#: src/Widgets/Popups/Editor_Settings.php:106 src/Widgets/Site/Nav_Menu.php:649
 #: src/Widgets/Site/Posts/Portfolio.php:189
 #: src/Widgets/Site/Posts/Portfolio.php:225
 #: src/Widgets/Site/Posts/Portfolio.php:285
 #: src/Widgets/Site/Posts/Posts_Base.php:232
 #: src/Widgets/Site/Posts/Skins/Skin_Base.php:162
-#: src/Widgets/Site/Post_Info.php:463
-#: views/admin/dashboard.php:74
+#: src/Widgets/Site/Post_Info.php:463 views/admin/dashboard.php:74
 msgid "On"
 msgstr "Açık"
 
@@ -8392,12 +8170,9 @@ msgstr "Ön yükleyici"
 #: src/Widgets/Effects/Page_Transitions.php:265
 #: src/Widgets/Effects/Page_Transitions.php:321
 #: src/Widgets/Effects/Page_Transitions.php:334
-#: src/Widgets/Extras/controls/lottie.php:205
-#: src/Widgets/Forms/Form.php:1482
-#: src/Widgets/Forms/Login.php:436
-#: src/Widgets/Loop/controls/off-canvas.php:100
-#: src/Widgets/Site/Author_Box.php:687
-#: src/Widgets/Site/Nav_Menu.php:280
+#: src/Widgets/Extras/controls/lottie.php:205 src/Widgets/Forms/Form.php:1482
+#: src/Widgets/Forms/Login.php:436 src/Widgets/Loop/controls/off-canvas.php:100
+#: src/Widgets/Site/Author_Box.php:687 src/Widgets/Site/Nav_Menu.php:280
 msgid "Animation"
 msgstr "Animasyon"
 
@@ -8438,8 +8213,7 @@ msgstr "Ters yönlü iç içe dönen halkalar"
 msgid "Opposing nested rings"
 msgstr "Ters yönlü iç içe halkalar"
 
-#: src/Widgets/Effects/Page_Transitions.php:313
-#: src/Widgets/Forms/Form.php:872
+#: src/Widgets/Effects/Page_Transitions.php:313 src/Widgets/Forms/Form.php:872
 msgid "Progress bar"
 msgstr "İlerleme çubuğu"
 
@@ -8497,20 +8271,15 @@ msgstr "Gösterilmeden önceki gecikme"
 
 #: src/Widgets/Effects/Page_Transitions.php:443
 #: src/Widgets/Extras/controls/facebook-button.php:39
-#: src/Widgets/Forms/Form.php:465
-#: src/Widgets/Forms/Form.php:685
-#: src/Widgets/Forms/Login.php:138
-#: src/Widgets/Loop/controls/loop-grid.php:375
-#: src/Widgets/Popups/Document.php:774
-#: src/Widgets/Site/Nav_Menu.php:1069
+#: src/Widgets/Forms/Form.php:465 src/Widgets/Forms/Form.php:685
+#: src/Widgets/Forms/Login.php:138 src/Widgets/Loop/controls/loop-grid.php:375
+#: src/Widgets/Popups/Document.php:774 src/Widgets/Site/Nav_Menu.php:1069
 #: src/Widgets/Site/Posts/Skins/Skin_Cards.php:178
 #: src/Widgets/Site/Posts/Skins/Skin_Cards.php:239
-#: src/Widgets/Site/Post_Info.php:295
-#: src/Widgets/Site/Post_Info.php:596
+#: src/Widgets/Site/Post_Info.php:295 src/Widgets/Site/Post_Info.php:596
 #: src/Widgets/Site/Post_Navigation.php:389
 #: src/Widgets/Site/Post_Navigation.php:454
-#: src/Widgets/Site/Search_Form.php:222
-#: src/Widgets/Site/Search_Form.php:281
+#: src/Widgets/Site/Search_Form.php:222 src/Widgets/Site/Search_Form.php:281
 #: src/Widgets/Woo/controls/wc-add-to-cart.php:67
 #: src/Widgets/Woo/controls/woocommerce-product-title.php:30
 msgid "Size"
@@ -8622,8 +8391,7 @@ msgid "Markup"
 msgstr "Markup"
 
 #: src/Widgets/Extras/controls/code-highlight.php:23
-#: src/Widgets/Forms/Actions/Email.php:153
-#: src/Widgets/Forms/Form.php:163
+#: src/Widgets/Forms/Actions/Email.php:153 src/Widgets/Forms/Form.php:163
 #: src/Widgets/Forms/Form.php:437
 msgid "HTML"
 msgstr "HTML"
@@ -8895,8 +8663,7 @@ msgstr "Ters zaman sırası"
 #: src/Widgets/Extras/controls/facebook-comments.php:33
 #: src/Widgets/Forms/Actions/Email.php:136
 #: src/Widgets/Forms/Atomic/Submit_Handler.php:1027
-#: src/Widgets/Forms/Form.php:160
-#: src/Widgets/Forms/Form_Record.php:300
+#: src/Widgets/Forms/Form.php:160 src/Widgets/Forms/Form_Record.php:300
 #: src/Widgets/Site/Posts/Skins/Skin_Base.php:416
 #: src/Widgets/Site/Post_Info.php:180
 msgid "Time"
@@ -9174,20 +8941,16 @@ msgstr "İpucu rengi"
 msgid "Tooltip border radius"
 msgstr "İpucu kenar yuvarlaklığı"
 
-#: src/Widgets/Extras/controls/lottie.php:16
-#: src/Widgets/Extras/Lottie.php:30
+#: src/Widgets/Extras/controls/lottie.php:16 src/Widgets/Extras/Lottie.php:30
 msgid "Lottie"
 msgstr "Lottie"
 
 #: src/Widgets/Extras/controls/lottie.php:18
-#: src/Widgets/Site/Author_Box.php:181
-#: src/Widgets/Site/Post_Comments.php:97
+#: src/Widgets/Site/Author_Box.php:181 src/Widgets/Site/Post_Comments.php:97
 #: src/Widgets/Site/Query/Group_Control_Query.php:117
-#: src/Widgets/Site/Sitemap.php:139
-#: src/Widgets/Site/Sitemap.php:150
+#: src/Widgets/Site/Sitemap.php:139 src/Widgets/Site/Sitemap.php:150
 #: src/Widgets/TagsPlus/Post_Source.php:29
-#: src/Widgets/TagsPlus/Term_Meta.php:79
-#: src/Widgets/TagsPlus/User_Field.php:80
+#: src/Widgets/TagsPlus/Term_Meta.php:79 src/Widgets/TagsPlus/User_Field.php:80
 #: src/Widgets/Woo/controls/Group_Control_Posts.php:68
 #: src/Widgets/Woo/controls/wc-categories.php:41
 msgid "Source"
@@ -9326,8 +9089,7 @@ msgid "Simple"
 msgstr "Basit"
 
 #: src/Widgets/Extras/controls/paypal-button.php:22
-#: src/Widgets/Forms/Form.php:515
-#: src/Widgets/Popups/Document.php:794
+#: src/Widgets/Forms/Form.php:515 src/Widgets/Popups/Document.php:794
 #: src/Widgets/Site/Posts/Archive_Posts.php:90
 #: src/Widgets/Woo/controls/wc-archive-products.php:885
 #: src/Widgets/Woo/controls/wc-products.php:36
@@ -9649,8 +9411,7 @@ msgstr "İçerik kaydırma izleyicisi"
 #: src/Widgets/Extras/controls/video-playlist.php:21
 #: src/Widgets/Loop/controls/mega-menu.php:157
 #: src/Widgets/Loop/controls/taxonomy-filter.php:36
-#: src/Widgets/Popups/Document.php:396
-#: src/Widgets/Site/Nav_Menu.php:184
+#: src/Widgets/Popups/Document.php:396 src/Widgets/Site/Nav_Menu.php:184
 #: src/Widgets/Woo/controls/woocommerce-my-account.php:22
 msgid "Horizontal"
 msgstr "Yatay"
@@ -9831,14 +9592,13 @@ msgid "Afn"
 msgstr "AFN"
 
 #: src/Widgets/Extras/controls/stripe-button.php:150
-#: src/Widgets/Forms/Submissions/Admin_Page.php:278
+#: src/Widgets/Forms/Submissions/Admin_Page.php:368
 #: src/Widgets/Loop/Search.php:146
 #: src/Widgets/Loop/Taxonomy/Taxonomy_Loop_Provider.php:303
 #: src/Widgets/Site/Posts/Portfolio.php:555
 #: src/Widgets/Site/Query/Group_Control_Query.php:267
-#: src/Widgets/Site/Sitemap.php:229
-#: views/admin/theme-builder.php:52
-#: assets/js/admin.js:189
+#: src/Widgets/Site/Sitemap.php:229 views/admin/theme-builder.php:52
+#: assets/js/conditions-picker.js:99
 msgid "All"
 msgstr "ALL"
 
@@ -10292,8 +10052,7 @@ msgstr "Oynatma listesi"
 
 #: src/Widgets/Extras/controls/video-playlist.php:22
 #: src/Widgets/Loop/controls/taxonomy-filter.php:37
-#: src/Widgets/Popups/Document.php:427
-#: src/Widgets/Site/Nav_Menu.php:185
+#: src/Widgets/Popups/Document.php:427 src/Widgets/Site/Nav_Menu.php:185
 #: src/Widgets/Woo/controls/woocommerce-my-account.php:21
 msgid "Vertical"
 msgstr "Dikey"
@@ -10863,8 +10622,7 @@ msgid "Coupon content"
 msgstr "Kupon içeriği"
 
 #: src/Widgets/Floating/controls/fb3-coupon-content.php:18
-#: src/Widgets/Woo/Cart.php:146
-#: src/Widgets/Woo/Checkout.php:297
+#: src/Widgets/Woo/Cart.php:146 src/Widgets/Woo/Checkout.php:297
 msgid "Coupon code"
 msgstr "Kupon kodu"
 
@@ -11044,8 +10802,7 @@ msgid "Icons color text"
 msgstr "Simge metin rengi"
 
 #: src/Widgets/Floating/controls/lib7-style-identity.php:30
-#: src/Widgets/Site/Nav_Menu.php:646
-#: src/Widgets/Site/Nav_Menu.php:943
+#: src/Widgets/Site/Nav_Menu.php:646 src/Widgets/Site/Nav_Menu.php:943
 #: src/Widgets/Site/Post_Info.php:460
 #: src/Widgets/Woo/controls/woocommerce-product-meta.php:52
 msgid "Divider"
@@ -11197,8 +10954,7 @@ msgid "Webhook URL from your Discord channel settings."
 msgstr "Discord kanal ayarlarınızdaki webhook adresi."
 
 #: src/Widgets/Forms/Actions/Discord.php:52
-#: src/Widgets/Forms/Actions/Slack.php:54
-#: src/Widgets/Tags/Contact_URL.php:97
+#: src/Widgets/Forms/Actions/Slack.php:54 src/Widgets/Tags/Contact_URL.php:97
 #: src/Widgets/Tags/User_Info.php:72
 msgid "Username"
 msgstr "Kullanıcı adı"
@@ -11252,8 +11008,7 @@ msgstr "Kime"
 msgid "Separate addresses with commas."
 msgstr "Adresleri virgülle ayırın."
 
-#: src/Widgets/Forms/Actions/Email.php:73
-#: src/Widgets/Tags/Contact_URL.php:94
+#: src/Widgets/Forms/Actions/Email.php:73 src/Widgets/Tags/Contact_URL.php:94
 msgid "Subject"
 msgstr "Konu"
 
@@ -11383,12 +11138,10 @@ msgstr "API adresi"
 msgid "Day of cycle"
 msgstr "Döngü günü"
 
-#: src/Widgets/Forms/Actions/Integration.php:289
-#: src/Widgets/Forms/Form.php:41
-#: src/Widgets/Forms/Form.php:993
-#: src/Widgets/Forms/Login.php:250
-#: src/Widgets/Forms/Submissions/Admin_Page.php:298
-#: src/Widgets/Forms/Submissions/Export.php:63
+#: src/Widgets/Forms/Actions/Integration.php:289 src/Widgets/Forms/Form.php:41
+#: src/Widgets/Forms/Form.php:993 src/Widgets/Forms/Login.php:250
+#: src/Widgets/Forms/Submissions/Admin_Page.php:413
+#: src/Widgets/Forms/Submissions/Export.php:66
 msgid "Form"
 msgstr "Form"
 
@@ -11450,8 +11203,7 @@ msgid "MailerLite API key"
 msgstr "MailerLite API anahtarı"
 
 #: src/Widgets/Forms/Actions/Mailing_Services.php:861
-#: src/Widgets/Forms/Atomic/Input.php:91
-#: src/Widgets/Forms/Form.php:153
+#: src/Widgets/Forms/Atomic/Input.php:91 src/Widgets/Forms/Form.php:153
 msgid "Phone"
 msgstr "Telefon"
 
@@ -11547,8 +11299,7 @@ msgstr "Bilinmeyen hata."
 msgid "Only editors see this message."
 msgstr "Bu iletiyi yalnızca editörler görür."
 
-#: src/Widgets/Forms/Atomic/Checkbox.php:55
-#: src/Widgets/Forms/Form.php:156
+#: src/Widgets/Forms/Atomic/Checkbox.php:55 src/Widgets/Forms/Form.php:156
 msgid "Checkbox"
 msgstr "Onay kutusu"
 
@@ -11570,8 +11321,7 @@ msgstr "Seçenek değeri"
 #: src/Widgets/Forms/Atomic/File_Upload.php:139
 #: src/Widgets/Forms/Atomic/Input.php:106
 #: src/Widgets/Forms/Atomic/Select.php:121
-#: src/Widgets/Forms/Atomic/Textarea.php:109
-#: src/Widgets/Forms/Form.php:223
+#: src/Widgets/Forms/Atomic/Textarea.php:109 src/Widgets/Forms/Form.php:223
 msgid "Required"
 msgstr "Zorunlu"
 
@@ -11579,8 +11329,7 @@ msgstr "Zorunlu"
 #: src/Widgets/Forms/Atomic/Hidden.php:106
 #: src/Widgets/Forms/Atomic/Input.php:109
 #: src/Widgets/Forms/Atomic/Select.php:123
-#: src/Widgets/Forms/Atomic/Textarea.php:123
-#: src/Widgets/Forms/Form.php:523
+#: src/Widgets/Forms/Atomic/Textarea.php:123 src/Widgets/Forms/Form.php:523
 msgid "Default value"
 msgstr "Varsayılan değer"
 
@@ -11596,8 +11345,7 @@ msgstr "Tarih seçici"
 msgid "AI agents"
 msgstr "Yapay zekâ ajanları"
 
-#: src/Widgets/Forms/Atomic/File_Upload.php:54
-#: src/Widgets/Forms/Form.php:161
+#: src/Widgets/Forms/Atomic/File_Upload.php:54 src/Widgets/Forms/Form.php:161
 msgid "File upload"
 msgstr "Dosya yükleme"
 
@@ -11621,13 +11369,11 @@ msgstr "Her ikisiyle e-posta"
 msgid "Max file size"
 msgstr "En fazla dosya boyutu"
 
-#: src/Widgets/Forms/Atomic/File_Upload.php:136
-#: src/Widgets/Forms/Form.php:297
+#: src/Widgets/Forms/Atomic/File_Upload.php:136 src/Widgets/Forms/Form.php:297
 msgid "Allowed file types"
 msgstr "İzin verilen dosya türleri"
 
-#: src/Widgets/Forms/Atomic/File_Upload.php:137
-#: src/Widgets/Forms/Form.php:307
+#: src/Widgets/Forms/Atomic/File_Upload.php:137 src/Widgets/Forms/Form.php:307
 msgid "Multiple files"
 msgstr "Birden çok dosya"
 
@@ -11635,18 +11381,14 @@ msgstr "Birden çok dosya"
 msgid "Max files"
 msgstr "En fazla dosya sayısı"
 
-#: src/Widgets/Forms/Atomic/Hidden.php:61
-#: src/Widgets/Forms/Form.php:164
+#: src/Widgets/Forms/Atomic/Hidden.php:61 src/Widgets/Forms/Form.php:164
 msgid "Hidden"
 msgstr "Gizli"
 
 #: src/Widgets/Forms/Atomic/Hidden.php:105
-#: src/Widgets/Forms/Atomic/Label.php:53
-#: src/Widgets/Forms/Form.php:204
-#: src/Widgets/Forms/Form.php:639
-#: src/Widgets/Forms/Form.php:1031
-#: src/Widgets/Forms/Login.php:112
-#: src/Widgets/Forms/Login.php:295
+#: src/Widgets/Forms/Atomic/Label.php:53 src/Widgets/Forms/Form.php:204
+#: src/Widgets/Forms/Form.php:639 src/Widgets/Forms/Form.php:1031
+#: src/Widgets/Forms/Login.php:112 src/Widgets/Forms/Login.php:295
 #: src/Widgets/Site/Post_Navigation.php:163
 #: src/Widgets/Site/Post_Navigation.php:255
 #: src/Widgets/Woo/controls/woocommerce-checkout-page.php:141
@@ -11655,34 +11397,27 @@ msgstr "Gizli"
 msgid "Label"
 msgstr "Etiket"
 
-#: src/Widgets/Forms/Atomic/Honeypot.php:64
-#: src/Widgets/Forms/Form.php:168
+#: src/Widgets/Forms/Atomic/Honeypot.php:64 src/Widgets/Forms/Form.php:168
 msgid "Honeypot"
 msgstr "Bal küpü (honeypot)"
 
-#: src/Widgets/Forms/Atomic/Input.php:48
-#: src/Widgets/Site/Search_Form.php:303
+#: src/Widgets/Forms/Atomic/Input.php:48 src/Widgets/Site/Search_Form.php:303
 msgid "Input"
 msgstr "Giriş alanı"
 
-#: src/Widgets/Forms/Atomic/Input.php:91
-#: src/Widgets/Forms/Form.php:158
-#: src/Widgets/Forms/Form.php:871
-#: src/Widgets/Tags/Contact_URL.php:96
+#: src/Widgets/Forms/Atomic/Input.php:91 src/Widgets/Forms/Form.php:158
+#: src/Widgets/Forms/Form.php:871 src/Widgets/Tags/Contact_URL.php:96
 #: src/Widgets/Woo/controls/wc-categories.php:37
 msgid "Number"
 msgstr "Sayı"
 
-#: src/Widgets/Forms/Atomic/Input.php:91
-#: src/Widgets/Forms/Form.php:162
-#: src/Widgets/Forms/Login.php:219
-#: src/Widgets/Woo/Checkout.php:241
+#: src/Widgets/Forms/Atomic/Input.php:91 src/Widgets/Forms/Form.php:162
+#: src/Widgets/Forms/Login.php:219 src/Widgets/Woo/Checkout.php:241
 msgid "Password"
 msgstr "Parola"
 
 #: src/Widgets/Forms/Atomic/Input.php:104
-#: src/Widgets/Forms/Atomic/Textarea.php:107
-#: src/Widgets/Forms/Form.php:213
+#: src/Widgets/Forms/Atomic/Textarea.php:107 src/Widgets/Forms/Form.php:213
 #: src/Widgets/Site/Search_Form.php:153
 #: src/Widgets/Woo/controls/woocommerce-checkout-page.php:151
 #: src/Widgets/Woo/controls/woocommerce-checkout-page.php:311
@@ -11737,8 +11472,7 @@ msgid "Set up"
 msgstr "Kur"
 
 #: src/Widgets/Forms/Atomic/Recaptcha_Score.php:156
-#: src/Widgets/Forms/Form.php:1264
-#: src/Widgets/Popups/Document.php:387
+#: src/Widgets/Forms/Form.php:1264 src/Widgets/Popups/Document.php:387
 #: src/Widgets/Popups/Document.php:649
 #: src/Widgets/Site/Posts/Load_More_Button.php:144
 msgid "Position"
@@ -11754,8 +11488,7 @@ msgstr "Sağ alt"
 msgid "Bottom left"
 msgstr "Sol alt"
 
-#: src/Widgets/Forms/Atomic/Select.php:103
-#: src/Widgets/Forms/Form.php:389
+#: src/Widgets/Forms/Atomic/Select.php:103 src/Widgets/Forms/Form.php:389
 #: src/Widgets/Tags/Acf/Integration.php:135
 #: src/Widgets/Tags/Acf/Integration.php:170
 msgid "Options"
@@ -11769,13 +11502,11 @@ msgstr "Boş seçenek"
 msgid "Allow multiple selections"
 msgstr "Birden çok seçime izin ver"
 
-#: src/Widgets/Forms/Atomic/Submit_Button.php:54
-#: src/Widgets/Forms/Form.php:727
+#: src/Widgets/Forms/Atomic/Submit_Button.php:54 src/Widgets/Forms/Form.php:727
 msgid "Submit button"
 msgstr "Gönder düğmesi"
 
-#: src/Widgets/Forms/Atomic/Submit_Button.php:77
-#: src/Widgets/Forms/Form.php:734
+#: src/Widgets/Forms/Atomic/Submit_Button.php:77 src/Widgets/Forms/Form.php:734
 #: src/Widgets/Forms/Form.php:1883
 msgid "Submit"
 msgstr "Gönder"
@@ -11833,12 +11564,9 @@ msgid "Invalid action type: %s"
 msgstr "Geçersiz eylem türü: %s"
 
 #: src/Widgets/Forms/Atomic/Submit_Handler.php:747
-#: src/Widgets/Popups/Document.php:68
-#: src/Widgets/Popups/Document.php:548
-#: src/Widgets/Popups/Form_Action.php:34
-#: src/Widgets/Popups/Form_Action.php:59
-#: src/Widgets/Popups/Module.php:152
-#: src/Widgets/Popups/Tag.php:36
+#: src/Widgets/Popups/Document.php:68 src/Widgets/Popups/Document.php:548
+#: src/Widgets/Popups/Form_Action.php:34 src/Widgets/Popups/Form_Action.php:59
+#: src/Widgets/Popups/Module.php:152 src/Widgets/Popups/Tag.php:36
 #: src/Widgets/Popups/Tag.php:88
 msgid "Popup"
 msgstr "Açılır pencere"
@@ -11951,8 +11679,7 @@ msgstr "Açılır pencere eylemi seçilmedi"
 msgid "Text area"
 msgstr "Metin alanı"
 
-#: src/Widgets/Forms/Atomic/Textarea.php:108
-#: src/Widgets/Forms/Form.php:408
+#: src/Widgets/Forms/Atomic/Textarea.php:108 src/Widgets/Forms/Form.php:408
 #: src/Widgets/Forms/Form.php:456
 #: src/Widgets/Woo/controls/wc-archive-products.php:38
 #: src/Widgets/Woo/controls/woocommerce-archive-products.php:49
@@ -12028,8 +11755,7 @@ msgstr "Bu alanı kullanmak için reCAPTCHA v3 anahtarlarınızı Elementor > Ay
 msgid "The captcha check failed: the submission looks automated."
 msgstr "Doğrulama başarısız oldu: gönderim otomatik görünüyor."
 
-#: src/Widgets/Forms/Fields/Tel.php:38
-#: src/Widgets/Forms/Fields/Tel.php:50
+#: src/Widgets/Forms/Fields/Tel.php:38 src/Widgets/Forms/Fields/Tel.php:50
 msgid "Only numbers and phone characters (#, -, *, etc) are accepted."
 msgstr "Yalnızca rakamlar ve telefon karakterleri (#, -, * vb.) kabul edilir."
 
@@ -12106,8 +11832,7 @@ msgstr "reCAPTCHA"
 msgid "reCAPTCHA v3"
 msgstr "reCAPTCHA v3"
 
-#: src/Widgets/Forms/Form.php:235
-#: src/Widgets/Forms/Form.php:1385
+#: src/Widgets/Forms/Form.php:235 src/Widgets/Forms/Form.php:1385
 #: src/Widgets/Forms/Form.php:1449
 msgid "Previous button"
 msgstr "Önceki düğmesi"
@@ -12168,8 +11893,7 @@ msgstr "En erken tarih"
 msgid "Max. date"
 msgstr "En geç tarih"
 
-#: src/Widgets/Forms/Form.php:370
-#: src/Widgets/Forms/Form.php:380
+#: src/Widgets/Forms/Form.php:370 src/Widgets/Forms/Form.php:380
 msgid "Native browser picker"
 msgstr "Tarayıcının kendi seçicisi"
 
@@ -12186,8 +11910,7 @@ msgstr "Çoklu seçim"
 msgid "Inline list"
 msgstr "Satır içi liste"
 
-#: src/Widgets/Forms/Form.php:446
-#: src/Widgets/Forms/Form.php:694
+#: src/Widgets/Forms/Form.php:446 src/Widgets/Forms/Form.php:694
 msgid "Column width"
 msgstr "Sütun genişliği"
 
@@ -12201,19 +11924,16 @@ msgstr "Sıkışık"
 msgid "Badge"
 msgstr "Rozet"
 
-#: src/Widgets/Forms/Form.php:505
-#: src/Widgets/Popups/Document.php:913
+#: src/Widgets/Forms/Form.php:505 src/Widgets/Popups/Document.php:913
 msgid "CSS classes"
 msgstr "CSS sınıfları"
 
-#: src/Widgets/Forms/Form.php:536
-#: src/Widgets/Forms/Form.php:806
+#: src/Widgets/Forms/Form.php:536 src/Widgets/Forms/Form.php:806
 #: src/Widgets/Forms/Form.php:927
 msgid "Unique on the page. Letters, numbers and underscores only."
 msgstr "Sayfada benzersiz olmalı. Yalnızca harf, rakam ve alt çizgi."
 
-#: src/Widgets/Forms/Form.php:580
-#: src/Widgets/Forms/Login.php:111
+#: src/Widgets/Forms/Form.php:580 src/Widgets/Forms/Login.php:111
 msgid "Form fields"
 msgstr "Form alanları"
 
@@ -12225,23 +11945,18 @@ msgstr "Form adı"
 msgid "New Form"
 msgstr "Yeni Form"
 
-#: src/Widgets/Forms/Form.php:629
-#: src/Widgets/Forms/Login.php:116
+#: src/Widgets/Forms/Form.php:629 src/Widgets/Forms/Login.php:116
 msgid "Input size"
 msgstr "Giriş alanı boyutu"
 
-#: src/Widgets/Forms/Form.php:641
-#: src/Widgets/Forms/Form.php:653
+#: src/Widgets/Forms/Form.php:641 src/Widgets/Forms/Form.php:653
 #: src/Widgets/Forms/Login.php:106
 #: src/Widgets/Popups/Display_Settings/Timing.php:104
-#: src/Widgets/Popups/Document.php:461
-#: src/Widgets/Popups/Document.php:476
-#: src/Widgets/Site/Author_Box.php:150
-#: src/Widgets/Site/Posts/Portfolio.php:282
+#: src/Widgets/Popups/Document.php:461 src/Widgets/Popups/Document.php:476
+#: src/Widgets/Site/Author_Box.php:150 src/Widgets/Site/Posts/Portfolio.php:282
 #: src/Widgets/Site/Posts/Skins/Skin_Base.php:130
 #: src/Widgets/Site/Posts/Skins/Skin_Cards.php:281
-#: src/Widgets/Site/Post_Navigation.php:135
-#: src/Widgets/Site/Sitemap.php:362
+#: src/Widgets/Site/Post_Navigation.php:135 src/Widgets/Site/Sitemap.php:362
 #: src/Widgets/Woo/Tags/Product_Stock.php:50
 msgid "Show"
 msgstr "Göster"
@@ -12258,20 +11973,17 @@ msgstr "Etiket konumu"
 msgid "Step buttons"
 msgstr "Adım düğmeleri"
 
-#: src/Widgets/Forms/Form.php:736
-#: src/Widgets/Forms/Form.php:737
+#: src/Widgets/Forms/Form.php:736 src/Widgets/Forms/Form.php:737
 msgid "Send"
 msgstr "Gönder"
 
-#: src/Widgets/Forms/Form.php:757
-#: src/Widgets/Loop/controls/mega-menu.php:579
+#: src/Widgets/Forms/Form.php:757 src/Widgets/Loop/controls/mega-menu.php:579
 #: src/Widgets/Loop/controls/variants/mega-menu.php:61
 #: src/Widgets/Loop/controls/variants/mega-menu.php:491
 msgid "Icon position"
 msgstr "Simge konumu"
 
-#: src/Widgets/Forms/Form.php:802
-#: src/Widgets/Loop/controls/loop-grid.php:432
+#: src/Widgets/Forms/Form.php:802 src/Widgets/Loop/controls/loop-grid.php:432
 #: src/Widgets/Site/Posts/Load_More_Button.php:117
 msgid "Button ID"
 msgstr "Düğme kimliği"
@@ -12288,8 +12000,7 @@ msgstr "Eylem ekle"
 msgid "What happens after a visitor sends the form. Each action adds its settings below."
 msgstr "Ziyaretçi formu gönderdikten sonra olacaklar. Her eylem, ayarlarını aşağıya ekler."
 
-#: src/Widgets/Forms/Form.php:855
-#: src/Widgets/Forms/Form.php:1580
+#: src/Widgets/Forms/Form.php:855 src/Widgets/Forms/Form.php:1580
 msgid "Steps"
 msgstr "Adımlar"
 
@@ -12341,15 +12052,12 @@ msgstr "Zorunlu alan"
 msgid "Columns gap"
 msgstr "Sütun boşluğu"
 
-#: src/Widgets/Forms/Form.php:1015
-#: src/Widgets/Forms/Login.php:257
+#: src/Widgets/Forms/Form.php:1015 src/Widgets/Forms/Login.php:257
 msgid "Rows gap"
 msgstr "Satır boşluğu"
 
-#: src/Widgets/Forms/Form.php:1039
-#: src/Widgets/Forms/Form.php:1094
-#: src/Widgets/Forms/Form.php:1603
-#: src/Widgets/Forms/Login.php:303
+#: src/Widgets/Forms/Form.php:1039 src/Widgets/Forms/Form.php:1094
+#: src/Widgets/Forms/Form.php:1603 src/Widgets/Forms/Login.php:303
 #: src/Widgets/Site/Posts/Portfolio.php:470
 #: src/Widgets/Site/Posts/Posts_Base.php:429
 #: src/Widgets/Site/Posts/Posts_Base.php:522
@@ -12369,19 +12077,15 @@ msgstr "İşaret rengi"
 msgid "HTML field"
 msgstr "HTML alanı"
 
-#: src/Widgets/Forms/Form.php:1216
-#: src/Widgets/Tags/Acf/Text.php:35
-#: src/Widgets/Tags/Author_Info.php:76
-#: src/Widgets/Tags/Pods/Text.php:35
-#: src/Widgets/Tags/Toolset/Text.php:35
-#: src/Widgets/Tags/User_Info.php:66
+#: src/Widgets/Forms/Form.php:1216 src/Widgets/Tags/Acf/Text.php:35
+#: src/Widgets/Tags/Author_Info.php:76 src/Widgets/Tags/Pods/Text.php:35
+#: src/Widgets/Tags/Toolset/Text.php:35 src/Widgets/Tags/User_Info.php:66
 #: src/Widgets/TagsPlus/Post_Field.php:76
 #: src/Widgets/TagsPlus/User_Field.php:93
 msgid "Field"
 msgstr "Alan"
 
-#: src/Widgets/Forms/Form.php:1280
-#: src/Widgets/Loop/controls/mega-menu.php:170
+#: src/Widgets/Forms/Form.php:1280 src/Widgets/Loop/controls/mega-menu.php:170
 #: src/Widgets/Loop/controls/taxonomy-filter.php:55
 #: src/Widgets/Loop/controls/taxonomy-filter.php:94
 #: src/Widgets/Loop/controls/variants/mega-menu.php:22
@@ -12394,13 +12098,11 @@ msgstr "Alan"
 msgid "Stretch"
 msgstr "Yay"
 
-#: src/Widgets/Forms/Form.php:1347
-#: src/Widgets/Forms/Form.php:1411
+#: src/Widgets/Forms/Form.php:1347 src/Widgets/Forms/Form.php:1411
 msgid "Next and submit buttons"
 msgstr "Sonraki ve gönder düğmeleri"
 
-#: src/Widgets/Forms/Form.php:1467
-#: src/Widgets/Forms/Login.php:443
+#: src/Widgets/Forms/Form.php:1467 src/Widgets/Forms/Login.php:443
 msgid "Transition duration"
 msgstr "Geçiş süresi"
 
@@ -12441,8 +12143,7 @@ msgstr "Çok büyük"
 msgid "Global"
 msgstr "Genel"
 
-#: src/Widgets/Forms/Login.php:40
-#: src/Widgets/Woo/Checkout.php:252
+#: src/Widgets/Forms/Login.php:40 src/Widgets/Woo/Checkout.php:252
 msgid "Login"
 msgstr "Giriş"
 
@@ -12462,24 +12163,20 @@ msgstr "Çıkıştan sonra yönlendir"
 msgid "For security, only addresses on this site are used."
 msgstr "Güvenlik için yalnızca bu sitedeki adresler kullanılır."
 
-#: src/Widgets/Forms/Login.php:188
-#: src/Widgets/Forms/Login.php:612
+#: src/Widgets/Forms/Login.php:188 src/Widgets/Forms/Login.php:612
 #: src/Widgets/Woo/Checkout.php:267
 msgid "Lost your password?"
 msgstr "Parolanızı mı unuttunuz?"
 
-#: src/Widgets/Forms/Login.php:190
-#: src/Widgets/Forms/Login.php:621
+#: src/Widgets/Forms/Login.php:190 src/Widgets/Forms/Login.php:621
 msgid "Register"
 msgstr "Kayıt ol"
 
-#: src/Widgets/Forms/Login.php:192
-#: src/Widgets/Woo/Checkout.php:261
+#: src/Widgets/Forms/Login.php:192 src/Widgets/Woo/Checkout.php:261
 msgid "Remember me"
 msgstr "Beni hatırla"
 
-#: src/Widgets/Forms/Login.php:193
-#: src/Widgets/Forms/Login.php:460
+#: src/Widgets/Forms/Login.php:193 src/Widgets/Forms/Login.php:460
 msgid "Logged in message"
 msgstr "Giriş yapılmış iletisi"
 
@@ -12519,7 +12216,7 @@ msgid "Links hover color"
 msgstr "Üzerine gelince bağlantı rengi"
 
 #: src/Widgets/Forms/Login.php:337
-#: src/Widgets/Forms/Submissions/Admin_Page.php:394
+#: src/Widgets/Forms/Submissions/Admin_Page.php:511
 msgid "Fields"
 msgstr "Alanlar"
 
@@ -12537,143 +12234,231 @@ msgstr "Giriş formu"
 msgid "Remember Me"
 msgstr "Beni Hatırla"
 
-#: src/Widgets/Forms/Submissions/Admin_Page.php:65
 #: src/Widgets/Forms/Submissions/Admin_Page.php:66
-#: src/Widgets/Forms/Submissions/Admin_Page.php:191
-#: src/Widgets/Forms/Submissions/Admin_Page.php:273
+#: src/Widgets/Forms/Submissions/Admin_Page.php:67
+#: src/Widgets/Forms/Submissions/Admin_Page.php:248
+#: src/Widgets/Forms/Submissions/Admin_Page.php:363
 msgid "Submissions"
 msgstr "Form Kayıtları"
 
-#: src/Widgets/Forms/Submissions/Admin_Page.php:134
 #: src/Widgets/Forms/Submissions/Admin_Page.php:154
+#: src/Widgets/Forms/Submissions/Admin_Page.php:196
+#: src/Widgets/Forms/Submissions/Admin_Page.php:211
 msgid "You do not have permission to do this."
 msgstr "Bunu yapma izniniz yok."
 
-#: src/Widgets/Forms/Submissions/Admin_Page.php:191
+#: src/Widgets/Forms/Submissions/Admin_Page.php:248
 msgid "Form entries appear here once a form with \"Collect submissions\" receives one."
 msgstr "\"Kayıtları topla\" seçili bir form ilk kaydını aldığında form kayıtları burada görünür."
 
-#: src/Widgets/Forms/Submissions/Admin_Page.php:192
+#: src/Widgets/Forms/Submissions/Admin_Page.php:249
 msgid "No submissions yet."
 msgstr "Henüz kayıt yok."
 
-#: src/Widgets/Forms/Submissions/Admin_Page.php:223
+#: src/Widgets/Forms/Submissions/Admin_Page.php:281
 msgid "Submission moved to the trash."
 msgstr "Kayıt çöpe taşındı."
 
-#: src/Widgets/Forms/Submissions/Admin_Page.php:224
+#: src/Widgets/Forms/Submissions/Admin_Page.php:282
 msgid "Submission restored."
 msgstr "Kayıt geri yüklendi."
 
-#: src/Widgets/Forms/Submissions/Admin_Page.php:225
+#: src/Widgets/Forms/Submissions/Admin_Page.php:283
 msgid "Submission deleted permanently."
 msgstr "Kayıt kalıcı olarak silindi."
 
-#: src/Widgets/Forms/Submissions/Admin_Page.php:256
+#, php-format
+#: src/Widgets/Forms/Submissions/Admin_Page.php:288
+msgid "%s submission moved to the trash."
+msgid_plural "%s submissions moved to the trash."
+msgstr[0] "%s kayıt çöpe taşındı."
+msgstr[1] "%s kayıt çöpe taşındı."
+
+#, php-format
+#: src/Widgets/Forms/Submissions/Admin_Page.php:289
+msgid "%s submission restored."
+msgid_plural "%s submissions restored."
+msgstr[0] "%s kayıt geri yüklendi."
+msgstr[1] "%s kayıt geri yüklendi."
+
+#, php-format
+#: src/Widgets/Forms/Submissions/Admin_Page.php:290
+msgid "%s submission deleted permanently."
+msgid_plural "%s submissions deleted permanently."
+msgstr[0] "%s kayıt kalıcı olarak silindi."
+msgstr[1] "%s kayıt kalıcı olarak silindi."
+
+#, php-format
+#: src/Widgets/Forms/Submissions/Admin_Page.php:291
+msgid "%s submission marked as read."
+msgid_plural "%s submissions marked as read."
+msgstr[0] "%s kayıt okundu olarak işaretlendi."
+msgstr[1] "%s kayıt okundu olarak işaretlendi."
+
+#, php-format
+#: src/Widgets/Forms/Submissions/Admin_Page.php:292
+msgid "%s submission marked as unread."
+msgid_plural "%s submissions marked as unread."
+msgstr[0] "%s kayıt okunmadı olarak işaretlendi."
+msgstr[1] "%s kayıt okunmadı olarak işaretlendi."
+
+#: src/Widgets/Forms/Submissions/Admin_Page.php:331
+msgid "Filter by form"
+msgstr "Forma göre süz"
+
+#: src/Widgets/Forms/Submissions/Admin_Page.php:332
+msgid "All forms"
+msgstr "Tüm formlar"
+
+#: src/Widgets/Forms/Submissions/Admin_Page.php:339
+msgid "From date"
+msgstr "Başlangıç tarihi"
+
+#: src/Widgets/Forms/Submissions/Admin_Page.php:340
+msgid "To date"
+msgstr "Bitiş tarihi"
+
+#: src/Widgets/Forms/Submissions/Admin_Page.php:345
 msgid "Search submissions"
 msgstr "Kayıtlarda ara"
 
-#: src/Widgets/Forms/Submissions/Admin_Page.php:257
-#: src/Widgets/Forms/Submissions/Admin_Page.php:258
-#: src/Widgets/Loop/Search.php:67
-#: src/Widgets/Site/Search_Form.php:156
-#: src/Widgets/Site/Search_Form.php:192
-#: src/Widgets/Site/Search_Form.php:205
-#: src/Widgets/Site/Search_Form.php:730
-#: src/Widgets/Site/Search_Form.php:735
-#: src/Widgets/Site/Search_Form.php:739
-#: src/Widgets/Site/Search_Form.php:748
+#: src/Widgets/Forms/Submissions/Admin_Page.php:346
+#: src/Widgets/Forms/Submissions/Admin_Page.php:347
+#: src/Widgets/Loop/Search.php:67 src/Widgets/Site/Search_Form.php:156
+#: src/Widgets/Site/Search_Form.php:192 src/Widgets/Site/Search_Form.php:205
+#: src/Widgets/Site/Search_Form.php:730 src/Widgets/Site/Search_Form.php:735
+#: src/Widgets/Site/Search_Form.php:739 src/Widgets/Site/Search_Form.php:748
 msgid "Search"
 msgstr "Ara"
 
-#: src/Widgets/Forms/Submissions/Admin_Page.php:271
+#: src/Widgets/Forms/Submissions/Admin_Page.php:350
+msgid "Clear filters"
+msgstr "Süzgeçleri temizle"
+
+#: src/Widgets/Forms/Submissions/Admin_Page.php:361
 msgid "Export CSV"
 msgstr "CSV olarak dışa aktar"
 
-#: src/Widgets/Forms/Submissions/Admin_Page.php:273
+#: src/Widgets/Forms/Submissions/Admin_Page.php:363
 msgid "Entries sent through your forms."
 msgstr "Formlarınız üzerinden gönderilen kayıtlar."
 
-#: src/Widgets/Forms/Submissions/Admin_Page.php:276
+#: src/Widgets/Forms/Submissions/Admin_Page.php:366
 msgid "Filter by status"
 msgstr "Duruma göre süz"
 
-#: src/Widgets/Forms/Submissions/Admin_Page.php:279
+#: src/Widgets/Forms/Submissions/Admin_Page.php:369
 msgid "Trash"
 msgstr "Çöp"
 
-#: src/Widgets/Forms/Submissions/Admin_Page.php:293
+#: src/Widgets/Forms/Submissions/Admin_Page.php:383
 msgid "No submissions match your search."
 msgstr "Aramanızla eşleşen kayıt yok."
 
-#: src/Widgets/Forms/Submissions/Admin_Page.php:293
+#: src/Widgets/Forms/Submissions/Admin_Page.php:383
 msgid "No submissions here."
 msgstr "Burada kayıt yok."
 
-#: src/Widgets/Forms/Submissions/Admin_Page.php:298
-msgid "Main field"
-msgstr "Ana alan"
-
-#: src/Widgets/Forms/Submissions/Admin_Page.php:314
-msgid "New"
-msgstr "Yeni"
-
-#: src/Widgets/Forms/Submissions/Admin_Page.php:354
+#: src/Widgets/Forms/Submissions/Admin_Page.php:389
+#: src/Widgets/Forms/Submissions/Admin_Page.php:471
 msgid "Restore"
 msgstr "Geri yükle"
 
-#: src/Widgets/Forms/Submissions/Admin_Page.php:355
+#: src/Widgets/Forms/Submissions/Admin_Page.php:390
+#: src/Widgets/Forms/Submissions/Admin_Page.php:472
 msgid "Delete permanently"
 msgstr "Kalıcı olarak sil"
 
-#: src/Widgets/Forms/Submissions/Admin_Page.php:357
+#: src/Widgets/Forms/Submissions/Admin_Page.php:393
+#: src/Widgets/Forms/Submissions/Admin_Page.php:474
 msgid "Move to trash"
 msgstr "Çöpe taşı"
 
-#: src/Widgets/Forms/Submissions/Admin_Page.php:370
+#: src/Widgets/Forms/Submissions/Admin_Page.php:394
+msgid "Mark as read"
+msgstr "Okundu olarak işaretle"
+
+#: src/Widgets/Forms/Submissions/Admin_Page.php:395
+msgid "Mark as unread"
+msgstr "Okunmadı olarak işaretle"
+
+#: src/Widgets/Forms/Submissions/Admin_Page.php:398
+msgid "Delete the selected submissions permanently? This cannot be undone."
+msgstr "Seçili kayıtlar kalıcı olarak silinsin mi? Bu işlem geri alınamaz."
+
+#: src/Widgets/Forms/Submissions/Admin_Page.php:404
+#: src/Widgets/Forms/Submissions/Admin_Page.php:405
+msgid "Bulk actions"
+msgstr "Toplu işlemler"
+
+#: src/Widgets/Forms/Submissions/Admin_Page.php:409
+#: src/Widgets/Woo/Checkout.php:300
+msgid "Apply"
+msgstr "Uygula"
+
+#: src/Widgets/Forms/Submissions/Admin_Page.php:412
+msgid "Select all"
+msgstr "Tümünü seç"
+
+#: src/Widgets/Forms/Submissions/Admin_Page.php:413
+msgid "Main field"
+msgstr "Ana alan"
+
+#. translators: %d: submission number.
+#, php-format
+#: src/Widgets/Forms/Submissions/Admin_Page.php:428
+msgid "Select submission #%d"
+msgstr "#%d numaralı kaydı seç"
+
+#: src/Widgets/Forms/Submissions/Admin_Page.php:431
+msgid "New"
+msgstr "Yeni"
+
+#: src/Widgets/Forms/Submissions/Admin_Page.php:487
+#: src/Widgets/Forms/Submissions/Rest.php:294
 msgid "Submission not found"
 msgstr "Kayıt bulunamadı"
 
-#: src/Widgets/Forms/Submissions/Admin_Page.php:371
+#: src/Widgets/Forms/Submissions/Admin_Page.php:488
 msgid "Back to submissions"
 msgstr "Kayıtlara dön"
 
-#: src/Widgets/Forms/Submissions/Admin_Page.php:390
+#: src/Widgets/Forms/Submissions/Admin_Page.php:507
 #: src/Widgets/Loop/Loop_Builder.php:135
 msgid "Back"
 msgstr "Geri"
 
 #. translators: %d: submission number.
 #, php-format
-#: src/Widgets/Forms/Submissions/Admin_Page.php:392
+#: src/Widgets/Forms/Submissions/Admin_Page.php:509
 msgid "Submission #%d"
 msgstr "Kayıt #%d"
 
-#: src/Widgets/Forms/Submissions/Admin_Page.php:406
+#: src/Widgets/Forms/Submissions/Admin_Page.php:523
 msgid "Guest"
 msgstr "Misafir"
 
-#: src/Widgets/Forms/Submissions/Admin_Page.php:407
+#: src/Widgets/Forms/Submissions/Admin_Page.php:524
 msgid "IP address"
 msgstr "IP adresi"
 
-#: src/Widgets/Forms/Submissions/Admin_Page.php:408
+#: src/Widgets/Forms/Submissions/Admin_Page.php:525
 msgid "Browser"
 msgstr "Tarayıcı"
 
-#: src/Widgets/Forms/Submissions/Admin_Page.php:410
+#: src/Widgets/Forms/Submissions/Admin_Page.php:527
 msgid "Details"
 msgstr "Ayrıntılar"
 
-#: src/Widgets/Forms/Submissions/Admin_Page.php:421
+#: src/Widgets/Forms/Submissions/Admin_Page.php:538
 msgid "Done"
 msgstr "Tamamlandı"
 
-#: src/Widgets/Forms/Submissions/Admin_Page.php:421
+#: src/Widgets/Forms/Submissions/Admin_Page.php:538
 msgid "Failed"
 msgstr "Başarısız"
 
-#: src/Widgets/Forms/Submissions/Export.php:63
+#: src/Widgets/Forms/Submissions/Export.php:66
 msgid "Page address"
 msgstr "Sayfa adresi"
 
@@ -12703,8 +12488,7 @@ msgstr "Bu şablona erişemezsiniz."
 msgid "OpenBuilder starter templates cannot be deleted."
 msgstr "OpenBuilder başlangıç şablonları silinemez."
 
-#: src/Widgets/Library/Source.php:160
-#: src/Widgets/Library/Source.php:170
+#: src/Widgets/Library/Source.php:160 src/Widgets/Library/Source.php:170
 msgid "OpenBuilder starter templates cannot be changed."
 msgstr "OpenBuilder başlangıç şablonları değiştirilemez."
 
@@ -12751,8 +12535,7 @@ msgstr "Eşit yükseklik"
 #: src/Widgets/Loop/controls/loop-carousel.php:110
 #: src/Widgets/Loop/controls/loop-grid.php:242
 #: src/Widgets/Loop/Loop_Document.php:376
-#: src/Widgets/Site/Posts/Portfolio.php:255
-#: src/Widgets/Site/Posts/Posts.php:82
+#: src/Widgets/Site/Posts/Portfolio.php:255 src/Widgets/Site/Posts/Posts.php:82
 #: src/Widgets/Woo/controls/wc-archive-products.php:75
 #: src/Widgets/Woo/controls/woocommerce-archive-products.php:86
 #: src/Widgets/Woo/controls/woocommerce-products.php:75
@@ -13444,8 +13227,7 @@ msgid "Item layout"
 msgstr "Öğe düzeni"
 
 #: src/Widgets/Loop/controls/mega-menu.php:158
-#: src/Widgets/Site/Nav_Menu.php:186
-#: src/Widgets/Site/Nav_Menu.php:802
+#: src/Widgets/Site/Nav_Menu.php:186 src/Widgets/Site/Nav_Menu.php:802
 msgid "Dropdown"
 msgstr "Açılır menü"
 
@@ -14213,20 +13995,16 @@ msgstr "Seçili öğe"
 
 #: src/Widgets/Loop/controls/taxonomy-filter.php:20
 #: src/Widgets/Loop/controls/taxonomy-filter.php:27
-#: src/Widgets/Popups/Form_Action.php:49
-#: src/Widgets/Site/Post_Info.php:256
+#: src/Widgets/Popups/Form_Action.php:49 src/Widgets/Site/Post_Info.php:256
 #: src/Widgets/Site/Query/Group_Control_Query.php:291
 #: src/Widgets/Tags/User_Info.php:69
 msgid "Choose"
 msgstr "Seçin"
 
 #: src/Widgets/Loop/controls/taxonomy-filter.php:25
-#: src/Widgets/Site/Posts/Portfolio.php:296
-#: src/Widgets/Site/Post_Info.php:263
-#: src/Widgets/Site/Sitemap.php:131
-#: src/Widgets/Tags/Internal_URL.php:82
-#: src/Widgets/Tags/Post_Terms.php:79
-#: src/Widgets/TagsPlus/Counter.php:110
+#: src/Widgets/Site/Posts/Portfolio.php:296 src/Widgets/Site/Post_Info.php:263
+#: src/Widgets/Site/Sitemap.php:131 src/Widgets/Tags/Internal_URL.php:82
+#: src/Widgets/Tags/Post_Terms.php:79 src/Widgets/TagsPlus/Counter.php:110
 #: src/Widgets/TagsPlus/Term_Meta.php:92
 #: src/Widgets/Woo/Tags/Product_Terms.php:59
 msgid "Taxonomy"
@@ -14316,8 +14094,7 @@ msgstr "Taksonomi süzgeci kenar yuvarlaklığı"
 msgid "Taxonomy filter padding"
 msgstr "Taksonomi süzgeci iç boşluğu"
 
-#: src/Widgets/Loop/Loop_Builder.php:131
-#: views/assets/settings.php:27
+#: src/Widgets/Loop/Loop_Builder.php:131 views/assets/settings.php:27
 msgid "Save Changes"
 msgstr "Değişiklikleri Kaydet"
 
@@ -14325,8 +14102,8 @@ msgstr "Değişiklikleri Kaydet"
 msgid "Would you like to save the changes you've made?"
 msgstr "Yaptığınız değişiklikleri kaydetmek ister misiniz?"
 
-#: src/Widgets/Loop/Loop_Builder.php:133
-#: views/admin/theme-builder.php:129
+#: src/Widgets/Loop/Loop_Builder.php:133 views/admin/theme-builder.php:129
+#: assets/js/editor/template-conditions.js:99
 #: assets/js/frontend/display-conditions-editor.js:196
 msgid "Save"
 msgstr "Kaydet"
@@ -14384,34 +14161,27 @@ msgstr "Sıfırdan başlayan sıra"
 msgid "Continue across pages"
 msgstr "Sayfalar boyunca sürdür"
 
-#: src/Widgets/Loop/Mega_Menu.php:35
-#: src/Widgets/Site/Nav_Menu.php:57
-#: src/Widgets/Site/Nav_Menu.php:136
-#: src/Widgets/Site/Nav_Menu.php:145
+#: src/Widgets/Loop/Mega_Menu.php:35 src/Widgets/Site/Nav_Menu.php:57
+#: src/Widgets/Site/Nav_Menu.php:136 src/Widgets/Site/Nav_Menu.php:145
 msgid "Menu"
 msgstr "Menü"
 
 #. translators: %d: item number.
 #, php-format
-#: src/Widgets/Loop/Mega_Menu.php:90
-#: src/Widgets/Loop/Mega_Menu.php:109
+#: src/Widgets/Loop/Mega_Menu.php:90 src/Widgets/Loop/Mega_Menu.php:109
 msgid "Item #%d"
 msgstr "Öğe #%d"
 
-#: src/Widgets/Loop/Mega_Menu.php:535
-#: src/Widgets/Site/Nav_Menu.php:1321
+#: src/Widgets/Loop/Mega_Menu.php:535 src/Widgets/Site/Nav_Menu.php:1321
 msgid "Menu Toggle"
 msgstr "Menü Düğmesi"
 
-#: src/Widgets/Loop/Mega_Menu.php:596
-#: src/Widgets/Loop/Off_Canvas_Tag.php:79
-#: src/Widgets/Popups/Module.php:181
-#: views/admin/theme-builder.php:120
+#: src/Widgets/Loop/Mega_Menu.php:596 src/Widgets/Loop/Off_Canvas_Tag.php:79
+#: src/Widgets/Popups/Module.php:181 views/admin/theme-builder.php:120
 msgid "Close"
 msgstr "Kapat"
 
-#: src/Widgets/Loop/Mega_Menu.php:597
-#: src/Widgets/Loop/Off_Canvas_Tag.php:78
+#: src/Widgets/Loop/Mega_Menu.php:597 src/Widgets/Loop/Off_Canvas_Tag.php:78
 #: views/admin/dashboard.php:82
 msgid "Open"
 msgstr "Aç"
@@ -14428,29 +14198,24 @@ msgstr "Slayt #%d"
 msgid "of"
 msgstr "/"
 
-#: src/Widgets/Loop/Off_Canvas.php:35
-#: src/Widgets/Loop/Off_Canvas_Tag.php:36
+#: src/Widgets/Loop/Off_Canvas.php:35 src/Widgets/Loop/Off_Canvas_Tag.php:36
 #: src/Widgets/Tags/Off_Canvas.php:35
 msgid "Off-Canvas"
 msgstr "Yan Panel"
 
-#: src/Widgets/Loop/Off_Canvas_Tag.php:74
-#: src/Widgets/Popups/Form_Action.php:46
-#: src/Widgets/Popups/Tag.php:74
-#: src/Widgets/Tags/Contact_URL.php:112
+#: src/Widgets/Loop/Off_Canvas_Tag.php:74 src/Widgets/Popups/Form_Action.php:46
+#: src/Widgets/Popups/Tag.php:74 src/Widgets/Tags/Contact_URL.php:112
 #: src/Widgets/Tags/Off_Canvas.php:78
 msgid "Action"
 msgstr "Eylem"
 
-#: src/Widgets/Loop/Off_Canvas_Tag.php:80
-#: src/Widgets/Site/Search_Form.php:241
+#: src/Widgets/Loop/Off_Canvas_Tag.php:80 src/Widgets/Site/Search_Form.php:241
 #: src/Widgets/Site/Search_Form.php:584
 #: src/Widgets/Woo/controls/woocommerce-menu-cart.php:384
 msgid "Toggle"
 msgstr "Aç/Kapat"
 
-#: src/Widgets/Loop/Off_Canvas_Tag.php:88
-#: src/Widgets/Tags/Off_Canvas.php:92
+#: src/Widgets/Loop/Off_Canvas_Tag.php:88 src/Widgets/Tags/Off_Canvas.php:92
 msgid "Off-Canvas widget"
 msgstr "Yan panel bileşeni"
 
@@ -14545,21 +14310,9 @@ msgstr "Üst öğe"
 msgid "Include By"
 msgstr "Şuna Göre Dahil Et"
 
-#: src/Widgets/Loop/Taxonomy/Taxonomy_Loop_Provider.php:230
-#: src/Widgets/Site/Post_Comments.php:111
-#: src/Widgets/Site/Query/Group_Control_Query.php:134
-#: src/Widgets/Site/Query/Group_Control_Query.php:205
-#: src/Widgets/Site/Query/Group_Control_Related.php:78
-#: src/Widgets/Site/Sitemap.php:346
-#: src/Widgets/Tags/Internal_URL.php:108
-#: src/Widgets/Woo/controls/Group_Control_Posts.php:72
-msgid "Search & Select"
-msgstr "Ara ve Seç"
-
 #: src/Widgets/Loop/Taxonomy/Taxonomy_Loop_Provider.php:241
 #: src/Widgets/Site/Query/Group_Control_Query.php:298
-#: src/Widgets/Site/Sitemap.php:170
-#: src/Widgets/Site/Sitemap.php:186
+#: src/Widgets/Site/Sitemap.php:170 src/Widgets/Site/Sitemap.php:186
 msgid "Order By"
 msgstr "Sıralama Ölçütü"
 
@@ -14835,8 +14588,7 @@ msgstr "Ekrana sığdır"
 msgid "Content position"
 msgstr "İçerik konumu"
 
-#: src/Widgets/Popups/Document.php:473
-#: src/Widgets/Popups/Document.php:640
+#: src/Widgets/Popups/Document.php:473 src/Widgets/Popups/Document.php:640
 msgid "Close button"
 msgstr "Kapat düğmesi"
 
@@ -14922,8 +14674,7 @@ msgstr "Kural"
 msgid "Hide on"
 msgstr "Şurada gizle"
 
-#: src/Widgets/Popups/Editor_Settings.php:150
-#: assets/js/admin.js:182
+#: src/Widgets/Popups/Editor_Settings.php:150 assets/js/conditions-picker.js:92
 msgid "Where"
 msgstr "Nerede"
 
@@ -14943,8 +14694,7 @@ msgstr "Görüntüleme koşulları"
 msgid "Entire site"
 msgstr "Tüm site"
 
-#: src/Widgets/Popups/Form_Action.php:50
-#: src/Widgets/Popups/Tag.php:78
+#: src/Widgets/Popups/Form_Action.php:50 src/Widgets/Popups/Tag.php:78
 msgid "Open a popup"
 msgstr "Bir açılır pencere aç"
 
@@ -14952,8 +14702,7 @@ msgstr "Bir açılır pencere aç"
 msgid "Close this popup"
 msgstr "Bu açılır pencereyi kapat"
 
-#: src/Widgets/Popups/Form_Action.php:70
-#: src/Widgets/Popups/Tag.php:99
+#: src/Widgets/Popups/Form_Action.php:70 src/Widgets/Popups/Tag.php:99
 msgid "Never show it again"
 msgstr "Bir daha gösterme"
 
@@ -14977,8 +14726,7 @@ msgstr "Yalnızca içerik erişimi, tasarımda ya da yapıda değişikliğe izin
 msgid "Author Box"
 msgstr "Yazar Kutusu"
 
-#: src/Widgets/Site/Author_Box.php:176
-#: src/Widgets/Tags/Author_Info.php:33
+#: src/Widgets/Site/Author_Box.php:176 src/Widgets/Tags/Author_Info.php:33
 msgid "Author Info"
 msgstr "Yazar Bilgisi"
 
@@ -14986,8 +14734,7 @@ msgstr "Yazar Bilgisi"
 msgid "Current Author"
 msgstr "Geçerli Yazar"
 
-#: src/Widgets/Site/Author_Box.php:191
-#: src/Widgets/Site/Author_Box.php:207
+#: src/Widgets/Site/Author_Box.php:191 src/Widgets/Site/Author_Box.php:207
 msgid "Profile Picture"
 msgstr "Profil Resmi"
 
@@ -14995,8 +14742,7 @@ msgstr "Profil Resmi"
 msgid "Picture Size"
 msgstr "Resim Boyutu"
 
-#: src/Widgets/Site/Author_Box.php:216
-#: src/Widgets/Tags/User_Info.php:71
+#: src/Widgets/Site/Author_Box.php:216 src/Widgets/Tags/User_Info.php:71
 #: src/Widgets/TagsPlus/User_Field.php:97
 msgid "Display Name"
 msgstr "Görünen Ad"
@@ -15005,10 +14751,8 @@ msgstr "Görünen Ad"
 msgid "John Doe"
 msgstr "John Doe"
 
-#: src/Widgets/Site/Author_Box.php:257
-#: src/Widgets/Tags/Author_Info.php:71
-#: src/Widgets/Tags/User_Info.php:77
-#: src/Widgets/TagsPlus/User_Field.php:103
+#: src/Widgets/Site/Author_Box.php:257 src/Widgets/Tags/Author_Info.php:71
+#: src/Widgets/Tags/User_Info.php:77 src/Widgets/TagsPlus/User_Field.php:103
 msgid "Website"
 msgstr "Web sitesi"
 
@@ -15016,19 +14760,16 @@ msgstr "Web sitesi"
 msgid "Posts Archive"
 msgstr "Yazı Arşivi"
 
-#: src/Widgets/Site/Author_Box.php:261
-#: src/Widgets/Site/Author_Box.php:274
+#: src/Widgets/Site/Author_Box.php:261 src/Widgets/Site/Author_Box.php:274
 msgid "Where the name and picture link to."
 msgstr "Adın ve resmin bağlandığı yer."
 
-#: src/Widgets/Site/Author_Box.php:265
-#: src/Widgets/Site/Author_Box.php:281
+#: src/Widgets/Site/Author_Box.php:265 src/Widgets/Site/Author_Box.php:281
 #: src/Widgets/Site/Author_Box.php:535
 msgid "Biography"
 msgstr "Biyografi"
 
-#: src/Widgets/Site/Author_Box.php:266
-#: src/Widgets/Site/Author_Box.php:294
+#: src/Widgets/Site/Author_Box.php:266 src/Widgets/Site/Author_Box.php:294
 msgid "Archive Button"
 msgstr "Arşiv Düğmesi"
 
@@ -15056,26 +14797,20 @@ msgstr "Görsel Boyutu"
 #: src/Widgets/Site/Posts/Load_More_Button.php:296
 #: src/Widgets/Site/Posts/Skins/Skin_Cards.php:319
 #: src/Widgets/Site/Posts/Skins/Skin_Classic.php:134
-#: src/Widgets/Site/Search_Form.php:368
-#: src/Widgets/Site/Search_Form.php:413
+#: src/Widgets/Site/Search_Form.php:368 src/Widgets/Site/Search_Form.php:413
 msgid "Border Color"
 msgstr "Kenarlık Rengi"
 
-#: src/Widgets/Site/Author_Box.php:480
-#: src/Widgets/Site/Author_Box.php:699
-#: src/Widgets/Site/Nav_Menu.php:959
-#: src/Widgets/Site/Nav_Menu.php:1083
+#: src/Widgets/Site/Author_Box.php:480 src/Widgets/Site/Author_Box.php:699
+#: src/Widgets/Site/Nav_Menu.php:959 src/Widgets/Site/Nav_Menu.php:1083
 #: src/Widgets/Site/Posts/Skins/Skin_Cards.php:328
 #: src/Widgets/Site/Posts/Skins/Skin_Classic.php:66
-#: src/Widgets/Site/Search_Form.php:437
-#: src/Widgets/Site/Search_Form.php:651
+#: src/Widgets/Site/Search_Form.php:437 src/Widgets/Site/Search_Form.php:651
 msgid "Border Width"
 msgstr "Kenarlık Kalınlığı"
 
-#: src/Widgets/Site/Author_Box.php:492
-#: src/Widgets/Site/Author_Box.php:715
-#: src/Widgets/Site/Nav_Menu.php:778
-#: src/Widgets/Site/Nav_Menu.php:887
+#: src/Widgets/Site/Author_Box.php:492 src/Widgets/Site/Author_Box.php:715
+#: src/Widgets/Site/Nav_Menu.php:778 src/Widgets/Site/Nav_Menu.php:887
 #: src/Widgets/Site/Nav_Menu.php:1096
 #: src/Widgets/Site/Posts/Load_More_Button.php:345
 #: src/Widgets/Site/Posts/Portfolio.php:364
@@ -15083,26 +14818,19 @@ msgstr "Kenarlık Kalınlığı"
 #: src/Widgets/Site/Posts/Skins/Skin_Cards.php:166
 #: src/Widgets/Site/Posts/Skins/Skin_Cards.php:339
 #: src/Widgets/Site/Posts/Skins/Skin_Classic.php:76
-#: src/Widgets/Site/Search_Form.php:451
-#: src/Widgets/Site/Search_Form.php:667
+#: src/Widgets/Site/Search_Form.php:451 src/Widgets/Site/Search_Form.php:667
 msgid "Border Radius"
 msgstr "Kenar Yuvarlaklığı"
 
-#: src/Widgets/Site/Author_Box.php:630
-#: src/Widgets/Site/Author_Box.php:667
-#: src/Widgets/Site/Nav_Menu.php:854
-#: src/Widgets/Site/Nav_Menu.php:1035
-#: src/Widgets/Site/Nav_Menu.php:1057
-#: src/Widgets/Site/Posts/Portfolio.php:384
+#: src/Widgets/Site/Author_Box.php:630 src/Widgets/Site/Author_Box.php:667
+#: src/Widgets/Site/Nav_Menu.php:854 src/Widgets/Site/Nav_Menu.php:1035
+#: src/Widgets/Site/Nav_Menu.php:1057 src/Widgets/Site/Posts/Portfolio.php:384
 #: src/Widgets/Site/Posts/Skins/Skin_Cards.php:145
 #: src/Widgets/Site/Posts/Skins/Skin_Cards.php:310
 #: src/Widgets/Site/Posts/Skins/Skin_Classic.php:126
-#: src/Widgets/Site/Search_Form.php:356
-#: src/Widgets/Site/Search_Form.php:401
-#: src/Widgets/Site/Search_Form.php:509
-#: src/Widgets/Site/Search_Form.php:532
-#: src/Widgets/Site/Search_Form.php:604
-#: src/Widgets/Site/Search_Form.php:626
+#: src/Widgets/Site/Search_Form.php:356 src/Widgets/Site/Search_Form.php:401
+#: src/Widgets/Site/Search_Form.php:509 src/Widgets/Site/Search_Form.php:532
+#: src/Widgets/Site/Search_Form.php:604 src/Widgets/Site/Search_Form.php:626
 msgid "Background Color"
 msgstr "Arka Plan Rengi"
 
@@ -15113,13 +14841,11 @@ msgstr "Yazar resmi"
 
 #. translators: %s: person name.
 #, php-format
-#: src/Widgets/Site/Author_Box.php:830
-#: src/Widgets/Site/Post_Info.php:900
+#: src/Widgets/Site/Author_Box.php:830 src/Widgets/Site/Post_Info.php:900
 msgid "Picture of %s"
 msgstr "%s adlı yazarın resmi"
 
-#: src/Widgets/Site/Breadcrumbs.php:39
-#: src/Widgets/Site/Breadcrumbs.php:88
+#: src/Widgets/Site/Breadcrumbs.php:39 src/Widgets/Site/Breadcrumbs.php:88
 #: src/Widgets/Site/Breadcrumbs.php:143
 msgid "Breadcrumbs"
 msgstr "Sayfa Yolu"
@@ -15174,8 +14900,7 @@ msgstr "Açılır menüyü sayfa genişliğine getirir."
 msgid "Text Align"
 msgstr "Metin Hizalaması"
 
-#: src/Widgets/Site/Nav_Menu.php:365
-#: src/Widgets/Site/Nav_Menu.php:1005
+#: src/Widgets/Site/Nav_Menu.php:365 src/Widgets/Site/Nav_Menu.php:1005
 msgid "Toggle Button"
 msgstr "Aç/Kapat Düğmesi"
 
@@ -15196,8 +14921,7 @@ msgstr "Düğme Hizalaması"
 msgid "Main Menu"
 msgstr "Ana Menü"
 
-#: src/Widgets/Site/Nav_Menu.php:598
-#: src/Widgets/Site/Nav_Menu.php:624
+#: src/Widgets/Site/Nav_Menu.php:598 src/Widgets/Site/Nav_Menu.php:624
 msgid "Pointer Color"
 msgstr "İşaretçi Rengi"
 
@@ -15205,22 +14929,18 @@ msgstr "İşaretçi Rengi"
 msgid "Pointer Width"
 msgstr "İşaretçi Kalınlığı"
 
-#: src/Widgets/Site/Nav_Menu.php:753
-#: src/Widgets/Site/Nav_Menu.php:910
+#: src/Widgets/Site/Nav_Menu.php:753 src/Widgets/Site/Nav_Menu.php:910
 #: src/Widgets/Site/Posts/Skins/Skin_Cards.php:350
 msgid "Horizontal Padding"
 msgstr "Yatay İç Boşluk"
 
-#: src/Widgets/Site/Nav_Menu.php:757
-#: src/Widgets/Site/Nav_Menu.php:925
+#: src/Widgets/Site/Nav_Menu.php:757 src/Widgets/Site/Nav_Menu.php:925
 #: src/Widgets/Site/Posts/Skins/Skin_Cards.php:365
 msgid "Vertical Padding"
 msgstr "Dikey İç Boşluk"
 
-#: src/Widgets/Site/Nav_Menu.php:762
-#: src/Widgets/Site/Posts/Portfolio.php:455
-#: src/Widgets/Site/Posts/Posts_Base.php:411
-#: src/Widgets/Site/Post_Info.php:415
+#: src/Widgets/Site/Nav_Menu.php:762 src/Widgets/Site/Posts/Portfolio.php:455
+#: src/Widgets/Site/Posts/Posts_Base.php:411 src/Widgets/Site/Post_Info.php:415
 msgid "Space Between"
 msgstr "Aradaki Boşluk"
 
@@ -15526,8 +15246,7 @@ msgstr "Etkin temanın yorum listesini ve formunu kullanır."
 
 #: src/Widgets/Site/Post_Comments.php:100
 #: src/Widgets/Site/Query/Group_Control_Query.php:195
-#: src/Widgets/Site/Sitemap.php:336
-#: src/Widgets/TagsPlus/Post_Source.php:33
+#: src/Widgets/Site/Sitemap.php:336 src/Widgets/TagsPlus/Post_Source.php:33
 msgid "Current Post"
 msgstr "Geçerli Yazı"
 
@@ -15543,13 +15262,11 @@ msgstr "Yorumları yazının Tartışma kutusundan ya da WordPress tartışma ay
 msgid "Post Info"
 msgstr "Yazı Bilgisi"
 
-#: src/Widgets/Site/Post_Info.php:182
-#: src/Widgets/TagsPlus/Counter.php:78
+#: src/Widgets/Site/Post_Info.php:182 src/Widgets/TagsPlus/Counter.php:78
 msgid "Terms"
 msgstr "Terimler"
 
-#: src/Widgets/Site/Post_Info.php:191
-#: src/Widgets/Tags/Current_Date_Time.php:59
+#: src/Widgets/Site/Post_Info.php:191 src/Widgets/Tags/Current_Date_Time.php:59
 #: src/Widgets/TagsPlus/Post_Field.php:100
 #: src/Widgets/TagsPlus/User_Field.php:115
 msgid "Date Format"
@@ -15566,13 +15283,11 @@ msgstr "Özel Tarih Biçimi"
 #. translators: %s: date format letters.
 #. translators: %s: time format letters.
 #, php-format
-#: src/Widgets/Site/Post_Info.php:217
-#: src/Widgets/Site/Post_Info.php:251
+#: src/Widgets/Site/Post_Info.php:217 src/Widgets/Site/Post_Info.php:251
 msgid "Letters you can use: %s"
 msgstr "Kullanabileceğiniz harfler: %s"
 
-#: src/Widgets/Site/Post_Info.php:225
-#: src/Widgets/Tags/Current_Date_Time.php:77
+#: src/Widgets/Site/Post_Info.php:225 src/Widgets/Tags/Current_Date_Time.php:77
 msgid "Time Format"
 msgstr "Saat Biçimi"
 
@@ -15580,20 +15295,17 @@ msgstr "Saat Biçimi"
 msgid "Custom Time Format"
 msgstr "Özel Saat Biçimi"
 
-#: src/Widgets/Site/Post_Info.php:314
-#: src/Widgets/Site/Post_Info.php:744
+#: src/Widgets/Site/Post_Info.php:314 src/Widgets/Site/Post_Info.php:744
 msgid "No Comments"
 msgstr "Yorum Yok"
 
-#: src/Widgets/Site/Post_Info.php:315
-#: src/Widgets/Site/Post_Info.php:745
+#: src/Widgets/Site/Post_Info.php:315 src/Widgets/Site/Post_Info.php:745
 msgid "One Comment"
 msgstr "Bir Yorum"
 
 #. translators: %s: number of comments.
 #, php-format
-#: src/Widgets/Site/Post_Info.php:317
-#: src/Widgets/Site/Post_Info.php:747
+#: src/Widgets/Site/Post_Info.php:317 src/Widgets/Site/Post_Info.php:747
 msgid "%s Comments"
 msgstr "%s Yorum"
 
@@ -15601,13 +15313,11 @@ msgstr "%s Yorum"
 msgid "Choose Icon"
 msgstr "Simge Seç"
 
-#: src/Widgets/Site/Post_Info.php:494
-#: views/assets/fonts.php:22
+#: src/Widgets/Site/Post_Info.php:494 views/assets/fonts.php:22
 msgid "Weight"
 msgstr "Kalınlık"
 
-#: src/Widgets/Site/Post_Info.php:631
-#: src/Widgets/Site/Sitemap.php:384
+#: src/Widgets/Site/Post_Info.php:631 src/Widgets/Site/Sitemap.php:384
 msgid "Indent"
 msgstr "Girinti"
 
@@ -15735,8 +15445,7 @@ msgstr "İlişkili"
 msgid "Shown when nothing related is found. Manually selected posts appear in random order."
 msgstr "İlişkili bir şey bulunamadığında gösterilir. Elle seçilen yazılar rastgele sırada görünür."
 
-#: src/Widgets/Site/Search_Form.php:47
-#: src/Widgets/Site/Search_Form.php:125
+#: src/Widgets/Site/Search_Form.php:47 src/Widgets/Site/Search_Form.php:125
 msgid "Search Form"
 msgstr "Arama Formu"
 
@@ -15748,8 +15457,7 @@ msgstr "Bu, eski Arama Formu bileşenidir. Yeni tasarımlarda daha yeni olan Ara
 msgid "Full Screen"
 msgstr "Tam Ekran"
 
-#: src/Widgets/Site/Search_Form.php:311
-#: src/Widgets/Site/Search_Form.php:547
+#: src/Widgets/Site/Search_Form.php:311 src/Widgets/Site/Search_Form.php:547
 #: src/Widgets/Site/Search_Form.php:641
 msgid "Icon Size"
 msgstr "Simge Boyutu"
@@ -15762,8 +15470,7 @@ msgstr "Kaplama Rengi"
 msgid "Close this search box."
 msgstr "Bu arama kutusunu kapat."
 
-#: src/Widgets/Site/Sitemap.php:42
-#: src/Widgets/Site/Sitemap.php:92
+#: src/Widgets/Site/Sitemap.php:42 src/Widgets/Site/Sitemap.php:92
 msgid "Sitemap"
 msgstr "Site Haritası"
 
@@ -15795,14 +15502,10 @@ msgstr "Madde İmi"
 msgid "Disc"
 msgstr "Daire"
 
-#: src/Widgets/Tags/Acf/Color.php:33
-#: src/Widgets/Tags/Acf/Date_Time.php:33
-#: src/Widgets/Tags/Acf/File.php:32
-#: src/Widgets/Tags/Acf/Gallery.php:33
-#: src/Widgets/Tags/Acf/Image.php:33
-#: src/Widgets/Tags/Acf/Integration.php:29
-#: src/Widgets/Tags/Acf/Number.php:35
-#: src/Widgets/Tags/Acf/Text.php:35
+#: src/Widgets/Tags/Acf/Color.php:33 src/Widgets/Tags/Acf/Date_Time.php:33
+#: src/Widgets/Tags/Acf/File.php:32 src/Widgets/Tags/Acf/Gallery.php:33
+#: src/Widgets/Tags/Acf/Image.php:33 src/Widgets/Tags/Acf/Integration.php:29
+#: src/Widgets/Tags/Acf/Number.php:35 src/Widgets/Tags/Acf/Text.php:35
 #: src/Widgets/Tags/Acf/Url.php:33
 msgid "ACF"
 msgstr "ACF"
@@ -15811,8 +15514,7 @@ msgstr "ACF"
 msgid "Color Picker Field"
 msgstr "Renk Seçici Alanı"
 
-#: src/Widgets/Tags/Acf/Date_Time.php:33
-#: src/Widgets/Tags/Pods/Date_Time.php:33
+#: src/Widgets/Tags/Acf/Date_Time.php:33 src/Widgets/Tags/Pods/Date_Time.php:33
 msgid "Date Time Field"
 msgstr "Tarih ve Saat Alanı"
 
@@ -15820,14 +15522,12 @@ msgstr "Tarih ve Saat Alanı"
 msgid "File Field"
 msgstr "Dosya Alanı"
 
-#: src/Widgets/Tags/Acf/Gallery.php:33
-#: src/Widgets/Tags/Pods/Gallery.php:33
+#: src/Widgets/Tags/Acf/Gallery.php:33 src/Widgets/Tags/Pods/Gallery.php:33
 #: src/Widgets/Tags/Toolset/Gallery.php:33
 msgid "Gallery Field"
 msgstr "Galeri Alanı"
 
-#: src/Widgets/Tags/Acf/Image.php:33
-#: src/Widgets/Tags/Pods/Image.php:33
+#: src/Widgets/Tags/Acf/Image.php:33 src/Widgets/Tags/Pods/Image.php:33
 #: src/Widgets/Tags/Toolset/Image.php:33
 msgid "Image Field"
 msgstr "Görsel Alanı"
@@ -15843,8 +15543,7 @@ msgstr "Anahtar"
 msgid "Number Field"
 msgstr "Sayı Alanı"
 
-#: src/Widgets/Tags/Acf/Url.php:33
-#: src/Widgets/Tags/Pods/Url.php:33
+#: src/Widgets/Tags/Acf/Url.php:33 src/Widgets/Tags/Pods/Url.php:33
 #: src/Widgets/Tags/Toolset/Url.php:33
 msgid "URL Field"
 msgstr "Adres Alanı"
@@ -15853,10 +15552,8 @@ msgstr "Adres Alanı"
 msgid "Archive Meta"
 msgstr "Arşiv Metası"
 
-#: src/Widgets/Tags/Archive_Meta.php:73
-#: src/Widgets/Tags/Author_Meta.php:43
-#: src/Widgets/Tags/User_Info.php:86
-#: src/Widgets/TagsPlus/Post_Field.php:113
+#: src/Widgets/Tags/Archive_Meta.php:73 src/Widgets/Tags/Author_Meta.php:43
+#: src/Widgets/Tags/User_Info.php:86 src/Widgets/TagsPlus/Post_Field.php:113
 #: src/Widgets/TagsPlus/Post_Field_URL.php:81
 #: src/Widgets/TagsPlus/Term_Meta.php:103
 #: src/Widgets/TagsPlus/User_Field.php:126
@@ -15871,8 +15568,7 @@ msgstr "Yazar Biyografisi"
 msgid "Author Email"
 msgstr "Yazar E-postası"
 
-#: src/Widgets/Tags/Author_Info.php:67
-#: src/Widgets/Tags/User_Info.php:75
+#: src/Widgets/Tags/Author_Info.php:67 src/Widgets/Tags/User_Info.php:75
 msgid "Bio"
 msgstr "Biyografi"
 
@@ -16024,19 +15720,15 @@ msgstr "Yan panel bileşeni"
 msgid "Select Off-canvas"
 msgstr "Yan Panel Seçin"
 
-#: src/Widgets/Tags/Pods/Date.php:35
-#: src/Widgets/Tags/Pods/Date_Time.php:33
-#: src/Widgets/Tags/Pods/Gallery.php:33
-#: src/Widgets/Tags/Pods/Image.php:33
+#: src/Widgets/Tags/Pods/Date.php:35 src/Widgets/Tags/Pods/Date_Time.php:33
+#: src/Widgets/Tags/Pods/Gallery.php:33 src/Widgets/Tags/Pods/Image.php:33
 #: src/Widgets/Tags/Pods/Integration.php:29
-#: src/Widgets/Tags/Pods/Numeric.php:35
-#: src/Widgets/Tags/Pods/Text.php:35
+#: src/Widgets/Tags/Pods/Numeric.php:35 src/Widgets/Tags/Pods/Text.php:35
 #: src/Widgets/Tags/Pods/Url.php:33
 msgid "Pods"
 msgstr "Pods"
 
-#: src/Widgets/Tags/Pods/Date.php:35
-#: src/Widgets/Tags/Toolset/Date.php:35
+#: src/Widgets/Tags/Pods/Date.php:35 src/Widgets/Tags/Toolset/Date.php:35
 msgid "Date Field"
 msgstr "Tarih Alanı"
 
@@ -16078,12 +15770,10 @@ msgstr "İstek Parametresi"
 msgid "Parameter Name"
 msgstr "Parametre Adı"
 
-#: src/Widgets/Tags/Toolset/Date.php:35
-#: src/Widgets/Tags/Toolset/Gallery.php:33
+#: src/Widgets/Tags/Toolset/Date.php:35 src/Widgets/Tags/Toolset/Gallery.php:33
 #: src/Widgets/Tags/Toolset/Image.php:33
 #: src/Widgets/Tags/Toolset/Integration.php:29
-#: src/Widgets/Tags/Toolset/Text.php:35
-#: src/Widgets/Tags/Toolset/Url.php:33
+#: src/Widgets/Tags/Toolset/Text.php:35 src/Widgets/Tags/Toolset/Url.php:33
 msgid "Toolset"
 msgstr "Toolset"
 
@@ -16091,13 +15781,11 @@ msgstr "Toolset"
 msgid "User Info"
 msgstr "Kullanıcı Bilgisi"
 
-#: src/Widgets/Tags/User_Info.php:73
-#: src/Widgets/TagsPlus/User_Field.php:98
+#: src/Widgets/Tags/User_Info.php:73 src/Widgets/TagsPlus/User_Field.php:98
 msgid "First Name"
 msgstr "Ad"
 
-#: src/Widgets/Tags/User_Info.php:74
-#: src/Widgets/TagsPlus/User_Field.php:99
+#: src/Widgets/Tags/User_Info.php:74 src/Widgets/TagsPlus/User_Field.php:99
 msgid "Last Name"
 msgstr "Soyad"
 
@@ -16286,8 +15974,7 @@ msgstr "Rol Etiketi"
 msgid "Custom Add To Cart"
 msgstr "Özel Sepete Ekle"
 
-#: src/Widgets/Woo/Add_To_Cart.php:154
-#: src/Widgets/Woo/Add_To_Cart.php:169
+#: src/Widgets/Woo/Add_To_Cart.php:154 src/Widgets/Woo/Add_To_Cart.php:169
 #: src/Widgets/Woo/Elements.php:74
 msgid "Please set a valid product"
 msgstr "Lütfen geçerli bir ürün belirleyin"
@@ -16350,10 +16037,6 @@ msgstr "Kupon kodunuzu girmek için tıklayın"
 msgid "If you have a coupon code, please apply it below."
 msgstr "Kupon kodunuz varsa lütfen aşağıda uygulayın."
 
-#: src/Widgets/Woo/Checkout.php:300
-msgid "Apply"
-msgstr "Uygula"
-
 #: src/Widgets/Woo/Conditions/Product_Archive.php:46
 msgid "Product Archive"
 msgstr "Ürün Arşivi"
@@ -16400,8 +16083,7 @@ msgstr "Başlık metni hizalaması"
 #: src/Widgets/Woo/controls/wc-add-to-cart.php:16
 #: src/Widgets/Woo/controls/wc-elements.php:16
 #: src/Widgets/Woo/controls/wc-single-elements.php:16
-#: src/Widgets/Woo/Mini_Cart.php:89
-#: src/Widgets/Woo/Tags/Add_To_Cart_URL.php:65
+#: src/Widgets/Woo/Mini_Cart.php:89 src/Widgets/Woo/Tags/Add_To_Cart_URL.php:65
 #: src/Widgets/Woo/Tags/Tag_Product_Control.php:38
 msgid "Product"
 msgstr "Ürün"
@@ -19929,8 +19611,7 @@ msgstr "WooCommerce Sayfaları"
 msgid "Your cart is currently empty."
 msgstr "Sepetiniz şu anda boş."
 
-#: src/Widgets/Woo/Loop_Products.php:74
-#: src/Widgets/Woo/Loop_Products.php:88
+#: src/Widgets/Woo/Loop_Products.php:74 src/Widgets/Woo/Loop_Products.php:88
 #: src/Widgets/Woo/Skins/Skin_Loop_Product_Taxonomy.php:39
 msgid "Product taxonomy"
 msgstr "Ürün taksonomisi"
@@ -20237,8 +19918,7 @@ msgstr "Açık modüller"
 msgid "Everything OpenBuilder gives you for free. Open a feature or check whether its module is on."
 msgstr "OpenBuilder'ın size ücretsiz verdiği her şey. Bir özelliği açın ya da modülünün açık olup olmadığına bakın."
 
-#: views/admin/dashboard.php:72
-#: views/admin/modules.php:44
+#: views/admin/dashboard.php:72 views/admin/modules.php:44
 msgid "Coming soon"
 msgstr "Yakında"
 
@@ -20364,15 +20044,13 @@ msgid "Not shown anywhere yet"
 msgstr "Henüz hiçbir yerde gösterilmiyor"
 
 #: views/admin/theme-builder.php:117
+#: assets/js/editor/template-conditions.js:106
 msgid "Where should this template show?"
 msgstr "Bu şablon nerede gösterilsin?"
 
-#: views/admin/theme-builder.php:124
-msgid "Add a condition"
-msgstr "Koşul ekle"
-
 #: views/admin/theme-builder.php:128
-#: assets/js/frontend/display-conditions-editor.js:229
+#: assets/js/editor/template-conditions.js:102
+#: assets/js/frontend/display-conditions-editor.js:230
 msgid "Cancel"
 msgstr "Vazgeç"
 
@@ -20476,7 +20154,7 @@ msgstr "Var olan bir şablonu seçin ya da yeni bir tane oluşturup döngünüz�
 msgid "Create a template"
 msgstr "Şablon oluştur"
 
-#: assets/js/admin.js:94
+#: assets/js/admin.js:94 assets/js/editor/template-conditions.js:52
 msgid "Something went wrong. Please try again."
 msgstr "Bir şeyler ters gitti. Lütfen yeniden deneyin."
 
@@ -20492,27 +20170,26 @@ msgstr "Modül kapatıldı."
 msgid "Scanning…"
 msgstr "Taranıyor…"
 
-#: assets/js/admin.js:176
-msgid "Include or exclude"
-msgstr "Dahil et ya da hariç tut"
+#. translators: %s: template names.
+#: assets/js/admin.js:191 assets/js/editor/template-conditions.js:75
+msgid "Saved. These templates use the same condition, so the more specific one wins: %s"
+msgstr "Kaydedildi. Bu şablonlar aynı koşulu kullanıyor, bu yüzden daha belirli olan kazanır: %s"
 
-#: assets/js/admin.js:188
-msgid "Which"
-msgstr "Hangisi"
-
-#: assets/js/admin.js:189
-msgid "Specific item"
-msgstr "Belirli öğe"
-
-#: assets/js/admin.js:251
+#: assets/js/conditions-picker.js:70
 msgid "Remove condition"
 msgstr "Koşulu kaldır"
 
-#. translators: %s: template names.
-#, js-format
-#: assets/js/admin.js:303
-msgid "Saved. These templates use the same condition, so the more specific one wins: %s"
-msgstr "Kaydedildi. Bu şablonlar aynı koşulu kullanıyor, bu yüzden daha belirli olan kazanır: %s"
+#: assets/js/conditions-picker.js:86
+msgid "Include or exclude"
+msgstr "Dahil et ya da hariç tut"
+
+#: assets/js/conditions-picker.js:98
+msgid "Which"
+msgstr "Hangisi"
+
+#: assets/js/conditions-picker.js:99
+msgid "Specific item"
+msgstr "Belirli öğe"
 
 #: assets/js/editor/library-tab.js:49
 msgid "All categories"
@@ -20538,7 +20215,10 @@ msgstr "Kategoriye göre süz"
 msgid "Search templates"
 msgstr "Şablonlarda ara"
 
-#, js-format
+#: assets/js/editor/template-conditions.js:82
+msgid "Conditions saved."
+msgstr "Koşullar kaydedildi."
+
 #: assets/js/frontend/display-conditions-editor.js:35
 msgid "%d rule"
 msgid_plural "%d rules"
@@ -20577,55 +20257,55 @@ msgstr "AA-GG-YYYY biçiminde geçerli bir tarih girin."
 msgid "OR"
 msgstr "VEYA"
 
-#, js-format
-#: assets/js/frontend/display-conditions-editor.js:204
+#. translators: %d: number of the group.
+#: assets/js/frontend/display-conditions-editor.js:205
 msgid "Group %d"
 msgstr "Grup %d"
 
-#: assets/js/frontend/display-conditions-editor.js:206
+#: assets/js/frontend/display-conditions-editor.js:207
 msgid "AND"
 msgstr "VE"
 
-#: assets/js/frontend/display-conditions-editor.js:208
+#: assets/js/frontend/display-conditions-editor.js:209
 msgid "Condition"
 msgstr "Koşul"
 
-#: assets/js/frontend/display-conditions-editor.js:217
+#: assets/js/frontend/display-conditions-editor.js:218
 msgid "Comparator"
 msgstr "Karşılaştırma"
 
-#: assets/js/frontend/display-conditions-editor.js:221
+#: assets/js/frontend/display-conditions-editor.js:222
 msgid "Unknown condition. Its saved values will be preserved."
 msgstr "Bilinmeyen koşul. Kayıtlı değerleri korunacak."
 
-#: assets/js/frontend/display-conditions-editor.js:222
+#: assets/js/frontend/display-conditions-editor.js:223
 msgid "Remove rule"
 msgstr "Kuralı kaldır"
 
-#: assets/js/frontend/display-conditions-editor.js:224
+#: assets/js/frontend/display-conditions-editor.js:225
 msgid "Add rule"
 msgstr "Kural ekle"
 
-#: assets/js/frontend/display-conditions-editor.js:224
+#: assets/js/frontend/display-conditions-editor.js:225
 msgid "Remove group"
 msgstr "Grubu kaldır"
 
-#: assets/js/frontend/display-conditions-editor.js:228
+#: assets/js/frontend/display-conditions-editor.js:229
 msgid "Add OR group"
 msgstr "VEYA grubu ekle"
 
-#: assets/js/frontend/display-conditions-editor.js:230
+#: assets/js/frontend/display-conditions-editor.js:231
 msgid "All rules in a group must match. Any matching group displays the element. Current date, day and time use UTC; the Date Range and Weekday & Time conditions use the site timezone."
 msgstr "Bir gruptaki tüm kurallar eşleşmelidir. Eşleşen herhangi bir grup öğeyi gösterir. Geçerli tarih, gün ve saat UTC kullanır; Tarih Aralığı ile Gün ve Saat koşulları sitenin saat dilimini kullanır."
 
-#: assets/js/frontend/display-conditions-editor.js:232
+#: assets/js/frontend/display-conditions-editor.js:233
 msgid "Saved rules could not be read. Cancel to preserve them."
 msgstr "Kayıtlı kurallar okunamadı. Korumak için vazgeçin."
 
-#: assets/js/frontend/display-conditions-editor.js:236
+#: assets/js/frontend/display-conditions-editor.js:237
 msgid "Complete every rule: select at least one value and enter valid dates and times."
 msgstr "Her kuralı tamamlayın: en az bir değer seçin, geçerli tarih ve saatler girin."
 
-#: assets/js/frontend/display-conditions-editor.js:243
+#: assets/js/frontend/display-conditions-editor.js:244
 msgid "Could not save conditions. Please try again."
 msgstr "Koşullar kaydedilemedi. Lütfen yeniden deneyin."
