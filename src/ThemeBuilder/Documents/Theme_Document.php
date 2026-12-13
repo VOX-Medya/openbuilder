@@ -28,6 +28,11 @@ abstract class Theme_Document extends Library_Document {
 	const LOCATION_META_KEY = '_elementor_location';
 
 	/**
+	 * Kit export group: theme templates travel apart from saved site templates.
+	 */
+	const EXPORT_GROUP = 'theme-builder';
+
+	/**
 	 * {@inheritdoc}
 	 */
 	public static function get_properties() {

@@ -18,6 +18,7 @@ Added after the first wave:
 - Custom code, custom fonts and icons, custom CSS, custom attributes, role manager (content-only editing) and WP-CLI commands.
 - ACF and SCF dynamic tags, 12 additional `ob-*` tags, advanced output options, extra loop sources and 13 additional display conditions.
 - OpenBuilder tab in the template library, removal of upgrade promotions.
+- Elementor Kit export, import and revert of theme templates (header, footer, single, archive, popup, loop item and the rest) with their display conditions, without the premium add-on. Conditions that point at one page, term or author follow it by slug; occupied locations are kept unless the import is told to override.
 
 Fixed after the cross-review of 13 December 2026:
 
