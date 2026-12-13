@@ -141,6 +141,7 @@ class Module {
 		}
 		wp_register_script( 'openbuilder-conditions-picker', OPENBUILDER_URL . 'assets/js/conditions-picker.js', array( 'wp-i18n' ), OPENBUILDER_VERSION, true );
 		wp_enqueue_script( 'openbuilder-template-conditions', OPENBUILDER_URL . 'assets/js/editor/template-conditions.js', array( 'elementor-editor', 'wp-api-fetch', 'wp-i18n', 'openbuilder-conditions-picker' ), OPENBUILDER_VERSION, true );
+		wp_enqueue_script( 'openbuilder-preview-settings', OPENBUILDER_URL . 'assets/js/editor/preview-settings.js', array( 'elementor-editor' ), OPENBUILDER_VERSION, true );
 		wp_add_inline_script(
 			'openbuilder-template-conditions',
 			'window.openBuilderTemplateConditions = ' . wp_json_encode(

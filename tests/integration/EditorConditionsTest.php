@@ -39,6 +39,13 @@ class EditorConditionsTest extends TestCase {
 		$this->assertSame( 'preview_settings', $controls['preview_id']['section'] );
 	}
 
+	public function test_preview_settings_have_the_apply_and_preview_button() {
+		$controls = $this->header_controls();
+		$this->assertArrayHasKey( 'apply_preview', $controls );
+		$this->assertSame( 'button', $controls['apply_preview']['type'] );
+		$this->assertSame( 'preview_settings', $controls['apply_preview']['section'] );
+	}
+
 	public function test_the_button_and_picker_save_nothing() {
 		$ids = get_option( 'ob_parity_ids' );
 		if ( ! $ids || empty( $ids['templates']['header'] ) ) {
@@ -49,7 +56,7 @@ class EditorConditionsTest extends TestCase {
 	}
 
 	public function test_editor_files_exist() {
-		foreach ( array( 'assets/js/conditions-picker.js', 'assets/js/editor/template-conditions.js', 'assets/css/editor-template-conditions.css' ) as $file ) {
+		foreach ( array( 'assets/js/conditions-picker.js', 'assets/js/editor/template-conditions.js', 'assets/js/editor/preview-settings.js', 'assets/css/editor-template-conditions.css' ) as $file ) {
 			$this->assertFileExists( OPENBUILDER_PATH . $file );
 		}
 	}

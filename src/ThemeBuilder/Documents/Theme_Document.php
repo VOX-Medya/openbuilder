@@ -376,6 +376,18 @@ abstract class Theme_Document extends Library_Document {
 			)
 		);
 
+		$this->add_control(
+			'apply_preview',
+			array(
+				'type'        => Controls_Manager::BUTTON,
+				'label'       => __( 'Apply & Preview', 'openbuilder' ),
+				'label_block' => true,
+				'show_label'  => false,
+				'text'        => __( 'Apply & Preview', 'openbuilder' ),
+				'event'       => 'elementorThemeBuilder:ApplyPreview',
+			)
+		);
+
 		$this->end_controls_section();
 
 		$this->start_controls_section(
