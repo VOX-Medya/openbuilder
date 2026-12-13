@@ -137,11 +137,16 @@ class Submit_Handler {
 			$this->invalid();
 		}
 
+		$metadata   = $this->field_metadata( $fields );
+		$validation = $this->validation_error( $elements, $cssid_map, $data, $metadata );
+		if ( null !== $validation ) {
+			$this->error( $validation );
+		}
+
 		if ( $this->recaptcha_rejected( $form ) ) {
 			$this->error();
 		}
 
-		$metadata = $this->field_metadata( $fields );
 		$settings = $this->form_settings( $form, $post_id );
 
 		$upload = $this->handle_uploads( $elements, $posted_fields );
@@ -363,6 +368,171 @@ class Submit_Handler {
 			}
 		}
 		return $data;
+	}
+
+	/**
+	 * Checks the posted values against the saved fields: required fields are
+	 * filled in, email and number fields hold an email and a number, and
+	 * select, radio and checkbox values are among the saved choices. The
+	 * browser checks the same things, so this only stops posts that skip it.
+	 *
+	 * @param array $elements  Field elements by element ID.
+	 * @param array $cssid_map CSS ID => element ID.
+	 * @param array $data      Sanitized values by posted ID.
+	 * @param array $metadata  Posted label, type and options by ID.
+	 * @return string|null The first problem, or null.
+	 */
+	private function validation_error( array $elements, array $cssid_map, array $data, array $metadata ) {
+		// Values by element, and the choice groups (same name) the elements belong to.
+		$values = array();
+		$labels = array();
+		foreach ( $data as $id => $value ) {
+			$element_id = isset( $elements[ $id ] ) ? $id : ( isset( $cssid_map[ $id ] ) ? $cssid_map[ $id ] : null );
+			if ( null !== $element_id ) {
+				$values[ $element_id ] = $value;
+				$labels[ $element_id ] = isset( $metadata[ $id ]['label'] ) ? $metadata[ $id ]['label'] : '';
+			}
+		}
+
+		$groups = array();
+		foreach ( $elements as $element_id => $element ) {
+			if ( ! in_array( $element['type'], array( 'e-form-checkbox', 'e-form-radio-button' ), true ) ) {
+				continue;
+			}
+			$name = isset( $element['settings']['name'] ) && is_string( $element['settings']['name'] ) ? $element['settings']['name'] : '';
+			if ( '' !== $name ) {
+				$groups[ $element['type'] . ':' . $name ][] = $element_id;
+			}
+		}
+		$group_of = array();
+		foreach ( $groups as $key => $members ) {
+			foreach ( $members as $member ) {
+				$group_of[ $member ] = $key;
+			}
+		}
+
+		$checked = array();
+		foreach ( $groups as $key => $members ) {
+			foreach ( $members as $member ) {
+				if ( isset( $values[ $member ] ) && ! self::is_blank( $values[ $member ] ) ) {
+					$checked[ $key ] = $values[ $member ];
+				}
+			}
+		}
+
+		$required = __( 'This field is required.', 'openbuilder' );
+		$checked_groups = array();
+		foreach ( $elements as $element_id => $element ) {
+			if ( in_array( $element['type'], array( 'e-form-honeypot', 'e-form-file-upload', 'e-form-hidden' ), true ) ) {
+				continue;
+			}
+			$settings = $element['settings'];
+			$label    = isset( $labels[ $element_id ] ) && '' !== $labels[ $element_id ] ? $labels[ $element_id ] . ': ' : '';
+			$value    = isset( $values[ $element_id ] ) ? $values[ $element_id ] : '';
+			if ( isset( $group_of[ $element_id ] ) ) {
+				$key = $group_of[ $element_id ];
+				if ( isset( $checked_groups[ $key ] ) ) {
+					continue; // Judged once per group.
+				}
+				$checked_groups[ $key ] = true;
+				$value                  = isset( $checked[ $key ] ) ? $checked[ $key ] : '';
+				$all                    = $groups[ $key ];
+				$is_required            = false;
+				$allowed                = array();
+				foreach ( $all as $member ) {
+					$is_required = $is_required || ! empty( $elements[ $member ]['settings']['required'] );
+					$option      = isset( $elements[ $member ]['settings']['value'] ) && is_string( $elements[ $member ]['settings']['value'] ) ? $elements[ $member ]['settings']['value'] : '';
+					$allowed[]   = '' === $option ? 'on' : sanitize_text_field( $option );
+				}
+				if ( self::is_blank( $value ) ) {
+					if ( $is_required ) {
+						return $label . $required;
+					}
+					continue;
+				}
+				if ( is_string( $value ) && ! self::among( $value, $allowed ) ) {
+					return $label . __( 'This value is not one of the choices.', 'openbuilder' );
+				}
+				continue;
+			}
+
+			if ( self::is_blank( $value ) ) {
+				if ( ! empty( $settings['required'] ) ) {
+					return $label . $required;
+				}
+				continue;
+			}
+			if ( 'e-form-input' === $element['type'] && is_string( $value ) ) {
+				$type = isset( $settings['type'] ) ? $settings['type'] : 'text';
+				if ( 'email' === $type && ! is_email( $value ) ) {
+					return $label . __( 'Enter a valid email address.', 'openbuilder' );
+				}
+				if ( 'number' === $type && ! is_numeric( $value ) ) {
+					return $label . __( 'Enter a number.', 'openbuilder' );
+				}
+			}
+			if ( 'e-form-select' === $element['type'] && is_string( $value ) && ! empty( $settings['options'] ) && is_array( $settings['options'] ) ) {
+				$allowed = array( '' );
+				foreach ( $settings['options'] as $option ) {
+					if ( ! is_array( $option ) ) {
+						continue;
+					}
+					$option_value = isset( $option['value'] ) && is_scalar( $option['value'] ) && '' !== (string) $option['value'] ? $option['value'] : ( isset( $option['key'] ) ? $option['key'] : '' );
+					if ( ! is_scalar( $option_value ) ) {
+						$allowed = array();
+						break;
+					}
+					$allowed[] = sanitize_text_field( (string) $option_value );
+				}
+				if ( $allowed && ! in_array( $value, $allowed, true ) ) {
+					return $label . __( 'This value is not one of the choices.', 'openbuilder' );
+				}
+			}
+		}
+
+		/**
+		 * Lets a site add its own check of an atomic form post.
+		 *
+		 * @param string|null $error    Message that stops the submission, or null.
+		 * @param array       $data     Sanitized values by posted ID.
+		 * @param array       $elements Saved field elements by element ID.
+		 */
+		$custom = apply_filters( 'openbuilder/forms/atomic/validation_error', null, $data, $elements );
+		return is_string( $custom ) && '' !== $custom ? $custom : null;
+	}
+
+	/**
+	 * Whether a posted value is empty (an unchecked box, a blank text).
+	 *
+	 * @param mixed $value Value.
+	 * @return bool
+	 */
+	private static function is_blank( $value ) {
+		return is_array( $value ) ? array() === array_filter( $value, 'strlen' ) : '' === trim( (string) $value );
+	}
+
+	/**
+	 * Whether a value, or every part of a list of values ("a, b"), is allowed.
+	 *
+	 * @param string   $value   Posted value.
+	 * @param string[] $allowed Saved choices.
+	 * @return bool
+	 */
+	private static function among( $value, array $allowed ) {
+		if ( in_array( $value, $allowed, true ) ) {
+			return true;
+		}
+		foreach ( $allowed as $choice ) {
+			if ( false !== strpos( $choice, ',' ) ) {
+				return true; // A choice holding the list separator makes the parts ambiguous.
+			}
+		}
+		foreach ( explode( ',', $value ) as $part ) {
+			if ( ! in_array( trim( $part ), $allowed, true ) ) {
+				return false;
+			}
+		}
+		return true;
 	}
 
 	/**
