@@ -14,11 +14,17 @@ $ob_report = \OpenBuilder\Migration\Scanner::last_report();
 ?>
 <main class="ob-page">
 	<?php if ( ! $ob_report ) : ?>
-		<section class="ob-empty">
-			<?php $ob->icon( 'search', 'ob-empty__icon', 40 ); ?>
-			<h2><?php esc_html_e( 'No scan yet', 'openbuilder' ); ?></h2>
-			<p><?php esc_html_e( 'A scan reads your saved pages only. It usually takes a few seconds.', 'openbuilder' ); ?></p>
-		</section>
+		<?php
+		\OpenBuilder\Admin\Empty_State::render(
+			array(
+				'icon'  => 'search',
+				'title' => __( 'No scan yet', 'openbuilder' ),
+				'text'  => __( 'Scans your pages and templates for premium widgets and features, and shows which ones OpenBuilder already renders. Nothing is changed.', 'openbuilder' ),
+				'label' => __( 'Scan my site', 'openbuilder' ),
+				'attrs' => array( 'data-run-scan' => '' ),
+			)
+		);
+		?>
 	<?php else : ?>
 		<?php
 		$ob_tone = $ob_report['health'] >= 90 ? 'mint' : ( $ob_report['health'] >= 60 ? 'lemon' : 'rose' );

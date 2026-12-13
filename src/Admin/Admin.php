@@ -60,6 +60,7 @@ class Admin {
 		add_filter( 'plugin_action_links_' . plugin_basename( OPENBUILDER_FILE ), array( $this, 'action_links' ) );
 		add_filter( 'admin_body_class', array( $this, 'body_class' ) );
 		add_action( 'in_admin_header', array( $this, 'render_header' ) );
+		add_action( 'current_screen', array( $this, 'empty_list_state' ) );
 		// Late, so it replaces the rating request that Elementor prints at the default priority.
 		add_filter( 'admin_footer_text', array( $this, 'footer_text' ), 99 );
 		// Run after Elementor's library source adds elementor_library at priority 10.
@@ -444,6 +445,55 @@ class Admin {
 	}
 
 	/**
+	 * Empty state of the list screens: replaces WordPress's bare "No posts found."
+	 * text, which the list table prints from the post type labels.
+	 *
+	 * @param \WP_Screen $screen Current screen.
+	 */
+	public function empty_list_state( $screen ) {
+		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- Read-only screen detection.
+		if ( ! $screen || 'edit' !== $screen->base || ! $this->is_shell_screen( $screen ) || isset( $_GET['s'] ) || isset( $_GET['post_status'] ) || isset( $_GET['m'] ) ) {
+			return;
+		}
+		// phpcs:enable
+		$nav_id = $this->detect_nav_id( $screen );
+		$texts  = $this->list_texts();
+		$type   = get_post_type_object( $screen->post_type );
+		if ( ! isset( $texts[ $nav_id ] ) || ! $type ) {
+			return;
+		}
+		$url = 'popups' === $nav_id ? '' : admin_url( 'post-new.php?post_type=' . $screen->post_type );
+		if ( 'popups' === $nav_id ) {
+			$context = new ViewContext( $this->modules, $nav_id, $this->pages() );
+			$url     = $context->theme_builder_active() ? $context->create_url( 'popup' ) : '';
+		}
+		$can = current_user_can( $type->cap->create_posts );
+		$type->labels->not_found = Empty_State::get(
+			array(
+				'icon'  => $texts[ $nav_id ][0],
+				'title' => $texts[ $nav_id ][1],
+				'text'  => $texts[ $nav_id ][2],
+				'label' => $url && $can ? $texts[ $nav_id ][3] : '',
+				'url'   => $url,
+			)
+		);
+	}
+
+	/**
+	 * Empty state texts and button labels of the list screens: nav id => icon, title, text, button.
+	 *
+	 * @return array
+	 */
+	private function list_texts() {
+		return array(
+			'custom-code'  => array( 'code', __( 'No snippets yet', 'openbuilder' ), __( 'Custom code adds scripts and styles to the head or body of your pages, on the pages you choose.', 'openbuilder' ), __( 'Add snippet', 'openbuilder' ) ),
+			'custom-fonts' => array( 'edit', __( 'No custom fonts yet', 'openbuilder' ), __( 'Upload your own font files and pick them in the editor next to the built-in fonts.', 'openbuilder' ), __( 'Add a font', 'openbuilder' ) ),
+			'custom-icons' => array( 'star', __( 'No icon sets yet', 'openbuilder' ), __( 'Upload an icon set to use it in icon widgets, buttons and lists.', 'openbuilder' ), __( 'Add an icon set', 'openbuilder' ) ),
+			'popups'       => array( 'popup', __( 'No popups yet', 'openbuilder' ), __( 'Popups show a message, a form or an offer when a visitor does something on your pages.', 'openbuilder' ), __( 'Add popup', 'openbuilder' ) ),
+		);
+	}
+
+	/**
 	 * Footer line of our screens, instead of Elementor's rating request.
 	 *
 	 * @param string $text Footer text.
@@ -584,7 +634,8 @@ class Admin {
 		if ( ! $type || 'edit' !== $screen->base || ! current_user_can( $type->cap->create_posts ) ) {
 			return array();
 		}
-		$label = ! empty( $type->labels->add_new ) && 'Add New' !== $type->labels->add_new ? $type->labels->add_new : __( 'Add new', 'openbuilder' );
+		$texts = $this->list_texts();
+		$label = isset( $texts[ $this->detect_nav_id( $screen ) ] ) ? $texts[ $this->detect_nav_id( $screen ) ][3] : __( 'Add new', 'openbuilder' );
 		return array(
 			array(
 				'label'   => $label,

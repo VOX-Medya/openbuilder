@@ -281,8 +281,8 @@
 .openbuilder-admin--shell .wrap .button.button-primary:not(.button-small):hover { background: var(--ob-primary-hover); border-color: var(--ob-primary-hover); color: #fff; }
 .openbuilder-admin--shell .wrap .button[disabled],
 .openbuilder-admin--shell .wrap .button.disabled { background: #f6f5fb !important; border-color: var(--ob-line) !important; color: #a9a5bd !important; }
-.openbuilder-admin--shell .wrap a { color: var(--ob-primary); }
-.openbuilder-admin--shell .wrap a:hover { color: var(--ob-primary-hover); }
+.openbuilder-admin--shell .wrap a:not(.ob-button) { color: var(--ob-primary); }
+.openbuilder-admin--shell .wrap a:not(.ob-button):hover { color: var(--ob-primary-hover); }
 .openbuilder-admin--shell .wrap code { background: #f3f1fb; border-radius: 4px; color: var(--ob-lavender-ink); }
 .openbuilder-admin--shell .wrap .description { color: var(--ob-muted); }
 
@@ -341,7 +341,12 @@
 .openbuilder-admin--list .wp-list-table .row-actions .submitdelete { color: var(--ob-danger); }
 .openbuilder-admin--list .wp-list-table td.column-date,
 .openbuilder-admin--list .wp-list-table td.date { color: var(--ob-muted); }
-.openbuilder-admin--list .wp-list-table .no-items td { padding: 44px 16px; color: var(--ob-muted); font-size: 14px; text-align: center; }
+.openbuilder-admin--list .wp-list-table .no-items td { padding: 0; }
+.openbuilder-admin--list .wp-list-table:has(.no-items) { border: 0; background: transparent; box-shadow: none; overflow: visible; }
+.openbuilder-admin--list .wp-list-table:has(.no-items) thead,
+.openbuilder-admin--list .wp-list-table:has(.no-items) tfoot,
+.openbuilder-admin--list .tablenav.top:has(.no-pages),
+.openbuilder-admin--list .tablenav.bottom { display: none; }
 .openbuilder-admin--list .wp-list-table .inline-edit-row td { padding: 0; }
 
 /* Edit forms (custom code, fonts, icon sets). */
@@ -401,3 +406,12 @@
 
 /* Buttons share one height with the WordPress controls on the same screens. */
 .ob-button { min-height: var(--ob-control-h); box-sizing: border-box; justify-content: center; }
+
+/* Empty state: the same on every list screen, own and WordPress-native. */
+.ob-empty-state {
+	display: grid; justify-items: center; gap: 8px; padding: 48px 24px; text-align: center;
+	background: var(--ob-surface); border: 1px solid var(--ob-line); border-radius: var(--ob-radius); box-shadow: var(--ob-shadow);
+}
+.ob-empty-state__icon { display: grid; place-items: center; width: 56px; height: 56px; margin-bottom: 4px; border-radius: 50%; background: var(--ob-lavender); color: var(--ob-lavender-ink); }
+.openbuilder-admin .ob-empty-state__title { margin: 0; color: var(--ob-text); font-size: 16px; font-weight: 600; }
+.openbuilder-admin .ob-empty-state__text { margin: 0 0 8px; max-width: 480px; color: var(--ob-muted); font-size: var(--ob-fs-body); }

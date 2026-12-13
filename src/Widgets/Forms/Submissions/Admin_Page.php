@@ -7,6 +7,7 @@
 
 namespace OpenBuilder\Widgets\Forms\Submissions;
 
+use OpenBuilder\Admin\Empty_State;
 use OpenBuilder\Support\Icons;
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -246,13 +247,42 @@ class Admin_Page {
 
 		if ( ! Query::tables_exist() ) {
 			$this->head( __( 'Submissions', 'openbuilder' ), __( 'Form entries appear here once a form with "Collect submissions" receives one.', 'openbuilder' ) );
-			echo '<div class="ob-card ob-empty">' . Icons::get( 'form', '', 28 ) . '<p>' . esc_html__( 'No submissions yet.', 'openbuilder' ) . '</p></div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Icon markup is escaped by Icons::get().
+			$this->empty_state( false );
 		} elseif ( $id ) {
 			$this->render_single( $id );
 		} else {
 			$this->render_list();
 		}
 		echo '</main></div>';
+	}
+
+	/**
+	 * The empty state of the list.
+	 *
+	 * @param bool $filtered Whether a filter or search is active.
+	 */
+	private function empty_state( $filtered ) {
+		if ( $filtered ) {
+			Empty_State::render(
+				array(
+					'icon'  => 'search',
+					'title' => __( 'No submissions match your search', 'openbuilder' ),
+					'text'  => __( 'Try other words or a wider range of dates.', 'openbuilder' ),
+					'label' => __( 'Clear filters', 'openbuilder' ),
+					'url'   => $this->url(),
+				)
+			);
+			return;
+		}
+		Empty_State::render(
+			array(
+				'icon'  => 'form',
+				'title' => __( 'No submissions yet', 'openbuilder' ),
+				'text'  => __( 'Entries sent through your forms show up here once a Form widget has "Collect submissions" switched on.', 'openbuilder' ),
+				'label' => __( 'Go to pages', 'openbuilder' ),
+				'url'   => admin_url( 'edit.php?post_type=page' ),
+			)
+		);
 	}
 
 	/**
@@ -380,7 +410,7 @@ class Admin_Page {
 		echo '</nav>' . $search_form . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Built from escaped parts.
 
 		if ( empty( $result['rows'] ) ) {
-			echo '<div class="ob-card ob-empty">' . Icons::get( 'form', '', 28 ) . '<p>' . esc_html( $filtered ? __( 'No submissions match your search.', 'openbuilder' ) : __( 'No submissions here.', 'openbuilder' ) ) . '</p></div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Icon markup is escaped by Icons::get().
+			$this->empty_state( $filtered );
 			return;
 		}
 
