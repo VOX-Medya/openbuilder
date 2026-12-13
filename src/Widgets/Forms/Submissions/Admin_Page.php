@@ -37,6 +37,7 @@ class Admin_Page {
 	public function register() {
 		add_action( 'admin_menu', array( $this, 'add_menu' ), 40 );
 		add_action( 'admin_post_' . self::ACTION, array( $this, 'handle_action' ) );
+		add_action( 'admin_post_' . self::ACTION . '_export', array( $this, 'handle_export' ) );
 		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue' ) );
 		add_filter( 'admin_body_class', array( $this, 'body_class' ) );
 		add_action( 'admin_init', array( $this, 'redirect_promotion_page' ) );
@@ -122,6 +123,26 @@ class Admin_Page {
 				admin_url( 'admin-post.php' )
 			),
 			self::ACTION . '_' . $do . '_' . (int) $id
+		);
+	}
+
+	/**
+	 * Downloads the submissions of the current filter as a CSV file.
+	 */
+	public function handle_export() {
+		if ( ! current_user_can( self::CAPABILITY ) ) {
+			wp_die( esc_html__( 'You do not have permission to do this.', 'openbuilder' ), 403 );
+		}
+		check_admin_referer( self::ACTION . '_export' );
+		if ( ! Query::tables_exist() ) {
+			wp_safe_redirect( $this->url() );
+			exit;
+		}
+		Export::download(
+			array(
+				'status' => isset( $_GET['status'] ) && 'trash' === $_GET['status'] ? 'trash' : 'all',
+				'search' => isset( $_GET['s'] ) ? sanitize_text_field( wp_unslash( $_GET['s'] ) ) : '',
+			)
 		);
 	}
 
@@ -236,7 +257,20 @@ class Admin_Page {
 		$search_form .= '<input type="search" id="ob-submissions-search" name="s" value="' . esc_attr( $search ) . '" placeholder="' . esc_attr__( 'Search', 'openbuilder' ) . '">';
 		$search_form .= '<button type="submit" class="ob-button ob-button--soft">' . Icons::get( 'search', '', 16 ) . '<span>' . esc_html__( 'Search', 'openbuilder' ) . '</span></button></form>';
 
-		$this->head( __( 'Submissions', 'openbuilder' ), __( 'Entries sent through your forms.', 'openbuilder' ) );
+		$export_url = wp_nonce_url(
+			add_query_arg(
+				array(
+					'action' => self::ACTION . '_export',
+					'status' => $status,
+					's'      => $search,
+				),
+				admin_url( 'admin-post.php' )
+			),
+			self::ACTION . '_export'
+		);
+		$export     = empty( $result['rows'] ) ? '' : '<a class="ob-button ob-button--soft" href="' . esc_url( $export_url ) . '">' . Icons::get( 'copy', '', 16 ) . '<span>' . esc_html__( 'Export CSV', 'openbuilder' ) . '</span></a>';
+
+		$this->head( __( 'Submissions', 'openbuilder' ), __( 'Entries sent through your forms.', 'openbuilder' ), $export );
 
 		echo '<div class="ob-submissions__toolbar">';
 		echo '<nav class="ob-chips" aria-label="' . esc_attr__( 'Filter by status', 'openbuilder' ) . '">';
