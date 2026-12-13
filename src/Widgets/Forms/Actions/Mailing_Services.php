@@ -265,7 +265,7 @@ class Mailing_Services {
 			if ( '' === $detail && isset( $data['errors'][0]['message'] ) && is_string( $data['errors'][0]['message'] ) ) {
 				$detail = $data['errors'][0]['message']; // Drip nests the reason in a list of errors.
 			}
-			throw new \Exception( trim( 'HTTP ' . $code . ' ' . sanitize_text_field( $detail ) ), $code );
+			throw new \Exception( trim( 'HTTP ' . $code . ' ' . sanitize_text_field( $detail ) ), $code ); // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- Exception text, not output: built from an int and sanitize_text_field(); the caller sends it as JSON.
 		}
 
 		return array(
@@ -523,7 +523,7 @@ class Mailing_Services {
 		$result = self::request( 'POST', self::activecampaign_url( $credentials, 'contact_sync' ), array(), $contact, array( 200 ) );
 		if ( isset( $result['body']['result_code'] ) && ! (int) $result['body']['result_code'] ) {
 			$reason = isset( $result['body']['result_message'] ) && is_string( $result['body']['result_message'] ) ? $result['body']['result_message'] : '';
-			throw new \Exception( trim( 'The service refused the contact. ' . sanitize_text_field( $reason ) ) );
+			throw new \Exception( trim( 'The service refused the contact. ' . sanitize_text_field( $reason ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- Exception text, not output: sanitized with sanitize_text_field(); the caller sends it as JSON.
 		}
 	}
 

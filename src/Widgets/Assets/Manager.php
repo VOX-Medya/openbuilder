@@ -198,7 +198,7 @@ final class Manager {
 
 	/** Redirect carries a generic error only; uploaded content is never echoed. */
 	public function notice() {
-		if ( current_user_can( 'manage_options' ) && ! empty( $_GET['openbuilder_asset_error'] ) ) {
+		if ( current_user_can( 'manage_options' ) && ! empty( $_GET['openbuilder_asset_error'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only flag that only selects a fixed notice; nothing is changed or echoed.
 			echo '<div class="notice notice-error"><p>' . esc_html__( 'The icon archive could not be imported. Use a valid Fontello, IcoMoon or Fontastic export (maximum 20 MB; 50 MB expanded). Existing icons were preserved.', 'openbuilder' ) . '</p></div>';
 		}
 	}

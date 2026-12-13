@@ -244,13 +244,14 @@ class Scanner {
 		$types        = Environment::PREMIUM_TEMPLATE_TYPES;
 		$placeholders = implode( ',', array_fill( 0, count( $types ), '%s' ) );
 
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare
+		// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare,WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- $placeholders is a list of %s generated from the constant array's length; tables are $wpdb->postmeta and $wpdb->posts.
 		$rows = $wpdb->get_results(
 			$wpdb->prepare(
-				"SELECT pm.meta_value AS type, COUNT(*) AS total FROM {$wpdb->postmeta} pm INNER JOIN {$wpdb->posts} p ON p.ID = pm.post_id WHERE pm.meta_key = '_elementor_template_type' AND p.post_status IN ('publish','draft','private') AND pm.meta_value IN ($placeholders) GROUP BY pm.meta_value", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+				"SELECT pm.meta_value AS type, COUNT(*) AS total FROM {$wpdb->postmeta} pm INNER JOIN {$wpdb->posts} p ON p.ID = pm.post_id WHERE pm.meta_key = '_elementor_template_type' AND p.post_status IN ('publish','draft','private') AND pm.meta_value IN ($placeholders) GROUP BY pm.meta_value",
 				$types
 			)
 		);
+		// phpcs:enable WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare,WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 
 		$counts = array();
 		foreach ( $rows as $row ) {

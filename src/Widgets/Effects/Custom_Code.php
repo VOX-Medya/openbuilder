@@ -374,6 +374,7 @@ class Custom_Code {
 			return;
 		}
 
+		// phpcs:disable WordPress.Security.EscapeOutput.OutputNotEscaped -- Every dynamic part of the comment is passed through esc_html() below.
 		echo implode(
 			PHP_EOL,
 			array(
@@ -387,7 +388,8 @@ class Custom_Code {
 				'-->',
 				'',
 			)
-		); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		);
+		// phpcs:enable WordPress.Security.EscapeOutput.OutputNotEscaped
 
 		echo $code; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Snippets are code saved by administrators.
 

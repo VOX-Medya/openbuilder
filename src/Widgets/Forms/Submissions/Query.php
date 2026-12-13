@@ -238,7 +238,7 @@ class Query {
 		$per_page  = max( 1, (int) $args['per_page'] );
 		$offset    = ( max( 1, (int) $args['page'] ) - 1 ) * $per_page;
 
-		// phpcs:disable WordPress.DB.DirectDatabaseQuery,WordPress.DB.PreparedSQL.InterpolatedNotPrepared,WordPress.DB.PreparedSQL.NotPrepared -- table names are ours, values are prepared.
+		// phpcs:disable WordPress.DB.DirectDatabaseQuery,WordPress.DB.PreparedSQL.InterpolatedNotPrepared,WordPress.DB.PreparedSQL.NotPrepared,WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare,WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber -- table names are ours and $where_sql is built from fixed fragments with %s/%d placeholders; every value is in $params.
 		$total = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM `{$table}` s WHERE {$where_sql}", $params ) );
 		$rows  = $wpdb->get_results( $wpdb->prepare( "SELECT s.* FROM `{$table}` s WHERE {$where_sql} ORDER BY s.created_at_gmt DESC, s.id DESC LIMIT %d OFFSET %d", array_merge( $params, array( $per_page, $offset ) ) ), ARRAY_A );
 		// phpcs:enable
@@ -337,7 +337,7 @@ class Query {
 	 */
 	public static function get_submission( $id ) {
 		global $wpdb;
-		// phpcs:disable WordPress.DB.DirectDatabaseQuery,WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+		// phpcs:disable WordPress.DB.DirectDatabaseQuery,WordPress.DB.PreparedSQL.InterpolatedNotPrepared,WordPress.DB.PreparedSQL.NotPrepared -- Table names come from self::*_table() ($wpdb->prefix); the ID is a %d placeholder.
 		$row = $wpdb->get_row( $wpdb->prepare( 'SELECT * FROM `' . self::table() . '` WHERE id = %d', $id ), ARRAY_A );
 		if ( ! $row ) {
 			return null;
@@ -361,7 +361,7 @@ class Query {
 			return array();
 		}
 		$placeholders = implode( ',', array_fill( 0, count( $ids ), '%d' ) );
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery,WordPress.DB.PreparedSQL.InterpolatedNotPrepared,WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery,WordPress.DB.PreparedSQL.InterpolatedNotPrepared,WordPress.DB.PreparedSQL.NotPrepared,WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare -- Table name from $wpdb->prefix; the IN() list is %d placeholders for intval'd IDs.
 		$rows = $wpdb->get_results( $wpdb->prepare( 'SELECT submission_id, `key`, `value` FROM `' . self::values_table() . "` WHERE submission_id IN ({$placeholders}) ORDER BY id", $ids ), ARRAY_A );
 		$out  = array();
 		foreach ( (array) $rows as $row ) {
@@ -414,7 +414,7 @@ class Query {
 			return;
 		}
 		$before = gmdate( 'Y-m-d H:i:s', time() - DAY_IN_SECONDS * EMPTY_TRASH_DAYS );
-		$ids    = $wpdb->get_col( $wpdb->prepare( 'SELECT id FROM `' . self::table() . '` WHERE status = %s AND updated_at_gmt < %s', self::STATUS_TRASH, $before ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery,WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+		$ids    = $wpdb->get_col( $wpdb->prepare( 'SELECT id FROM `' . self::table() . '` WHERE status = %s AND updated_at_gmt < %s', self::STATUS_TRASH, $before ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery,WordPress.DB.PreparedSQL.InterpolatedNotPrepared,WordPress.DB.PreparedSQL.NotPrepared -- Table name from $wpdb->prefix; values are %s placeholders.
 		foreach ( $ids as $id ) {
 			self::delete_submission( $id );
 		}

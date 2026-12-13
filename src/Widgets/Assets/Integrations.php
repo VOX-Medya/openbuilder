@@ -46,8 +46,8 @@ final class Integrations {
 			wp_die( esc_html__( 'Access denied.', 'openbuilder' ), '', array( 'response' => 403 ) );
 		}
 		check_admin_referer( 'openbuilder-asset-settings' );
-		$adobe   = self::id( isset( $_POST['adobe_id'] ) ? wp_unslash( $_POST['adobe_id'] ) : '' );
-		$awesome = self::id( isset( $_POST['awesome_id'] ) ? wp_unslash( $_POST['awesome_id'] ) : '' );
+		$adobe   = self::id( isset( $_POST['adobe_id'] ) ? wp_unslash( $_POST['adobe_id'] ) : '' ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- self::id() keeps only [a-zA-Z0-9_-].
+		$awesome = self::id( isset( $_POST['awesome_id'] ) ? wp_unslash( $_POST['awesome_id'] ) : '' ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- self::id() keeps only [a-zA-Z0-9_-].
 		if ( get_option( self::ADOBE, '' ) !== $adobe ) {
 			delete_option( self::ADOBE_DATA );
 		}

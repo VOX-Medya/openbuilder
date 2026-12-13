@@ -746,8 +746,7 @@ class Submit_Handler {
 	 * @return array
 	 */
 	private function posted_files( array $fields ) {
-		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Nonce checked in send().
-		$raw = isset( $_FILES['form_fields'] ) && is_array( $_FILES['form_fields'] ) ? $_FILES['form_fields'] : null; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- File arrays are checked one by one below.
+		$raw = isset( $_FILES['form_fields'] ) && is_array( $_FILES['form_fields'] ) ? $_FILES['form_fields'] : null; // phpcs:ignore WordPress.Security.NonceVerification.Missing,WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Nonce checked in send(); file arrays are checked one by one below.
 		if ( ! $raw || empty( $raw['name'] ) || ! is_array( $raw['name'] ) ) {
 			return array();
 		}

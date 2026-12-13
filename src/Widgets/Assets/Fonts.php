@@ -183,10 +183,12 @@ final class Fonts {
 	}
 
 	public function save( $id ) {
+		// phpcs:disable WordPress.Security.NonceVerification.Missing -- Manager::can_save() verifies the asset nonce first.
 		if ( ! Manager::can_save( $id ) || ! isset( $_POST['font_face'] ) || ! is_array( $_POST['font_face'] ) ) {
 			return;
 		}
-		$rows = array_map( array( __CLASS__, 'clean_row' ), array_slice( wp_unslash( $_POST['font_face'] ), 0, 100 ) );
+		$rows = array_map( array( __CLASS__, 'clean_row' ), array_slice( wp_unslash( $_POST['font_face'] ), 0, 100 ) ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Every row is rebuilt field by field by clean_row().
+		// phpcs:enable WordPress.Security.NonceVerification.Missing
 		update_post_meta( $id, self::FILES, $rows );
 		update_post_meta( $id, self::FACE, wp_slash( self::face( get_the_title( $id ), $rows ) ) );
 		wp_set_object_terms( $id, 'custom', 'elementor_font_type' );

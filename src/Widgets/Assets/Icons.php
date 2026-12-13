@@ -36,8 +36,10 @@ final class Icons {
 		if ( ! Manager::can_save( $id ) ) {
 			return;
 		}
+		// phpcs:disable WordPress.Security.NonceVerification.Missing,WordPress.Security.ValidatedSanitizedInput.InputNotSanitized,WordPress.Security.ValidatedSanitizedInput.InputNotValidated -- Manager::can_save() verified the asset nonce; the upload array is validated by Icon_Importer::import() and its `error` key is read only after isset() on the array.
 		if ( isset( $_FILES['openbuilder_icon_zip'] ) && UPLOAD_ERR_NO_FILE !== $_FILES['openbuilder_icon_zip']['error'] ) {
 			$config = ( new Icon_Importer() )->import( $_FILES['openbuilder_icon_zip'], $id );
+			// phpcs:enable WordPress.Security.NonceVerification.Missing,WordPress.Security.ValidatedSanitizedInput.InputNotSanitized,WordPress.Security.ValidatedSanitizedInput.InputNotValidated
 			if ( is_wp_error( $config ) ) {
 				add_filter(
 					'redirect_post_location',

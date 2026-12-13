@@ -103,7 +103,8 @@ class Off_Canvas_Tag extends Tag {
 		if ( empty( $settings['off_canvas'] ) ) {
 			return;
 		}
-		echo \Elementor\Plugin::$instance->frontend->create_action_hash( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Elementor builds the hash.
+		// phpcs:disable WordPress.Security.EscapeOutput.OutputNotEscaped -- Elementor's create_action_hash() URL-encodes the whole hash.
+		echo \Elementor\Plugin::$instance->frontend->create_action_hash(
 			'off_canvas:' . $settings['action'],
 			array(
 				/** This filter is documented in Off_Canvas::panel_id(). */
@@ -111,6 +112,7 @@ class Off_Canvas_Tag extends Tag {
 				'displayMode' => $settings['action'],
 			)
 		);
+		// phpcs:enable WordPress.Security.EscapeOutput.OutputNotEscaped
 	}
 
 	/**

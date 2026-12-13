@@ -126,12 +126,14 @@ class Tag extends \Elementor\Core\DynamicTags\Tag {
 
 		Module::add_popup_to_location( $settings['popup'] );
 
-		echo $frontend->create_action_hash( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- URL-encoded by Elementor.
+		// phpcs:disable WordPress.Security.EscapeOutput.OutputNotEscaped -- Elementor's create_action_hash() URL-encodes the whole hash.
+		echo $frontend->create_action_hash(
 			'popup:open',
 			array(
 				'id'     => $settings['popup'],
 				'toggle' => 'toggle' === $settings['action'],
 			)
 		);
+		// phpcs:enable WordPress.Security.EscapeOutput.OutputNotEscaped
 	}
 }

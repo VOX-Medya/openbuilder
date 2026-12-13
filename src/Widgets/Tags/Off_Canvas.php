@@ -113,12 +113,14 @@ class Off_Canvas extends \Elementor\Core\DynamicTags\Tag {
 		/** Same hook name the off-canvas widget id filter has always used. */
 		$id = apply_filters( 'elementor-pro/off-canvas/id', $settings['off_canvas'] );
 
-		echo \Elementor\Plugin::$instance->frontend->create_action_hash( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		// phpcs:disable WordPress.Security.EscapeOutput.OutputNotEscaped -- Elementor's create_action_hash() URL-encodes the whole hash.
+		echo \Elementor\Plugin::$instance->frontend->create_action_hash(
 			'off_canvas:' . $settings['action'],
 			array(
 				'id'          => $id,
 				'displayMode' => $settings['action'],
 			)
 		);
+		// phpcs:enable WordPress.Security.EscapeOutput.OutputNotEscaped
 	}
 }

@@ -10,8 +10,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 ?>
 <div class="ob-app"><main class="ob-page ob-asset-settings">
 
-<?php if ( isset( $_GET['asset_status'] ) ) : ?>
-<p class="ob-notice ob-tone--mint" role="status"><?php echo 'sync-error' === $_GET['asset_status'] ? esc_html__( 'Settings saved. Adobe synchronization failed; any previous data for this project was preserved.', 'openbuilder' ) : esc_html__( 'Settings saved.', 'openbuilder' ); ?></p>
+<?php if ( isset( $_GET['asset_status'] ) ) : // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only status flag after a redirect. ?>
+<p class="ob-notice ob-tone--mint" role="status"><?php echo 'sync-error' === $_GET['asset_status'] ? esc_html__( 'Settings saved. Adobe synchronization failed; any previous data for this project was preserved.', 'openbuilder' ) : esc_html__( 'Settings saved.', 'openbuilder' ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Compared with a fixed string, never printed. ?></p>
 <?php endif; ?>
 <form class="ob-card" id="ob-asset-settings-form" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" method="post">
 <input type="hidden" name="action" value="openbuilder_asset_settings">
