@@ -53,11 +53,13 @@
 .ob-tone--sky { background: var(--ob-sky); color: var(--ob-sky-ink); }
 .ob-tone--lemon { background: var(--ob-lemon); color: var(--ob-lemon-ink); }
 
-/* Submissions use a compact toolbar, independent of dashboard action lists. */
-.ob-submissions__toolbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-.ob-submissions__toolbar .ob-chips { margin: 0; align-items: center; }
-.ob-submissions__search { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-.ob-submissions__search input[type="search"] { margin: 0; width: 220px; max-width: 100%; }
+/* Submissions toolbar: status pills on the left, labelled filters on the right. */
+.ob-submissions__toolbar { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px 16px; flex-wrap: wrap; }
+.ob-submissions__toolbar .ob-pills { margin: 0; align-self: center; }
+.ob-submissions__search { display: flex; align-items: flex-end; gap: 8px 12px; flex-wrap: wrap; }
+.ob-field { display: grid; gap: 4px; margin: 0; color: var(--ob-muted); font-size: 12px; font-weight: 600; }
+.ob-field--grow { flex: 1 1 200px; }
+.ob-submissions__search input[type="search"] { margin: 0; width: 100%; min-width: 180px; max-width: 100%; }
 .ob-submissions__table { min-width: 0; overflow-x: auto; }
 .ob-submissions__table td { overflow-wrap: anywhere; }
 .ob-asset-settings .form-table { margin-top: 0; }
@@ -220,7 +222,7 @@
 .openbuilder-admin #wpbody-content > .notice,
 .openbuilder-admin #wpbody-content > .e-notice,
 .openbuilder-admin #wpbody-content > .updated,
-.openbuilder-admin #wpbody-content > .error { margin: 16px var(--ob-pad) 0; }
+.openbuilder-admin #wpbody-content > .error { clear: none; margin: 16px var(--ob-pad) 0; }
 .openbuilder-admin .wrap .notice { margin: 0 0 16px; }
 
 /* Page header: the same slim bar on every OpenBuilder screen. */
@@ -286,16 +288,22 @@
 .openbuilder-admin--shell .wrap code { background: #f3f1fb; border-radius: 4px; color: var(--ob-lavender-ink); }
 .openbuilder-admin--shell .wrap .description { color: var(--ob-muted); }
 
-/* Status filters as pills. */
-.openbuilder-admin--list .subsubsub { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; padding: 0; }
-.openbuilder-admin--list .subsubsub li { margin: 0; font-size: 0; }
-.openbuilder-admin--list .subsubsub a {
+/* Status filters as pills: WordPress's views and our own lists share one component. */
+.openbuilder-admin--list .subsubsub,
+.ob-pills { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; padding: 0; list-style: none; float: none; }
+.openbuilder-admin--list .subsubsub li,
+.ob-pills li { margin: 0; font-size: 0; }
+.openbuilder-admin--list .subsubsub a,
+.ob-pills a {
 	display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border: 1px solid var(--ob-line); border-radius: 999px;
 	background: var(--ob-surface); color: var(--ob-text); font-size: 13px; font-weight: 500; line-height: 1.4; text-decoration: none;
 }
-.openbuilder-admin--list .subsubsub a:hover { border-color: var(--ob-primary); color: var(--ob-primary); }
-.openbuilder-admin--list .subsubsub a.current { background: var(--ob-primary); border-color: var(--ob-primary); color: #fff; }
-.openbuilder-admin--list .subsubsub a .count { color: inherit; font-weight: 400; opacity: 0.7; }
+.openbuilder-admin--list .subsubsub a:hover,
+.ob-pills a:hover { border-color: var(--ob-primary); color: var(--ob-primary); }
+.openbuilder-admin--list .subsubsub a.current,
+.ob-pills a.current { background: var(--ob-primary); border-color: var(--ob-primary); color: #fff; }
+.openbuilder-admin--list .subsubsub a .count,
+.ob-pills a .count { color: inherit; font-weight: 400; opacity: 0.7; }
 .openbuilder-admin--list .search-box { margin: 0 0 14px; }
 .openbuilder-admin--list .search-box input[type="search"] { width: 240px; margin: 0 6px 0 0; }
 
@@ -427,3 +435,33 @@
 .openbuilder-admin--list .wp-list-table a.row-title { color: var(--ob-text); }
 .openbuilder-admin--list .wp-list-table a.row-title:hover { color: var(--ob-primary); }
 .ob-chips--cell .ob-chip { border-radius: 10px; }
+
+.openbuilder-admin .ob-page__title { color: var(--ob-text); font-size: 16px; font-weight: 600; }
+.ob-submissions__search select, .ob-submissions__search input { min-height: var(--ob-control-h); box-sizing: border-box; }
+.ob-submissions__search input[type="search"], .ob-submissions__search input[type="date"], .ob-submissions__search select,
+.ob-submissions__bulk-bar select {
+	border: 1px solid var(--ob-field-line); border-radius: var(--ob-radius-sm); color: var(--ob-text); box-shadow: none; background-color: var(--ob-surface);
+}
+.ob-submissions__search { flex-wrap: nowrap; }
+.ob-field--grow { flex: 0 1 220px; }
+.ob-table a:not(.ob-icon-button):not(.ob-button) { color: var(--ob-primary); text-decoration: none; }
+.ob-table a:not(.ob-icon-button):not(.ob-button):hover { text-decoration: underline; }
+@media (max-width: 1200px) { .ob-submissions__search { flex-wrap: wrap; } }
+
+/* Below 600px the admin bar scrolls with the page and WordPress pads #wpbody for it; our header comes before #wpbody. */
+@media (max-width: 600px) {
+	.openbuilder-admin #wpbody { padding-top: 0; }
+	.openbuilder-admin #wpcontent { padding-top: 46px; }
+}
+.ob-header__text { flex-basis: 180px; }
+@media (max-width: 782px) {
+	.ob-header__actions { width: 100%; margin-inline-start: 0; }
+	.ob-submissions__toolbar, .ob-submissions__search { width: 100%; }
+	.ob-submissions__search .ob-field { flex: 1 1 140px; }
+	.ob-submissions__search .ob-field--grow { flex-basis: 100%; }
+	.ob-submissions__table .ob-table { min-width: 560px; }
+	.ob-submissions__table td { overflow-wrap: normal; }
+}
+.ob-submissions__search .ob-field { min-width: 0; }
+@media (max-width: 782px) { .ob-submissions__search input, .ob-submissions__search select { width: 100%; min-width: 0; box-sizing: border-box; } }
+.ob-page { grid-template-columns: minmax(0, 1fr); }

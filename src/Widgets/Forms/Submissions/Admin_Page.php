@@ -43,6 +43,39 @@ class Admin_Page {
 		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue' ) );
 		add_filter( 'admin_body_class', array( $this, 'body_class' ) );
 		add_action( 'admin_init', array( $this, 'redirect_promotion_page' ) );
+		add_filter( 'openbuilder/admin/page_header', array( $this, 'page_header' ), 10, 2 );
+	}
+
+	/**
+	 * Export CSV goes into the shared page header, as a secondary button.
+	 *
+	 * @param array  $header Header: title, description, actions.
+	 * @param string $nav_id Navigation id of the screen.
+	 * @return array
+	 */
+	public function page_header( $header, $nav_id ) {
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only screen state.
+		if ( 'openbuilder-submissions' !== $nav_id || isset( $_GET['submission'] ) || ! Query::tables_exist() ) {
+			return $header;
+		}
+		$counts = Query::count_by_status();
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only filters.
+		$filters = $this->filters( $_GET );
+		if ( empty( $counts[ $filters['status'] ] ) ) {
+			return $header;
+		}
+		$header['actions'][] = array(
+			'label' => __( 'Export CSV', 'openbuilder' ),
+			'url'   => wp_nonce_url(
+				add_query_arg(
+					array_merge( $this->filter_args( $filters ), array( 'action' => self::ACTION . '_export' ) ),
+					admin_url( 'admin-post.php' )
+				),
+				self::ACTION . '_export'
+			),
+			'icon'  => 'copy',
+		);
+		return $header;
 	}
 
 	/**
@@ -293,7 +326,7 @@ class Admin_Page {
 	 * @param string $aside    Extra markup on the right (already escaped).
 	 */
 	private function head( $title, $subtitle = '', $aside = '' ) {
-		echo '<div class="ob-page__head"><div><h1>' . esc_html( $title ) . '</h1>';
+		echo '<div class="ob-page__head"><div><h2 class="ob-page__title">' . esc_html( $title ) . '</h2>';
 		if ( '' !== $subtitle ) {
 			echo '<p class="ob-muted">' . esc_html( $subtitle ) . '</p>';
 		}
@@ -357,57 +390,47 @@ class Admin_Page {
 		$search_form  = '<form method="get" class="ob-submissions__search">';
 		$search_form .= '<input type="hidden" name="page" value="' . esc_attr( self::SLUG ) . '">';
 		$search_form .= '<input type="hidden" name="status" value="' . esc_attr( $status ) . '">';
-		if ( count( $forms ) > 1 || '' !== $filters['form'] ) {
-			$search_form .= '<label class="screen-reader-text" for="ob-submissions-form">' . esc_html__( 'Filter by form', 'openbuilder' ) . '</label>';
+		if ( $forms || '' !== $filters['form'] ) {
+			$search_form .= '<label class="ob-field"><span>' . esc_html__( 'Form', 'openbuilder' ) . '</span>';
 			$search_form .= '<select id="ob-submissions-form" name="form"><option value="">' . esc_html__( 'All forms', 'openbuilder' ) . '</option>';
 			foreach ( $forms as $form ) {
 				$search_form .= sprintf( '<option value="%1$s"%2$s>%3$s (%4$s)</option>', esc_attr( $form['key'] ), selected( $filters['form'], $form['key'], false ), esc_html( '' !== $form['name'] ? $form['name'] : $form['key'] ), esc_html( number_format_i18n( $form['count'] ) ) );
 			}
-			$search_form .= '</select>';
+			$search_form .= '</select></label>';
 		}
 		foreach ( array(
-			'after'	 => __( 'From date', 'openbuilder' ),
-			'before' => __( 'To date', 'openbuilder' ),
+			'after'	 => __( 'From', 'openbuilder' ),
+			'before' => __( 'To', 'openbuilder' ),
 		) as $key => $label ) {
-			$search_form .= '<label class="screen-reader-text" for="ob-submissions-' . esc_attr( $key ) . '">' . esc_html( $label ) . '</label>';
-			$search_form .= '<input type="date" id="ob-submissions-' . esc_attr( $key ) . '" name="' . esc_attr( $key ) . '" value="' . esc_attr( $filters[ $key ] ) . '" title="' . esc_attr( $label ) . '">';
+			$search_form .= '<label class="ob-field"><span>' . esc_html( $label ) . '</span>';
+			$search_form .= '<input type="date" id="ob-submissions-' . esc_attr( $key ) . '" name="' . esc_attr( $key ) . '" value="' . esc_attr( $filters[ $key ] ) . '"></label>';
 		}
-		$search_form .= '<label class="screen-reader-text" for="ob-submissions-search">' . esc_html__( 'Search submissions', 'openbuilder' ) . '</label>';
-		$search_form .= '<input type="search" id="ob-submissions-search" name="s" value="' . esc_attr( $search ) . '" placeholder="' . esc_attr__( 'Search', 'openbuilder' ) . '">';
-		$search_form .= '<button type="submit" class="ob-button ob-button--soft">' . Icons::get( 'search', '', 16 ) . '<span>' . esc_html__( 'Search', 'openbuilder' ) . '</span></button>';
+		$search_form .= '<label class="ob-field ob-field--grow"><span>' . esc_html__( 'Search', 'openbuilder' ) . '</span>';
+		$search_form .= '<input type="search" id="ob-submissions-search" name="s" value="' . esc_attr( $search ) . '" placeholder="' . esc_attr__( 'Search submissions', 'openbuilder' ) . '"></label>';
+		$search_form .= '<button type="submit" class="ob-button ob-button--ghost">' . Icons::get( 'search', '', 16 ) . '<span>' . esc_html__( 'Search', 'openbuilder' ) . '</span></button>';
 		$filtered	  = '' !== $search || '' !== $filters['form'] || '' !== $filters['after'] || '' !== $filters['before'];
 		if ( $filtered ) {
 			$search_form .= '<a class="ob-button ob-button--ghost" href="' . esc_url( $this->url( array( 'status' => $status ) ) ) . '">' . esc_html__( 'Clear filters', 'openbuilder' ) . '</a>';
 		}
 		$search_form .= '</form>';
 
-		$export_url = wp_nonce_url(
-			add_query_arg(
-				array_merge( $this->filter_args( $filters ), array( 'action' => self::ACTION . '_export' ) ),
-				admin_url( 'admin-post.php' )
-			),
-			self::ACTION . '_export'
-		);
-		$export		= empty( $result['rows'] ) ? '' : '<a class="ob-button ob-button--soft" href="' . esc_url( $export_url ) . '">' . Icons::get( 'copy', '', 16 ) . '<span>' . esc_html__( 'Export CSV', 'openbuilder' ) . '</span></a>';
-
-		$this->head( __( 'Submissions', 'openbuilder' ), __( 'Entries sent through your forms.', 'openbuilder' ), $export );
 
 		echo '<div class="ob-submissions__toolbar">';
-		echo '<nav class="ob-chips" aria-label="' . esc_attr__( 'Filter by status', 'openbuilder' ) . '">';
+		echo '<ul class="ob-pills" aria-label="' . esc_attr__( 'Filter by status', 'openbuilder' ) . '">';
 		foreach ( array(
 			'all'	=> __( 'All', 'openbuilder' ),
 			'trash' => __( 'Trash', 'openbuilder' ),
 		) as $key => $label ) {
 			printf(
-				'<a class="ob-chip%1$s" href="%2$s"%3$s>%4$s <span class="ob-count">%5$s</span></a>',
-				$key === $status ? ' ob-chip--include' : '',
+				'<li><a class="%1$s" href="%2$s"%3$s>%4$s <span class="count">(%5$s)</span></a></li>',
+				$key === $status ? 'current' : '',
 				esc_url( $this->url( array( 'status' => $key ) ) ),
 				$key === $status ? ' aria-current="page"' : '',
 				esc_html( $label ),
 				esc_html( number_format_i18n( $counts[ $key ] ) )
 			);
 		}
-		echo '</nav>' . $search_form . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Built from escaped parts.
+		echo '</ul>' . $search_form . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Built from escaped parts.
 
 		if ( empty( $result['rows'] ) ) {
 			$this->empty_state( $filtered );
