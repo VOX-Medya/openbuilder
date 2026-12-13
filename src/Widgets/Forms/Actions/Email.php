@@ -379,23 +379,23 @@ class Email extends Action_Base {
 	 * @return string
 	 */
 	private function content( $content, $record, $br ) {
-		$tags    = array();
-		$salt    = wp_generate_password( 12, false );
+		// Brackets in submitted values are swapped for tokens only this request knows,
+		// so a value can sit inside a template shortcode (a formatting wrapper) yet is
+		// never parsed as one. The tokens turn back into brackets once shortcodes ran.
+		// Digits only: a wrapping shortcode may change letter case.
+		$salt   = wp_rand( 100000000, 999999999 ) . wp_rand( 100000000, 999999999 );
+		$open   = '%%0' . $salt . '%%';
+		$close  = '%%1' . $salt . '%%';
 		$content = preg_replace_callback(
 			'/\[field[^]]*id="\w+"[^]]*\]/',
-			function ( $matches ) use ( &$tags, $salt ) {
-				$key          = '%%obfield' . $salt . count( $tags ) . '%%';
-				$tags[ $key ] = $matches[0];
-				return $key;
+			function ( $matches ) use ( $record, $open, $close ) {
+				return str_replace( array( '[', ']' ), array( $open, $close ), $record->replace_setting_shortcodes( $matches[0] ) );
 			},
 			$content
 		);
 		$content = do_shortcode( $content );
-		$content = $this->all_fields( $content, $record, $br );
-		foreach ( $tags as $key => $tag ) {
-			$content = str_replace( $key, $record->replace_setting_shortcodes( $tag ), $content );
-		}
-		return $content;
+		$content = str_replace( array( $open, $close ), array( '[', ']' ), $content );
+		return $this->all_fields( $content, $record, $br );
 	}
 
 	/**

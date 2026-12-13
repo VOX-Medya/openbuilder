@@ -39,11 +39,13 @@ class FormsEmailActionTest extends TestCase {
 	protected function setUp(): void {
 		add_filter( 'pre_wp_mail', array( $this, 'capture' ), 10, 2 );
 		add_shortcode( 'obtest_secret', array( $this, 'secret' ) );
+		add_shortcode( 'obtest_upper', array( $this, 'upper' ) );
 	}
 
 	protected function tearDown(): void {
 		remove_filter( 'pre_wp_mail', array( $this, 'capture' ), 10 );
 		remove_shortcode( 'obtest_secret' );
+		remove_shortcode( 'obtest_upper' );
 		Email::delete_files();
 		foreach ( $this->files as $file ) {
 			if ( file_exists( $file ) ) {
@@ -53,6 +55,10 @@ class FormsEmailActionTest extends TestCase {
 		$this->mails    = array();
 		$this->existing = array();
 		$this->files    = array();
+	}
+
+	public function upper( $atts, $content = '' ) {
+		return strtoupper( do_shortcode( $content ) );
 	}
 
 	public function secret() {
@@ -160,5 +166,22 @@ class FormsEmailActionTest extends TestCase {
 
 		do_action( 'openbuilder/forms/new_record', $record, null );
 		$this->assertFileDoesNotExist( $file, 'Attached files are not kept on the server.' );
+	}
+
+	public function test_a_formatting_shortcode_can_wrap_a_field_tag_without_running_the_value() {
+		$record = $this->record(
+			array( 'msg' => 'ada [obtest_secret]' ),
+			array(
+				'email_to'      => 'a@example.test',
+				'email_content' => '[obtest_upper][field id="msg"][/obtest_upper]',
+			)
+		);
+
+		( new Email() )->run( $record, $this->handler() );
+
+		$body = $this->mails[0]['message'];
+		$this->assertSame( 'ADA [OBTEST_SECRET]', $body );
+		$this->assertStringNotContainsString( '%%0', $body );
+		$this->assertStringNotContainsString( 'PRIVATE-CONTENT', $body );
 	}
 }
