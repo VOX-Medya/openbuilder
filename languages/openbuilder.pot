@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-13T01:35:57+00:00\n"
+"POT-Creation-Date: 2026-12-13T02:05:50+00:00\n"
 "Project-Id-Version: OpenBuilder 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/VOX-Medya/openbuilder/issues\n"
 "X-Domain: openbuilder\n"
@@ -36,7 +36,7 @@ msgid "OpenBuilder contributors"
 msgstr ""
 
 #: src/Admin/Admin.php:79
-#: src/Admin/Admin.php:382
+#: src/Admin/Admin.php:372
 #: src/Admin/ViewContext.php:120
 msgid "Dashboard"
 msgstr ""
@@ -49,50 +49,40 @@ msgid "Theme Builder"
 msgstr ""
 
 #: src/Admin/Admin.php:86
-#: src/Admin/ViewContext.php:225
+#: src/Admin/ViewContext.php:214
 #: views/admin/modules.php:16
 msgid "Modules"
 msgstr ""
 
 #: src/Admin/Admin.php:87
-#: src/Admin/ViewContext.php:235
+#: src/Admin/ViewContext.php:224
 msgid "Migration"
 msgstr ""
 
 #: src/Admin/Admin.php:230
 #: src/Admin/Admin.php:231
 #: src/Admin/ViewContext.php:180
-#: src/Widgets/Assets/Fonts.php:198
-#: src/Widgets/Assets/Manager.php:50
-#: src/Widgets/Assets/Manager.php:72
+#: src/Widgets/Assets/Fonts.php:227
+#: src/Widgets/Assets/Manager.php:51
+#: src/Widgets/Assets/Manager.php:73
 msgid "Custom Fonts"
 msgstr ""
 
 #: src/Admin/Admin.php:240
 #: src/Admin/Admin.php:241
 #: src/Admin/ViewContext.php:192
-#: src/Widgets/Assets/Manager.php:50
-#: src/Widgets/Assets/Manager.php:72
+#: src/Widgets/Assets/Manager.php:51
+#: src/Widgets/Assets/Manager.php:73
 msgid "Custom Icons"
 msgstr ""
 
-#: src/Admin/Admin.php:250
-#: src/Admin/Admin.php:251
-#: src/Admin/ViewContext.php:214
-#: src/Admin/ViewContext.php:296
-#: src/Widgets/Effects/Display_Conditions.php:99
-#: views/admin/modules.php:68
-#: assets/js/frontend/display-conditions-editor.js:193
-msgid "Display Conditions"
-msgstr ""
-
-#: src/Admin/Admin.php:281
+#: src/Admin/Admin.php:272
 #: src/Admin/ViewContext.php:168
 msgid "Form Submissions"
 msgstr ""
 
-#: src/Admin/Admin.php:592
-#: src/Widgets/Forms/Submissions/Admin_Page.php:143
+#: src/Admin/Admin.php:582
+#: src/Widgets/Forms/Submissions/Admin_Page.php:178
 msgid "You do not have permission to view this page."
 msgstr ""
 
@@ -135,7 +125,7 @@ msgid "Headers, footers, single and archive templates with display conditions."
 msgstr ""
 
 #: src/Admin/ViewContext.php:144
-#: src/Admin/ViewContext.php:422
+#: src/Admin/ViewContext.php:399
 #: src/Modules.php:78
 #: src/Widgets/Popups/Document.php:75
 #: src/Widgets/Popups/Menu_Item.php:51
@@ -180,52 +170,47 @@ msgstr ""
 msgid "Font & Icon Settings"
 msgstr ""
 
-#: src/Admin/ViewContext.php:220
-#: src/Admin/ViewContext.php:297
-msgid "Show or hide any element by user, date, archive and other rules — free."
-msgstr ""
-
-#: src/Admin/ViewContext.php:230
+#: src/Admin/ViewContext.php:219
 msgid "Switch individual OpenBuilder features on or off."
 msgstr ""
 
-#: src/Admin/ViewContext.php:240
+#: src/Admin/ViewContext.php:229
 msgid "Scan your site for premium widgets and see what OpenBuilder already covers."
 msgstr ""
 
-#: src/Admin/ViewContext.php:336
+#: src/Admin/ViewContext.php:313
 msgid "Running next to the premium add-on"
 msgstr ""
 
-#: src/Admin/ViewContext.php:339
+#: src/Admin/ViewContext.php:316
 msgid "The premium add-on is active, so OpenBuilder keeps its compatibility layer off and does not touch your templates. Switch the add-on off whenever you are ready; OpenBuilder takes over from the same data."
 msgstr ""
 
-#: src/Admin/ViewContext.php:343
+#: src/Admin/ViewContext.php:320
 msgid "Taking over saved templates"
 msgstr ""
 
-#: src/Admin/ViewContext.php:346
+#: src/Admin/ViewContext.php:323
 msgid "Your site has templates saved with the premium add-on. OpenBuilder renders them as they are. Nothing was converted, so you can switch the add-on back on at any time."
 msgstr ""
 
-#: src/Admin/ViewContext.php:350
+#: src/Admin/ViewContext.php:327
 msgid "Fresh start"
 msgstr ""
 
-#: src/Admin/ViewContext.php:353
+#: src/Admin/ViewContext.php:330
 msgid "No premium templates found. Create headers, footers and other templates in the Theme Builder. They use the standard format, so nothing is locked in."
 msgstr ""
 
-#: src/Admin/ViewContext.php:358
+#: src/Admin/ViewContext.php:335
 msgid "Elementor is not active"
 msgstr ""
 
-#: src/Admin/ViewContext.php:361
+#: src/Admin/ViewContext.php:338
 msgid "OpenBuilder works on top of the free Elementor plugin. Install and activate Elementor to get started."
 msgstr ""
 
-#: src/Admin/ViewContext.php:413
+#: src/Admin/ViewContext.php:390
 #: src/ThemeBuilder/Documents/Header.php:40
 #: src/ThemeBuilder/LocationsManager.php:196
 #: src/Widgets/Creative/controls/price-table.php:16
@@ -235,7 +220,7 @@ msgstr ""
 msgid "Header"
 msgstr ""
 
-#: src/Admin/ViewContext.php:414
+#: src/Admin/ViewContext.php:391
 #: src/ThemeBuilder/Documents/Footer.php:39
 #: src/ThemeBuilder/LocationsManager.php:202
 #: src/Widgets/Creative/controls/price-table.php:165
@@ -244,17 +229,17 @@ msgstr ""
 msgid "Footer"
 msgstr ""
 
-#: src/Admin/ViewContext.php:415
+#: src/Admin/ViewContext.php:392
 #: src/ThemeBuilder/Documents/Single_Post.php:30
 msgid "Single Post"
 msgstr ""
 
-#: src/Admin/ViewContext.php:416
+#: src/Admin/ViewContext.php:393
 #: src/ThemeBuilder/Documents/Single_Page.php:30
 msgid "Single Page"
 msgstr ""
 
-#: src/Admin/ViewContext.php:417
+#: src/Admin/ViewContext.php:394
 #: src/Support/Categories.php:35
 #: src/ThemeBuilder/Documents/Single.php:30
 #: src/ThemeBuilder/Documents/Single_Base.php:37
@@ -265,7 +250,7 @@ msgstr ""
 msgid "Single"
 msgstr ""
 
-#: src/Admin/ViewContext.php:418
+#: src/Admin/ViewContext.php:395
 #: src/DynamicTags/Module.php:90
 #: src/Support/Categories.php:36
 #: src/ThemeBuilder/Documents/Archive.php:42
@@ -281,7 +266,7 @@ msgstr ""
 msgid "Archive"
 msgstr ""
 
-#: src/Admin/ViewContext.php:419
+#: src/Admin/ViewContext.php:396
 #: src/ThemeBuilder/Conditions/Search.php:44
 #: src/ThemeBuilder/Documents/Archive.php:92
 #: src/ThemeBuilder/Documents/Search_Results.php:30
@@ -292,13 +277,13 @@ msgstr ""
 msgid "Search Results"
 msgstr ""
 
-#: src/Admin/ViewContext.php:420
+#: src/Admin/ViewContext.php:397
 #: src/ThemeBuilder/Documents/Error_404.php:30
 #: src/ThemeBuilder/Documents/Error_404.php:37
 msgid "Error 404"
 msgstr ""
 
-#: src/Admin/ViewContext.php:421
+#: src/Admin/ViewContext.php:398
 #: src/ThemeBuilder/Documents/Section.php:49
 #: src/Widgets/Extras/controls/lottie.php:207
 #: src/Widgets/Extras/controls/video-playlist.php:64
@@ -481,8 +466,8 @@ msgid "Media"
 msgstr ""
 
 #: src/DynamicTags/Module.php:93
-#: src/Widgets/Forms/Submissions/Admin_Page.php:250
-#: src/Widgets/Forms/Submissions/Admin_Page.php:370
+#: src/Widgets/Forms/Submissions/Admin_Page.php:298
+#: src/Widgets/Forms/Submissions/Admin_Page.php:418
 #: src/Widgets/Loop/Loop_Builder.php:103
 #: src/Widgets/Popups/Module.php:200
 #: src/Widgets/Tags/Module.php:101
@@ -799,7 +784,7 @@ msgstr ""
 #: src/Widgets/Extras/controls/video-playlist.php:694
 #: src/Widgets/Extras/controls/video-playlist.php:755
 #: src/Widgets/Floating/controls/lib7-style-identity.php:38
-#: src/Widgets/Forms/Actions/Integration.php:71
+#: src/Widgets/Forms/Actions/Integration.php:70
 #: src/Widgets/Forms/Form.php:101
 #: src/Widgets/Loop/controls/loop-carousel.php:58
 #: src/Widgets/Loop/controls/loop-carousel.php:79
@@ -857,7 +842,7 @@ msgstr ""
 #: src/Widgets/Extras/controls/facebook-comments.php:41
 #: src/Widgets/Extras/controls/lottie.php:61
 #: src/Widgets/Extras/controls/lottie.php:85
-#: src/Widgets/Forms/Actions/Integration.php:72
+#: src/Widgets/Forms/Actions/Integration.php:71
 #: src/Widgets/Forms/Form.php:939
 #: src/Widgets/Loop/controls/off-canvas.php:76
 #: src/Widgets/Popups/Document.php:327
@@ -1530,7 +1515,7 @@ msgid "Premium Widgets"
 msgstr ""
 
 #: src/Modules.php:44
-msgid "Menus, post lists, sliders, galleries, forms and more, with the names your pages already use."
+msgid "Menus, post lists, sliders, galleries, loop grids, WooCommerce and atomic widgets, with the names your pages already use. Forms, popups, effects, custom code and fonts have their own switches."
 msgstr ""
 
 #: src/Modules.php:51
@@ -1575,19 +1560,27 @@ msgid "Code snippets in the head or body, with display conditions."
 msgstr ""
 
 #: src/Modules.php:99
-msgid "Premium Add-on Hooks"
+msgid "Effects & Display Conditions"
 msgstr ""
 
 #: src/Modules.php:100
+msgid "Motion effects, sticky elements, display conditions, scroll snap and page transitions. Edit them on the Advanced tab of any element."
+msgstr ""
+
+#: src/Modules.php:106
+msgid "Premium Add-on Hooks"
+msgstr ""
+
+#: src/Modules.php:107
 msgid "Keeps custom code and add-ons running that were written for the premium add-on's form, theme condition and popup hooks."
 msgstr ""
 
-#: src/Plugin.php:133
+#: src/Plugin.php:134
 msgid "OpenBuilder needs the free Elementor plugin. Install and activate Elementor to use it."
 msgstr ""
 
 #. translators: %s: minimum Elementor version.
-#: src/Plugin.php:149
+#: src/Plugin.php:150
 #, php-format
 msgid "OpenBuilder needs Elementor %s or newer. Please update Elementor."
 msgstr ""
@@ -1800,6 +1793,7 @@ msgstr ""
 
 #: src/ThemeBuilder/Documents/Theme_Section_Document.php:33
 #: src/Widgets/Tags/Post_Custom_Field.php:70
+#: assets/js/frontend/forms-editor.js:38
 msgid "Select..."
 msgstr ""
 
@@ -2304,8 +2298,9 @@ msgstr ""
 #: src/ThemeBuilder/Widgets/Post_Content.php:220
 #: src/Widgets/Effects/Display_Conditions.php:220
 #: src/Widgets/Extras/controls/lottie.php:138
-#: src/Widgets/Forms/Submissions/Admin_Page.php:250
-#: src/Widgets/Forms/Submissions/Admin_Page.php:357
+#: src/Widgets/Forms/Submissions/Admin_Page.php:298
+#: src/Widgets/Forms/Submissions/Admin_Page.php:405
+#: src/Widgets/Forms/Submissions/Export.php:63
 #: src/Widgets/Site/Posts/Skins/Full_Content_Trait.php:247
 #: src/Widgets/Site/Posts/Skins/Skin_Base.php:1108
 msgid "Page"
@@ -2543,23 +2538,23 @@ msgstr ""
 msgid "The site title comes from Settings → General in WordPress."
 msgstr ""
 
-#: src/Widgets/Assets/Fonts.php:75
+#: src/Widgets/Assets/Fonts.php:87
 msgid "Choose a supported font format."
 msgstr ""
 
-#: src/Widgets/Assets/Fonts.php:77
+#: src/Widgets/Assets/Fonts.php:89
 msgid "Invalid font file."
 msgstr ""
 
-#: src/Widgets/Assets/Fonts.php:81
+#: src/Widgets/Assets/Fonts.php:93
 msgid "The SVG font could not be sanitized."
 msgstr ""
 
-#: src/Widgets/Assets/Fonts.php:198
+#: src/Widgets/Assets/Fonts.php:227
 msgid "Adobe Fonts (TypeKit)"
 msgstr ""
 
-#: src/Widgets/Assets/Fonts.php:198
+#: src/Widgets/Assets/Fonts.php:227
 msgid "Variable Fonts"
 msgstr ""
 
@@ -2587,27 +2582,27 @@ msgstr ""
 msgid "Font Awesome - Duotone Pro"
 msgstr ""
 
-#: src/Widgets/Assets/Manager.php:52
+#: src/Widgets/Assets/Manager.php:53
 msgid "Add New"
 msgstr ""
 
-#: src/Widgets/Assets/Manager.php:52
+#: src/Widgets/Assets/Manager.php:53
 msgid "Edit Asset"
 msgstr ""
 
-#: src/Widgets/Assets/Manager.php:85
+#: src/Widgets/Assets/Manager.php:86
 msgid "Select font file"
 msgstr ""
 
-#: src/Widgets/Assets/Manager.php:94
+#: src/Widgets/Assets/Manager.php:95
 msgid "Font Variations"
 msgstr ""
 
-#: src/Widgets/Assets/Manager.php:95
+#: src/Widgets/Assets/Manager.php:96
 msgid "Icon Set"
 msgstr ""
 
-#: src/Widgets/Assets/Manager.php:139
+#: src/Widgets/Assets/Manager.php:170
 msgid "The icon archive could not be imported. Use a valid Fontello, IcoMoon or Fontastic export (maximum 20 MB; 50 MB expanded). Existing icons were preserved."
 msgstr ""
 
@@ -2785,6 +2780,7 @@ msgstr ""
 #: src/Widgets/Forms/Atomic/Field_Element.php:213
 #: src/Widgets/Forms/Atomic/Honeypot.php:175
 #: src/Widgets/Forms/Form.php:534
+#: src/Widgets/Forms/Submissions/Export.php:63
 #: src/Widgets/Loop/Taxonomy/Taxonomy_Loop_Provider.php:246
 #: src/Widgets/Site/Sitemap.php:190
 #: src/Widgets/Tags/User_Info.php:70
@@ -4778,7 +4774,7 @@ msgstr ""
 
 #: src/Widgets/Creative/controls/countdown.php:122
 #: src/Widgets/Forms/Actions/Redirect.php:32
-#: src/Widgets/Forms/Atomic/Submit_Handler.php:743
+#: src/Widgets/Forms/Atomic/Submit_Handler.php:746
 msgid "Redirect"
 msgstr ""
 
@@ -6093,9 +6089,9 @@ msgstr ""
 #: src/Widgets/Creative/controls/price-list.php:16
 #: src/Widgets/Creative/controls/price-list.php:132
 #: src/Widgets/Creative/controls/table-of-contents.php:320
-#: src/Widgets/Forms/Actions/Integration.php:217
-#: src/Widgets/Forms/Actions/Integration.php:259
-#: src/Widgets/Forms/Actions/Integration.php:313
+#: src/Widgets/Forms/Actions/Integration.php:234
+#: src/Widgets/Forms/Actions/Integration.php:276
+#: src/Widgets/Forms/Actions/Integration.php:330
 #: src/Widgets/Site/Post_Info.php:403
 #: src/Widgets/Site/Sitemap.php:376
 msgid "List"
@@ -6427,7 +6423,7 @@ msgid "Period"
 msgstr ""
 
 #: src/Widgets/Creative/controls/price-table.php:107
-#: views/admin/dashboard.php:57
+#: views/admin/dashboard.php:60
 msgid "Features"
 msgstr ""
 
@@ -6661,6 +6657,8 @@ msgstr ""
 
 #: src/Widgets/Creative/controls/reviews.php:41
 #: src/Widgets/Creative/controls/testimonial-carousel.php:51
+#: src/Widgets/Forms/Actions/Mailing_Services.php:880
+#: src/Widgets/Forms/Actions/Mailing_Services.php:920
 #: src/Widgets/Forms/Form.php:601
 #: src/Widgets/Forms/Form.php:602
 #: src/Widgets/Loop/Taxonomy/Taxonomy_Loop_Provider.php:245
@@ -6856,9 +6854,10 @@ msgstr ""
 #: src/Widgets/Creative/controls/share-buttons.php:45
 #: src/Widgets/Extras/controls/paypal-button.php:27
 #: src/Widgets/Forms/Actions/Email.php:35
-#: src/Widgets/Forms/Actions/Integration.php:334
+#: src/Widgets/Forms/Actions/Integration.php:351
+#: src/Widgets/Forms/Actions/Mailing_Services.php:767
 #: src/Widgets/Forms/Atomic/Input.php:91
-#: src/Widgets/Forms/Atomic/Submit_Handler.php:741
+#: src/Widgets/Forms/Atomic/Submit_Handler.php:744
 #: src/Widgets/Forms/Form.php:150
 #: src/Widgets/Forms/Form.php:610
 #: src/Widgets/Forms/Form.php:611
@@ -6880,7 +6879,7 @@ msgid "Threads"
 msgstr ""
 
 #: src/Widgets/Creative/controls/share-buttons.php:73
-#: src/Widgets/Forms/Submissions/Admin_Page.php:304
+#: src/Widgets/Forms/Submissions/Admin_Page.php:352
 #: src/Widgets/Woo/controls/woocommerce-product-meta.php:23
 msgid "View"
 msgstr ""
@@ -7931,6 +7930,11 @@ msgid "Every page"
 msgstr ""
 
 #: src/Widgets/Effects/Display_Conditions.php:99
+#: assets/js/frontend/display-conditions-editor.js:193
+msgid "Display Conditions"
+msgstr ""
+
+#: src/Widgets/Effects/Display_Conditions.php:99
 #: views/admin/theme-builder.php:102
 msgid "Edit"
 msgstr ""
@@ -7966,7 +7970,7 @@ msgstr ""
 
 #: src/Widgets/Effects/Display_Conditions.php:177
 #: src/Widgets/Effects/Display_Conditions.php:179
-#: src/Widgets/Forms/Submissions/Admin_Page.php:279
+#: src/Widgets/Forms/Submissions/Admin_Page.php:327
 #: src/Widgets/Loop/Search.php:149
 #: src/Widgets/Site/Sitemap.php:253
 #: views/admin/migration.php:61
@@ -7998,10 +8002,10 @@ msgid "Categories"
 msgstr ""
 
 #: src/Widgets/Effects/Display_Conditions.php:184
-#: src/Widgets/Forms/Actions/Integration.php:172
-#: src/Widgets/Forms/Actions/Integration.php:199
-#: src/Widgets/Forms/Actions/Integration.php:249
-#: src/Widgets/Forms/Actions/Integration.php:275
+#: src/Widgets/Forms/Actions/Integration.php:189
+#: src/Widgets/Forms/Actions/Integration.php:216
+#: src/Widgets/Forms/Actions/Integration.php:266
+#: src/Widgets/Forms/Actions/Integration.php:292
 #: src/Widgets/Woo/Product_Meta.php:110
 msgid "Tags"
 msgstr ""
@@ -8128,17 +8132,18 @@ msgid "Dynamic tag or custom field key"
 msgstr ""
 
 #: src/Widgets/Effects/Display_Conditions.php:221
-#: src/Widgets/Forms/Submissions/Admin_Page.php:358
+#: src/Widgets/Forms/Submissions/Admin_Page.php:406
 msgid "User"
 msgstr ""
 
 #: src/Widgets/Effects/Display_Conditions.php:221
 #: src/Widgets/Forms/Actions/Email.php:135
-#: src/Widgets/Forms/Atomic/Submit_Handler.php:1023
+#: src/Widgets/Forms/Atomic/Submit_Handler.php:1026
 #: src/Widgets/Forms/Form.php:159
 #: src/Widgets/Forms/Form_Record.php:297
-#: src/Widgets/Forms/Submissions/Admin_Page.php:250
-#: src/Widgets/Forms/Submissions/Admin_Page.php:356
+#: src/Widgets/Forms/Submissions/Admin_Page.php:298
+#: src/Widgets/Forms/Submissions/Admin_Page.php:404
+#: src/Widgets/Forms/Submissions/Export.php:63
 #: src/Widgets/Site/Posts/Skins/Skin_Base.php:415
 #: src/Widgets/Site/Post_Info.php:179
 #: src/Widgets/Site/Query/Group_Control_Query.php:263
@@ -8172,7 +8177,7 @@ msgstr ""
 #: src/Widgets/Site/Posts/Posts_Base.php:233
 #: src/Widgets/Site/Posts/Skins/Skin_Base.php:161
 #: src/Widgets/Site/Post_Info.php:462
-#: views/admin/dashboard.php:73
+#: views/admin/dashboard.php:76
 msgid "Off"
 msgstr ""
 
@@ -8188,8 +8193,7 @@ msgstr ""
 #: src/Widgets/Site/Posts/Posts_Base.php:232
 #: src/Widgets/Site/Posts/Skins/Skin_Base.php:162
 #: src/Widgets/Site/Post_Info.php:463
-#: views/admin/dashboard.php:71
-#: views/admin/modules.php:69
+#: views/admin/dashboard.php:74
 msgid "On"
 msgstr ""
 
@@ -8889,7 +8893,7 @@ msgstr ""
 
 #: src/Widgets/Extras/controls/facebook-comments.php:33
 #: src/Widgets/Forms/Actions/Email.php:136
-#: src/Widgets/Forms/Atomic/Submit_Handler.php:1024
+#: src/Widgets/Forms/Atomic/Submit_Handler.php:1027
 #: src/Widgets/Forms/Form.php:160
 #: src/Widgets/Forms/Form_Record.php:300
 #: src/Widgets/Site/Posts/Skins/Skin_Base.php:416
@@ -9312,7 +9316,7 @@ msgstr ""
 
 #: src/Widgets/Extras/controls/paypal-button.php:16
 #: src/Widgets/Extras/controls/stripe-button.php:16
-#: src/Widgets/Forms/Actions/Integration.php:185
+#: src/Widgets/Forms/Actions/Integration.php:202
 msgid "Account"
 msgstr ""
 
@@ -9826,7 +9830,7 @@ msgid "Afn"
 msgstr ""
 
 #: src/Widgets/Extras/controls/stripe-button.php:150
-#: src/Widgets/Forms/Submissions/Admin_Page.php:230
+#: src/Widgets/Forms/Submissions/Admin_Page.php:278
 #: src/Widgets/Loop/Search.php:146
 #: src/Widgets/Loop/Taxonomy/Taxonomy_Loop_Provider.php:303
 #: src/Widgets/Site/Posts/Portfolio.php:555
@@ -11233,7 +11237,7 @@ msgstr ""
 #. translators: %s: site title.
 #: src/Widgets/Forms/Actions/Email.php:56
 #: src/Widgets/Forms/Actions/Email.php:251
-#: src/Widgets/Forms/Atomic/Submit_Handler.php:941
+#: src/Widgets/Forms/Atomic/Submit_Handler.php:944
 #, php-format
 msgid "New message from \"%s\""
 msgstr ""
@@ -11278,7 +11282,7 @@ msgid "Metadata"
 msgstr ""
 
 #: src/Widgets/Forms/Actions/Email.php:137
-#: src/Widgets/Forms/Atomic/Submit_Handler.php:1025
+#: src/Widgets/Forms/Atomic/Submit_Handler.php:1028
 #: src/Widgets/Forms/Form_Record.php:303
 msgid "Page URL"
 msgstr ""
@@ -11314,86 +11318,148 @@ msgstr ""
 msgid "Email 2"
 msgstr ""
 
-#: src/Widgets/Forms/Actions/Integration.php:63
-msgid "This service is not connected in OpenBuilder: the settings are kept, but submissions are not sent to it."
+#: src/Widgets/Forms/Actions/Integration.php:62
+msgid "\"Default\" uses the site-wide key from Elementor > Settings > Integrations. Choose \"Custom\" to give this form its own key."
 msgstr ""
 
-#: src/Widgets/Forms/Actions/Integration.php:67
+#: src/Widgets/Forms/Actions/Integration.php:66
 msgid "API key"
 msgstr ""
 
-#: src/Widgets/Forms/Actions/Integration.php:133
+#: src/Widgets/Forms/Actions/Integration.php:130
+msgid "Field in the service"
+msgstr ""
+
+#: src/Widgets/Forms/Actions/Integration.php:139
+msgid "Form field ID"
+msgstr ""
+
+#: src/Widgets/Forms/Actions/Integration.php:142
+msgid "The ID of the form field (Form Fields > a field > Advanced > ID), for example email."
+msgstr ""
+
+#: src/Widgets/Forms/Actions/Integration.php:149
 msgid "Field mapping"
 msgstr ""
 
-#: src/Widgets/Forms/Actions/Integration.php:161
-#: src/Widgets/Forms/Actions/Integration.php:212
-#: src/Widgets/Forms/Actions/Integration.php:258
-#: src/Widgets/Forms/Actions/Integration.php:271
-#: src/Widgets/Forms/Actions/Integration.php:287
+#: src/Widgets/Forms/Actions/Integration.php:178
+#: src/Widgets/Forms/Actions/Integration.php:229
+#: src/Widgets/Forms/Actions/Integration.php:275
+#: src/Widgets/Forms/Actions/Integration.php:288
+#: src/Widgets/Forms/Actions/Integration.php:304
 msgid "Custom API key"
 msgstr ""
 
-#: src/Widgets/Forms/Actions/Integration.php:162
+#: src/Widgets/Forms/Actions/Integration.php:179
 msgid "Audience"
 msgstr ""
 
-#: src/Widgets/Forms/Actions/Integration.php:164
+#: src/Widgets/Forms/Actions/Integration.php:181
 msgid "Groups"
 msgstr ""
 
-#: src/Widgets/Forms/Actions/Integration.php:174
+#: src/Widgets/Forms/Actions/Integration.php:191
 msgid "Double opt-in"
 msgstr ""
 
-#: src/Widgets/Forms/Actions/Integration.php:184
+#: src/Widgets/Forms/Actions/Integration.php:201
 msgid "Custom API token"
 msgstr ""
 
-#: src/Widgets/Forms/Actions/Integration.php:188
+#: src/Widgets/Forms/Actions/Integration.php:205
 msgid "Custom fields"
 msgstr ""
 
-#: src/Widgets/Forms/Actions/Integration.php:193
+#: src/Widgets/Forms/Actions/Integration.php:210
 msgid "Send all fields"
 msgstr ""
 
-#: src/Widgets/Forms/Actions/Integration.php:213
+#: src/Widgets/Forms/Actions/Integration.php:230
 msgid "API URL"
 msgstr ""
 
-#: src/Widgets/Forms/Actions/Integration.php:261
+#: src/Widgets/Forms/Actions/Integration.php:278
 msgid "Day of cycle"
 msgstr ""
 
-#: src/Widgets/Forms/Actions/Integration.php:272
+#: src/Widgets/Forms/Actions/Integration.php:289
 #: src/Widgets/Forms/Form.php:41
 #: src/Widgets/Forms/Form.php:993
 #: src/Widgets/Forms/Login.php:250
-#: src/Widgets/Forms/Submissions/Admin_Page.php:250
+#: src/Widgets/Forms/Submissions/Admin_Page.php:298
+#: src/Widgets/Forms/Submissions/Export.php:63
 msgid "Form"
 msgstr ""
 
-#: src/Widgets/Forms/Actions/Integration.php:288
+#: src/Widgets/Forms/Actions/Integration.php:305
 msgid "Group"
 msgstr ""
 
-#: src/Widgets/Forms/Actions/Integration.php:291
+#: src/Widgets/Forms/Actions/Integration.php:308
 msgid "Allow resubscribe"
 msgstr ""
 
-#: src/Widgets/Forms/Actions/Integration.php:324
+#: src/Widgets/Forms/Actions/Integration.php:341
+#: src/Widgets/Forms/Actions/Mailing_Services.php:811
+#: src/Widgets/Forms/Actions/Mailing_Services.php:861
+#: src/Widgets/Forms/Actions/Mailing_Services.php:899
 msgid "First name"
 msgstr ""
 
-#: src/Widgets/Forms/Actions/Integration.php:329
+#: src/Widgets/Forms/Actions/Integration.php:346
+#: src/Widgets/Forms/Actions/Mailing_Services.php:811
+#: src/Widgets/Forms/Actions/Mailing_Services.php:861
 msgid "Last name"
 msgstr ""
 
-#. translators: %s: service name.
-#: src/Widgets/Forms/Actions/Integration.php:392
-#, php-format
-msgid "Skipped: %s is not connected in OpenBuilder. Settings are kept."
+#: src/Widgets/Forms/Actions/Mailing_Services.php:102
+msgid "Email marketing services"
+msgstr ""
+
+#: src/Widgets/Forms/Actions/Mailing_Services.php:103
+msgid "Site-wide API keys for the form actions. A form uses them when its \"API key\" setting is \"Default\". Leave a service empty if you do not use it."
+msgstr ""
+
+#: src/Widgets/Forms/Actions/Mailing_Services.php:106
+msgid "Mailchimp API key"
+msgstr ""
+
+#: src/Widgets/Forms/Actions/Mailing_Services.php:107
+msgid "Drip API token"
+msgstr ""
+
+#: src/Widgets/Forms/Actions/Mailing_Services.php:108
+msgid "ActiveCampaign API key"
+msgstr ""
+
+#: src/Widgets/Forms/Actions/Mailing_Services.php:109
+msgid "ActiveCampaign API URL"
+msgstr ""
+
+#: src/Widgets/Forms/Actions/Mailing_Services.php:110
+msgid "GetResponse API key"
+msgstr ""
+
+#: src/Widgets/Forms/Actions/Mailing_Services.php:111
+msgid "ConvertKit (Kit) API key"
+msgstr ""
+
+#: src/Widgets/Forms/Actions/Mailing_Services.php:112
+msgid "MailerLite API key"
+msgstr ""
+
+#: src/Widgets/Forms/Actions/Mailing_Services.php:861
+#: src/Widgets/Forms/Atomic/Input.php:91
+#: src/Widgets/Forms/Form.php:153
+msgid "Phone"
+msgstr ""
+
+#: src/Widgets/Forms/Actions/Mailing_Services.php:861
+msgid "Organization"
+msgstr ""
+
+#: src/Widgets/Forms/Actions/Mailing_Services.php:939
+msgid "You are not allowed to do this."
 msgstr ""
 
 #: src/Widgets/Forms/Actions/Redirect.php:43
@@ -11435,7 +11501,7 @@ msgid "Pre text"
 msgstr ""
 
 #: src/Widgets/Forms/Actions/Webhook.php:32
-#: src/Widgets/Forms/Atomic/Submit_Handler.php:742
+#: src/Widgets/Forms/Atomic/Submit_Handler.php:745
 msgid "Webhook"
 msgstr ""
 
@@ -11607,11 +11673,6 @@ msgid "Number"
 msgstr ""
 
 #: src/Widgets/Forms/Atomic/Input.php:91
-#: src/Widgets/Forms/Form.php:153
-msgid "Phone"
-msgstr ""
-
-#: src/Widgets/Forms/Atomic/Input.php:91
 #: src/Widgets/Forms/Form.php:162
 #: src/Widgets/Forms/Login.php:219
 #: src/Widgets/Woo/Checkout.php:241
@@ -11765,12 +11826,12 @@ msgid "Could not upload the file."
 msgstr ""
 
 #. translators: %s: action type.
-#: src/Widgets/Forms/Atomic/Submit_Handler.php:699
+#: src/Widgets/Forms/Atomic/Submit_Handler.php:702
 #, php-format
 msgid "Invalid action type: %s"
 msgstr ""
 
-#: src/Widgets/Forms/Atomic/Submit_Handler.php:744
+#: src/Widgets/Forms/Atomic/Submit_Handler.php:747
 #: src/Widgets/Popups/Document.php:68
 #: src/Widgets/Popups/Document.php:548
 #: src/Widgets/Popups/Form_Action.php:34
@@ -11781,87 +11842,107 @@ msgstr ""
 msgid "Popup"
 msgstr ""
 
-#: src/Widgets/Forms/Atomic/Submit_Handler.php:745
+#: src/Widgets/Forms/Atomic/Submit_Handler.php:748
 msgid "Mailchimp"
 msgstr ""
 
-#: src/Widgets/Forms/Atomic/Submit_Handler.php:950
+#: src/Widgets/Forms/Atomic/Submit_Handler.php:953
 msgid "No valid recipient email address."
 msgstr ""
 
 #. translators: %s: email address.
-#: src/Widgets/Forms/Atomic/Submit_Handler.php:955
+#: src/Widgets/Forms/Atomic/Submit_Handler.php:958
 #, php-format
 msgid "Invalid email address: %s"
 msgstr ""
 
-#: src/Widgets/Forms/Atomic/Submit_Handler.php:986
+#: src/Widgets/Forms/Atomic/Submit_Handler.php:989
 msgid "Failed to send email"
 msgstr ""
 
-#: src/Widgets/Forms/Atomic/Submit_Handler.php:988
+#: src/Widgets/Forms/Atomic/Submit_Handler.php:991
 msgid "Email sent successfully"
 msgstr ""
 
-#: src/Widgets/Forms/Atomic/Submit_Handler.php:1026
+#: src/Widgets/Forms/Atomic/Submit_Handler.php:1029
 #: src/Widgets/Forms/Form_Record.php:309
 msgid "User Agent"
 msgstr ""
 
-#: src/Widgets/Forms/Atomic/Submit_Handler.php:1027
+#: src/Widgets/Forms/Atomic/Submit_Handler.php:1030
 #: src/Widgets/Forms/Form_Record.php:313
 msgid "Powered by"
 msgstr ""
 
-#: src/Widgets/Forms/Atomic/Submit_Handler.php:1092
+#: src/Widgets/Forms/Atomic/Submit_Handler.php:1095
 msgid "Failed to save submission to database"
 msgstr ""
 
-#: src/Widgets/Forms/Atomic/Submit_Handler.php:1109
+#: src/Widgets/Forms/Atomic/Submit_Handler.php:1112
 msgid "Submission saved successfully"
 msgstr ""
 
-#: src/Widgets/Forms/Atomic/Submit_Handler.php:1150
+#: src/Widgets/Forms/Atomic/Submit_Handler.php:1158
+msgid "Mailchimp API key and audience are required"
+msgstr ""
+
+#: src/Widgets/Forms/Atomic/Submit_Handler.php:1182
+msgid "Mailchimp requires an email address"
+msgstr ""
+
+#: src/Widgets/Forms/Atomic/Submit_Handler.php:1185
+msgid "Mailchimp requires a valid email address"
+msgstr ""
+
+#: src/Widgets/Forms/Atomic/Submit_Handler.php:1194
+msgid "The subscriber could not be added to Mailchimp"
+msgstr ""
+
+#: src/Widgets/Forms/Atomic/Submit_Handler.php:1197
+msgid "Subscriber added to Mailchimp"
+msgstr ""
+
+#: src/Widgets/Forms/Atomic/Submit_Handler.php:1211
 msgid "Webhook URL is required and must be valid"
 msgstr ""
 
 #. translators: %s: error message.
-#: src/Widgets/Forms/Atomic/Submit_Handler.php:1182
+#: src/Widgets/Forms/Atomic/Submit_Handler.php:1243
 #, php-format
 msgid "Webhook request failed: %s"
 msgstr ""
 
-#: src/Widgets/Forms/Atomic/Submit_Handler.php:1190
+#: src/Widgets/Forms/Atomic/Submit_Handler.php:1251
 msgid "Webhook delivered successfully"
 msgstr ""
 
 #. translators: %d: HTTP status.
-#: src/Widgets/Forms/Atomic/Submit_Handler.php:1193
+#: src/Widgets/Forms/Atomic/Submit_Handler.php:1254
 #, php-format
 msgid "Webhook returned error status code: %d"
 msgstr ""
 
-#: src/Widgets/Forms/Atomic/Submit_Handler.php:1207
+#: src/Widgets/Forms/Atomic/Submit_Handler.php:1268
 msgid "Redirect URL is required and must be valid"
 msgstr ""
 
-#: src/Widgets/Forms/Atomic/Submit_Handler.php:1221
+#: src/Widgets/Forms/Atomic/Submit_Handler.php:1282
 msgid "Redirect URL resolved successfully"
 msgstr ""
 
-#: src/Widgets/Forms/Atomic/Submit_Handler.php:1236
+#: src/Widgets/Forms/Atomic/Submit_Handler.php:1297
 msgid "Selected popup is not available"
 msgstr ""
 
-#: src/Widgets/Forms/Atomic/Submit_Handler.php:1239
+#: src/Widgets/Forms/Atomic/Submit_Handler.php:1300
 msgid "Popup will open"
 msgstr ""
 
-#: src/Widgets/Forms/Atomic/Submit_Handler.php:1250
+#: src/Widgets/Forms/Atomic/Submit_Handler.php:1311
 msgid "Popup will close"
 msgstr ""
 
-#: src/Widgets/Forms/Atomic/Submit_Handler.php:1259
+#: src/Widgets/Forms/Atomic/Submit_Handler.php:1320
 msgid "No popup action selected"
 msgstr ""
 
@@ -12437,7 +12518,7 @@ msgid "Links hover color"
 msgstr ""
 
 #: src/Widgets/Forms/Login.php:337
-#: src/Widgets/Forms/Submissions/Admin_Page.php:346
+#: src/Widgets/Forms/Submissions/Admin_Page.php:394
 msgid "Fields"
 msgstr ""
 
@@ -12455,43 +12536,44 @@ msgstr ""
 msgid "Remember Me"
 msgstr ""
 
-#: src/Widgets/Forms/Submissions/Admin_Page.php:50
-#: src/Widgets/Forms/Submissions/Admin_Page.php:51
-#: src/Widgets/Forms/Submissions/Admin_Page.php:156
-#: src/Widgets/Forms/Submissions/Admin_Page.php:225
+#: src/Widgets/Forms/Submissions/Admin_Page.php:65
+#: src/Widgets/Forms/Submissions/Admin_Page.php:66
+#: src/Widgets/Forms/Submissions/Admin_Page.php:191
+#: src/Widgets/Forms/Submissions/Admin_Page.php:273
 msgid "Submissions"
 msgstr ""
 
-#: src/Widgets/Forms/Submissions/Admin_Page.php:119
+#: src/Widgets/Forms/Submissions/Admin_Page.php:134
+#: src/Widgets/Forms/Submissions/Admin_Page.php:154
 msgid "You do not have permission to do this."
 msgstr ""
 
-#: src/Widgets/Forms/Submissions/Admin_Page.php:156
+#: src/Widgets/Forms/Submissions/Admin_Page.php:191
 msgid "Form entries appear here once a form with \"Collect submissions\" receives one."
 msgstr ""
 
-#: src/Widgets/Forms/Submissions/Admin_Page.php:157
+#: src/Widgets/Forms/Submissions/Admin_Page.php:192
 msgid "No submissions yet."
 msgstr ""
 
-#: src/Widgets/Forms/Submissions/Admin_Page.php:188
+#: src/Widgets/Forms/Submissions/Admin_Page.php:223
 msgid "Submission moved to the trash."
 msgstr ""
 
-#: src/Widgets/Forms/Submissions/Admin_Page.php:189
+#: src/Widgets/Forms/Submissions/Admin_Page.php:224
 msgid "Submission restored."
 msgstr ""
 
-#: src/Widgets/Forms/Submissions/Admin_Page.php:190
+#: src/Widgets/Forms/Submissions/Admin_Page.php:225
 msgid "Submission deleted permanently."
 msgstr ""
 
-#: src/Widgets/Forms/Submissions/Admin_Page.php:221
+#: src/Widgets/Forms/Submissions/Admin_Page.php:256
 msgid "Search submissions"
 msgstr ""
 
-#: src/Widgets/Forms/Submissions/Admin_Page.php:222
-#: src/Widgets/Forms/Submissions/Admin_Page.php:223
+#: src/Widgets/Forms/Submissions/Admin_Page.php:257
+#: src/Widgets/Forms/Submissions/Admin_Page.php:258
 #: src/Widgets/Loop/Search.php:67
 #: src/Widgets/Site/Search_Form.php:156
 #: src/Widgets/Site/Search_Form.php:192
@@ -12503,87 +12585,95 @@ msgstr ""
 msgid "Search"
 msgstr ""
 
-#: src/Widgets/Forms/Submissions/Admin_Page.php:225
+#: src/Widgets/Forms/Submissions/Admin_Page.php:271
+msgid "Export CSV"
+msgstr ""
+
+#: src/Widgets/Forms/Submissions/Admin_Page.php:273
 msgid "Entries sent through your forms."
 msgstr ""
 
-#: src/Widgets/Forms/Submissions/Admin_Page.php:228
+#: src/Widgets/Forms/Submissions/Admin_Page.php:276
 msgid "Filter by status"
 msgstr ""
 
-#: src/Widgets/Forms/Submissions/Admin_Page.php:231
+#: src/Widgets/Forms/Submissions/Admin_Page.php:279
 msgid "Trash"
 msgstr ""
 
-#: src/Widgets/Forms/Submissions/Admin_Page.php:245
+#: src/Widgets/Forms/Submissions/Admin_Page.php:293
 msgid "No submissions match your search."
 msgstr ""
 
-#: src/Widgets/Forms/Submissions/Admin_Page.php:245
+#: src/Widgets/Forms/Submissions/Admin_Page.php:293
 msgid "No submissions here."
 msgstr ""
 
-#: src/Widgets/Forms/Submissions/Admin_Page.php:250
+#: src/Widgets/Forms/Submissions/Admin_Page.php:298
 msgid "Main field"
 msgstr ""
 
-#: src/Widgets/Forms/Submissions/Admin_Page.php:266
+#: src/Widgets/Forms/Submissions/Admin_Page.php:314
 msgid "New"
 msgstr ""
 
-#: src/Widgets/Forms/Submissions/Admin_Page.php:306
+#: src/Widgets/Forms/Submissions/Admin_Page.php:354
 msgid "Restore"
 msgstr ""
 
-#: src/Widgets/Forms/Submissions/Admin_Page.php:307
+#: src/Widgets/Forms/Submissions/Admin_Page.php:355
 msgid "Delete permanently"
 msgstr ""
 
-#: src/Widgets/Forms/Submissions/Admin_Page.php:309
+#: src/Widgets/Forms/Submissions/Admin_Page.php:357
 msgid "Move to trash"
 msgstr ""
 
-#: src/Widgets/Forms/Submissions/Admin_Page.php:322
+#: src/Widgets/Forms/Submissions/Admin_Page.php:370
 msgid "Submission not found"
 msgstr ""
 
-#: src/Widgets/Forms/Submissions/Admin_Page.php:323
+#: src/Widgets/Forms/Submissions/Admin_Page.php:371
 msgid "Back to submissions"
 msgstr ""
 
-#: src/Widgets/Forms/Submissions/Admin_Page.php:342
+#: src/Widgets/Forms/Submissions/Admin_Page.php:390
 #: src/Widgets/Loop/Loop_Builder.php:135
 msgid "Back"
 msgstr ""
 
 #. translators: %d: submission number.
-#: src/Widgets/Forms/Submissions/Admin_Page.php:344
+#: src/Widgets/Forms/Submissions/Admin_Page.php:392
 #, php-format
 msgid "Submission #%d"
 msgstr ""
 
-#: src/Widgets/Forms/Submissions/Admin_Page.php:358
+#: src/Widgets/Forms/Submissions/Admin_Page.php:406
 msgid "Guest"
 msgstr ""
 
-#: src/Widgets/Forms/Submissions/Admin_Page.php:359
+#: src/Widgets/Forms/Submissions/Admin_Page.php:407
 msgid "IP address"
 msgstr ""
 
-#: src/Widgets/Forms/Submissions/Admin_Page.php:360
+#: src/Widgets/Forms/Submissions/Admin_Page.php:408
 msgid "Browser"
 msgstr ""
 
-#: src/Widgets/Forms/Submissions/Admin_Page.php:362
+#: src/Widgets/Forms/Submissions/Admin_Page.php:410
 msgid "Details"
 msgstr ""
 
-#: src/Widgets/Forms/Submissions/Admin_Page.php:373
+#: src/Widgets/Forms/Submissions/Admin_Page.php:421
 msgid "Done"
 msgstr ""
 
-#: src/Widgets/Forms/Submissions/Admin_Page.php:373
+#: src/Widgets/Forms/Submissions/Admin_Page.php:421
 msgid "Failed"
+msgstr ""
+
+#: src/Widgets/Forms/Submissions/Export.php:63
+msgid "Page address"
 msgstr ""
 
 #: src/Widgets/Forms/Widget_Document.php:46
@@ -14321,7 +14411,7 @@ msgstr ""
 
 #: src/Widgets/Loop/Mega_Menu.php:597
 #: src/Widgets/Loop/Off_Canvas_Tag.php:78
-#: views/admin/dashboard.php:79
+#: views/admin/dashboard.php:82
 msgid "Open"
 msgstr ""
 
@@ -20134,15 +20224,19 @@ msgstr ""
 msgid "Widgets covered"
 msgstr ""
 
-#: views/admin/dashboard.php:51
+#: views/admin/dashboard.php:48
+msgid "Run the first scan"
+msgstr ""
+
+#: views/admin/dashboard.php:54
 msgid "Modules on"
 msgstr ""
 
-#: views/admin/dashboard.php:58
+#: views/admin/dashboard.php:61
 msgid "Everything OpenBuilder gives you for free. Open a feature or check whether its module is on."
 msgstr ""
 
-#: views/admin/dashboard.php:69
+#: views/admin/dashboard.php:72
 #: views/admin/modules.php:44
 msgid "Coming soon"
 msgstr ""
@@ -20238,10 +20332,6 @@ msgstr ""
 #: views/admin/modules.php:58
 #, php-format
 msgid "Open %s"
-msgstr ""
-
-#: views/admin/modules.php:71
-msgid "Show or hide any element by user, date, archive and other rules. Edit conditions from the element Advanced tab in the editor."
 msgstr ""
 
 #: views/admin/theme-builder.php:19
@@ -20421,6 +20511,30 @@ msgstr ""
 #: assets/js/admin.js:303
 #, js-format
 msgid "Saved. These templates use the same condition, so the more specific one wins: %s"
+msgstr ""
+
+#: assets/js/editor/library-tab.js:49
+msgid "All categories"
+msgstr ""
+
+#: assets/js/editor/library-tab.js:61
+msgid "Insert"
+msgstr ""
+
+#: assets/js/editor/library-tab.js:62
+msgid "Choose a template to preview it."
+msgstr ""
+
+#: assets/js/editor/library-tab.js:65
+msgid "OpenBuilder templates"
+msgstr ""
+
+#: assets/js/editor/library-tab.js:66
+msgid "Filter by category"
+msgstr ""
+
+#: assets/js/editor/library-tab.js:67
+msgid "Search templates"
 msgstr ""
 
 #: assets/js/frontend/display-conditions-editor.js:35
