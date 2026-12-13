@@ -107,6 +107,19 @@ class Module {
 			return;
 		}
 
+		if ( apply_filters( 'openbuilder/admin/is_screen', false ) ) {
+			$shortcode = sprintf( '[%s id="%d"]', self::SHORTCODE, $post_id );
+			printf(
+				'<span class="ob-shortcode"><code>%1$s</code><button type="button" class="ob-shortcode__copy" data-ob-copy="%2$s" aria-label="%3$s">%4$s</button></span>',
+				esc_html( $shortcode ),
+				esc_attr( $shortcode ),
+				/* translators: %d: template ID. */
+				esc_attr( sprintf( __( 'Copy the shortcode of template %d', 'openbuilder' ), $post_id ) ),
+				esc_html__( 'Copy', 'openbuilder' )
+			);
+			return;
+		}
+
 		$field_id = 'elementor-template-' . (int) $post_id . '-shortcode';
 		printf(
 			'<label class="screen-reader-text" for="%1$s">%2$s</label><textarea class="elementor-shortcode-textarea" id="%1$s" readonly rows="1" onfocus="this.select()">%3$s</textarea>',

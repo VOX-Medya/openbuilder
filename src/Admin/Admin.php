@@ -61,6 +61,7 @@ class Admin {
 		add_filter( 'admin_body_class', array( $this, 'body_class' ) );
 		add_action( 'in_admin_header', array( $this, 'render_header' ) );
 		add_action( 'current_screen', array( $this, 'empty_list_state' ) );
+		add_filter( 'openbuilder/admin/is_screen', array( $this, 'filter_is_screen' ) );
 		// Late, so it replaces the rating request that Elementor prints at the default priority.
 		add_filter( 'admin_footer_text', array( $this, 'footer_text' ), 99 );
 		// Run after Elementor's library source adds elementor_library at priority 10.
@@ -508,6 +509,17 @@ class Admin {
 	}
 
 	/**
+	 * Lets list columns of other modules know they are drawn on an OpenBuilder screen.
+	 *
+	 * @param bool $is_screen Default.
+	 * @return bool
+	 */
+	public function filter_is_screen( $is_screen ) {
+		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+		return $this->is_openbuilder_screen( $screen ) ? true : $is_screen;
+	}
+
+	/**
 	 * Prints the page header on every OpenBuilder screen, our own and the WordPress list and edit screens.
 	 */
 	public function render_header() {
@@ -561,7 +573,6 @@ class Admin {
 							'label'   => __( 'Add header', 'openbuilder' ),
 							'url'     => $url,
 							'primary' => true,
-							'icon'    => 'add',
 						);
 					}
 				}
@@ -592,7 +603,6 @@ class Admin {
 						'label'   => __( 'Add popup', 'openbuilder' ),
 						'url'     => $url,
 						'primary' => true,
-						'icon'    => 'add',
 					);
 				}
 				break;
@@ -641,7 +651,6 @@ class Admin {
 				'label'   => $label,
 				'url'     => admin_url( 'post-new.php?post_type=' . $screen->post_type ),
 				'primary' => true,
-				'icon'    => 'add',
 			),
 		);
 	}

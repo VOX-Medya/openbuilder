@@ -261,6 +261,20 @@ class Module {
 	 */
 	public function admin_columns_content( $column, $post_id ) {
 		if ( 'instances' === $column ) {
+			if ( apply_filters( 'openbuilder/admin/is_screen', false ) ) {
+				$saved = array_filter( (array) get_post_meta( $post_id, '_elementor_conditions', true ), 'strlen' );
+				if ( ! $saved ) {
+					echo '<span class="ob-chip ob-chip--none">' . esc_html__( 'None', 'openbuilder' ) . '</span>';
+					return;
+				}
+				echo '<ul class="ob-chips ob-chips--cell">';
+				foreach ( \OpenBuilder\Admin\ViewContext::chips_from_strings( $saved ) as $chip ) {
+					$label = 'exclude' === $chip['type'] ? sprintf( /* translators: %s: condition label, such as "Page: Sample". */ __( 'Exclude: %s', 'openbuilder' ), $chip['label'] ) : $chip['label'];
+					echo '<li class="ob-chip ob-chip--' . esc_attr( $chip['type'] ) . '">' . esc_html( $label ) . '</li>';
+				}
+				echo '</ul>';
+				return;
+			}
 			$instances = $this->conditions->get_document_instances( $post_id );
 			echo $instances ? wp_kses_post( implode( '<br />', array_map( 'esc_html', $instances ) ) ) : esc_html__( 'None', 'openbuilder' );
 			return;

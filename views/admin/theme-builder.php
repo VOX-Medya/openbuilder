@@ -59,7 +59,7 @@ $ob_tabs   = $ob->template_tabs();
 					<span class="ob-badge-icon ob-tone--<?php echo esc_attr( $ob_tab[2] ); ?>"><?php $ob->icon( $ob_tab[1], '', 20 ); ?></span>
 					<h2><?php echo esc_html( $ob_tab[0] ); ?></h2>
 					<span class="ob-count"><?php echo esc_html( number_format_i18n( count( $ob_items ) ) ); ?></span>
-					<a class="ob-button ob-button--ghost" href="<?php echo esc_url( $ob->create_url( $ob_type ) ); ?>"><?php $ob->icon( 'add', '', 16 ); ?><?php esc_html_e( 'Add new', 'openbuilder' ); ?></a>
+					<a class="ob-button ob-button--ghost" href="<?php echo esc_url( $ob->create_url( $ob_type ) ); ?>"><?php esc_html_e( 'Add new', 'openbuilder' ); ?></a>
 				</div>
 
 				<?php if ( empty( $ob_items ) ) : ?>
@@ -114,7 +114,7 @@ $ob_tabs   = $ob->template_tabs();
 			</header>
 			<div class="ob-dialog__body">
 				<ol class="ob-rules" data-rules></ol>
-				<button type="button" class="ob-button ob-button--ghost" data-add-rule><?php $ob->icon( 'add', '', 16 ); ?><?php esc_html_e( 'Add a condition', 'openbuilder' ); ?></button>
+				<button type="button" class="ob-button ob-button--ghost" data-add-rule><?php esc_html_e( 'Add a condition', 'openbuilder' ); ?></button>
 				<div class="ob-notice ob-tone--peach" data-conflicts hidden></div>
 			</div>
 			<footer class="ob-dialog__foot">

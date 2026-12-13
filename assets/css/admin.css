@@ -465,3 +465,19 @@
 .ob-submissions__search .ob-field { min-width: 0; }
 @media (max-width: 782px) { .ob-submissions__search input, .ob-submissions__search select { width: 100%; min-width: 0; box-sizing: border-box; } }
 .ob-page { grid-template-columns: minmax(0, 1fr); }
+
+/* Shortcode column: one compact line with a copy button. */
+.ob-shortcode { display: inline-flex; align-items: center; gap: 6px; max-width: 100%; }
+.ob-shortcode code { padding: 3px 8px; border-radius: 6px; background: var(--ob-bg); color: var(--ob-text); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ob-shortcode__copy { flex: none; padding: 3px 8px; border: 1px solid var(--ob-field-line); border-radius: 6px; background: var(--ob-surface); color: var(--ob-primary); font-size: 12px; font-weight: 600; cursor: pointer; }
+.ob-shortcode__copy:hover { border-color: var(--ob-primary); }
+.openbuilder-admin--list .wp-list-table td.column-shortcode { width: 240px; }
+
+/* Row actions appear on hover over the row instead of adding their height to every row. */
+.openbuilder-admin--list .wp-list-table td.has-row-actions { position: relative; padding-bottom: 26px; }
+.openbuilder-admin--list .wp-list-table .row-actions { position: absolute; inset-inline: 14px; bottom: 6px; left: 14px; z-index: 1; display: none; padding: 0; background: var(--ob-surface); }
+.openbuilder-admin--list .wp-list-table tr:hover .row-actions,
+.openbuilder-admin--list .wp-list-table tr:focus-within .row-actions { display: block; }
+.openbuilder-admin--list .wp-list-table .row-actions a,
+.openbuilder-admin--list .wp-list-table .row-actions .button-link { min-height: 0; padding: 0; border: 0; background: none; line-height: 1.4; }
+@media (hover: none) { .openbuilder-admin--list .wp-list-table .row-actions { position: static; display: block; } }

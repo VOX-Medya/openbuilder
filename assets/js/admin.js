@@ -117,6 +117,22 @@
 		} );
 	} );
 
+	/* Copy buttons (shortcode column) ------------------------------------ */
+	document.querySelectorAll( '[data-ob-copy]' ).forEach( ( button ) => {
+		button.addEventListener( 'click', () => {
+			const label = button.textContent;
+			const done = () => {
+				button.textContent = __( 'Copied', 'openbuilder' );
+				setTimeout( () => {
+					button.textContent = label;
+				}, 1500 );
+			};
+			if ( navigator.clipboard && navigator.clipboard.writeText ) {
+				navigator.clipboard.writeText( button.getAttribute( 'data-ob-copy' ) ).then( done );
+			}
+		} );
+	} );
+
 	/* Migration page ----------------------------------------------------- */
 	document.querySelectorAll( '[data-run-scan]' ).forEach( ( button ) => {
 		button.addEventListener( 'click', () => {
