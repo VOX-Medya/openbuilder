@@ -100,9 +100,12 @@ class Custom_Code_Document extends Theme_Document {
 
 			if ( 'ensure_jquery' === $option ) {
 				wp_enqueue_script( 'jquery' );
-				// In the footer, print jQuery before the snippet that needs it.
+				// Print jQuery before the snippet that needs it. WordPress prints the head
+				// scripts before the snippets run, so a late enqueue would land in the footer.
 				if ( 'wp_footer' === current_filter() ) {
 					wp_print_footer_scripts();
+				} elseif ( 'wp_head' === current_filter() && ! wp_script_is( 'jquery', 'done' ) ) {
+					wp_print_scripts( 'jquery' );
 				}
 			}
 
