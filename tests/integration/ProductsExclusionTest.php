@@ -64,7 +64,7 @@ class ProductsExclusionTest extends TestCase {
 				$wpdb->term_taxonomy,
 				array(
 					'term_id'  => 0,
-					'taxonomy' => 'obtest_padding',
+					'taxonomy' => 'obtest_padding_' . $i . '_' . wp_rand(),
 				)
 			);
 			$this->padding[] = (int) $wpdb->insert_id;
