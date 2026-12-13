@@ -1,6 +1,7 @@
 ( function ( $ ) {
 	'use strict';
 
+	const __ = ( window.wp && window.wp.i18n && window.wp.i18n.__ ) ? window.wp.i18n.__ : function ( text ) { return text; };
 	const tabId = 'templates/openbuilder';
 	const action = 'openbuilder_library_templates';
 	let templates = [];
@@ -45,7 +46,7 @@
 		const selectionStart = activeFilter.length && activeFilter[ 0 ].selectionStart;
 		const selectionEnd = activeFilter.length && activeFilter[ 0 ].selectionEnd;
 		const categories = Array.from( new Set( templates.map( ( template ) => template.category ).filter( Boolean ) ) ).sort();
-		const options = [ '<option value=""' + ( categoryValue ? '' : ' selected' ) + '>' + escapeHtml( 'All categories' ) + '</option>' ].concat(
+		const options = [ '<option value=""' + ( categoryValue ? '' : ' selected' ) + '>' + escapeHtml( __( 'All categories', 'openbuilder' ) ) + '</option>' ].concat(
 			categories.map( ( category ) => '<option value="' + escapeHtml( category ) + '"' + ( category === categoryValue ? ' selected' : '' ) + '>' + escapeHtml( category ) + '</option>' )
 		);
 		const visible = templates.filter( ( template ) => templateMatches( template, categoryValue, searchValue ) );
@@ -57,13 +58,13 @@
 		} ).join( '' );
 		const preview = selected ? '<div class="ob-library-preview"><img src="' + escapeHtml( selected.thumbnail ) + '" alt="' + escapeHtml( selected.title ) + '">' +
 			'<div class="ob-library-preview__details"><h2>' + escapeHtml( selected.title ) + '</h2><p>' + escapeHtml( selected.category ) + '</p>' +
-			'<button type="button" class="elementor-button elementor-button-success ob-library-insert">' + escapeHtml( 'Insert' ) + '</button></div></div>' :
-			'<p class="ob-library-empty">' + escapeHtml( 'Choose a template to preview it.' ) + '</p>';
+			'<button type="button" class="elementor-button elementor-button-success ob-library-insert">' + escapeHtml( __( 'Insert', 'openbuilder' ) ) + '</button></div></div>' :
+			'<p class="ob-library-empty">' + escapeHtml( __( 'Choose a template to preview it.', 'openbuilder' ) ) + '</p>';
 
 		container.html(
-			'<section class="ob-library-browser" aria-label="OpenBuilder templates">' +
-			'<div class="ob-library-toolbar"><select class="ob-library-category" aria-label="Filter by category">' + options.join( '' ) + '</select>' +
-			'<input class="ob-library-search" type="search" value="' + escapeHtml( searchValue ) + '" placeholder="Search templates" aria-label="Search templates"></div>' +
+			'<section class="ob-library-browser" aria-label="' + escapeHtml( __( 'OpenBuilder templates', 'openbuilder' ) ) + '">' +
+			'<div class="ob-library-toolbar"><select class="ob-library-category" aria-label="' + escapeHtml( __( 'Filter by category', 'openbuilder' ) ) + '">' + options.join( '' ) + '</select>' +
+			'<input class="ob-library-search" type="search" value="' + escapeHtml( searchValue ) + '" placeholder="' + escapeHtml( __( 'Search templates', 'openbuilder' ) ) + '" aria-label="' + escapeHtml( __( 'Search templates', 'openbuilder' ) ) + '"></div>' +
 			'<div class="ob-library-content"><div class="ob-library-grid">' + ( cards || '<p class="ob-library-empty">No templates match your filters.</p>' ) + '</div>' +
 			'<div class="ob-library-preview-area">' + preview + '</div></div>' +
 			( pending ? '<p class="ob-library-status" role="status">Loading templates...</p>' : '' ) +

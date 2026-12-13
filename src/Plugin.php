@@ -65,6 +65,7 @@ final class Plugin {
 	 */
 	private function init() {
 		add_action( 'init', array( $this, 'load_textdomain' ) );
+		Support\I18n::register();
 
 		$this->modules = new Modules();
 
