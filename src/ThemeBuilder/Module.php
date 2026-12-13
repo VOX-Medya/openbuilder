@@ -119,6 +119,8 @@ class Module {
 		$this->locations     = new LocationsManager( $this );
 		$this->theme_support = new ThemeSupport( $this );
 
+		( new Kit\Module() )->register();
+
 		add_action( 'elementor/documents/register', array( $this, 'register_documents' ) );
 		add_action( 'elementor/widgets/register', array( $this, 'register_widgets' ) );
 		add_filter( 'elementor/document/wrapper_attributes', array( $this, 'add_document_attributes' ), 10, 2 );
