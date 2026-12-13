@@ -158,6 +158,7 @@
 	// The rule rows come from conditions-picker.js, which the editor uses too.
 	const picker = window.openBuilderRulePicker( conditions, {
 		search: ( condition, text ) => apiFetch( { path: ns + '/conditions/objects?condition=' + encodeURIComponent( condition ) + '&search=' + encodeURIComponent( text ) } ),
+		label: ( condition, id ) => apiFetch( { path: ns + '/conditions/label?condition=' + encodeURIComponent( condition ) + '&id=' + encodeURIComponent( id ) } ),
 		removeIcon: () => icon( 'trash', 18 ),
 	} );
 	const parse = picker.parse;

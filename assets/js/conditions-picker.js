@@ -7,6 +7,7 @@
  * window.openBuilderRulePicker( conditions, options ) returns { parse, renderRule }.
  *   conditions  the conditions tree from the server (name => label, all_label, sub_conditions, id_object)
  *   options     search( condition, text ) => Promise of { items: [ { id, text } ] }
+ *               label( condition, id ) => Promise of { label } for a saved item, shown as "Title (#id)" (optional)
  *               removeIcon() => a node for the remove button (optional)
  */
 ( function () {
@@ -144,7 +145,16 @@
 			}
 			fillId();
 			if ( rule.subId ) {
-				idInput.value = '#' + rule.subId;
+				const shown = '#' + rule.subId;
+				idInput.value = shown;
+				// The saved rule holds only the id: look the title up, unless the user already typed.
+				if ( options.label && rule.subName ) {
+					options.label( rule.subName, rule.subId ).then( ( result ) => {
+						if ( result && result.label && idInput.value === shown ) {
+							idInput.value = result.label + ' (#' + rule.subId + ')';
+						}
+					} ).catch( () => {} );
+				}
 			}
 
 			typeSelect.addEventListener( 'change', () => {

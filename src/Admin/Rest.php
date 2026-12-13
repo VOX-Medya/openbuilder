@@ -114,6 +114,26 @@ class Rest {
 
 		register_rest_route(
 			self::NAMESPACE_V1,
+			'/conditions/label',
+			array(
+				'methods'             => WP_REST_Server::READABLE,
+				'callback'            => array( $this, 'object_label' ),
+				'permission_callback' => array( $this, 'can_publish' ),
+				'args'                => array(
+					'condition' => array(
+						'type'     => 'string',
+						'required' => true,
+					),
+					'id'        => array(
+						'type'     => 'integer',
+						'required' => true,
+					),
+				),
+			)
+		);
+
+		register_rest_route(
+			self::NAMESPACE_V1,
 			'/migration/scan',
 			array(
 				'methods'             => WP_REST_Server::CREATABLE,
@@ -201,7 +221,56 @@ class Rest {
 		return array(
 			'id'         => $document->get_main_id(),
 			'location'   => $document->get_location(),
-			'conditions' => array_values( array_filter( $conditions, 'is_string' ) ),
+			'conditions' => array_values(
+				array_filter(
+					$conditions,
+					function ( $condition ) {
+						return is_string( $condition ) && '' !== trim( $condition );
+					}
+				)
+			),
+		);
+	}
+
+	/**
+	 * GET conditions/label: the title of the post, term or author a saved condition points at.
+	 *
+	 * @param WP_REST_Request $request Request.
+	 * @return array|WP_Error
+	 */
+	public function object_label( WP_REST_Request $request ) {
+		$module = $this->theme_builder();
+		if ( is_wp_error( $module ) ) {
+			return $module;
+		}
+
+		$condition = $module->get_conditions_manager()->get_condition( sanitize_key( $request['condition'] ) );
+		if ( ! $condition || ! $condition->get_id_object() ) {
+			return new WP_Error( 'openbuilder_condition_unknown', __( 'This condition does not target single items.', 'openbuilder' ), array( 'status' => 400 ) );
+		}
+
+		$id    = (int) $request['id'];
+		$label = '';
+		switch ( $condition->get_id_object() ) {
+			case 'post':
+				$post = get_post( $id );
+				if ( $post && current_user_can( 'read_post', $id ) ) {
+					$label = html_entity_decode( get_the_title( $post ), ENT_QUOTES, get_bloginfo( 'charset' ) );
+				}
+				break;
+			case 'term':
+				$term  = get_term( $id );
+				$label = $term && ! is_wp_error( $term ) ? $term->name : '';
+				break;
+			case 'author':
+				$user  = get_userdata( $id );
+				$label = $user ? $user->display_name : '';
+				break;
+		}
+
+		return array(
+			'id'    => $id,
+			'label' => $label,
 		);
 	}
 
