@@ -115,8 +115,9 @@ Vous pouvez revenir en arrière à tout moment, puisque rien n'est converti.
 - Les actions d'e-mail marketing sont couvertes par des tests avec des réponses
   simulées des services. Elles n'ont pas encore été exécutées avec de vrais
   comptes.
-- Les scripts et les styles ne sont pas minifiés et il n'y a pas encore d'étape
-  de compilation.
+- Les scripts et les styles sont livrés minifiés (`*.min.js`, `*.min.css`). Avec
+  `SCRIPT_DEBUG` activé, ce sont les sources lisibles qui sont chargées.
+  `npm run build` régénère les fichiers minifiés.
 - WordPress 6.8 a été testé avec Elementor 4.1 à 4.4.3. PHP 7.4 n’a été vérifié
   que par une analyse statique, sans exécution. La
   compatibilité Elementor a été vérifiée jusqu’à la version 3.20 ; les widgets

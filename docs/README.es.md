@@ -114,8 +114,9 @@ Puedes volver atrás en cualquier momento, porque no se convierte nada.
   formularios. Las rutas de OpenBuilder están en `openbuilder/v1/submissions`.
 - Las acciones de email marketing están cubiertas por pruebas con respuestas
   simuladas de los servicios. Aún no se han ejecutado con cuentas reales.
-- Los scripts y estilos no están minificados y todavía no hay un paso de
-  compilación.
+- Los scripts y estilos se entregan minificados (`*.min.js`, `*.min.css`). Con
+  `SCRIPT_DEBUG` activado se cargan los archivos fuente legibles. `npm run build`
+  vuelve a generar los archivos minificados.
 - WordPress 6.8 se probó con Elementor 4.1 a 4.4.3. PHP 7.4 solo se revisó con
   un análisis estático, sin ejecutarlo. La
   compatibilidad con Elementor se ha comprobado hasta 3.20; los widgets que

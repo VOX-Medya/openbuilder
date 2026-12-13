@@ -115,8 +115,9 @@ Der Weg zurück ist jederzeit möglich, weil nichts umgewandelt wird.
   `openbuilder/v1/submissions`.
 - Die E-Mail-Marketing-Aktionen sind durch Tests mit simulierten Antworten der
   Dienste abgedeckt. Mit echten Konten wurden sie noch nicht ausgeführt.
-- Skripte und Stile sind nicht minifiziert, einen Build-Schritt gibt es noch
-  nicht.
+- Skripte und Stile werden minifiziert ausgeliefert (`*.min.js`, `*.min.css`).
+  Ist `SCRIPT_DEBUG` aktiv, werden stattdessen die lesbaren Quelldateien
+  geladen. `npm run build` erzeugt die minifizierten Dateien neu.
 - WordPress 6.8 wurde mit Elementor 4.1 bis 4.4.3 getestet. PHP 7.4 wurde nur
   statisch geprüft, nicht ausgeführt. Die
   Elementor-Kompatibilität wurde bis 3.20 geprüft; Widgets, die neuere

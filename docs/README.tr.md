@@ -108,7 +108,9 @@ Hiçbir şey dönüştürülmediği için istediğiniz zaman geri dönebilirsini
   OpenBuilder'ın uçları `openbuilder/v1/submissions` altındadır.
 - E-posta pazarlama eylemleri, servis yanıtlarının taklit edildiği testlerle
   denendi. Gerçek hesaplarla henüz çalıştırılmadı.
-- Betikler ve stiller küçültülmüyor, bir derleme adımı henüz yok.
+- Betikler ve stiller küçültülmüş olarak gelir (`*.min.js`, `*.min.css`).
+  `SCRIPT_DEBUG` açıkken okunabilir kaynak dosyalar yüklenir. Küçültülmüş
+  dosyaları `npm run build` yeniden üretir.
 - WordPress 6.8, Elementor 4.1 ile 4.4.3 arasıyla denendi. PHP 7.4 yalnızca
   durağan taramayla denetlendi, çalıştırılmadı. Elementor
   uyumluluğu 3.20 sürümüne kadar denendi; daha yeni Elementor özellikleri

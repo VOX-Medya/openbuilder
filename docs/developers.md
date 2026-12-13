@@ -137,6 +137,25 @@ Lists, groups and fields are loaded in the editor when the action's section is
 opened. The error message of a failed request never includes the subscriber's
 address.
 
+## Building assets
+
+Scripts and styles that WordPress loads by URL ship with a minified copy next to
+the source: `assets/js/admin.js` has `assets/js/admin.min.js`, and the same for
+CSS. `OpenBuilder\Support\Assets::src()` serves the `.min` file unless
+`SCRIPT_DEBUG` is on or the file is missing, so the readable source is what you
+see while debugging. Handles and version strings do not change. Translation
+files keep working: WordPress maps `admin.min.js` back to `admin.js` when it
+looks for the script's `.json` file.
+
+- Edit the source file, never the `.min` file.
+- Run `npm install` once (it installs esbuild), then `npm run build`.
+- Commit the changed `.min` files with the source.
+- The build leaves existing `*.min.*` files, `assets/lib`, `assets/mx-icons` and
+  `assets/css/widgets/templates` alone. The templates are read from disk by
+  Elementor and never loaded by URL. When you register a new script or
+  stylesheet, pass its path through `Assets::src()`.
+- `package.json` and `package-lock.json` stay out of release zips (`.distignore`).
+
 ## Translations
 
 - Text domain: `openbuilder`. Files live in `languages/`.

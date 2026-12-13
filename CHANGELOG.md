@@ -72,3 +72,4 @@ Changed and fixed in the finishing pass:
 - Kit import: template IDs in a kit manifest must be plain IDs, a malformed manifest is ignored, and command-line imports work on Elementor versions without the newer kit module. Condition labels in the admin lists show a post's title only to users who may read it.
 - Tests: 292 integration tests (176 before).
 - Coding standards: PHP formatting, docblocks and documented security decisions across source files, views and templates; the ruleset allows Elementor-style hook names.
+- Scripts and styles ship minified (`*.min.js`, `*.min.css`, built with esbuild by `npm run build`). `SCRIPT_DEBUG` loads the readable sources.

@@ -117,6 +117,26 @@ verilebilir. MailPoet için MailPoet eklentisi gerekir, anahtar gerekmez.
 Listeler, gruplar ve alanlar, editörde eylemin bölümü açıldığında yüklenir.
 Başarısız bir isteğin hata iletisinde abonenin adresi hiçbir zaman yer almaz.
 
+## Varlıkları derleme
+
+WordPress'in adresle yüklediği betikler ve stiller, kaynağın yanında küçültülmüş
+bir kopyayla gelir: `assets/js/admin.js` için `assets/js/admin.min.js`, CSS için
+de aynısı. `OpenBuilder\Support\Assets::src()`, `SCRIPT_DEBUG` açık değilse ve
+dosya varsa `.min` dosyasını sunar; hata ayıklarken okunabilir kaynağı görürsünüz.
+Tutamaçlar ve sürüm dizeleri değişmez. Çeviri dosyaları çalışmaya devam eder:
+WordPress, betiğin `.json` dosyasını ararken `admin.min.js` adını `admin.js`
+olarak eşler.
+
+- Kaynak dosyayı düzenleyin, `.min` dosyasını asla elle değiştirmeyin.
+- Bir kez `npm install` (esbuild'i kurar), ardından `npm run build` çalıştırın.
+- Değişen `.min` dosyalarını kaynakla birlikte işleyin.
+- Derleme, var olan `*.min.*` dosyalarına, `assets/lib`, `assets/mx-icons` ve
+  `assets/css/widgets/templates` klasörlerine dokunmaz. Şablonları Elementor
+  diskten okur, adresle yüklenmezler. Yeni bir betik ya da stil kaydederken yolunu
+  `Assets::src()` içinden geçirin.
+- `package.json` ve `package-lock.json` yayın paketlerinde yer almaz
+  (`.distignore`).
+
 ## Çeviriler
 
 - Metin alanı: `openbuilder`. Dosyalar `languages/` klasöründedir.

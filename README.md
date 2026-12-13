@@ -107,7 +107,9 @@ You can switch back at any time, because nothing is converted.
   OpenBuilder's routes are under `openbuilder/v1/submissions`.
 - The email marketing actions are covered by tests with simulated service
   answers. They have not been run against live accounts yet.
-- Scripts and styles are not minified and there is no build step yet.
+- Scripts and styles ship minified (`*.min.js`, `*.min.css`). With `SCRIPT_DEBUG`
+  on, the readable sources load instead. `npm run build` rebuilds the minified
+  files.
 - WordPress 6.8 was tested with Elementor 4.1 to 4.4.3. PHP 7.4 was only checked
   with a static scan, not run.
   Elementor compatibility was checked down to 3.20; some widgets need newer
@@ -126,6 +128,9 @@ You can switch back at any time, because nothing is converted.
     # Translation template and language files
     wp i18n make-pot . languages/openbuilder.pot --exclude=vendor,tests,node_modules,assets/mx-icons,tools
     wp i18n make-mo languages && wp i18n make-php languages && wp i18n make-json languages
+
+    # Rebuild the minified scripts and styles (esbuild; run npm install once)
+    npm run build
 
     # Rebuild the icon sprite from the mx-icons npm package
     node tools/build-icons.mjs <mx-icons components dir> tools/icons.txt assets/icons
