@@ -491,6 +491,27 @@ class KitTemplatesTest extends TestCase {
 		$this->assertSame( array( $new ), $notes['created'] );
 	}
 
+	public function test_section_keeps_its_location() {
+		$page    = $this->page( 'ob-kit-section' );
+		$section = $this->template( 'section', 'OB kit section', array( 'include/singular/page/' . $page ) );
+		update_post_meta( $section, '_elementor_location', 'elementor_head' );
+		$this->manager->get_cache()->regenerate();
+		$this->assertSame( 'elementor_head', Plugin::$instance->documents->get( $section )->get_location() );
+
+		$export = ( new Export_Runner() )->export_templates( array( $section ) );
+		$this->assertSame( 'elementor_head', $export['manifest'][0]['templates'][ $section ]['location'] );
+		wp_delete_post( $section, true );
+
+		$importer = new Import_Runner();
+		$result   = $importer->import( $this->unpack( $export, 'obkit-s4' ), array() );
+		$new      = $result['templates']['succeed'][ $section ];
+
+		$this->assertSame( 'elementor_head', get_post_meta( $new, '_elementor_location', true ) );
+		$this->assertSame( 'elementor_head', Plugin::$instance->documents->get( $new )->get_location() );
+		$this->assertSame( array( 'include/singular/page/' . $page ), $this->conditions_of( $new ) );
+		$this->assertArrayHasKey( $new, $this->manager->get_cache()->get_by_location( 'elementor_head' ) );
+	}
+
 	public function test_popup_display_settings_travel_with_the_template() {
 		$popup = $this->template( 'popup', 'OB kit popup' );
 		$this->assertSame( 'popup', get_post_meta( $popup, '_elementor_template_type', true ) );

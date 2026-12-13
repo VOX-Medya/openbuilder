@@ -11,6 +11,7 @@ use Elementor\App\Modules\ImportExportCustomization\Runners\Import\Import_Runner
 use Elementor\App\Modules\ImportExportCustomization\Utils as ImportExportUtils;
 use Elementor\Plugin;
 use Elementor\TemplateLibrary\Source_Local;
+use OpenBuilder\ThemeBuilder\Documents\Theme_Document;
 use OpenBuilder\ThemeBuilder\Module as ThemeBuilder;
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -164,8 +165,28 @@ class Import_Runner extends Import_Runner_Base {
 
 		$new_id = $document->get_main_id();
 		$this->set_session_post_meta( $new_id, $this->import_session_id );
+		$this->restore_location( $document, $settings );
 
 		return $new_id;
+	}
+
+	/**
+	 * Gives a template back the location the kit names.
+	 *
+	 * Most types fix their location. A section keeps its own in a protected meta key that a kit does
+	 * not carry, so it is written again from the manifest, when this site knows that location.
+	 *
+	 * @param Theme_Document $document Imported template.
+	 * @param array          $settings Manifest entry.
+	 */
+	private function restore_location( $document, array $settings ) {
+		if ( empty( $settings['location'] ) || ! $document instanceof Theme_Document || $document::get_property( 'location' ) ) {
+			return;
+		}
+		$location = sanitize_key( $settings['location'] );
+		if ( ThemeBuilder::instance()->get_locations_manager()->get_location( $location ) ) {
+			$document->update_main_meta( Theme_Document::LOCATION_META_KEY, $location );
+		}
 	}
 
 	/**
