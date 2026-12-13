@@ -452,4 +452,279 @@ class MailingServicesTest extends TestCase {
 		$this->assertSame( 'failed', $result['status'] );
 		$this->assertCount( 1, $this->requests, 'An invalid address is not sent.' );
 	}
+
+	public function test_mailchimp_double_opt_in_leaves_a_current_subscriber_alone_and_a_new_one_pending() {
+		$this->options['elementor_pro_mailchimp_api_key'] = 'sitekey-us5';
+
+		// Already subscribed: no "status", so Mailchimp keeps them subscribed.
+		$this->answers = array(
+			array( 200, array( 'status' => 'subscribed' ) ),
+			array( 200, array( 'tags' => array() ) ),
+		);
+		Mailing_Services::send( 'mailchimp', $this->mailchimp_record( array( 'mailchimp_double_opt_in' => 'yes', 'mailchimp_tags' => '' ) ) );
+		$this->assertArrayNotHasKey( 'status', $this->json( 1 ) );
+		$this->assertSame( 'pending', $this->json( 1 )['status_if_new'] );
+
+		// Not on the audience yet: the lookup says 404 and the new member is created as pending.
+		$this->requests = array();
+		$this->answers	= array(
+			array( 404, array( 'status' => 404 ) ),
+			array( 200, array( 'tags' => array() ) ),
+		);
+		Mailing_Services::send( 'mailchimp', $this->mailchimp_record( array( 'mailchimp_double_opt_in' => 'yes', 'mailchimp_tags' => '' ) ) );
+		$this->assertSame( 'GET', $this->requests[0]['method'] );
+		$this->assertArrayNotHasKey( 'status', $this->json( 1 ) );
+		$this->assertSame( 'pending', $this->json( 1 )['status_if_new'] );
+	}
+
+	public function test_mailchimp_double_opt_in_fails_when_the_member_lookup_fails() {
+		// Pro ignores a failed lookup and goes on; here the visitor and the log learn that nothing was sent.
+		$this->options['elementor_pro_mailchimp_api_key'] = 'sitekey-us5';
+		$this->answers									  = array( array( 500, array() ) );
+		try {
+			Mailing_Services::send( 'mailchimp', $this->mailchimp_record( array( 'mailchimp_double_opt_in' => 'yes' ) ) );
+			$this->fail( 'Expected a failure.' );
+		} catch ( \Exception $e ) {
+			$this->assertSame( 'HTTP 500', $e->getMessage() );
+		}
+		$this->assertCount( 1, $this->requests, 'No member request after a failed lookup.' );
+	}
+
+	public function test_mailchimp_existing_member_keeps_their_tags_when_new_ones_are_added() {
+		$this->options['elementor_pro_mailchimp_api_key'] = 'sitekey-us5';
+		$this->answers									  = array(
+			array( 200, array( 'tags' => array( array( 'name' => 'old' ) ) ) ),
+			array( 204, array() ),
+		);
+		Mailing_Services::send( 'mailchimp', $this->mailchimp_record() );
+
+		$this->assertSame(
+			array(
+				array( 'name' => 'old', 'status' => 'active' ),
+				array( 'name' => 'news', 'status' => 'active' ),
+				array( 'name' => 'vip', 'status' => 'active' ),
+			),
+			$this->json( 1 )['tags']
+		);
+	}
+
+	public function test_mailchimp_tag_request_failure_is_reported() {
+		$this->options['elementor_pro_mailchimp_api_key'] = 'sitekey-us5';
+		$this->answers									  = array(
+			array( 200, array( 'tags' => array() ) ),
+			array( 400, array( 'detail' => 'Tag is invalid' ) ),
+		);
+		$this->expectExceptionMessage( 'HTTP 400 Tag is invalid' );
+		Mailing_Services::send( 'mailchimp', $this->mailchimp_record() );
+	}
+
+	public function test_no_service_puts_its_key_into_an_error_message() {
+		$cases = array(
+			'drip'			 => array( 'elementor_pro_drip_api_token', 'SECRETdrip' ),
+			'activecampaign' => array( 'elementor_pro_activecampaign_api_key', 'SECRETac' ),
+			'getresponse'	 => array( 'elementor_pro_getresponse_api_key', 'SECRETgr' ),
+			'convertkit'	 => array( 'elementor_pro_convertkit_api_key', 'SECRETck' ),
+			'mailerlite'	 => array( 'elementor_pro_mailerlite_api_key', 'SECRETml' ),
+		);
+		$this->options['elementor_pro_activecampaign_api_url'] = 'https://acme.api-us1.com';
+
+		foreach ( $cases as $service => $case ) {
+			$this->options[ $case[0] ] = $case[1];
+			$settings				   = array(
+				$service . '_fields_map' => $this->map( array( 'email' => 'email' ) ),
+				'drip_account'			 => '1',
+				'activecampaign_list'	 => '1',
+				'getresponse_list'		 => 'L1',
+				'convertkit_form'		 => '1',
+				'mailerlite_group'		 => '1',
+			);
+			// The transport error holds the address (and with it the key); a refusal body may repeat it.
+			foreach ( array( new \WP_Error( 'http_request_failed', 'cURL error 6: https://x/?api_key=' . $case[1] ), array( 401, array( 'message' => 'Unauthorized' ) ) ) as $answer ) {
+				$this->answers = array( $answer );
+				try {
+					Mailing_Services::send( $service, new OB_Test_Form_Record( array( 'email' => 'ada@example.com' ), $settings ) );
+					$this->fail( $service . ' did not fail.' );
+				} catch ( \Exception $e ) {
+					$this->assertStringNotContainsString( $case[1], $e->getMessage(), $service );
+				}
+			}
+		}
+	}
+
+	public function test_failures_say_what_the_service_answered() {
+		$this->options['elementor_pro_getresponse_api_key'] = 'grkey';
+		$this->options['elementor_pro_mailerlite_api_key']	= str_repeat( 'a', 32 );
+		$gr = new OB_Test_Form_Record( array( 'email' => 'ada@example.com' ), array( 'getresponse_list' => 'L1', 'getresponse_fields_map' => $this->map( array( 'email' => 'email' ) ) ) );
+		$ml = new OB_Test_Form_Record( array( 'email' => 'ada@example.com' ), array( 'mailerlite_group' => '5', 'mailerlite_fields_map' => $this->map( array( 'email' => 'email' ) ) ) );
+
+		$this->answers = array( array( 400, array( 'message' => 'Invalid email address' ) ) );
+		try {
+			Mailing_Services::send( 'getresponse', $gr );
+			$this->fail( 'Expected a failure.' );
+		} catch ( \Exception $e ) {
+			$this->assertSame( 'HTTP 400 Invalid email address', $e->getMessage() );
+			$this->assertSame( 400, $e->getCode() );
+		}
+
+		// MailerLite Classic nests its message.
+		$this->answers = array( array( 400, array( 'error' => array( 'code' => 1, 'message' => 'Invalid email' ) ) ) );
+		try {
+			Mailing_Services::send( 'mailerlite', $ml );
+			$this->fail( 'Expected a failure.' );
+		} catch ( \Exception $e ) {
+			$this->assertSame( 'HTTP 400 Invalid email', $e->getMessage() );
+		}
+
+		// GetResponse answers 202 with an empty body when it accepts a contact.
+		$this->answers = array( array( 202, array() ) );
+		Mailing_Services::send( 'getresponse', $gr );
+		$this->addToAssertionCount( 1 );
+	}
+
+	public function test_mailerlite_resubscribe_is_only_sent_when_asked_for() {
+		$values	  = array( 'email' => 'ada@example.com', 'name' => 'Ada' );
+		$settings = array(
+			'mailerlite_group'		=> '99',
+			'mailerlite_fields_map' => $this->map( array( 'email' => 'email', 'name' => 'name' ) ),
+		);
+
+		$this->options['elementor_pro_mailerlite_api_key'] = str_repeat( 'a', 32 );
+		Mailing_Services::send( 'mailerlite', new OB_Test_Form_Record( $values, $settings ) );
+		$this->assertSame( array( 'email' => 'ada@example.com', 'name' => 'Ada' ), $this->json( 0 ) );
+
+		$this->options['elementor_pro_mailerlite_api_key'] = 'eyJ' . str_repeat( 'a', 60 ) . '.' . str_repeat( 'b', 60 ) . '.' . str_repeat( 'c', 60 );
+		Mailing_Services::send( 'mailerlite', new OB_Test_Form_Record( $values, $settings ) );
+		$this->assertSame(
+			array(
+				'email'	 => 'ada@example.com',
+				'groups' => array( '99' ),
+				'fields' => array( 'name' => 'Ada' ),
+			),
+			$this->json( 1 )
+		);
+	}
+
+	public function test_editor_gets_the_lists_of_drip_getresponse_and_convertkit() {
+		$this->options['elementor_pro_drip_api_token']	   = 'driptoken';
+		$this->options['elementor_pro_getresponse_api_key'] = 'grkey';
+		$this->options['elementor_pro_convertkit_api_key']  = 'ckkey';
+
+		$this->answers = array( array( 200, array( 'accounts' => array( array( 'id' => 4242, 'name' => 'Shop' ) ) ) ) );
+		$data		   = Mailing_Services::editor_data( 'drip', array( 'drip_api_token_source' => 'default' ) );
+		$this->assertSame( 'GET', $this->requests[0]['method'] );
+		$this->assertSame( 'https://api.getdrip.com/v2/accounts', $this->requests[0]['url'] );
+		$this->assertSame( 'Basic ' . base64_encode( 'driptoken:' ), $this->requests[0]['headers']['Authorization'] );
+		$this->assertSame( array( '4242' => 'Shop' ), $data['lists'] );
+
+		$this->answers = array(
+			array( 200, array( array( 'campaignId' => 'Vx1', 'name' => 'news' ) ) ),
+			array( 200, array( array( 'customFieldId' => 'cfA', 'name' => 'city' ) ) ),
+		);
+		$data		   = Mailing_Services::editor_data( 'getresponse', array( 'getresponse_api_key_source' => 'default' ) );
+		$this->assertStringStartsWith( 'https://api.getresponse.com/v3/campaigns', $this->requests[1]['url'] );
+		$this->assertStringStartsWith( 'https://api.getresponse.com/v3/custom-fields', $this->requests[2]['url'] );
+		$this->assertSame( 'api-key grkey', $this->requests[1]['headers']['X-Auth-Token'] );
+		$this->assertSame( array( 'Vx1' => 'news' ), $data['lists'] );
+		$this->assertSame( array( 'email', 'name', 'cfA' ), wp_list_pluck( $data['fields'], 'remote_id' ) );
+
+		$this->answers = array(
+			array( 200, array( 'forms' => array( array( 'id' => 12, 'name' => 'Landing' ) ) ) ),
+			array( 200, array( 'tags' => array( array( 'id' => 7, 'name' => 'vip' ) ) ) ),
+		);
+		$data		   = Mailing_Services::editor_data( 'convertkit', array( 'convertkit_api_key_source' => 'default' ) );
+		$this->assertStringStartsWith( 'https://api.convertkit.com/v3/forms?api_key=ckkey', $this->requests[3]['url'] );
+		$this->assertStringStartsWith( 'https://api.convertkit.com/v3/tags?api_key=ckkey', $this->requests[4]['url'] );
+		$this->assertSame( array( '12' => 'Landing' ), $data['lists'] );
+		$this->assertSame( array( '7' => 'vip' ), $data['tags'] );
+	}
+
+	public function test_editor_gets_the_lists_and_fields_of_activecampaign() {
+		$this->options['elementor_pro_activecampaign_api_key'] = 'ackey';
+		$this->options['elementor_pro_activecampaign_api_url'] = 'https://acme.api-us1.com';
+		$this->answers										   = array(
+			array( 200, array( '0' => array( 'id' => '3', 'name' => 'Leads' ), 'result_code' => 1 ) ),
+			array( 200, array( '0' => array( 'id' => '5', 'title' => 'Company size', 'isrequired' => '1' ), 'result_code' => 1 ) ),
+		);
+
+		$data = Mailing_Services::editor_data( 'activecampaign', array( 'activecampaign_api_credentials_source' => 'default' ) );
+
+		$this->assertStringStartsWith( 'https://acme.api-us1.com/admin/api.php?', $this->requests[0]['url'] );
+		$this->assertStringContainsString( 'api_action=list_list', $this->requests[0]['url'] );
+		$this->assertStringContainsString( 'api_action=list_field_view', $this->requests[1]['url'] );
+		$this->assertSame( array( '3' => 'Leads' ), $data['lists'] );
+		$this->assertSame( array( 'email', 'first_name', 'last_name', 'phone', 'orgname', 'field[5,0]' ), wp_list_pluck( $data['fields'], 'remote_id' ) );
+		$this->assertTrue( $data['fields'][5]['remote_required'] );
+	}
+
+	public function test_editor_gets_the_groups_and_fields_of_mailerlite() {
+		$this->options['elementor_pro_mailerlite_api_key'] = str_repeat( 'a', 32 );
+		$this->answers									   = array(
+			array( 200, array( array( 'id' => 555, 'name' => 'Customers' ) ) ),
+			array( 200, array( array( 'key' => 'email', 'title' => 'Email' ), array( 'key' => 'city', 'title' => 'City' ) ) ),
+		);
+		$data = Mailing_Services::editor_data( 'mailerlite', array( 'mailerlite_api_key_source' => 'default' ) );
+		$this->assertSame( 'https://api.mailerlite.com/api/v2/groups', $this->requests[0]['url'] );
+		$this->assertSame( 'https://api.mailerlite.com/api/v2/fields', $this->requests[1]['url'] );
+		$this->assertSame( array( '555' => 'Customers' ), $data['lists'] );
+		$this->assertSame( array( 'email', 'name', 'city' ), wp_list_pluck( $data['fields'], 'remote_id' ) );
+
+		$token											   = 'eyJ' . str_repeat( 'a', 60 ) . '.' . str_repeat( 'b', 60 ) . '.' . str_repeat( 'c', 60 );
+		$this->options['elementor_pro_mailerlite_api_key'] = $token;
+		$this->answers									   = array(
+			array( 200, array( 'data' => array( array( 'id' => '9', 'name' => 'Kit group' ) ) ) ),
+			array( 200, array( 'data' => array( array( 'key' => 'city', 'name' => 'City' ) ) ) ),
+		);
+		$data = Mailing_Services::editor_data( 'mailerlite', array( 'mailerlite_api_key_source' => 'default' ) );
+		$this->assertStringStartsWith( 'https://connect.mailerlite.com/api/groups', $this->requests[2]['url'] );
+		$this->assertStringStartsWith( 'https://connect.mailerlite.com/api/fields', $this->requests[3]['url'] );
+		$this->assertSame( 'Bearer ' . $token, $this->requests[2]['headers']['Authorization'] );
+		$this->assertSame( array( '9' => 'Kit group' ), $data['lists'] );
+		$this->assertSame( array( 'email', 'name', 'city' ), wp_list_pluck( $data['fields'], 'remote_id' ) );
+	}
+
+	public function test_editor_request_stops_on_a_rejected_key_and_a_bad_address() {
+		$this->answers = array( array( 401, array( 'title' => 'API Key Invalid', 'detail' => 'Your API key may be invalid' ) ) );
+		try {
+			Mailing_Services::editor_data( 'mailchimp', array( 'mailchimp_api_key_source' => 'custom', 'mailchimp_api_key' => 'k-us1' ) );
+			$this->fail( 'Expected a failure.' );
+		} catch ( \Exception $e ) {
+			$this->assertSame( 'HTTP 401 Your API key may be invalid', $e->getMessage() );
+		}
+
+		$this->requests = array();
+		try {
+			Mailing_Services::editor_data( 'activecampaign', array( 'activecampaign_api_credentials_source' => 'custom', 'activecampaign_api_key' => 'k', 'activecampaign_api_url' => 'javascript:alert(1)' ) );
+			$this->fail( 'Expected a failure.' );
+		} catch ( \Exception $e ) {
+			$this->assertSame( 'Invalid API URL.', $e->getMessage() );
+		}
+		$this->assertSame( array(), $this->requests );
+	}
+
+	public function test_atomic_form_mailchimp_double_opt_in_tags_and_failure() {
+		$this->options['elementor_pro_mailchimp_api_key'] = 'sitekey-us5';
+		$class	 = new \ReflectionClass( \OpenBuilder\Widgets\Forms\Atomic\Submit_Handler::class );
+		$handler = $class->newInstanceWithoutConstructor();
+		$method	 = $class->getMethod( 'action_mailchimp' );
+		$method->setAccessible( true );
+		$settings = array(
+			'mailchimp-audience'		=> 'abc123',
+			'mailchimp-tags'			=> 'atomic, web',
+			'mailchimp-groups'			=> array( 'g1' ),
+			'mailchimp-double-opt-in'	=> true,
+			'mailchimp-fields-map'		=> array( array( 'key' => 'email', 'value' => 'el1' ) ),
+		);
+
+		$this->answers = array( array( 404, array() ), array( 200, array( 'tags' => array( array( 'name' => 'atomic' ), array( 'name' => 'web' ) ) ) ) );
+		$result		   = $method->invoke( $handler, array( 'el1' => 'ada@example.com' ), $settings, array() );
+		$this->assertSame( 'success', $result['status'] );
+		$this->assertSame( 'GET', $this->requests[0]['method'] );
+		$this->assertSame( 'pending', $this->json( 1 )['status_if_new'] );
+		$this->assertSame( array( 'atomic', 'web' ), $this->json( 1 )['tags'] );
+		$this->assertSame( array( 'g1' => true ), $this->json( 1 )['interests'] );
+
+		$this->answers = array( array( 404, array() ), array( 400, array( 'detail' => 'Member Exists' ) ) );
+		$result		   = $method->invoke( $handler, array( 'el1' => 'ada@example.com' ), $settings, array() );
+		$this->assertSame( 'failed', $result['status'] );
+	}
 }
