@@ -179,7 +179,7 @@ class Gallery extends Base {
 			'titles-container',
 			array(
 				'class'      => 'elementor-gallery__titles-container',
-				'aria-label' => esc_attr( self::text( 'Gallery filter' ) ),
+				'aria-label' => esc_attr__( 'Gallery filter', 'openbuilder' ),
 			)
 		);
 		if ( $s['pointer'] ) {
