@@ -891,6 +891,34 @@
 		}, 1000 );
 	} );
 
+	// Atomic form "Popup" action: Elementor's atomic form script dispatches a native
+	// event on the form, and the result of each action sits in response.data.data.actionResults.
+	function atomicPopupSettings( response ) {
+		var data = response && response.data && response.data.data;
+		var results = data && Array.isArray( data.actionResults ) ? data.actionResults : [];
+		for ( var i = 0; i < results.length; i++ ) {
+			if ( results[ i ] && 'popup' === results[ i ].type && 'success' === results[ i ].status && results[ i ].popup ) {
+				return results[ i ].popup;
+			}
+		}
+		return null;
+	}
+
+	document.addEventListener( 'elementor/atomic-form/submit-success', function ( event ) {
+		var detail = event.detail || {};
+		var popup = detail.agentInvoked ? null : atomicPopupSettings( detail.response );
+		if ( ! popup ) {
+			return;
+		}
+		if ( 'open' === popup.action ) {
+			showPopup( popup, event );
+			return;
+		}
+		setTimeout( function () {
+			closePopup( popup, event );
+		}, 1000 );
+	} );
+
 	/* ---------- Start ---------- */
 
 	function setup() {

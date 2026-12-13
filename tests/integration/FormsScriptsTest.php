@@ -8,7 +8,7 @@
 use PHPUnit\Framework\TestCase;
 
 /**
- * The reCAPTCHA token reaches the request.
+ * The reCAPTCHA token reaches the request and the popup action is consumed.
  */
 class FormsScriptsTest extends TestCase {
 
@@ -37,5 +37,14 @@ class FormsScriptsTest extends TestCase {
 		$recaptcha = self::$report['recaptcha'];
 		$this->assertSame( array( 'elementor/atomic-form/before-submit' ), $recaptcha['listeners'] );
 		$this->assertSame( array( array( 'recaptcha_score_token' => 'token-7-atomic_form_submit' ) ), $recaptcha['fields'] );
+	}
+
+	public function test_popup_action_of_an_atomic_form_opens_and_closes_the_popup() {
+		$popups = self::$report['popups'];
+		$this->assertSame( array( 'show' ), $popups['opened'] );
+		$this->assertSame( array( 'hide', 'disable' ), $popups['closed'] );
+		$this->assertSame( array(), $popups['failed'], 'A failed popup action does nothing.' );
+		$this->assertSame( array(), $popups['agent'], 'A submission made by an agent opens nothing.' );
+		$this->assertSame( array(), $popups['none'] );
 	}
 }

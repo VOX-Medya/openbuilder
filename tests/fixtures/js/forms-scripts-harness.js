@@ -74,8 +74,46 @@ async function recaptcha() {
 	};
 }
 
+function popups() {
+	const calls = [];
+	const documentTarget = new Target();
+	const popup = {
+		getModal: () => ( {} ),
+		showModal: () => calls.push( 'show' ),
+		disable: () => calls.push( 'disable' ),
+		modal: { isVisible: () => false, hide: () => calls.push( 'hide' ) },
+	};
+	const chain = { on: () => chain, closest: () => chain, data: () => 5 };
+	const jquery = () => chain;
+	const sandbox = { console, setTimeout: ( fn ) => fn(), Date, Array, Math };
+	sandbox.window = sandbox;
+	sandbox.elementorFrontend = { documentsManager: { documents: { 5: popup } } };
+	sandbox.document = documentTarget;
+	sandbox.jQuery = jquery;
+	load( 'popups.js', Object.assign( sandbox, { jQuery: jquery } ) );
+
+	const send = ( results, extra ) => documentTarget.dispatch( 'elementor/atomic-form/submit-success', {
+		target: {},
+		detail: Object.assign( { response: { success: true, data: { data: { actionResults: results } } } }, extra ),
+	} );
+
+	send( [ { type: 'email', status: 'success' }, { type: 'popup', status: 'success', popup: { action: 'open', id: 5 } } ] );
+	const opened = calls.splice( 0 );
+	send( [ { type: 'popup', status: 'success', popup: { action: 'close', do_not_show_again: true } } ] );
+	const closed = calls.splice( 0 );
+	send( [ { type: 'popup', status: 'failed', popup: { action: 'open', id: 5 } } ] );
+	const failed = calls.splice( 0 );
+	send( [ { type: 'popup', status: 'success', popup: { action: 'open', id: 5 } } ], { agentInvoked: true } );
+	const agent = calls.splice( 0 );
+	send( [ { type: 'email', status: 'success' } ] );
+	const none = calls.splice( 0 );
+
+	report.popups = { opened, closed, failed, agent, none };
+}
+
 ( async () => {
 	await recaptcha();
+	popups();
 	process.stdout.write( JSON.stringify( report ) );
 } )().catch( ( error ) => {
 	process.stderr.write( String( error && error.stack ? error.stack : error ) );
