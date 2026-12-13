@@ -214,7 +214,7 @@ class Login extends Widget_Base {
 				),
 			),
 		);
-		$texts = array(
+		$texts           = array(
 			'user'     => array( esc_html__( 'Username label', 'openbuilder' ), esc_html__( 'Username placeholder', 'openbuilder' ), esc_html__( 'Username or Email Address', 'openbuilder' ) ),
 			'password' => array( esc_html__( 'Password label', 'openbuilder' ), esc_html__( 'Password placeholder', 'openbuilder' ), esc_html__( 'Password', 'openbuilder' ) ),
 		);
@@ -264,7 +264,7 @@ class Login extends Widget_Base {
 					'rem' => array( 'max' => 6 ),
 				),
 				'selectors'  => array(
-					'{{WRAPPER}} .elementor-field-group'         => 'margin-bottom: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .elementor-field-group' => 'margin-bottom: {{SIZE}}{{UNIT}};',
 					'{{WRAPPER}} .elementor-form-fields-wrapper' => 'margin-bottom: -{{SIZE}}{{UNIT}};',
 				),
 			)

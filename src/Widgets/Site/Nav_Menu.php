@@ -720,7 +720,7 @@ class Nav_Menu extends Widget_Base {
 		// Separates the divider group from the controls below in the panel.
 		$this->add_control( 'hr', array( 'type' => Controls_Manager::DIVIDER ) );
 
-		$small = array(
+		$small  = array(
 			'em'  => array( 'max' => 3 ),
 			'rem' => array( 'max' => 3 ),
 		);
@@ -732,11 +732,11 @@ class Nav_Menu extends Widget_Base {
 				array( 'px', 'em', 'rem', 'custom' ),
 				array( 'px' => array( 'max' => 30 ) ) + $small,
 				array(
-					"$framed .elementor-item:before"                       => 'border-width: {{SIZE}}{{UNIT}}',
-					"$framed.e--animation-draw .elementor-item:before"     => 'border-width: 0 0 {{SIZE}}{{UNIT}} {{SIZE}}{{UNIT}}',
-					"$framed.e--animation-draw .elementor-item:after"      => 'border-width: {{SIZE}}{{UNIT}} {{SIZE}}{{UNIT}} 0 0',
-					"$framed.e--animation-corners .elementor-item:before"  => 'border-width: {{SIZE}}{{UNIT}} 0 0 {{SIZE}}{{UNIT}}',
-					"$framed.e--animation-corners .elementor-item:after"   => 'border-width: 0 {{SIZE}}{{UNIT}} {{SIZE}}{{UNIT}} 0',
+					"$framed .elementor-item:before" => 'border-width: {{SIZE}}{{UNIT}}',
+					"$framed.e--animation-draw .elementor-item:before" => 'border-width: 0 0 {{SIZE}}{{UNIT}} {{SIZE}}{{UNIT}}',
+					"$framed.e--animation-draw .elementor-item:after" => 'border-width: {{SIZE}}{{UNIT}} {{SIZE}}{{UNIT}} 0 0',
+					"$framed.e--animation-corners .elementor-item:before" => 'border-width: {{SIZE}}{{UNIT}} 0 0 {{SIZE}}{{UNIT}}',
+					"$framed.e--animation-corners .elementor-item:after" => 'border-width: 0 {{SIZE}}{{UNIT}} {{SIZE}}{{UNIT}} 0',
 					'{{WRAPPER}} .e--pointer-underline .elementor-item:after, {{WRAPPER}} .e--pointer-overline .elementor-item:before, {{WRAPPER}} .e--pointer-double-line .elementor-item:before, {{WRAPPER}} .e--pointer-double-line .elementor-item:after' => 'height: {{SIZE}}{{UNIT}}',
 				),
 				array( 'condition' => array( 'pointer' => array( 'underline', 'overline', 'double-line', 'framed' ) ) )
@@ -888,7 +888,7 @@ class Nav_Menu extends Widget_Base {
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px', '%', 'em', 'rem', 'custom' ),
 				'selectors'  => array(
-					$dd                     => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					$dd                    => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 					"$dd li:first-child a" => 'border-top-left-radius: {{TOP}}{{UNIT}}; border-top-right-radius: {{RIGHT}}{{UNIT}};',
 					"$dd li:last-child a"  => 'border-bottom-right-radius: {{BOTTOM}}{{UNIT}}; border-bottom-left-radius: {{LEFT}}{{UNIT}};',
 				),
@@ -1024,8 +1024,8 @@ class Nav_Menu extends Widget_Base {
 				'type'      => Controls_Manager::COLOR,
 				// The `div` raises specificity above the dropdown text color.
 				'selectors' => array(
-					$div          => 'color: {{VALUE}}',
-					"$div svg"    => 'fill: {{VALUE}}',
+					$div       => 'color: {{VALUE}}',
+					"$div svg" => 'fill: {{VALUE}}',
 				),
 			)
 		);
@@ -1336,12 +1336,12 @@ class Nav_Menu extends Widget_Base {
 			<?php
 			foreach ( $icons as $state => $icon_args ) {
 				list( $key, $fallback ) = $icon_args;
-				$icon  = empty( $settings[ $key ]['value'] ) ? array(
+				$icon                   = empty( $settings[ $key ]['value'] ) ? array(
 					'library' => 'eicons',
 					'value'   => $fallback,
 				) : $settings[ $key ];
-				$class = 'elementor-menu-toggle__icon--' . $state . $animation;
-				$svg   = 'svg' === $icon['library'];
+				$class                  = 'elementor-menu-toggle__icon--' . $state . $animation;
+				$svg                    = 'svg' === $icon['library'];
 				if ( $svg ) {
 					echo '<span class="' . esc_attr( $class ) . '">';
 				}

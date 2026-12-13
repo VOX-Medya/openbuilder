@@ -68,7 +68,6 @@ final class Icon_Importer {
 	 * @param mixed $zip     Zip.
 	 * @param mixed $post_id Post ID.
 	 * @return mixed
-	 * @throws \RuntimeException When the archive is invalid.
 	 * @throws \Throwable Rethrown after the extracted files are removed.
 	 */
 	private function read( $zip, $post_id ) {

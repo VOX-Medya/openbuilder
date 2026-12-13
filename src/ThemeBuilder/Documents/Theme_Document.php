@@ -84,8 +84,8 @@ abstract class Theme_Document extends Library_Document {
 	 * @return string
 	 */
 	public function get_location_label() {
-		$location = $this->get_location();
-		$settings = Module::instance()->get_locations_manager()->get_location( $location );
+		$location   = $this->get_location();
+		$settings   = Module::instance()->get_locations_manager()->get_location( $location );
 		$is_section = 'section' === $this->get_name();
 		$label      = '';
 
@@ -230,9 +230,9 @@ abstract class Theme_Document extends Library_Document {
 	 * @return array
 	 */
 	public function get_preview_as_query_args() {
-		$preview_id = (int) $this->get_settings( 'preview_id' );
+		$preview_id                     = (int) $this->get_settings( 'preview_id' );
 		list( $category, $object_type ) = array_pad( explode( '/', (string) $this->get_settings( 'preview_type' ) ), 2, '' );
-		$query_args = array();
+		$query_args                     = array();
 
 		switch ( $category ) {
 			case 'archive':

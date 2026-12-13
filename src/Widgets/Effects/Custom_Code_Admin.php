@@ -231,7 +231,7 @@ class Custom_Code_Admin {
 	 * @return array
 	 */
 	public function columns( $columns ) {
-		$new = array(
+		$new      = array(
 			'ob_location' => esc_html__( 'Location', 'openbuilder' ),
 			'ob_priority' => esc_html__( 'Priority', 'openbuilder' ),
 			'ob_rules'    => esc_html__( 'Conditions', 'openbuilder' ),

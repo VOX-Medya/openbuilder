@@ -15,10 +15,10 @@ if ( ! defined( 'ABSPATH' ) ) {
  * Custom fonts: upload, validation, catalog and CSS output.
  */
 final class Fonts {
-	const FILES      = 'elementor_font_files';
-	const FACE       = 'elementor_font_face';
-	const FONTS      = 'elementor_fonts_manager_fonts';
-	const TYPES      = 'elementor_fonts_manager_font_types';
+	const FILES = 'elementor_font_files';
+	const FACE  = 'elementor_font_face';
+	const FONTS = 'elementor_fonts_manager_fonts';
+	const TYPES = 'elementor_fonts_manager_font_types';
 
 	/**
 	 * Fonts whose CSS was already enqueued, by name.

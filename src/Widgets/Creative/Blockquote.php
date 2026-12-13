@@ -100,7 +100,7 @@ class Blockquote extends Base {
 	 * {@inheritdoc}
 	 */
 	protected function render() {
-		$s = $this->get_settings_for_display();
+		$s      = $this->get_settings_for_display();
 		$button = 'yes' === $s['tweet_button'];
 
 		if ( empty( $s['blockquote_content'] ) && empty( $s['author_name'] ) && ! $button ) {
