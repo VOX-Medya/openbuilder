@@ -311,9 +311,9 @@ class Email extends Action_Base {
 			}
 		}
 
-		foreach ( $attach as $file ) {
-			wp_delete_file( $file ); // Attached files are not kept on the server.
-		}
+		// Attached files are not kept on the server, but a second email of the
+		// same submission may still need them: they go once every action ran.
+		self::delete_later( $attach );
 
 		/**
 		 * Fires after the email was handed to wp_mail().
@@ -328,6 +328,41 @@ class Email extends Action_Base {
 			$handler->add_error_message( $message );
 			throw new \Exception( $message ); // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped
 		}
+	}
+
+	/**
+	 * Attached files waiting for the end of the submission.
+	 *
+	 * @var string[]
+	 */
+	private static $pending_files = array();
+
+	/**
+	 * Marks attached files for deletion after the last action.
+	 *
+	 * @param string[] $files Paths.
+	 */
+	private static function delete_later( array $files ) {
+		if ( empty( $files ) ) {
+			return;
+		}
+		if ( empty( self::$pending_files ) ) {
+			add_action( 'openbuilder/forms/new_record', array( __CLASS__, 'delete_files' ), 99 );
+			add_action( 'shutdown', array( __CLASS__, 'delete_files' ) ); // For requests that end before the actions are done.
+		}
+		self::$pending_files = array_unique( array_merge( self::$pending_files, $files ) );
+	}
+
+	/**
+	 * Deletes the attached files of the submission.
+	 */
+	public static function delete_files() {
+		foreach ( self::$pending_files as $file ) {
+			wp_delete_file( $file );
+		}
+		self::$pending_files = array();
+		remove_action( 'openbuilder/forms/new_record', array( __CLASS__, 'delete_files' ), 99 );
+		remove_action( 'shutdown', array( __CLASS__, 'delete_files' ) );
 	}
 
 	/**

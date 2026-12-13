@@ -1,11 +1,12 @@
 <?php
 /**
- * The email actions: shortcodes run only on the template.
+ * The email actions: shortcodes run only on the template, and attached files live until the last email.
  *
  * @package OpenBuilder
  */
 
 use OpenBuilder\Widgets\Forms\Actions\Email;
+use OpenBuilder\Widgets\Forms\Actions\Email2;
 use OpenBuilder\Widgets\Forms\Form_Record;
 use PHPUnit\Framework\TestCase;
 
@@ -43,6 +44,7 @@ class FormsEmailActionTest extends TestCase {
 	protected function tearDown(): void {
 		remove_filter( 'pre_wp_mail', array( $this, 'capture' ), 10 );
 		remove_shortcode( 'obtest_secret' );
+		Email::delete_files();
 		foreach ( $this->files as $file ) {
 			if ( file_exists( $file ) ) {
 				unlink( $file );
@@ -136,5 +138,27 @@ class FormsEmailActionTest extends TestCase {
 
 		$this->assertStringContainsString( 'Message: Plain text', $this->mails[0]['message'] );
 		$this->assertStringContainsString( '--Plain text', $this->mails[0]['message'] );
+	}
+
+	public function test_attached_file_is_still_there_for_the_second_email() {
+		$file = tempnam( sys_get_temp_dir(), 'obmail' );
+		file_put_contents( $file, 'attachment body' );
+		$this->files[] = $file;
+		$settings      = array(
+			'email_to'    => 'a@example.test',
+			'email_to_2'  => 'b@example.test',
+		);
+		$record        = $this->record( array( 'msg' => 'Hi' ), $settings, $file );
+
+		( new Email() )->run( $record, $this->handler() );
+		( new Email2() )->run( $record, $this->handler() );
+
+		$this->assertCount( 2, $this->mails );
+		$this->assertSame( array( $file ), $this->existing[0] );
+		$this->assertSame( array( $file ), $this->existing[1], 'The confirmation email must still get the file.' );
+		$this->assertFileExists( $file, 'It stays until the submission is done.' );
+
+		do_action( 'openbuilder/forms/new_record', $record, null );
+		$this->assertFileDoesNotExist( $file, 'Attached files are not kept on the server.' );
 	}
 }
