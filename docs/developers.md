@@ -26,6 +26,10 @@ Filters:
 
 | Hook | Purpose |
 | --- | --- |
+| `openbuilder/kit/include_templates` | Whether to add theme templates when a kit request omits them; arguments: boolean (default true), context (`export` or `import`), kit process. Explicit customization exclusions still apply. |
+| `openbuilder/forms/atomic/validation_error` | Extra atomic form validation after built-in checks; arguments: error (default null), sanitized values by posted ID, saved field elements by element ID. Return a non-empty string to stop submission. |
+| `openbuilder/admin/is_screen` | Whether the current admin screen belongs to OpenBuilder; boolean input, default false at the call site |
+| `openbuilder/admin/page_header` | Header title, description and actions; arguments: header array, navigation screen ID. Add/edit screens replace the actions with a link back to the list afterwards. |
 | `openbuilder/compat/enabled` | Switch the compatibility layer on or off |
 | `openbuilder/modules`, `openbuilder/modules/statuses` | The module list and its switches |
 | `openbuilder/widgets/families` | Widget families that are loaded |
@@ -41,6 +45,13 @@ Filters:
 | `openbuilder/forms/webhooks/request_args`, `.../slack/webhook_args`, `.../discord/webhook_args` | Outgoing requests |
 | `openbuilder/forms/upload_path`, `.../upload_url`, `.../upload/blocked_extensions` | File uploads |
 | `openbuilder/forms/atomic/*` | The same for atomic (v4) forms |
+
+Widget families supplied through `openbuilder/widgets/families` may declare a `requires`
+map. Each key is a widget class name prefix; each value is an Elementor class name
+or a list of requirements. A `control:` prefix checks a registered control instead,
+for example `control:nested-elements-repeater`. All matching requirements must exist.
+The registry checks them before loading the widget class and skips it if any are missing.
+See `src/Widgets/Registry.php` and `src/Widgets/Loop/family.php`.
 
 ## Premium hook compatibility
 
@@ -104,6 +115,13 @@ The rule picker (`assets/js/conditions-picker.js`) is shared by the Theme Builde
 code screen and the editor. Conditions are read and saved through
 `/wp-json/openbuilder/v1/templates/<id>/conditions`; in the editor the dialog opens from the
 template's settings (event `openbuilder:conditions:open` on `elementor.channels.editor`).
+
+The picker resolves a saved item's name with
+`GET /wp-json/openbuilder/v1/conditions/label`. Required arguments are `condition`
+(string, the condition name) and `id` (integer, the target object's ID). It requires
+`publish_posts` and returns `{ id, label }` for a post, term or author. Post titles
+also require `read_post` for that post. Missing or unreadable objects return an empty
+label; conditions that do not target an object return a 400 error.
 
 ## Email marketing services
 

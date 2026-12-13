@@ -24,6 +24,9 @@ and Elementor 4.4.3, with 176 integration tests.
   section, product, product archive and loop item templates, with display
   conditions and theme locations. Conditions are edited on the Theme Builder screen or
   inside the editor.
+- **Kit transfer:** export, import and revert theme templates with their display
+  conditions through Elementor kits, without the premium add-on.
+- **Admin screens:** full-width layouts with one shared slim header.
 - **Widgets:** the 113 classic premium widget names, WooCommerce widgets
   included, with the same control keys.
 - **Forms:** form widget, field types and multi-step forms. Actions after
@@ -96,18 +99,16 @@ You can switch back at any time, because nothing is converted.
 - The conditions dialog of a template opens from the template's settings in
   the editor. It is not in the Publish menu and is not offered after the first
   publish.
-- No kit import and export of templates (Elementor only carries templates in a
-  kit while its premium add-on is active), no Notes and no global widget
-  editing flow.
+- No Notes and no global widget editing flow.
 - The premium add-on's own REST paths for form submissions are not mirrored.
   OpenBuilder's routes are under `openbuilder/v1/submissions`.
 - The email marketing actions are covered by tests with simulated service
   answers. They have not been run against live accounts yet.
-- The `elementorProFrontend` object for popup code has not been clicked through
-  in a browser yet.
 - Scripts and styles are not minified and there is no build step yet.
-- The declared minimum versions (WordPress 6.8, Elementor 3.20, PHP 7.4) have
-  not been tested; only the versions under Status have.
+- WordPress 6.8 was tested with Elementor 4.1 to 4.4.3. PHP 7.4 was only checked
+  with a static scan, not run.
+  Elementor compatibility was checked down to 3.20; some widgets need newer
+  Elementor features and are skipped when their requirements are missing.
 - The bundled MX Icons set (53 MB) needs its licence confirmed before a public
   release. See `THIRD-PARTY.md`.
 

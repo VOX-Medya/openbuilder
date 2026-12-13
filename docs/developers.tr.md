@@ -18,6 +18,18 @@ kılavuzdadır](developers.md#hooks). En sık kullanılanlar:
 | `openbuilder/tags/site_option_allowlist` | Site Seçeneği (Plus) etiketinin gösterebileceği seçenek adları |
 | `openbuilder/i18n/fallback_domains` | Eksik çevirilerin ödünç alındığı metin alanları |
 | `openbuilder/modules` | Modül listesi |
+| `openbuilder/kit/include_templates` | Kit isteğinde belirtilmeyen tema şablonlarının eklenip eklenmeyeceği; argümanlar: mantıksal değer (varsayılan true), bağlam (`export` veya `import`), kit işlemi. Açık özelleştirme seçimleriyle dışlanan şablonlar eklenmez. |
+| `openbuilder/forms/atomic/validation_error` | Yerleşik kontrollerden sonra atomik formu doğrular; argümanlar: hata (varsayılan null), gönderilen kimliklere göre temizlenmiş değerler, öğe kimliklerine göre kayıtlı alan öğeleri. Boş olmayan bir metin döndürmek gönderimi durdurur. |
+| `openbuilder/admin/is_screen` | Geçerli yönetim ekranının OpenBuilder'a ait olup olmadığı; mantıksal girdi, çağrıdaki varsayılan false |
+| `openbuilder/admin/page_header` | Başlık, açıklama ve eylemler; argümanlar: başlık dizisi, gezinme ekranı kimliği. Ekleme/düzenleme ekranlarında eylemler daha sonra listeye dönüş bağlantısıyla değiştirilir. |
+
+`openbuilder/widgets/families` ile sağlanan bileşen aileleri bir `requires`
+eşlemesi tanımlayabilir. Anahtar, bileşen sınıf adının başlangıcıdır; değer bir
+Elementor sınıf adı veya gereksinim listesidir. `control:` öneki, sınıf yerine
+kayıtlı bir denetimi kontrol eder; örneğin `control:nested-elements-repeater`.
+Eşleşen bütün gereksinimler bulunmalıdır. Kaydedici, bileşen sınıfını yüklemeden
+önce bunları denetler; biri eksikse bileşeni atlar. Bkz.
+`src/Widgets/Registry.php` ve `src/Widgets/Loop/family.php`.
 
 ## Ücretli eklenti kancalarıyla uyumluluk
 
@@ -84,6 +96,13 @@ Kural seçici (`assets/js/conditions-picker.js`) Tema Oluşturucu ekranında, ö
 editörde ortaktır. Koşullar `/wp-json/openbuilder/v1/templates/<id>/conditions` üzerinden okunur ve
 kaydedilir; editörde pencere şablonun ayarlarından açılır (`elementor.channels.editor` üzerinde
 `openbuilder:conditions:open` olayı).
+
+Seçici, kayıtlı bir öğenin adını `GET /wp-json/openbuilder/v1/conditions/label`
+üzerinden alır. Zorunlu argümanlar `condition` (metin, koşul adı) ve `id`
+(tamsayı, hedef nesnenin kimliği) değerleridir. `publish_posts` yetkisi gerekir;
+yazı, terim veya yazar için `{ id, label }` döner. Yazı başlıkları ayrıca ilgili
+yazı için `read_post` yetkisi gerektirir. Bulunamayan veya okunamayan nesneler
+boş etiket döndürür; bir nesneyi hedeflemeyen koşullar 400 hatası döndürür.
 
 ## E-posta pazarlama servisleri
 

@@ -26,6 +26,9 @@ PHP 8.3 et Elementor 4.4.3, avec 176 tests d'intégration.
   produit, d'archive de produits et d'élément de boucle, avec conditions
   d'affichage et emplacements du thème. Les conditions se modifient sur
   l'écran du constructeur de thème ou dans l'éditeur.
+- **Transfert de kits :** exporter, importer et annuler l’import de modèles de
+  thème avec leurs conditions via les kits Elementor, sans l’extension payante.
+- **Écrans d’administration :** pleine largeur avec un en-tête commun et compact.
 - **Widgets :** les 113 noms de widgets classiques de l'extension payante,
   widgets WooCommerce compris, avec les mêmes clés de réglages.
 - **Formulaires :** widget de formulaire, types de champs et formulaires en
@@ -104,20 +107,18 @@ Vous pouvez revenir en arrière à tout moment, puisque rien n'est converti.
 - La fenêtre de conditions d'un modèle s'ouvre dans l'éditeur depuis les
   réglages du modèle. Elle n'est pas dans le menu Publier et n'est pas proposée
   après la première publication.
-- Pas d'import ni d'export de kits de modèles (Elementor n'inclut les modèles
-  dans un kit que si son extension payante est active), pas de Notes et pas de
-  parcours de modification des widgets globaux.
+- Pas de Notes ni de parcours de modification des widgets globaux.
 - Les routes REST de l'extension payante pour les envois de formulaires ne sont
   pas reproduites. Celles d'OpenBuilder sont sous `openbuilder/v1/submissions`.
 - Les actions d'e-mail marketing sont couvertes par des tests avec des réponses
   simulées des services. Elles n'ont pas encore été exécutées avec de vrais
   comptes.
-- L'objet `elementorProFrontend` destiné au code des popups n'a pas encore été
-  essayé au clic dans un navigateur.
 - Les scripts et les styles ne sont pas minifiés et il n'y a pas encore d'étape
   de compilation.
-- Les versions minimales déclarées (WordPress 6.8, Elementor 3.20, PHP 7.4)
-  n'ont pas été testées ; seules celles indiquées dans État l'ont été.
+- WordPress 6.8 a été testé avec Elementor 4.1 à 4.4.3. PHP 7.4 n’a été vérifié
+  que par une analyse statique, sans exécution. La
+  compatibilité Elementor a été vérifiée jusqu’à la version 3.20 ; les widgets
+  qui nécessitent des fonctions plus récentes sont ignorés si leurs prérequis manquent.
 - La licence du jeu MX Icons fourni (53 Mo) doit être confirmée avant une
   publication ouverte. Voir `THIRD-PARTY.md`.
 

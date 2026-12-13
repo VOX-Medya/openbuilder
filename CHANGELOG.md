@@ -48,3 +48,24 @@ Added and fixed after the cross-review, second pass:
 - Translations: the plugin is translatable, scripts included. Turkish is complete (3,926 strings). In other languages, labels shared with Elementor come from Elementor's language pack.
 - Documentation: README in English, Turkish, German, Spanish and French; a developer guide in English and Turkish.
 - Tests: 176 integration tests (106 before).
+
+Changed and fixed in the finishing pass:
+
+- Admin screens: one slim page header, full-width layouts and neutral footer text. Fonts, icons, custom code, popups, submissions and migration share empty states.
+- Custom code list: readable condition chips and "Entire Site" for snippets without conditions. The submissions toolbar has labelled filters and a CSV export button in the header.
+- Popups list: readable conditions in the Instances column and a copy button beside the shortcode.
+- Template settings: Escape closes the conditions dialog and returns focus to its opener. Apply & Preview saves the template and reloads the chosen preview.
+- Kit export and import: theme templates are included from Elementor's free screens and WP-CLI by default, controlled by `openbuilder/kit/include_templates`. Explicit customization choices are respected, and legacy import screens are supported.
+- Kit imports list location conflicts and honour the selected overrides. Revert deletes only templates created by that import that still carry its session marker, and restores only the conditions the import removed.
+- Forms: optional number fields stay blank, decimal ranges and a minimum of zero are checked correctly, and saved server-error and invalid-form messages are used.
+- Atomic forms: required fields, types and every selected choice are validated on the server. Single-value fields reject lists, radio groups accept only one choice, and choices containing commas are checked correctly. reCAPTCHA tokens reach the submit handler, and Popup actions open or close the popup.
+- Form emails: formatting shortcodes can wrap field tags, while visitor input is never run as a shortcode. Attachments remain available until all submission actions finish.
+- Submissions: failed storage is reported instead of showing success, incomplete writes are rolled back, and missing table indexes are repaired.
+- Mailing services: mapped zero values are sent. Mailchimp double opt-in still sends the signup when the member lookup fails. Drip errors include the rejection reason, and mailing request errors are shown in the editor.
+- Permissions: Purchase Summary order previews require order management rights. Forms accept submissions only for posts and referenced templates the visitor may access.
+- Theme Builder and dashboard lists hide draft and private templates from users who cannot edit them. Template and sidebar widgets render published, unlocked templates only. Dashboard actions require the destination screen's capability.
+- Elementor compatibility: widgets whose required classes or controls are missing are skipped instead of failing. Tested down to Elementor 3.20, where 52 of 71 widgets load; all 71 load from 3.25.
+- WooCommerce: product exclusions use the terms saved by the picker, and loop add-to-cart buttons use the selected quantity.
+- Network deactivation clears the cache on every site. Head snippets that need jQuery receive it before they run.
+- Navigation menu anchor items become active as their sections scroll into view.
+- Coding standards: PHP formatting updated across source files, views and templates; generated translation files excluded from checks.

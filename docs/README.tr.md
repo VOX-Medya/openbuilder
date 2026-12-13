@@ -24,6 +24,9 @@ ve Elementor 4.4.3 üzerinde, 176 entegrasyon testiyle denendi.
   404, bölüm, ürün, ürün arşivi ve döngü öğesi şablonları; görüntüleme
   koşulları ve tema konumlarıyla birlikte. Koşullar Tema Oluşturucu ekranından
   ya da editörün içinden düzenlenir.
+- **Kit aktarımı:** ücretli eklenti olmadan Elementor kitleriyle tema
+  şablonlarını ve görüntüleme koşullarını dışa aktarma, içe aktarma ve geri alma.
+- **Yönetim ekranları:** ortak, ince bir başlıkla tam genişlikte düzen.
 - **Bileşenler:** ücretli eklentinin 113 klasik bileşen adı, WooCommerce
   bileşenleri dahil, aynı ayar anahtarlarıyla.
 - **Formlar:** form bileşeni, alan türleri ve çok adımlı formlar. Gönderim
@@ -99,18 +102,16 @@ Hiçbir şey dönüştürülmediği için istediğiniz zaman geri dönebilirsini
 
 - Bir şablonun koşul penceresi editörde şablonun ayarlarından açılır. Yayımla
   menüsünde yer almaz ve ilk yayımlamadan sonra kendiliğinden sunulmaz.
-- Şablonlar için kit içe ve dışa aktarımı yok (Elementor şablonları kit'e
-  yalnızca kendi ücretli eklentisi etkinken alır); Notlar ve genel bileşen
-  düzenleme akışı da yok.
+- Notlar ve genel bileşen düzenleme akışı yok.
 - Ücretli eklentinin form kayıtları için kendi REST yolları sunulmuyor.
   OpenBuilder'ın uçları `openbuilder/v1/submissions` altındadır.
 - E-posta pazarlama eylemleri, servis yanıtlarının taklit edildiği testlerle
   denendi. Gerçek hesaplarla henüz çalıştırılmadı.
-- Açılır pencere kodları için sunulan `elementorProFrontend` nesnesi henüz
-  tarayıcıda tıklanarak denenmedi.
 - Betikler ve stiller küçültülmüyor, bir derleme adımı henüz yok.
-- Bildirilen en düşük sürümler (WordPress 6.8, Elementor 3.20, PHP 7.4)
-  denenmedi; yalnızca Durum başlığındaki sürümler denendi.
+- WordPress 6.8, Elementor 4.1 ile 4.4.3 arasıyla denendi. PHP 7.4 yalnızca
+  durağan taramayla denetlendi, çalıştırılmadı. Elementor
+  uyumluluğu 3.20 sürümüne kadar denendi; daha yeni Elementor özellikleri
+  gerektiren bileşenler, gereksinimleri eksikse atlanır.
 - Eklentiyle gelen MX Icons setinin (53 MB) lisansı, herkese açık bir yayından
   önce doğrulanmalı. Bkz. `THIRD-PARTY.md`.
 

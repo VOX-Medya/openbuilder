@@ -26,9 +26,21 @@ OpenBuilder is an independent project. It is not affiliated with or endorsed by 
 2. Upload the `openbuilder` folder to `/wp-content/plugins/` and activate it.
 3. Open OpenBuilder in the admin menu.
 
+== Frequently Asked Questions ==
+
+= What does uninstall remove? =
+
+Uninstall removes OpenBuilder's module switches, migration report, pending cache flag and cached user count on each site, including every site of a multisite network. Templates, display conditions and builder data are kept. The form submissions tables (`e_submissions*`, with the site's table prefix) and uploaded custom icon sets are also kept on purpose because the premium add-on uses the same data.
+
+= Which Elementor version is required? =
+
+The declared minimum is Elementor 3.20.0 (`OPENBUILDER_MIN_ELEMENTOR`). Some widgets need features from newer Elementor versions. Widgets whose required classes or controls are missing are skipped.
+
 == Changelog ==
 
 = 0.1.0 =
 * First development release: theme builder with display conditions, widgets, forms, popups, loop templates, dynamic tags, custom code, custom fonts and icons, admin screens and migration check.
 * Email marketing form actions (Mailchimp, ActiveCampaign, GetResponse, ConvertKit, MailerLite, Drip, MailPoet), filters, bulk actions and CSV export of form submissions, display conditions inside the editor.
+* Kit export, import and revert of theme templates with display conditions, including legacy import screens and location conflict choices.
+* Full-width admin screens with one slim header, shared empty states and readable condition chips.
 * Translation ready. Turkish included; other languages borrow shared labels from Elementor's language pack.

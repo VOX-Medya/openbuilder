@@ -26,6 +26,10 @@ PHP 8.3 und Elementor 4.4.3, mit 176 Integrationstests.
   Suchergebnisse, 404, Abschnitt, Produkt, Produktarchiv und Loop-Element, mit
   Anzeigebedingungen und Theme-Positionen. Bedingungen werden auf der
   Theme-Builder-Seite oder direkt im Editor bearbeitet.
+- **Kit-Übertragung:** Theme-Vorlagen mit ihren Anzeigebedingungen über
+  Elementor-Kits exportieren, importieren und zurücksetzen, ohne die
+  kostenpflichtige Erweiterung.
+- **Admin-Seiten:** volle Breite mit einer gemeinsamen schmalen Kopfzeile.
 - **Widgets:** die 113 klassischen Widget-Namen der kostenpflichtigen
   Erweiterung, einschließlich der WooCommerce-Widgets, mit denselben
   Einstellungsschlüsseln.
@@ -102,20 +106,18 @@ Der Weg zurück ist jederzeit möglich, weil nichts umgewandelt wird.
 - Der Bedingungsdialog einer Vorlage öffnet sich im Editor über die
   Einstellungen der Vorlage. Er steht nicht im Veröffentlichen-Menü und wird
   nach dem ersten Veröffentlichen nicht automatisch angeboten.
-- Kein Kit-Import und -Export von Vorlagen (Elementor nimmt Vorlagen nur in
-  ein Kit auf, solange seine kostenpflichtige Erweiterung aktiv ist), keine
-  Notizen und kein Ablauf zum Bearbeiten globaler Widgets.
+- Keine Notizen und kein Ablauf zum Bearbeiten globaler Widgets.
 - Die REST-Pfade der kostenpflichtigen Erweiterung für Einsendungen werden
   nicht nachgebildet. Die Routen von OpenBuilder liegen unter
   `openbuilder/v1/submissions`.
 - Die E-Mail-Marketing-Aktionen sind durch Tests mit simulierten Antworten der
   Dienste abgedeckt. Mit echten Konten wurden sie noch nicht ausgeführt.
-- Das Objekt `elementorProFrontend` für Popup-Code wurde noch nicht im Browser
-  durchgeklickt.
 - Skripte und Stile sind nicht minifiziert, einen Build-Schritt gibt es noch
   nicht.
-- Die angegebenen Mindestversionen (WordPress 6.8, Elementor 3.20, PHP 7.4)
-  wurden nicht getestet, nur die unter Stand genannten Versionen.
+- WordPress 6.8 wurde mit Elementor 4.1 bis 4.4.3 getestet. PHP 7.4 wurde nur
+  statisch geprüft, nicht ausgeführt. Die
+  Elementor-Kompatibilität wurde bis 3.20 geprüft; Widgets, die neuere
+  Elementor-Funktionen benötigen, werden bei fehlenden Voraussetzungen übersprungen.
 - Die Lizenz des mitgelieferten MX-Icons-Sets (53 MB) muss vor einer
   öffentlichen Veröffentlichung bestätigt werden. Siehe `THIRD-PARTY.md`.
 

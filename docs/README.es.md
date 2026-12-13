@@ -25,6 +25,9 @@ PHP 8.3 y Elementor 4.4.3, con 176 pruebas de integración.
   archivo, resultados de búsqueda, 404, sección, producto, archivo de productos
   y elemento de bucle, con condiciones de visualización y ubicaciones del tema.
   Las condiciones se editan en la pantalla del maquetador o dentro del editor.
+- **Transferencia de kits:** exportar, importar y revertir plantillas de tema
+  con sus condiciones mediante kits de Elementor, sin el complemento de pago.
+- **Pantallas de administración:** ancho completo con una cabecera común y compacta.
 - **Widgets:** los 113 nombres de widgets clásicos del complemento de pago,
   incluidos los de WooCommerce, con las mismas claves de ajustes.
 - **Formularios:** widget de formulario, tipos de campo y formularios de varios
@@ -103,19 +106,17 @@ Puedes volver atrás en cualquier momento, porque no se convierte nada.
 - El diálogo de condiciones de una plantilla se abre en el editor desde los
   ajustes de la plantilla. No está en el menú Publicar ni se ofrece tras la
   primera publicación.
-- No hay importación ni exportación de kits de plantillas (Elementor solo
-  incluye plantillas en un kit mientras su complemento de pago está activo),
-  ni Notas, ni flujo de edición de widgets globales.
+- No hay Notas ni flujo de edición de widgets globales.
 - No se reproducen las rutas REST del complemento de pago para los envíos de
   formularios. Las rutas de OpenBuilder están en `openbuilder/v1/submissions`.
 - Las acciones de email marketing están cubiertas por pruebas con respuestas
   simuladas de los servicios. Aún no se han ejecutado con cuentas reales.
-- El objeto `elementorProFrontend` para el código de popups aún no se ha
-  probado haciendo clic en un navegador.
 - Los scripts y estilos no están minificados y todavía no hay un paso de
   compilación.
-- Las versiones mínimas declaradas (WordPress 6.8, Elementor 3.20, PHP 7.4) no
-  se han probado; solo las indicadas en Estado.
+- WordPress 6.8 se probó con Elementor 4.1 a 4.4.3. PHP 7.4 solo se revisó con
+  un análisis estático, sin ejecutarlo. La
+  compatibilidad con Elementor se ha comprobado hasta 3.20; los widgets que
+  necesitan funciones más recientes se omiten si faltan sus requisitos.
 - La licencia del conjunto MX Icons incluido (53 MB) debe confirmarse antes de
   una publicación abierta. Consulta `THIRD-PARTY.md`.
 
