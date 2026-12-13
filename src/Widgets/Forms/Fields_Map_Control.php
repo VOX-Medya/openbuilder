@@ -40,11 +40,11 @@ class Fields_Map_Control extends Control_Repeater {
 				'fields'      => array(
 					array(
 						'name' => 'remote_id',
-						'type' => Controls_Manager::HIDDEN,
+						'type' => Controls_Manager::TEXT,
 					),
 					array(
 						'name' => 'local_id',
-						'type' => Controls_Manager::SELECT,
+						'type' => Controls_Manager::TEXT,
 					),
 				),
 			)

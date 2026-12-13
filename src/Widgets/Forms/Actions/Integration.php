@@ -15,10 +15,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Keeps the settings of these actions (same control IDs, so saved forms keep
- * their values and the editor shows them) but does not call the service.
- * Each skipped run is recorded in the submissions log and, with WP_DEBUG, in
- * the PHP error log. The rest of the submission goes on normally.
+ * Settings of these actions, under the control IDs saved forms already use, so their
+ * values stay. The call to the service is made by Mailing_Services. A failure is
+ * shown to editors and recorded in the submissions log, like any other action.
  */
 class Integration extends Action_Base {
 
@@ -60,7 +59,7 @@ class Integration extends Action_Base {
 			$prefix . '_api_key_msg' => array(
 				'type'       => Controls_Manager::ALERT,
 				'alert_type' => 'info',
-				'content'    => esc_html__( 'This service is not connected in OpenBuilder: the settings are kept, but submissions are not sent to it.', 'openbuilder' ),
+				'content'    => esc_html__( '"Default" uses the site-wide key from Elementor > Settings > Integrations. Choose "Custom" to give this form its own key.', 'openbuilder' ),
 				'condition'  => array( $source => 'default' ),
 			),
 			$source                  => array(
@@ -125,15 +124,33 @@ class Integration extends Action_Base {
 	 */
 	private static function fields_map( $extra ) {
 		$repeater = new Repeater();
-		$repeater->add_control( 'remote_id', array( 'type' => Controls_Manager::HIDDEN ) );
-		$repeater->add_control( 'local_id', array( 'type' => Controls_Manager::SELECT ) );
+		$repeater->add_control(
+			'remote_id',
+			array(
+				'label'       => esc_html__( 'Field in the service', 'openbuilder' ),
+				'type'        => Controls_Manager::TEXT,
+				'label_block' => true,
+				'ai'          => array( 'active' => false ),
+			)
+		);
+		$repeater->add_control(
+			'local_id',
+			array(
+				'label'       => esc_html__( 'Form field ID', 'openbuilder' ),
+				'type'        => Controls_Manager::TEXT,
+				'label_block' => true,
+				'description' => esc_html__( 'The ID of the form field (Form Fields > a field > Advanced > ID), for example email.', 'openbuilder' ),
+				'ai'          => array( 'active' => false ),
+			)
+		);
 
 		return array_merge(
 			array(
-				'label'     => esc_html__( 'Field mapping', 'openbuilder' ),
-				'type'      => \OpenBuilder\Widgets\Forms\Fields_Map_Control::TYPE,
-				'separator' => 'before',
-				'fields'    => $repeater->get_controls(),
+				'label'       => esc_html__( 'Field mapping', 'openbuilder' ),
+				'type'        => \OpenBuilder\Widgets\Forms\Fields_Map_Control::TYPE,
+				'separator'   => 'before',
+				'fields'      => $repeater->get_controls(),
+				'title_field' => '{{{ remote_id }}} &larr; {{{ local_id }}}',
 			),
 			$extra
 		);
@@ -383,15 +400,11 @@ class Integration extends Action_Base {
 	}
 
 	/**
-	 * Records that the service was not contacted.
+	 * Sends the submission to the service.
 	 *
 	 * {@inheritdoc}
 	 */
 	public function run( $record, $handler ) {
-		/* translators: %s: service name. */
-		$this->skipped = sprintf( __( 'Skipped: %s is not connected in OpenBuilder. Settings are kept.', 'openbuilder' ), $this->get_label() );
-		if ( defined( 'WP_DEBUG' ) && WP_DEBUG ) {
-			error_log( 'OpenBuilder forms: ' . $this->skipped ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
-		}
+		Mailing_Services::send( $this->name, $record );
 	}
 }

@@ -680,6 +680,9 @@ class Submit_Handler {
 					case 'popup':
 						$result = $this->action_popup( $settings );
 						break;
+					case 'mailchimp':
+						$result = $this->action_mailchimp( $data, $settings, $context );
+						break;
 					default:
 						/**
 						 * Runs an action type this plugin does not know.
@@ -1134,6 +1137,64 @@ class Submit_Handler {
 			return 'url';
 		}
 		return 'text';
+	}
+
+	/**
+	 * Mailchimp: adds the address to an audience, with groups, tags and double opt-in.
+	 *
+	 * @param array $data     Values by field ID.
+	 * @param array $settings Form settings.
+	 * @param array $context  Context.
+	 * @return array
+	 */
+	private function action_mailchimp( array $data, array $settings, array $context ) {
+		$text = static function ( $key ) use ( $settings ) {
+			return isset( $settings[ $key ] ) && is_string( $settings[ $key ] ) ? trim( $settings[ $key ] ) : '';
+		};
+
+		$api_key  = 'custom' === $text( 'mailchimp-api-key-source' ) ? $text( 'mailchimp-api-key' ) : trim( (string) get_option( 'elementor_pro_mailchimp_api_key', '' ) );
+		$audience = $text( 'mailchimp-audience' );
+		if ( '' === $api_key || '' === $audience ) {
+			return self::failure( __( 'Mailchimp API key and audience are required', 'openbuilder' ) );
+		}
+
+		$cssid_map = isset( $context['cssid_map'] ) && is_array( $context['cssid_map'] ) ? $context['cssid_map'] : array();
+		$members   = isset( $context['field_group_members'] ) && is_array( $context['field_group_members'] ) ? $context['field_group_members'] : array();
+		$fields    = array();
+		foreach ( isset( $settings['mailchimp-fields-map'] ) && is_array( $settings['mailchimp-fields-map'] ) ? $settings['mailchimp-fields-map'] : array() as $item ) {
+			if ( ! is_array( $item ) || empty( $item['key'] ) || ! is_string( $item['key'] ) || empty( $item['value'] ) || ! is_string( $item['value'] ) ) {
+				continue;
+			}
+			$element_id = isset( $cssid_map[ $item['value'] ] ) ? $cssid_map[ $item['value'] ] : $item['value'];
+			foreach ( isset( $members[ $element_id ] ) ? (array) $members[ $element_id ] : array( $element_id ) as $candidate ) {
+				if ( ! array_key_exists( $candidate, $data ) ) {
+					continue;
+				}
+				$value = is_array( $data[ $candidate ] ) ? implode( ', ', $data[ $candidate ] ) : (string) $data[ $candidate ];
+				if ( '' !== $value ) {
+					$fields[ $item['key'] ] = $value;
+					break;
+				}
+			}
+		}
+
+		if ( empty( $fields['email'] ) ) {
+			return self::failure( __( 'Mailchimp requires an email address', 'openbuilder' ) );
+		}
+		if ( ! is_email( $fields['email'] ) ) {
+			return self::failure( __( 'Mailchimp requires a valid email address', 'openbuilder' ) );
+		}
+
+		$groups = isset( $settings['mailchimp-groups'] ) && is_array( $settings['mailchimp-groups'] ) ? $settings['mailchimp-groups'] : array();
+		$tags   = array_values( array_filter( array_map( 'trim', explode( ',', $text( 'mailchimp-tags' ) ) ), 'strlen' ) );
+
+		try {
+			\OpenBuilder\Widgets\Forms\Actions\Mailing_Services::mailchimp_subscribe( $api_key, $audience, $fields, $groups, $tags, ! empty( $settings['mailchimp-double-opt-in'] ) );
+		} catch ( \Exception $e ) {
+			return self::failure( __( 'The subscriber could not be added to Mailchimp', 'openbuilder' ), array( 'log' => $e->getMessage() ) );
+		}
+
+		return self::success( __( 'Subscriber added to Mailchimp', 'openbuilder' ) );
 	}
 
 	/**

@@ -76,6 +76,7 @@ class Module {
 		add_action( 'elementor/controls/register', array( $this, 'register_controls' ) );
 		add_action( 'elementor/frontend/before_register_scripts', array( $this, 'register_recaptcha_scripts' ) );
 		add_action( 'elementor/editor/after_enqueue_scripts', array( $this, 'enqueue_editor_script' ) );
+		Actions\Mailing_Services::register();
 
 		if ( $this->submissions_enabled() ) {
 			add_action( 'admin_init', array( Submissions\Migration::class, 'install' ) );
@@ -242,9 +243,69 @@ class Module {
 	}
 
 	/**
-	 * Editor helper: gives new form fields a unique ID.
+	 * Editor helper: gives new form fields a unique ID and loads the lists of mailing services.
 	 */
 	public function enqueue_editor_script() {
-		wp_enqueue_script( 'ob-forms-editor', OPENBUILDER_URL . 'assets/js/frontend/forms-editor.js', array( 'elementor-editor' ), OPENBUILDER_VERSION, true );
+		wp_enqueue_script( 'ob-forms-editor', OPENBUILDER_URL . 'assets/js/frontend/forms-editor.js', array( 'elementor-editor', 'wp-i18n' ), OPENBUILDER_VERSION, true );
+		wp_localize_script(
+			'ob-forms-editor',
+			'obFormsEditor',
+			array(
+				'ajaxUrl'  => admin_url( 'admin-ajax.php' ),
+				'action'   => Actions\Mailing_Services::AJAX_ACTION,
+				'nonce'    => wp_create_nonce( Actions\Mailing_Services::AJAX_ACTION ),
+				'services' => array(
+					'mailchimp'      => array(
+						'source' => 'mailchimp_api_key_source',
+						'key'    => 'mailchimp_api_key',
+						'list'   => 'mailchimp_list',
+						'groups' => 'mailchimp_groups',
+						'map'    => 'mailchimp_fields_map',
+					),
+					'drip'           => array(
+						'source' => 'drip_api_token_source',
+						'key'    => 'drip_custom_api_token',
+						'list'   => 'drip_account',
+						'map'    => 'drip_fields_map',
+					),
+					'activecampaign' => array(
+						'source' => 'activecampaign_api_credentials_source',
+						'key'    => 'activecampaign_api_key',
+						'url'    => 'activecampaign_api_url',
+						'list'   => 'activecampaign_list',
+						'map'    => 'activecampaign_fields_map',
+					),
+					'getresponse'    => array(
+						'source' => 'getresponse_api_key_source',
+						'key'    => 'getresponse_custom_api_key',
+						'list'   => 'getresponse_list',
+						'map'    => 'getresponse_fields_map',
+					),
+					'convertkit'     => array(
+						'source' => 'convertkit_api_key_source',
+						'key'    => 'convertkit_custom_api_key',
+						'list'   => 'convertkit_form',
+						'tags'   => 'convertkit_tags',
+						'map'    => 'convertkit_fields_map',
+					),
+					'mailerlite'     => array(
+						'source' => 'mailerlite_api_key_source',
+						'key'    => 'mailerlite_custom_api_key',
+						'list'   => 'mailerlite_group',
+						'map'    => 'mailerlite_fields_map',
+					),
+					'mailpoet'       => array(
+						'list'     => 'mailpoet_lists',
+						'multiple' => true,
+						'map'      => 'mailpoet_fields_map',
+					),
+					'mailpoet3'      => array(
+						'list'     => 'mailpoet3_lists',
+						'multiple' => true,
+						'map'      => 'mailpoet3_fields_map',
+					),
+				),
+			)
+		);
 	}
 }
