@@ -302,7 +302,7 @@ class Search extends Widget_Base {
 	 */
 	private function render_item() {
 		$template_id = $this->get_settings_for_display( 'template_id' );
-		$document    = \Elementor\Plugin::$instance->documents->get( $template_id );
+		$document    = \OpenBuilder\Library\Access::can_render( $template_id ) ? \Elementor\Plugin::$instance->documents->get( $template_id ) : null;
 		if ( ! $document ) {
 			return;
 		}

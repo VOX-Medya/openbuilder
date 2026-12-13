@@ -9,6 +9,7 @@ namespace OpenBuilder\Library\Widgets;
 
 use Elementor\Controls_Manager;
 use Elementor\Widget_Base;
+use OpenBuilder\Library\Access;
 use OpenBuilder\Library\Module;
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -72,7 +73,7 @@ class Template extends Widget_Base {
 	protected function render() {
 		$template_id = $this->get_settings( 'template_id' );
 
-		if ( empty( $template_id ) || 'publish' !== get_post_status( $template_id ) ) {
+		if ( empty( $template_id ) || ! Access::can_render( $template_id ) ) {
 			return;
 		}
 

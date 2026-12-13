@@ -47,6 +47,10 @@ class Module {
 			return '';
 		}
 
+		if ( ! Access::can_render( $attributes['id'] ) ) {
+			return '';
+		}
+
 		/** Lets other code know a template is being rendered by shortcode. */
 		do_action( 'elementor/shortcode/render', self::SHORTCODE, $attributes );
 
