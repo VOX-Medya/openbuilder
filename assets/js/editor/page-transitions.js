@@ -44,6 +44,21 @@
 	}
 
 	/**
+	 * Same text the page prints for the icon setting: the value, then the library. An uploaded SVG has an object
+	 * value ({ id, url }), which PHP prints as "Array"; the page prints the SVG inline, so it must stay as it is.
+	 *
+	 * @param {Object} icon Icon setting.
+	 * @return {string} Attribute text.
+	 */
+	function iconText( icon ) {
+		if ( ! icon || ! icon.value ) {
+			return '';
+		}
+		var value = 'string' === typeof icon.value ? icon.value : 'Array';
+		return ( value + ( icon.library ? ' ' + icon.library : '' ) ).trim();
+	}
+
+	/**
 	 * Copies the preloader settings on screen to the element's attributes.
 	 *
 	 * @param {Element} element   <e-page-transition>.
@@ -57,7 +72,7 @@
 		var image = setting( container, 'preloader_image' );
 		attribute( element, 'preloader-type', setting( container, 'preloader_type' ) );
 		// Same text the page prints: the icon classes, then the library.
-		attribute( element, 'preloader-icon', icon && 'string' === typeof icon.value ? ( icon.value + ( icon.library ? ' ' + icon.library : '' ) ).trim() : '' );
+		attribute( element, 'preloader-icon', iconText( icon ) );
 		attribute( element, 'preloader-image-url', image && image.url ? image.url : '' );
 		attribute( element, 'preloader-animation-type', setting( container, 'preloader_animation_type' ) );
 	}

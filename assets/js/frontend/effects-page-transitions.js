@@ -234,16 +234,39 @@
 			return PRELOADER_ATTRIBUTES;
 		}
 
+		/**
+		 * The inline icon printed with the page belongs to the setting the page was printed with: another value
+		 * hides it, the printed value brings it back. A value equal to the printed one never touches it.
+		 *
+		 * @param {string} value New preloader-icon value.
+		 */
+		swapPrintedIcon( value ) {
+			if ( value === this.printedIcon ) {
+				if ( this.printedNodes ) {
+					while ( this.firstChild ) {
+						this.removeChild( this.firstChild );
+					}
+					for ( var i = 0; i < this.printedNodes.length; i++ ) {
+						this.appendChild( this.printedNodes[ i ] );
+					}
+				}
+				return;
+			}
+			if ( ! this.printedNodes ) {
+				this.printedNodes = Array.prototype.slice.call( this.childNodes );
+			}
+			while ( this.firstChild ) {
+				this.removeChild( this.firstChild );
+			}
+		}
+
 		attributeChangedCallback( name, oldValue, newValue ) {
 			// The editor changes the preloader attributes live; markup is rebuilt only once connected.
 			if ( ! this.shadowRoot ) {
 				return;
 			}
 			if ( 'preloader-icon' === name && oldValue !== newValue ) {
-				// The icon printed with the page (an inline SVG) belongs to the old setting: drop it so the new one shows.
-				while ( this.firstChild ) {
-					this.removeChild( this.firstChild );
-				}
+				this.swapPrintedIcon( newValue || '' );
 			}
 			this.render();
 		}
@@ -251,6 +274,8 @@
 		connectedCallback() {
 			var initial = ! this.shadowRoot;
 			if ( initial ) {
+				// The icon setting the page was printed with; its inline icon (if any) is only valid for that value.
+				this.printedIcon = this.getAttribute( 'preloader-icon' ) || '';
 				addOverlayStyles();
 				// Manual slot assignment where supported: only the icon element goes into the slot, never the whitespace around it.
 				this.attachShadow( { mode: 'open', slotAssignment: 'manual' } );
