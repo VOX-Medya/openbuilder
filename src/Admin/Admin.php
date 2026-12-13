@@ -60,6 +60,8 @@ class Admin {
 		add_filter( 'plugin_action_links_' . plugin_basename( OPENBUILDER_FILE ), array( $this, 'action_links' ) );
 		add_filter( 'admin_body_class', array( $this, 'body_class' ) );
 		add_action( 'in_admin_header', array( $this, 'render_header' ) );
+		// Late, so it replaces the rating request that Elementor prints at the default priority.
+		add_filter( 'admin_footer_text', array( $this, 'footer_text' ), 99 );
 		// Run after Elementor's library source adds elementor_library at priority 10.
 		add_filter( 'elementor/editor-one/menu/elementor_post_types', array( $this, 'release_post_types' ), 100 );
 		add_filter( 'parent_file', array( $this, 'parent_file' ), 100 );
@@ -439,6 +441,20 @@ class Admin {
 	 */
 	public function is_openbuilder_screen( $screen ) {
 		return $screen && ( in_array( $screen->id, $this->hooks, true ) || $this->is_shell_screen( $screen ) );
+	}
+
+	/**
+	 * Footer line of our screens, instead of Elementor's rating request.
+	 *
+	 * @param string $text Footer text.
+	 * @return string
+	 */
+	public function footer_text( $text ) {
+		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+		if ( ! $this->is_openbuilder_screen( $screen ) ) {
+			return $text;
+		}
+		return esc_html__( 'Thank you for building with OpenBuilder.', 'openbuilder' );
 	}
 
 	/**
