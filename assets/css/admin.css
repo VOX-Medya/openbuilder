@@ -327,15 +327,15 @@
 .openbuilder-admin--list .wp-list-table tbody tr { background: var(--ob-surface); }
 .openbuilder-admin--list .wp-list-table tbody tr:hover { background: #faf9ff; }
 .openbuilder-admin--list .wp-list-table tbody td,
-.openbuilder-admin--list .wp-list-table tbody th { padding: 14px; color: var(--ob-text); font-size: 13px; line-height: 1.5; vertical-align: top; }
+.openbuilder-admin--list .wp-list-table tbody th { padding: 10px 14px; color: var(--ob-text); font-size: 13px; line-height: 1.5; vertical-align: top; }
 .openbuilder-admin--list .wp-list-table tbody tr + tr > td,
 .openbuilder-admin--list .wp-list-table tbody tr + tr > th { border-top: 1px solid var(--ob-line); }
 .openbuilder-admin--list .wp-list-table thead td.check-column { width: 40px; padding: 11px 0 0 6px; }
-.openbuilder-admin--list .wp-list-table tbody th.check-column { width: 40px; padding: 15px 0 0 6px; }
+.openbuilder-admin--list .wp-list-table tbody th.check-column { width: 40px; padding: 11px 0 0 6px; }
 .openbuilder-admin--list .wp-list-table .row-title { color: var(--ob-text); font-size: 14px; font-weight: 600; }
 .openbuilder-admin--list .wp-list-table .row-title:hover { color: var(--ob-primary); }
 .openbuilder-admin--list .wp-list-table .post-state { color: var(--ob-muted); font-weight: 500; }
-.openbuilder-admin--list .wp-list-table .row-actions { padding: 4px 0 0; color: var(--ob-field-line); }
+.openbuilder-admin--list .wp-list-table .row-actions { padding: 2px 0 0; color: var(--ob-field-line); }
 .openbuilder-admin--list .wp-list-table .row-actions .trash a,
 .openbuilder-admin--list .wp-list-table .row-actions .delete a,
 .openbuilder-admin--list .wp-list-table .row-actions .submitdelete { color: var(--ob-danger); }
@@ -415,3 +415,15 @@
 .ob-empty-state__icon { display: grid; place-items: center; width: 56px; height: 56px; margin-bottom: 4px; border-radius: 50%; background: var(--ob-lavender); color: var(--ob-lavender-ink); }
 .openbuilder-admin .ob-empty-state__title { margin: 0; color: var(--ob-text); font-size: 16px; font-weight: 600; }
 .openbuilder-admin .ob-empty-state__text { margin: 0 0 8px; max-width: 480px; color: var(--ob-muted); font-size: var(--ob-fs-body); }
+
+/* List cells: compact rows, dates that stay on their lines, conditions as chips. */
+.openbuilder-admin--list .wp-list-table td.column-date,
+.openbuilder-admin--list .wp-list-table td.date,
+.openbuilder-admin--list .wp-list-table th.column-date { width: 190px; white-space: nowrap; }
+.openbuilder-admin--list .wp-list-table .elementor-shortcode-textarea { height: 34px; min-height: 0; resize: none; overflow: hidden; white-space: nowrap; }
+.ob-chips--cell { margin: 0; gap: 4px; }
+.ob-chips--cell .ob-chip { padding: 2px 8px; }
+.openbuilder-admin--list .wp-list-table td.column-ob_rules { width: 28%; }
+.openbuilder-admin--list .wp-list-table a.row-title { color: var(--ob-text); }
+.openbuilder-admin--list .wp-list-table a.row-title:hover { color: var(--ob-primary); }
+.ob-chips--cell .ob-chip { border-radius: 10px; }

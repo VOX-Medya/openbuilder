@@ -260,7 +260,16 @@ class Custom_Code_Admin {
 			case 'ob_rules':
 				$conditions = (array) get_post_meta( $post_id, '_elementor_conditions', true );
 				$conditions = array_filter( $conditions, 'is_string' );
-				echo esc_html( $conditions ? implode( ', ', $conditions ) : __( 'Every page', 'openbuilder' ) );
+				if ( ! $conditions ) {
+					echo '<span class="ob-chip ob-chip--none">' . esc_html__( 'Every page', 'openbuilder' ) . '</span>';
+					break;
+				}
+				echo '<ul class="ob-chips ob-chips--cell">';
+				foreach ( \OpenBuilder\Admin\ViewContext::chips_from_strings( $conditions ) as $chip ) {
+					$label = 'exclude' === $chip['type'] ? sprintf( /* translators: %s: condition label, such as "Page: Sample". */ __( 'Exclude: %s', 'openbuilder' ), $chip['label'] ) : $chip['label'];
+					echo '<li class="ob-chip ob-chip--' . esc_attr( $chip['type'] ) . '">' . esc_html( $label ) . '</li>';
+				}
+				echo '</ul>';
 				break;
 		}
 	}

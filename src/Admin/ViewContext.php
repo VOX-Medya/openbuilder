@@ -408,26 +408,64 @@ class ViewContext {
 	 * @return array[] Each: type, label.
 	 */
 	public function condition_chips( $post_id ) {
-		$module     = \OpenBuilder\ThemeBuilder\Module::instance();
-		$manager    = $module->get_conditions_manager();
-		$document   = $module->get_document( $post_id );
-		$chips      = array();
+		$module   = \OpenBuilder\ThemeBuilder\Module::instance();
+		$manager  = $module->get_conditions_manager();
+		$document = $module->get_document( $post_id );
+		$chips    = array();
 		if ( ! $document ) {
 			return $chips;
 		}
 		foreach ( $manager->get_document_conditions( $document ) as $parsed ) {
-			$name      = $parsed['sub_name'] ? $parsed['sub_name'] : $parsed['name'];
-			$condition = $manager->get_condition( $name );
-			$label     = $condition ? ( $parsed['sub_id'] ? $condition->get_label() . ' #' . $parsed['sub_id'] : $condition->get_all_label() ) : $name;
-			if ( $parsed['sub_id'] ) {
-				$label = $this->describe_object( $condition, (int) $parsed['sub_id'], $label );
-			}
-			$chips[] = array(
-				'type'  => 'exclude' === $parsed['type'] ? 'exclude' : 'include',
-				'label' => $label,
-			);
+			$chips[] = self::chip( $manager, $parsed );
 		}
 		return $chips;
+	}
+
+	/**
+	 * Human labels for condition strings such as "include/singular/page/42", the same
+	 * labels the Theme Builder shows.
+	 *
+	 * @param string[] $conditions Condition strings.
+	 * @return array[] Each: type (include or exclude), label.
+	 */
+	public static function chips_from_strings( array $conditions ) {
+		$compat  = Plugin::instance()->compat();
+		$manager = $compat && $compat->has_theme_builder() ? \OpenBuilder\ThemeBuilder\Module::instance()->get_conditions_manager() : null;
+		$chips   = array();
+		foreach ( $conditions as $condition ) {
+			if ( ! is_string( $condition ) || '' === $condition ) {
+				continue;
+			}
+			if ( $manager ) {
+				$chips[] = self::chip( $manager, $manager->parse_condition( $condition ) );
+			} else {
+				$chips[] = array(
+					'type'  => 0 === strpos( $condition, 'exclude' ) ? 'exclude' : 'include',
+					'label' => $condition,
+				);
+			}
+		}
+		return $chips;
+	}
+
+	/**
+	 * One condition as a chip.
+	 *
+	 * @param \OpenBuilder\ThemeBuilder\Conditions\ConditionsManager $manager Manager.
+	 * @param array                                                     $parsed  type, name, sub_name, sub_id.
+	 * @return array
+	 */
+	private static function chip( $manager, array $parsed ) {
+		$name      = $parsed['sub_name'] ? $parsed['sub_name'] : $parsed['name'];
+		$condition = $manager->get_condition( $name );
+		$label     = $condition ? ( $parsed['sub_id'] ? $condition->get_label() . ' #' . $parsed['sub_id'] : $condition->get_all_label() ) : $name;
+		if ( $parsed['sub_id'] ) {
+			$label = self::describe_object( $condition, (int) $parsed['sub_id'], $label );
+		}
+		return array(
+			'type'  => 'exclude' === $parsed['type'] ? 'exclude' : 'include',
+			'label' => $label,
+		);
 	}
 
 	/**
@@ -438,7 +476,7 @@ class ViewContext {
 	 * @param string                                               $fallback  Fallback label.
 	 * @return string
 	 */
-	private function describe_object( $condition, $id, $fallback ) {
+	private static function describe_object( $condition, $id, $fallback ) {
 		if ( ! $condition ) {
 			return $fallback;
 		}
