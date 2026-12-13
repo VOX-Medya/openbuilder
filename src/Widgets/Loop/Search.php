@@ -142,7 +142,7 @@ class Search extends Widget_Base {
 	 * @return array
 	 */
 	public static function supported_post_types() {
-		$types = array(
+		$types  = array(
 			'any'     => __( 'All', 'openbuilder' ),
 			'product' => __( 'Products', 'openbuilder' ),
 			'post'    => __( 'Posts', 'openbuilder' ),

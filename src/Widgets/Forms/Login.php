@@ -171,7 +171,10 @@ class Login extends Widget_Base {
 		$this->end_controls_section();
 
 		$this->start_controls_section( 'section_login_content', array( 'label' => esc_html__( 'Additional options', 'openbuilder' ) ) );
-		foreach ( array( 'login' => esc_html__( 'Redirect after login', 'openbuilder' ), 'logout' => esc_html__( 'Redirect after logout', 'openbuilder' ) ) as $when => $label ) {
+		foreach ( array(
+'login'  => esc_html__( 'Redirect after login', 'openbuilder' ),
+'logout' => esc_html__( 'Redirect after logout', 'openbuilder' )
+) as $when => $label ) {
 			$this->switcher( 'redirect_after_' . $when, $label, $on, $off, '' );
 			$this->add_control(
 				'login' === $when ? 'redirect_url' : 'redirect_logout_url',
@@ -214,7 +217,7 @@ class Login extends Widget_Base {
 				),
 			),
 		);
-		$texts = array(
+		$texts           = array(
 			'user'     => array( esc_html__( 'Username label', 'openbuilder' ), esc_html__( 'Username placeholder', 'openbuilder' ), esc_html__( 'Username or Email Address', 'openbuilder' ) ),
 			'password' => array( esc_html__( 'Password label', 'openbuilder' ), esc_html__( 'Password placeholder', 'openbuilder' ), esc_html__( 'Password', 'openbuilder' ) ),
 		);
@@ -264,7 +267,7 @@ class Login extends Widget_Base {
 					'rem' => array( 'max' => 6 ),
 				),
 				'selectors'  => array(
-					'{{WRAPPER}} .elementor-field-group'         => 'margin-bottom: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .elementor-field-group' => 'margin-bottom: {{SIZE}}{{UNIT}};',
 					'{{WRAPPER}} .elementor-form-fields-wrapper' => 'margin-bottom: -{{SIZE}}{{UNIT}};',
 				),
 			)
@@ -389,7 +392,10 @@ class Login extends Widget_Base {
 				'separator' => 'before',
 			)
 		);
-		foreach ( array( 'button_border_radius' => array( esc_html__( 'Border radius', 'openbuilder' ), 'border-radius' ), 'button_text_padding' => array( esc_html__( 'Text padding', 'openbuilder' ), 'padding' ) ) as $id => $info ) {
+		foreach ( array(
+'button_border_radius' => array( esc_html__( 'Border radius', 'openbuilder' ), 'border-radius' ),
+'button_text_padding'  => array( esc_html__( 'Text padding', 'openbuilder' ), 'padding' )
+) as $id => $info ) {
 			$this->add_control(
 				$id,
 				array(

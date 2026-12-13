@@ -91,7 +91,10 @@ class Sidebar_Widget extends \WP_Widget {
 	 * @return void
 	 */
 	public function form( $instance ) {
-		$instance  = array_merge( array( 'title' => '', 'template_id' => '' ), (array) $instance );
+		$instance  = array_merge( array(
+'title'       => '',
+'template_id' => ''
+), (array) $instance );
 		$templates = Module::template_options();
 
 		if ( ! $templates ) {
