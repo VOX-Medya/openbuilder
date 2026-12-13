@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OpenBuilder 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/VOX-Medya/openbuilder/issues\n"
-"POT-Creation-Date: 2026-12-13T11:46:34+00:00\n"
+"POT-Creation-Date: 2026-12-13T13:10:30+00:00\n"
 "PO-Revision-Date: 2026-12-13T12:00:00+00:00\n"
 "Last-Translator: Machine-assisted translation\n"
 "Language-Team: German\n"
@@ -39,6 +39,8 @@ msgstr "Mitwirkende von OpenBuilder"
 #: src/Admin/Admin.php:80
 #: src/Admin/Admin.php:372
 #: src/Admin/ViewContext.php:120
+#: src/Widgets/Woo/controls/woocommerce-my-account.php:115
+#: src/Widgets/Woo/controls/woocommerce-my-account.php:116
 msgid "Dashboard"
 msgstr ""
 
@@ -61,17 +63,17 @@ msgstr "Migration"
 #: src/Admin/Admin.php:231
 #: src/Admin/Admin.php:232
 #: src/Admin/ViewContext.php:180
-#: src/Widgets/Assets/Fonts.php:266
-#: src/Widgets/Assets/Manager.php:52
-#: src/Widgets/Assets/Manager.php:96
+#: src/Widgets/Assets/Fonts.php:343
+#: src/Widgets/Assets/Manager.php:56
+#: src/Widgets/Assets/Manager.php:100
 msgid "Custom Fonts"
 msgstr ""
 
 #: src/Admin/Admin.php:241
 #: src/Admin/Admin.php:242
 #: src/Admin/ViewContext.php:192
-#: src/Widgets/Assets/Manager.php:53
-#: src/Widgets/Assets/Manager.php:97
+#: src/Widgets/Assets/Manager.php:57
+#: src/Widgets/Assets/Manager.php:101
 msgid "Custom Icons"
 msgstr ""
 
@@ -254,7 +256,7 @@ msgid "Register custom icon sets for widgets and buttons."
 msgstr "Registrieren Sie individuelle Icon-Sets für Widgets und Buttons."
 
 #: src/Admin/ViewContext.php:204
-#: src/Widgets/Assets/Integrations.php:30
+#: src/Widgets/Assets/Integrations.php:40
 msgid "Font & Icon Settings"
 msgstr "Schrift- & Icon-Einstellungen"
 
@@ -561,8 +563,8 @@ msgid "Media"
 msgstr "Medien"
 
 #: src/DynamicTags/Module.php:93
-#: src/Widgets/Forms/Submissions/Admin_Page.php:472
-#: src/Widgets/Forms/Submissions/Admin_Page.php:594
+#: src/Widgets/Forms/Submissions/Admin_Page.php:476
+#: src/Widgets/Forms/Submissions/Admin_Page.php:598
 #: src/Widgets/Loop/Loop_Builder.php:103
 #: src/Widgets/Popups/Module.php:200
 #: src/Widgets/Tags/Module.php:101
@@ -810,7 +812,7 @@ msgstr "Beitragsdatum"
 #: src/Widgets/Tags/Internal_URL.php:78
 #: src/Widgets/Tags/Lightbox.php:64
 #: src/Widgets/Tags/Request_Parameter.php:59
-#: views/assets/fonts.php:17
+#: views/assets/fonts.php:18
 msgid "Type"
 msgstr ""
 
@@ -1584,8 +1586,8 @@ msgid "Title"
 msgstr ""
 
 #: src/Library/Sidebar_Widget.php:107
-#: src/Library/Widgets/Template.php:29
-#: src/Library/Widgets/Template.php:54
+#: src/Library/Widgets/Template.php:35
+#: src/Library/Widgets/Template.php:72
 msgid "Template"
 msgstr ""
 
@@ -1602,7 +1604,7 @@ msgstr ""
 msgid "Edit template"
 msgstr "Template bearbeiten"
 
-#: src/Library/Widgets/Template.php:60
+#: src/Library/Widgets/Template.php:78
 msgid "Choose Template"
 msgstr ""
 
@@ -1837,7 +1839,7 @@ msgstr "Header"
 #: src/Widgets/Woo/controls/wc-add-to-cart.php:191
 #: src/Widgets/Woo/controls/woocommerce-my-account.php:281
 #: src/Widgets/Woo/controls/woocommerce-product-content.php:20
-#: views/assets/fonts.php:22
+#: views/assets/fonts.php:23
 msgid "Style"
 msgstr ""
 
@@ -2460,8 +2462,8 @@ msgstr "Seiten:"
 #: src/ThemeBuilder/Widgets/Post_Content.php:220
 #: src/Widgets/Effects/Display_Conditions.php:349
 #: src/Widgets/Extras/controls/lottie.php:224
-#: src/Widgets/Forms/Submissions/Admin_Page.php:472
-#: src/Widgets/Forms/Submissions/Admin_Page.php:581
+#: src/Widgets/Forms/Submissions/Admin_Page.php:476
+#: src/Widgets/Forms/Submissions/Admin_Page.php:585
 #: src/Widgets/Forms/Submissions/Export.php:66
 #: src/Widgets/Site/Posts/Skins/Full_Content_Trait.php:247
 #: src/Widgets/Site/Posts/Skins/Skin_Base.php:1108
@@ -2700,71 +2702,71 @@ msgstr "Das Logo stammt aus Design → Customizer → Website-Informationen."
 msgid "The site title comes from Settings → General in WordPress."
 msgstr "Der Website-Titel stammt aus Einstellungen → Allgemein in WordPress."
 
-#: src/Widgets/Assets/Fonts.php:98
+#: src/Widgets/Assets/Fonts.php:147
 msgid "Choose a supported font format."
 msgstr "Wählen Sie ein unterstütztes Schriftformat."
 
-#: src/Widgets/Assets/Fonts.php:100
+#: src/Widgets/Assets/Fonts.php:149
 msgid "Invalid font file."
 msgstr "Ungültige Schriftdatei."
 
-#: src/Widgets/Assets/Fonts.php:104
+#: src/Widgets/Assets/Fonts.php:153
 msgid "The SVG font could not be sanitized."
 msgstr "Die SVG-Schrift konnte nicht bereinigt werden."
 
-#: src/Widgets/Assets/Fonts.php:267
+#: src/Widgets/Assets/Fonts.php:344
 msgid "Adobe Fonts (TypeKit)"
 msgstr "Adobe Fonts (TypeKit)"
 
-#: src/Widgets/Assets/Fonts.php:268
+#: src/Widgets/Assets/Fonts.php:345
 msgid "Variable Fonts"
 msgstr "Variable Schriftarten"
 
-#: src/Widgets/Assets/Integrations.php:46
+#: src/Widgets/Assets/Integrations.php:68
 msgid "Access denied."
 msgstr ""
 
-#: src/Widgets/Assets/Integrations.php:124
+#: src/Widgets/Assets/Integrations.php:161
 msgid "Font Awesome - Regular Pro"
 msgstr "Font Awesome - Regular Pro"
 
-#: src/Widgets/Assets/Integrations.php:125
+#: src/Widgets/Assets/Integrations.php:162
 msgid "Font Awesome - Solid Pro"
 msgstr "Font Awesome - Solid Pro"
 
-#: src/Widgets/Assets/Integrations.php:126
+#: src/Widgets/Assets/Integrations.php:163
 msgid "Font Awesome - Brands Pro"
 msgstr "Font Awesome - Brands Pro"
 
-#: src/Widgets/Assets/Integrations.php:127
+#: src/Widgets/Assets/Integrations.php:164
 msgid "Font Awesome - Light Pro"
 msgstr "Font Awesome - Light Pro"
 
-#: src/Widgets/Assets/Integrations.php:128
+#: src/Widgets/Assets/Integrations.php:165
 msgid "Font Awesome - Duotone Pro"
 msgstr "Font Awesome - Duotone Pro"
 
-#: src/Widgets/Assets/Manager.php:61
+#: src/Widgets/Assets/Manager.php:65
 msgid "Add New"
 msgstr ""
 
-#: src/Widgets/Assets/Manager.php:62
+#: src/Widgets/Assets/Manager.php:66
 msgid "Edit Asset"
 msgstr "Asset bearbeiten"
 
-#: src/Widgets/Assets/Manager.php:116
+#: src/Widgets/Assets/Manager.php:120
 msgid "Select font file"
 msgstr "Schriftdatei auswählen"
 
-#: src/Widgets/Assets/Manager.php:127
+#: src/Widgets/Assets/Manager.php:131
 msgid "Font Variations"
 msgstr "Schriftvariationen"
 
-#: src/Widgets/Assets/Manager.php:128
+#: src/Widgets/Assets/Manager.php:132
 msgid "Icon Set"
 msgstr "Icon-Set"
 
-#: src/Widgets/Assets/Manager.php:202
+#: src/Widgets/Assets/Manager.php:235
 msgid "The icon archive could not be imported. Use a valid Fontello, IcoMoon or Fontastic export (maximum 20 MB; 50 MB expanded). Existing icons were preserved."
 msgstr "Das Icon-Archiv konnte nicht importiert werden. Verwenden Sie einen gültigen Export aus Fontello, IcoMoon oder Fontastic (maximal 20 MB; 50 MB entpackt). Vorhandene Icons wurden beibehalten."
 
@@ -5629,7 +5631,7 @@ msgstr "Beschriftung für alle Galerien anzeigen"
 
 #: src/Widgets/Creative/controls/gallery.php:315
 #: src/Widgets/Extras/controls/stripe-button.php:221
-#: src/Widgets/Forms/Submissions/Admin_Page.php:427
+#: src/Widgets/Forms/Submissions/Admin_Page.php:431
 #: src/Widgets/Loop/Search.php:146
 #: src/Widgets/Loop/Taxonomy/Taxonomy_Loop_Provider.php:303
 #: src/Widgets/Site/Posts/Portfolio.php:555
@@ -7183,7 +7185,7 @@ msgid "Threads"
 msgstr "Threads"
 
 #: src/Widgets/Creative/controls/share-buttons.php:80
-#: src/Widgets/Forms/Submissions/Admin_Page.php:528
+#: src/Widgets/Forms/Submissions/Admin_Page.php:532
 #: src/Widgets/Woo/controls/woocommerce-product-meta.php:37
 msgid "View"
 msgstr ""
@@ -8079,8 +8081,8 @@ msgstr "Referrer enthält"
 #: src/Widgets/Woo/controls/woocommerce-product-related.php:90
 #: src/Widgets/Woo/controls/woocommerce-product-upsell.php:80
 #: src/Widgets/Woo/controls/woocommerce-products.php:347
-#: src/Widgets/Woo/Loop_Products.php:67
-#: src/Widgets/Woo/Loop_Products.php:81
+#: src/Widgets/Woo/Loop_Products.php:69
+#: src/Widgets/Woo/Loop_Products.php:87
 #: src/Widgets/Woo/Products.php:45
 #: src/Widgets/Woo/Skins/Skin_Loop_Product.php:40
 msgid "Products"
@@ -8276,7 +8278,7 @@ msgstr "Liegt am oder nach dem"
 
 #: src/Widgets/Effects/Display_Conditions.php:218
 #: src/Widgets/Effects/Display_Conditions.php:252
-#: src/Widgets/Forms/Submissions/Admin_Page.php:503
+#: src/Widgets/Forms/Submissions/Admin_Page.php:507
 #: src/Widgets/Loop/Search.php:149
 #: src/Widgets/Site/Sitemap.php:253
 #: views/admin/migration.php:59
@@ -8438,7 +8440,7 @@ msgid "Dynamic tag or custom field key"
 msgstr "Dynamisches Tag oder Schlüssel eines individuellen Feldes"
 
 #: src/Widgets/Effects/Display_Conditions.php:352
-#: src/Widgets/Forms/Submissions/Admin_Page.php:582
+#: src/Widgets/Forms/Submissions/Admin_Page.php:586
 msgid "User"
 msgstr "Benutzer"
 
@@ -8447,8 +8449,8 @@ msgstr "Benutzer"
 #: src/Widgets/Forms/Atomic/Submit_Handler.php:1240
 #: src/Widgets/Forms/Form.php:159
 #: src/Widgets/Forms/Form_Record.php:298
-#: src/Widgets/Forms/Submissions/Admin_Page.php:472
-#: src/Widgets/Forms/Submissions/Admin_Page.php:580
+#: src/Widgets/Forms/Submissions/Admin_Page.php:476
+#: src/Widgets/Forms/Submissions/Admin_Page.php:584
 #: src/Widgets/Forms/Submissions/Export.php:66
 #: src/Widgets/Site/Posts/Skins/Skin_Base.php:415
 #: src/Widgets/Site/Post_Info.php:179
@@ -11519,26 +11521,26 @@ msgstr "Formulardaten"
 msgid "Timestamp"
 msgstr "Zeitstempel"
 
-#: src/Widgets/Forms/Actions/Discord.php:118
-#: src/Widgets/Forms/Actions/Slack.php:113
+#: src/Widgets/Forms/Actions/Discord.php:122
+#: src/Widgets/Forms/Actions/Slack.php:117
 msgid "New submission"
 msgstr "Neue Einsendung"
 
-#: src/Widgets/Forms/Actions/Discord.php:119
-#: src/Widgets/Forms/Actions/Slack.php:112
+#: src/Widgets/Forms/Actions/Discord.php:123
+#: src/Widgets/Forms/Actions/Slack.php:116
 msgid "A new form submission was received."
 msgstr "Eine neue Formulareinsendung wurde empfangen."
 
 #. translators: %s: site title.
-#: src/Widgets/Forms/Actions/Discord.php:143
-#: src/Widgets/Forms/Actions/Slack.php:134
+#: src/Widgets/Forms/Actions/Discord.php:147
+#: src/Widgets/Forms/Actions/Slack.php:138
 #, php-format
 msgid "Sent from %s"
 msgstr "Gesendet von %s"
 
 #. translators: %s: site title.
 #: src/Widgets/Forms/Actions/Email.php:56
-#: src/Widgets/Forms/Actions/Email.php:254
+#: src/Widgets/Forms/Actions/Email.php:258
 #: src/Widgets/Forms/Atomic/Submit_Handler.php:1158
 #, php-format
 msgid "New message from \"%s\""
@@ -11612,7 +11614,7 @@ msgid "Plain text"
 msgstr "Reiner Text"
 
 #: src/Widgets/Forms/Actions/Email.php:174
-#: src/Widgets/Forms/Actions/Email2.php:53
+#: src/Widgets/Forms/Actions/Email2.php:55
 msgid "Reply-To"
 msgstr "Antwortadresse"
 
@@ -11688,8 +11690,8 @@ msgstr "Tag des Zyklus"
 #: src/Widgets/Forms/Form.php:41
 #: src/Widgets/Forms/Form.php:993
 #: src/Widgets/Forms/Login.php:250
-#: src/Widgets/Forms/Submissions/Admin_Page.php:401
-#: src/Widgets/Forms/Submissions/Admin_Page.php:472
+#: src/Widgets/Forms/Submissions/Admin_Page.php:405
+#: src/Widgets/Forms/Submissions/Admin_Page.php:476
 #: src/Widgets/Forms/Submissions/Export.php:66
 msgid "Form"
 msgstr ""
@@ -12063,7 +12065,7 @@ msgstr "Unten links"
 #: src/Widgets/Forms/Atomic/Select.php:103
 #: src/Widgets/Forms/Form.php:389
 #: src/Widgets/Tags/Acf/Integration.php:135
-#: src/Widgets/Tags/Acf/Integration.php:170
+#: src/Widgets/Tags/Acf/Integration.php:180
 msgid "Options"
 msgstr "Optionen"
 
@@ -12329,17 +12331,17 @@ msgstr "Der Wert muss %s oder größer sein."
 msgid "Add your reCAPTCHA keys in Elementor > Settings > Integrations to use this field."
 msgstr "Fügen Sie Ihre reCAPTCHA-Schlüssel unter Elementor > Einstellungen > Integrationen hinzu, um dieses Feld zu verwenden."
 
-#: src/Widgets/Forms/Fields/Recaptcha.php:153
+#: src/Widgets/Forms/Fields/Recaptcha.php:156
 msgid "Please complete the captcha."
 msgstr "Bitte lösen Sie das Captcha."
 
 #. translators: %d: HTTP status.
-#: src/Widgets/Forms/Fields/Recaptcha.php:171
+#: src/Widgets/Forms/Fields/Recaptcha.php:174
 #, php-format
 msgid "Could not reach the reCAPTCHA server (%d)."
 msgstr "Der reCAPTCHA-Server konnte nicht erreicht werden (%d)."
 
-#: src/Widgets/Forms/Fields/Recaptcha.php:177
+#: src/Widgets/Forms/Fields/Recaptcha.php:180
 msgid "The captcha check failed. Please try again."
 msgstr "Die Captcha-Prüfung ist fehlgeschlagen. Bitte versuchen Sie es erneut."
 
@@ -12842,7 +12844,7 @@ msgid "Links hover color"
 msgstr "Linkfarbe bei Mauszeigerkontakt"
 
 #: src/Widgets/Forms/Login.php:337
-#: src/Widgets/Forms/Submissions/Admin_Page.php:570
+#: src/Widgets/Forms/Submissions/Admin_Page.php:574
 msgid "Fields"
 msgstr "Felder"
 
@@ -12889,7 +12891,7 @@ msgid "Try other words or a wider range of dates."
 msgstr "Versuchen Sie andere Wörter oder einen größeren Datumsbereich."
 
 #: src/Widgets/Forms/Submissions/Admin_Page.php:311
-#: src/Widgets/Forms/Submissions/Admin_Page.php:420
+#: src/Widgets/Forms/Submissions/Admin_Page.php:424
 msgid "Clear filters"
 msgstr "Filter zurücksetzen"
 
@@ -12917,6 +12919,7 @@ msgstr "Übermittlung wiederhergestellt."
 msgid "Submission deleted permanently."
 msgstr "Übermittlung endgültig gelöscht."
 
+#. translators: %s: number of submissions.
 #: src/Widgets/Forms/Submissions/Admin_Page.php:358
 #, php-format
 msgid "%s submission moved to the trash."
@@ -12924,50 +12927,54 @@ msgid_plural "%s submissions moved to the trash."
 msgstr[0] "%s Übermittlung in den Papierkorb verschoben."
 msgstr[1] "%s Übermittlungen in den Papierkorb verschoben."
 
-#: src/Widgets/Forms/Submissions/Admin_Page.php:359
+#. translators: %s: number of submissions.
+#: src/Widgets/Forms/Submissions/Admin_Page.php:360
 #, php-format
 msgid "%s submission restored."
 msgid_plural "%s submissions restored."
 msgstr[0] "%s Übermittlung wiederhergestellt."
 msgstr[1] "%s Übermittlungen wiederhergestellt."
 
-#: src/Widgets/Forms/Submissions/Admin_Page.php:360
+#. translators: %s: number of submissions.
+#: src/Widgets/Forms/Submissions/Admin_Page.php:362
 #, php-format
 msgid "%s submission deleted permanently."
 msgid_plural "%s submissions deleted permanently."
 msgstr[0] "%s Übermittlung endgültig gelöscht."
 msgstr[1] "%s Übermittlungen endgültig gelöscht."
 
-#: src/Widgets/Forms/Submissions/Admin_Page.php:361
+#. translators: %s: number of submissions.
+#: src/Widgets/Forms/Submissions/Admin_Page.php:364
 #, php-format
 msgid "%s submission marked as read."
 msgid_plural "%s submissions marked as read."
 msgstr[0] "%s Übermittlung als gelesen markiert."
 msgstr[1] "%s Übermittlungen als gelesen markiert."
 
-#: src/Widgets/Forms/Submissions/Admin_Page.php:362
+#. translators: %s: number of submissions.
+#: src/Widgets/Forms/Submissions/Admin_Page.php:366
 #, php-format
 msgid "%s submission marked as unread."
 msgid_plural "%s submissions marked as unread."
 msgstr[0] "%s Übermittlung als ungelesen markiert."
 msgstr[1] "%s Übermittlungen als ungelesen markiert."
 
-#: src/Widgets/Forms/Submissions/Admin_Page.php:402
+#: src/Widgets/Forms/Submissions/Admin_Page.php:406
 msgid "All forms"
 msgstr "Alle Formulare"
 
-#: src/Widgets/Forms/Submissions/Admin_Page.php:409
+#: src/Widgets/Forms/Submissions/Admin_Page.php:413
 msgctxt "date range start"
 msgid "From"
 msgstr "Von"
 
-#: src/Widgets/Forms/Submissions/Admin_Page.php:410
+#: src/Widgets/Forms/Submissions/Admin_Page.php:414
 msgctxt "date range end"
 msgid "To"
 msgstr "Bis"
 
-#: src/Widgets/Forms/Submissions/Admin_Page.php:415
-#: src/Widgets/Forms/Submissions/Admin_Page.php:417
+#: src/Widgets/Forms/Submissions/Admin_Page.php:419
+#: src/Widgets/Forms/Submissions/Admin_Page.php:421
 #: src/Widgets/Loop/Search.php:67
 #: src/Widgets/Site/Search_Form.php:156
 #: src/Widgets/Site/Search_Form.php:192
@@ -12979,114 +12986,114 @@ msgstr "Bis"
 msgid "Search"
 msgstr ""
 
-#: src/Widgets/Forms/Submissions/Admin_Page.php:416
+#: src/Widgets/Forms/Submissions/Admin_Page.php:420
 msgid "Search submissions"
 msgstr "Übermittlungen suchen"
 
-#: src/Widgets/Forms/Submissions/Admin_Page.php:425
+#: src/Widgets/Forms/Submissions/Admin_Page.php:429
 msgid "Filter by status"
 msgstr "Nach Status filtern"
 
-#: src/Widgets/Forms/Submissions/Admin_Page.php:428
+#: src/Widgets/Forms/Submissions/Admin_Page.php:432
 msgid "Trash"
 msgstr "Papierkorb"
 
-#: src/Widgets/Forms/Submissions/Admin_Page.php:448
-#: src/Widgets/Forms/Submissions/Admin_Page.php:530
+#: src/Widgets/Forms/Submissions/Admin_Page.php:452
+#: src/Widgets/Forms/Submissions/Admin_Page.php:534
 msgid "Restore"
 msgstr "Wiederherstellen"
 
-#: src/Widgets/Forms/Submissions/Admin_Page.php:449
-#: src/Widgets/Forms/Submissions/Admin_Page.php:531
+#: src/Widgets/Forms/Submissions/Admin_Page.php:453
+#: src/Widgets/Forms/Submissions/Admin_Page.php:535
 msgid "Delete permanently"
 msgstr "Endgültig löschen"
 
-#: src/Widgets/Forms/Submissions/Admin_Page.php:452
-#: src/Widgets/Forms/Submissions/Admin_Page.php:533
+#: src/Widgets/Forms/Submissions/Admin_Page.php:456
+#: src/Widgets/Forms/Submissions/Admin_Page.php:537
 msgid "Move to trash"
 msgstr "In den Papierkorb verschieben"
 
-#: src/Widgets/Forms/Submissions/Admin_Page.php:453
+#: src/Widgets/Forms/Submissions/Admin_Page.php:457
 msgid "Mark as read"
 msgstr "Als gelesen markieren"
 
-#: src/Widgets/Forms/Submissions/Admin_Page.php:454
+#: src/Widgets/Forms/Submissions/Admin_Page.php:458
 msgid "Mark as unread"
 msgstr "Als ungelesen markieren"
 
-#: src/Widgets/Forms/Submissions/Admin_Page.php:457
+#: src/Widgets/Forms/Submissions/Admin_Page.php:461
 msgid "Delete the selected submissions permanently? This cannot be undone."
 msgstr "Die ausgewählten Übermittlungen endgültig löschen? Dies kann nicht rückgängig gemacht werden."
 
-#: src/Widgets/Forms/Submissions/Admin_Page.php:463
-#: src/Widgets/Forms/Submissions/Admin_Page.php:464
+#: src/Widgets/Forms/Submissions/Admin_Page.php:467
+#: src/Widgets/Forms/Submissions/Admin_Page.php:468
 msgid "Bulk actions"
 msgstr ""
 
-#: src/Widgets/Forms/Submissions/Admin_Page.php:468
+#: src/Widgets/Forms/Submissions/Admin_Page.php:472
 #: src/Widgets/Woo/Checkout.php:300
 msgid "Apply"
 msgstr ""
 
-#: src/Widgets/Forms/Submissions/Admin_Page.php:471
+#: src/Widgets/Forms/Submissions/Admin_Page.php:475
 msgid "Select all"
 msgstr "Alle auswählen"
 
-#: src/Widgets/Forms/Submissions/Admin_Page.php:472
+#: src/Widgets/Forms/Submissions/Admin_Page.php:476
 msgid "Main field"
 msgstr "Hauptfeld"
 
 #. translators: %d: submission number.
-#: src/Widgets/Forms/Submissions/Admin_Page.php:487
+#: src/Widgets/Forms/Submissions/Admin_Page.php:491
 #, php-format
 msgid "Select submission #%d"
 msgstr "Übermittlung #%d auswählen"
 
-#: src/Widgets/Forms/Submissions/Admin_Page.php:490
+#: src/Widgets/Forms/Submissions/Admin_Page.php:494
 msgid "New"
 msgstr ""
 
-#: src/Widgets/Forms/Submissions/Admin_Page.php:546
+#: src/Widgets/Forms/Submissions/Admin_Page.php:550
 #: src/Widgets/Forms/Submissions/Rest.php:294
 msgid "Submission not found"
 msgstr "Übermittlung nicht gefunden"
 
-#: src/Widgets/Forms/Submissions/Admin_Page.php:547
+#: src/Widgets/Forms/Submissions/Admin_Page.php:551
 msgid "Back to submissions"
 msgstr "Zurück zu den Übermittlungen"
 
-#: src/Widgets/Forms/Submissions/Admin_Page.php:566
+#: src/Widgets/Forms/Submissions/Admin_Page.php:570
 #: src/Widgets/Loop/Loop_Builder.php:135
 msgid "Back"
 msgstr ""
 
 #. translators: %d: submission number.
-#: src/Widgets/Forms/Submissions/Admin_Page.php:568
+#: src/Widgets/Forms/Submissions/Admin_Page.php:572
 #, php-format
 msgid "Submission #%d"
 msgstr "Übermittlung #%d"
 
-#: src/Widgets/Forms/Submissions/Admin_Page.php:582
+#: src/Widgets/Forms/Submissions/Admin_Page.php:586
 msgid "Guest"
 msgstr "Gast"
 
-#: src/Widgets/Forms/Submissions/Admin_Page.php:583
+#: src/Widgets/Forms/Submissions/Admin_Page.php:587
 msgid "IP address"
 msgstr "IP-Adresse"
 
-#: src/Widgets/Forms/Submissions/Admin_Page.php:584
+#: src/Widgets/Forms/Submissions/Admin_Page.php:588
 msgid "Browser"
 msgstr "Browser"
 
-#: src/Widgets/Forms/Submissions/Admin_Page.php:586
+#: src/Widgets/Forms/Submissions/Admin_Page.php:590
 msgid "Details"
 msgstr "Details"
 
-#: src/Widgets/Forms/Submissions/Admin_Page.php:597
+#: src/Widgets/Forms/Submissions/Admin_Page.php:601
 msgid "Done"
 msgstr "Erledigt"
 
-#: src/Widgets/Forms/Submissions/Admin_Page.php:597
+#: src/Widgets/Forms/Submissions/Admin_Page.php:601
 msgid "Failed"
 msgstr "Fehlgeschlagen"
 
@@ -14734,7 +14741,7 @@ msgid "Taxonomy filter padding"
 msgstr "Innenabstand des Taxonomie-Filters"
 
 #: src/Widgets/Loop/Loop_Builder.php:131
-#: views/assets/settings.php:24
+#: views/assets/settings.php:25
 msgid "Save Changes"
 msgstr ""
 
@@ -15372,11 +15379,11 @@ msgstr "Das Popup schließen"
 msgid "Open or close a popup"
 msgstr "Ein Popup öffnen oder schließen"
 
-#: src/Widgets/Roles/Module.php:45
+#: src/Widgets/Roles/Module.php:64
 msgid "Access to edit content only"
 msgstr "Zugriff nur zur Inhaltsbearbeitung"
 
-#: src/Widgets/Roles/Module.php:192
+#: src/Widgets/Roles/Module.php:276
 msgid "Content-only access does not allow changes to the design or structure."
 msgstr "Der Zugriff nur auf Inhalte erlaubt keine Änderungen am Design oder an der Struktur."
 
@@ -16005,7 +16012,7 @@ msgid "Choose Icon"
 msgstr "Symbol auswählen"
 
 #: src/Widgets/Site/Post_Info.php:494
-#: views/assets/fonts.php:22
+#: views/assets/fonts.php:23
 msgid "Weight"
 msgstr ""
 
@@ -16235,7 +16242,7 @@ msgstr "Galeriefeld"
 msgid "Image Field"
 msgstr "Bildfeld"
 
-#: src/Widgets/Tags/Acf/Integration.php:194
+#: src/Widgets/Tags/Acf/Integration.php:204
 #: src/Widgets/Tags/Pods/Integration.php:126
 #: src/Widgets/Tags/Post_Custom_Field.php:80
 #: src/Widgets/Tags/Toolset/Integration.php:97
@@ -16640,7 +16647,8 @@ msgstr "Durchschnittliche Lesegeschwindigkeit für die Schätzung."
 msgid "Label Format"
 msgstr "Beschriftungsformat"
 
-#: src/Widgets/TagsPlus/Reading_Time.php:79
+#. translators: %d: placeholder, replaced with the number of minutes.
+#: src/Widgets/TagsPlus/Reading_Time.php:80
 #, php-format
 msgid "%d is replaced with the number of minutes."
 msgstr "%d wird durch die Anzahl der Minuten ersetzt."
@@ -19533,6 +19541,32 @@ msgstr "Tab-Name"
 msgid "In the editor, the latest order is shown when no order is chosen."
 msgstr "Im Editor wird die letzte Bestellung angezeigt, wenn keine Bestellung ausgewählt ist."
 
+#: src/Widgets/Woo/controls/woocommerce-my-account.php:120
+#: src/Widgets/Woo/controls/woocommerce-my-account.php:121
+msgid "Orders"
+msgstr "Bestellungen"
+
+#: src/Widgets/Woo/controls/woocommerce-my-account.php:125
+#: src/Widgets/Woo/controls/woocommerce-my-account.php:126
+#: src/Widgets/Woo/controls/woocommerce-purchase-summary.php:153
+msgid "Downloads"
+msgstr "Downloads"
+
+#: src/Widgets/Woo/controls/woocommerce-my-account.php:130
+#: src/Widgets/Woo/controls/woocommerce-my-account.php:131
+msgid "Addresses"
+msgstr "Adressen"
+
+#: src/Widgets/Woo/controls/woocommerce-my-account.php:135
+#: src/Widgets/Woo/controls/woocommerce-my-account.php:136
+msgid "Account Details"
+msgstr "Konto-Details"
+
+#: src/Widgets/Woo/controls/woocommerce-my-account.php:140
+#: src/Widgets/Woo/controls/woocommerce-my-account.php:141
+msgid "Logout"
+msgstr "Abmelden"
+
 #: src/Widgets/Woo/controls/woocommerce-my-account.php:196
 msgid "Customize dashboard check"
 msgstr "Dashboard-Anpassung aktivieren"
@@ -20126,10 +20160,6 @@ msgstr "Text der Bankverbindung"
 msgid "Bank details alignment"
 msgstr "Ausrichtung der Bankverbindung"
 
-#: src/Widgets/Woo/controls/woocommerce-purchase-summary.php:153
-msgid "Downloads"
-msgstr "Downloads"
-
 #: src/Widgets/Woo/controls/woocommerce-purchase-summary.php:158
 msgid "Downloads text"
 msgstr "Download-Text"
@@ -20446,8 +20476,8 @@ msgstr "WooCommerce-Seiten"
 msgid "Your cart is currently empty."
 msgstr "Ihr Warenkorb ist derzeit leer."
 
-#: src/Widgets/Woo/Loop_Products.php:74
-#: src/Widgets/Woo/Loop_Products.php:88
+#: src/Widgets/Woo/Loop_Products.php:78
+#: src/Widgets/Woo/Loop_Products.php:96
 #: src/Widgets/Woo/Skins/Skin_Loop_Product_Taxonomy.php:39
 msgid "Product taxonomy"
 msgstr "Produkttaxonomie"
@@ -20863,83 +20893,83 @@ msgstr "Wo soll dieses Template angezeigt werden?"
 msgid "Cancel"
 msgstr ""
 
-#: views/assets/fonts.php:16
+#: views/assets/fonts.php:17
 msgid "Font variation"
 msgstr "Schriftvariation"
 
-#: views/assets/fonts.php:18
+#: views/assets/fonts.php:19
 msgid "Static"
 msgstr "Statisch"
 
-#: views/assets/fonts.php:19
+#: views/assets/fonts.php:20
 msgid "Variable"
 msgstr "Variabel"
 
-#: views/assets/fonts.php:30
+#: views/assets/fonts.php:31
 msgid "Variable weight"
 msgstr "Variable Schriftstärke"
 
-#: views/assets/fonts.php:30
+#: views/assets/fonts.php:31
 msgid "Variable width"
 msgstr "Variable Schriftbreite"
 
-#: views/assets/fonts.php:32
+#: views/assets/fonts.php:33
 msgid "Minimum"
 msgstr "Minimum"
 
-#: views/assets/fonts.php:32
+#: views/assets/fonts.php:33
 msgid "Maximum"
 msgstr "Maximum"
 
-#: views/assets/fonts.php:39
+#: views/assets/fonts.php:40
 msgid "Select / Upload"
 msgstr "Auswählen / Hochladen"
 
-#: views/assets/fonts.php:41
+#: views/assets/fonts.php:42
 msgid "Remove variation"
 msgstr "Variation entfernen"
 
-#: views/assets/fonts.php:45
+#: views/assets/fonts.php:46
 msgid "Add variation"
 msgstr "Variation hinzufügen"
 
-#: views/assets/icons.php:11
+#: views/assets/icons.php:12
 msgid "Fontello, IcoMoon or Fontastic ZIP export"
 msgstr "Fontello, IcoMoon oder Fontastic ZIP-Export"
 
-#: views/assets/icons.php:13
+#: views/assets/icons.php:14
 msgid "Save the post to import. Leave this empty to keep the current set."
 msgstr "Speichern Sie den Beitrag zum Importieren. Lassen Sie dies leer, um das aktuelle Set beizubehalten."
 
-#: views/assets/icons.php:15
+#: views/assets/icons.php:16
 msgid "icons"
 msgstr "Icons"
 
-#: views/assets/icons.php:16
+#: views/assets/icons.php:17
 msgid "CSS prefix:"
 msgstr "CSS-Präfix:"
 
-#: views/assets/settings.php:14
+#: views/assets/settings.php:15
 msgid "Settings saved. Adobe synchronization failed; any previous data for this project was preserved."
 msgstr "Einstellungen gespeichert. Adobe-Synchronisierung fehlgeschlagen; alle bisherigen Daten für dieses Projekt wurden beibehalten."
 
-#: views/assets/settings.php:14
+#: views/assets/settings.php:15
 msgid "Settings saved."
 msgstr "Einstellungen gespeichert."
 
-#: views/assets/settings.php:20
+#: views/assets/settings.php:21
 msgid "Adobe Fonts project ID"
 msgstr "Adobe Fonts-Projekt-ID"
 
-#: views/assets/settings.php:20
+#: views/assets/settings.php:21
 msgid "Save and sync to load the project’s font families into Elementor."
 msgstr "Speichern und synchronisieren Sie, um die Schriftfamilien des Projekts in Elementor zu laden."
 
-#: views/assets/settings.php:21
+#: views/assets/settings.php:22
 msgid "Font Awesome Pro kit ID"
 msgstr "Font Awesome Pro-Kit-ID"
 
-#: views/assets/settings.php:25
+#: views/assets/settings.php:26
 msgid "Save and Sync Adobe Fonts"
 msgstr "Adobe Fonts speichern und synchronisieren"
 
@@ -20983,7 +21013,6 @@ msgstr "Scan läuft…"
 #. translators: %s: template names.
 #: assets/js/admin.js:208
 #: assets/js/editor/template-conditions.js:77
-#, js-format
 msgid "Saved. These templates use the same condition, so the more specific one wins: %s"
 msgstr "Gespeichert. Diese Templates verwenden dieselbe Bedingung, daher hat das spezifischere Vorrang: %s"
 
@@ -21032,7 +21061,6 @@ msgid "Conditions saved."
 msgstr "Bedingungen gespeichert."
 
 #: assets/js/frontend/display-conditions-editor.js:35
-#, js-format
 msgid "%d rule"
 msgid_plural "%d rules"
 msgstr[0] "%d Regel"
@@ -21072,7 +21100,6 @@ msgstr "ODER"
 
 #. translators: %d: number of the group.
 #: assets/js/frontend/display-conditions-editor.js:205
-#, js-format
 msgid "Group %d"
 msgstr "Gruppe %d"
 

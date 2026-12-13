@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OpenBuilder 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/VOX-Medya/openbuilder/issues\n"
-"POT-Creation-Date: 2026-12-13T11:46:34+00:00\n"
+"POT-Creation-Date: 2026-12-13T13:10:30+00:00\n"
 "PO-Revision-Date: 2026-12-13T11:47:41+00:00\n"
 "Last-Translator: OpenBuilder contributors\n"
 "Language-Team: Turkish\n"
@@ -37,6 +37,8 @@ msgid "OpenBuilder contributors"
 msgstr "OpenBuilder katkıcıları"
 
 #: src/Admin/Admin.php:80 src/Admin/Admin.php:372 src/Admin/ViewContext.php:120
+#: src/Widgets/Woo/controls/woocommerce-my-account.php:115
+#: src/Widgets/Woo/controls/woocommerce-my-account.php:116
 msgid "Dashboard"
 msgstr "Pano"
 
@@ -53,14 +55,14 @@ msgid "Migration"
 msgstr "Geçiş"
 
 #: src/Admin/Admin.php:231 src/Admin/Admin.php:232
-#: src/Admin/ViewContext.php:180 src/Widgets/Assets/Fonts.php:266
-#: src/Widgets/Assets/Manager.php:52 src/Widgets/Assets/Manager.php:96
+#: src/Admin/ViewContext.php:180 src/Widgets/Assets/Fonts.php:343
+#: src/Widgets/Assets/Manager.php:56 src/Widgets/Assets/Manager.php:100
 msgid "Custom Fonts"
 msgstr "Özel Yazı Tipleri"
 
 #: src/Admin/Admin.php:241 src/Admin/Admin.php:242
-#: src/Admin/ViewContext.php:192 src/Widgets/Assets/Manager.php:53
-#: src/Widgets/Assets/Manager.php:97
+#: src/Admin/ViewContext.php:192 src/Widgets/Assets/Manager.php:57
+#: src/Widgets/Assets/Manager.php:101
 msgid "Custom Icons"
 msgstr "Özel Simgeler"
 
@@ -245,7 +247,7 @@ msgstr "Kendi yazı tiplerinizi yükleyin ve editörde kullanın."
 msgid "Register custom icon sets for widgets and buttons."
 msgstr "Bileşenler ve düğmeler için özel simge setleri ekleyin."
 
-#: src/Admin/ViewContext.php:204 src/Widgets/Assets/Integrations.php:30
+#: src/Admin/ViewContext.php:204 src/Widgets/Assets/Integrations.php:40
 msgid "Font & Icon Settings"
 msgstr "Yazı Tipi ve Simge Ayarları"
 
@@ -553,8 +555,8 @@ msgid "Media"
 msgstr "Ortam"
 
 #: src/DynamicTags/Module.php:93
-#: src/Widgets/Forms/Submissions/Admin_Page.php:472
-#: src/Widgets/Forms/Submissions/Admin_Page.php:594
+#: src/Widgets/Forms/Submissions/Admin_Page.php:476
+#: src/Widgets/Forms/Submissions/Admin_Page.php:598
 #: src/Widgets/Loop/Loop_Builder.php:103 src/Widgets/Popups/Module.php:200
 #: src/Widgets/Tags/Module.php:101
 msgid "Actions"
@@ -787,7 +789,7 @@ msgstr "Yazı Tarihi"
 #: src/Widgets/Site/Post_Info.php:174 src/Widgets/Site/Search_Form.php:174
 #: src/Widgets/Site/Sitemap.php:126 src/Widgets/Tags/Contact_URL.php:75
 #: src/Widgets/Tags/Internal_URL.php:78 src/Widgets/Tags/Lightbox.php:64
-#: src/Widgets/Tags/Request_Parameter.php:59 views/assets/fonts.php:17
+#: src/Widgets/Tags/Request_Parameter.php:59 views/assets/fonts.php:18
 msgid "Type"
 msgstr "Tür"
 
@@ -1533,8 +1535,8 @@ msgstr ""
 msgid "Title"
 msgstr "Başlık"
 
-#: src/Library/Sidebar_Widget.php:107 src/Library/Widgets/Template.php:29
-#: src/Library/Widgets/Template.php:54
+#: src/Library/Sidebar_Widget.php:107 src/Library/Widgets/Template.php:35
+#: src/Library/Widgets/Template.php:72
 msgid "Template"
 msgstr "Şablon"
 
@@ -1549,7 +1551,7 @@ msgstr "Seç"
 msgid "Edit template"
 msgstr "Şablonu düzenle"
 
-#: src/Library/Widgets/Template.php:60
+#: src/Library/Widgets/Template.php:78
 msgid "Choose Template"
 msgstr "Şablon Seç"
 
@@ -1814,7 +1816,7 @@ msgstr "Üst Kısımlar"
 #: src/Widgets/Woo/controls/wc-add-to-cart.php:191
 #: src/Widgets/Woo/controls/woocommerce-my-account.php:281
 #: src/Widgets/Woo/controls/woocommerce-product-content.php:20
-#: views/assets/fonts.php:22
+#: views/assets/fonts.php:23
 msgid "Style"
 msgstr "Stil"
 
@@ -2414,8 +2416,8 @@ msgstr "Sayfalar:"
 #: src/ThemeBuilder/Widgets/Post_Content.php:220
 #: src/Widgets/Effects/Display_Conditions.php:349
 #: src/Widgets/Extras/controls/lottie.php:224
-#: src/Widgets/Forms/Submissions/Admin_Page.php:472
-#: src/Widgets/Forms/Submissions/Admin_Page.php:581
+#: src/Widgets/Forms/Submissions/Admin_Page.php:476
+#: src/Widgets/Forms/Submissions/Admin_Page.php:585
 #: src/Widgets/Forms/Submissions/Export.php:66
 #: src/Widgets/Site/Posts/Skins/Full_Content_Trait.php:247
 #: src/Widgets/Site/Posts/Skins/Skin_Base.php:1108
@@ -2639,71 +2641,71 @@ msgstr "Logo, Görünüm → Özelleştir → Site Kimliği bölümünden gelir.
 msgid "The site title comes from Settings → General in WordPress."
 msgstr "Site başlığı, WordPress'te Ayarlar → Genel bölümünden gelir."
 
-#: src/Widgets/Assets/Fonts.php:98
+#: src/Widgets/Assets/Fonts.php:147
 msgid "Choose a supported font format."
 msgstr "Desteklenen bir yazı tipi biçimi seçin."
 
-#: src/Widgets/Assets/Fonts.php:100
+#: src/Widgets/Assets/Fonts.php:149
 msgid "Invalid font file."
 msgstr "Geçersiz yazı tipi dosyası."
 
-#: src/Widgets/Assets/Fonts.php:104
+#: src/Widgets/Assets/Fonts.php:153
 msgid "The SVG font could not be sanitized."
 msgstr "SVG yazı tipi temizlenemedi."
 
-#: src/Widgets/Assets/Fonts.php:267
+#: src/Widgets/Assets/Fonts.php:344
 msgid "Adobe Fonts (TypeKit)"
 msgstr "Adobe Fonts (TypeKit)"
 
-#: src/Widgets/Assets/Fonts.php:268
+#: src/Widgets/Assets/Fonts.php:345
 msgid "Variable Fonts"
 msgstr "Değişken Yazı Tipleri"
 
-#: src/Widgets/Assets/Integrations.php:46
+#: src/Widgets/Assets/Integrations.php:68
 msgid "Access denied."
 msgstr "Erişim reddedildi."
 
-#: src/Widgets/Assets/Integrations.php:124
+#: src/Widgets/Assets/Integrations.php:161
 msgid "Font Awesome - Regular Pro"
 msgstr "Font Awesome - Regular Pro"
 
-#: src/Widgets/Assets/Integrations.php:125
+#: src/Widgets/Assets/Integrations.php:162
 msgid "Font Awesome - Solid Pro"
 msgstr "Font Awesome - Solid Pro"
 
-#: src/Widgets/Assets/Integrations.php:126
+#: src/Widgets/Assets/Integrations.php:163
 msgid "Font Awesome - Brands Pro"
 msgstr "Font Awesome - Brands Pro"
 
-#: src/Widgets/Assets/Integrations.php:127
+#: src/Widgets/Assets/Integrations.php:164
 msgid "Font Awesome - Light Pro"
 msgstr "Font Awesome - Light Pro"
 
-#: src/Widgets/Assets/Integrations.php:128
+#: src/Widgets/Assets/Integrations.php:165
 msgid "Font Awesome - Duotone Pro"
 msgstr "Font Awesome - Duotone Pro"
 
-#: src/Widgets/Assets/Manager.php:61
+#: src/Widgets/Assets/Manager.php:65
 msgid "Add New"
 msgstr "Yeni Ekle"
 
-#: src/Widgets/Assets/Manager.php:62
+#: src/Widgets/Assets/Manager.php:66
 msgid "Edit Asset"
 msgstr "Varlığı Düzenle"
 
-#: src/Widgets/Assets/Manager.php:116
+#: src/Widgets/Assets/Manager.php:120
 msgid "Select font file"
 msgstr "Yazı tipi dosyası seç"
 
-#: src/Widgets/Assets/Manager.php:127
+#: src/Widgets/Assets/Manager.php:131
 msgid "Font Variations"
 msgstr "Yazı Tipi Varyasyonları"
 
-#: src/Widgets/Assets/Manager.php:128
+#: src/Widgets/Assets/Manager.php:132
 msgid "Icon Set"
 msgstr "Simge Seti"
 
-#: src/Widgets/Assets/Manager.php:202
+#: src/Widgets/Assets/Manager.php:235
 msgid ""
 "The icon archive could not be imported. Use a valid Fontello, IcoMoon or "
 "Fontastic export (maximum 20 MB; 50 MB expanded). Existing icons were "
@@ -5502,7 +5504,7 @@ msgstr "\"Tüm galeriler\" etiketi"
 
 #: src/Widgets/Creative/controls/gallery.php:315
 #: src/Widgets/Extras/controls/stripe-button.php:221
-#: src/Widgets/Forms/Submissions/Admin_Page.php:427
+#: src/Widgets/Forms/Submissions/Admin_Page.php:431
 #: src/Widgets/Loop/Search.php:146
 #: src/Widgets/Loop/Taxonomy/Taxonomy_Loop_Provider.php:303
 #: src/Widgets/Site/Posts/Portfolio.php:555
@@ -7037,7 +7039,7 @@ msgid "Threads"
 msgstr "Threads"
 
 #: src/Widgets/Creative/controls/share-buttons.php:80
-#: src/Widgets/Forms/Submissions/Admin_Page.php:528
+#: src/Widgets/Forms/Submissions/Admin_Page.php:532
 #: src/Widgets/Woo/controls/woocommerce-product-meta.php:37
 msgid "View"
 msgstr "Görünüm"
@@ -7942,7 +7944,7 @@ msgstr "Yönlendiren şunu içerir"
 #: src/Widgets/Woo/controls/woocommerce-product-related.php:90
 #: src/Widgets/Woo/controls/woocommerce-product-upsell.php:80
 #: src/Widgets/Woo/controls/woocommerce-products.php:347
-#: src/Widgets/Woo/Loop_Products.php:67 src/Widgets/Woo/Loop_Products.php:81
+#: src/Widgets/Woo/Loop_Products.php:69 src/Widgets/Woo/Loop_Products.php:87
 #: src/Widgets/Woo/Products.php:45
 #: src/Widgets/Woo/Skins/Skin_Loop_Product.php:40
 msgid "Products"
@@ -8146,7 +8148,7 @@ msgstr "Şu tarihte ya da sonrasında"
 
 #: src/Widgets/Effects/Display_Conditions.php:218
 #: src/Widgets/Effects/Display_Conditions.php:252
-#: src/Widgets/Forms/Submissions/Admin_Page.php:503
+#: src/Widgets/Forms/Submissions/Admin_Page.php:507
 #: src/Widgets/Loop/Search.php:149 src/Widgets/Site/Sitemap.php:253
 #: views/admin/migration.php:59
 msgid "Pages"
@@ -8307,7 +8309,7 @@ msgid "Dynamic tag or custom field key"
 msgstr "Dinamik etiket ya da özel alan anahtarı"
 
 #: src/Widgets/Effects/Display_Conditions.php:352
-#: src/Widgets/Forms/Submissions/Admin_Page.php:582
+#: src/Widgets/Forms/Submissions/Admin_Page.php:586
 msgid "User"
 msgstr "Kullanıcı"
 
@@ -8315,8 +8317,8 @@ msgstr "Kullanıcı"
 #: src/Widgets/Forms/Actions/Email.php:138
 #: src/Widgets/Forms/Atomic/Submit_Handler.php:1240
 #: src/Widgets/Forms/Form.php:159 src/Widgets/Forms/Form_Record.php:298
-#: src/Widgets/Forms/Submissions/Admin_Page.php:472
-#: src/Widgets/Forms/Submissions/Admin_Page.php:580
+#: src/Widgets/Forms/Submissions/Admin_Page.php:476
+#: src/Widgets/Forms/Submissions/Admin_Page.php:584
 #: src/Widgets/Forms/Submissions/Export.php:66
 #: src/Widgets/Site/Posts/Skins/Skin_Base.php:415
 #: src/Widgets/Site/Post_Info.php:179
@@ -11378,26 +11380,26 @@ msgstr "Form verileri"
 msgid "Timestamp"
 msgstr "Zaman damgası"
 
-#: src/Widgets/Forms/Actions/Discord.php:118
-#: src/Widgets/Forms/Actions/Slack.php:113
+#: src/Widgets/Forms/Actions/Discord.php:122
+#: src/Widgets/Forms/Actions/Slack.php:117
 msgid "New submission"
 msgstr "Yeni kayıt"
 
-#: src/Widgets/Forms/Actions/Discord.php:119
-#: src/Widgets/Forms/Actions/Slack.php:112
+#: src/Widgets/Forms/Actions/Discord.php:123
+#: src/Widgets/Forms/Actions/Slack.php:116
 msgid "A new form submission was received."
 msgstr "Yeni bir form kaydı alındı."
 
 #. translators: %s: site title.
-#: src/Widgets/Forms/Actions/Discord.php:143
-#: src/Widgets/Forms/Actions/Slack.php:134
+#: src/Widgets/Forms/Actions/Discord.php:147
+#: src/Widgets/Forms/Actions/Slack.php:138
 #, php-format
 msgid "Sent from %s"
 msgstr "Gönderen: %s"
 
 #. translators: %s: site title.
 #: src/Widgets/Forms/Actions/Email.php:56
-#: src/Widgets/Forms/Actions/Email.php:254
+#: src/Widgets/Forms/Actions/Email.php:258
 #: src/Widgets/Forms/Atomic/Submit_Handler.php:1158
 #, php-format
 msgid "New message from \"%s\""
@@ -11474,7 +11476,7 @@ msgid "Plain text"
 msgstr "Düz metin"
 
 #: src/Widgets/Forms/Actions/Email.php:174
-#: src/Widgets/Forms/Actions/Email2.php:53
+#: src/Widgets/Forms/Actions/Email2.php:55
 msgid "Reply-To"
 msgstr "Yanıt adresi"
 
@@ -11556,8 +11558,8 @@ msgstr "Döngü günü"
 
 #: src/Widgets/Forms/Actions/Integration.php:289 src/Widgets/Forms/Form.php:41
 #: src/Widgets/Forms/Form.php:993 src/Widgets/Forms/Login.php:250
-#: src/Widgets/Forms/Submissions/Admin_Page.php:401
-#: src/Widgets/Forms/Submissions/Admin_Page.php:472
+#: src/Widgets/Forms/Submissions/Admin_Page.php:405
+#: src/Widgets/Forms/Submissions/Admin_Page.php:476
 #: src/Widgets/Forms/Submissions/Export.php:66
 msgid "Form"
 msgstr "Form"
@@ -11920,7 +11922,7 @@ msgstr "Sol alt"
 
 #: src/Widgets/Forms/Atomic/Select.php:103 src/Widgets/Forms/Form.php:389
 #: src/Widgets/Tags/Acf/Integration.php:135
-#: src/Widgets/Tags/Acf/Integration.php:170
+#: src/Widgets/Tags/Acf/Integration.php:180
 msgid "Options"
 msgstr "Seçenekler"
 
@@ -12188,17 +12190,17 @@ msgstr ""
 "Bu alanı kullanmak için reCAPTCHA anahtarlarınızı Elementor > Ayarlar > "
 "Entegrasyonlar bölümüne ekleyin."
 
-#: src/Widgets/Forms/Fields/Recaptcha.php:153
+#: src/Widgets/Forms/Fields/Recaptcha.php:156
 msgid "Please complete the captcha."
 msgstr "Lütfen doğrulamayı tamamlayın."
 
 #. translators: %d: HTTP status.
-#: src/Widgets/Forms/Fields/Recaptcha.php:171
+#: src/Widgets/Forms/Fields/Recaptcha.php:174
 #, php-format
 msgid "Could not reach the reCAPTCHA server (%d)."
 msgstr "reCAPTCHA sunucusuna ulaşılamadı (%d)."
 
-#: src/Widgets/Forms/Fields/Recaptcha.php:177
+#: src/Widgets/Forms/Fields/Recaptcha.php:180
 msgid "The captcha check failed. Please try again."
 msgstr "Doğrulama başarısız oldu. Lütfen yeniden deneyin."
 
@@ -12681,7 +12683,7 @@ msgid "Links hover color"
 msgstr "Üzerine gelince bağlantı rengi"
 
 #: src/Widgets/Forms/Login.php:337
-#: src/Widgets/Forms/Submissions/Admin_Page.php:570
+#: src/Widgets/Forms/Submissions/Admin_Page.php:574
 msgid "Fields"
 msgstr "Alanlar"
 
@@ -12732,7 +12734,7 @@ msgid "Try other words or a wider range of dates."
 msgstr "Başka sözcükler ya da daha geniş bir tarih aralığı deneyin."
 
 #: src/Widgets/Forms/Submissions/Admin_Page.php:311
-#: src/Widgets/Forms/Submissions/Admin_Page.php:420
+#: src/Widgets/Forms/Submissions/Admin_Page.php:424
 msgid "Clear filters"
 msgstr "Süzgeçleri temizle"
 
@@ -12764,6 +12766,7 @@ msgstr "Kayıt geri yüklendi."
 msgid "Submission deleted permanently."
 msgstr "Kayıt kalıcı olarak silindi."
 
+#. translators: %s: number of submissions.
 #: src/Widgets/Forms/Submissions/Admin_Page.php:358
 #, php-format
 msgid "%s submission moved to the trash."
@@ -12771,50 +12774,54 @@ msgid_plural "%s submissions moved to the trash."
 msgstr[0] "%s kayıt çöpe taşındı."
 msgstr[1] "%s kayıt çöpe taşındı."
 
-#: src/Widgets/Forms/Submissions/Admin_Page.php:359
+#. translators: %s: number of submissions.
+#: src/Widgets/Forms/Submissions/Admin_Page.php:360
 #, php-format
 msgid "%s submission restored."
 msgid_plural "%s submissions restored."
 msgstr[0] "%s kayıt geri yüklendi."
 msgstr[1] "%s kayıt geri yüklendi."
 
-#: src/Widgets/Forms/Submissions/Admin_Page.php:360
+#. translators: %s: number of submissions.
+#: src/Widgets/Forms/Submissions/Admin_Page.php:362
 #, php-format
 msgid "%s submission deleted permanently."
 msgid_plural "%s submissions deleted permanently."
 msgstr[0] "%s kayıt kalıcı olarak silindi."
 msgstr[1] "%s kayıt kalıcı olarak silindi."
 
-#: src/Widgets/Forms/Submissions/Admin_Page.php:361
+#. translators: %s: number of submissions.
+#: src/Widgets/Forms/Submissions/Admin_Page.php:364
 #, php-format
 msgid "%s submission marked as read."
 msgid_plural "%s submissions marked as read."
 msgstr[0] "%s kayıt okundu olarak işaretlendi."
 msgstr[1] "%s kayıt okundu olarak işaretlendi."
 
-#: src/Widgets/Forms/Submissions/Admin_Page.php:362
+#. translators: %s: number of submissions.
+#: src/Widgets/Forms/Submissions/Admin_Page.php:366
 #, php-format
 msgid "%s submission marked as unread."
 msgid_plural "%s submissions marked as unread."
 msgstr[0] "%s kayıt okunmadı olarak işaretlendi."
 msgstr[1] "%s kayıt okunmadı olarak işaretlendi."
 
-#: src/Widgets/Forms/Submissions/Admin_Page.php:402
+#: src/Widgets/Forms/Submissions/Admin_Page.php:406
 msgid "All forms"
 msgstr "Tüm formlar"
 
-#: src/Widgets/Forms/Submissions/Admin_Page.php:409
+#: src/Widgets/Forms/Submissions/Admin_Page.php:413
 msgctxt "date range start"
 msgid "From"
 msgstr "Başlangıç"
 
-#: src/Widgets/Forms/Submissions/Admin_Page.php:410
+#: src/Widgets/Forms/Submissions/Admin_Page.php:414
 msgctxt "date range end"
 msgid "To"
 msgstr "Bitiş"
 
-#: src/Widgets/Forms/Submissions/Admin_Page.php:415
-#: src/Widgets/Forms/Submissions/Admin_Page.php:417
+#: src/Widgets/Forms/Submissions/Admin_Page.php:419
+#: src/Widgets/Forms/Submissions/Admin_Page.php:421
 #: src/Widgets/Loop/Search.php:67 src/Widgets/Site/Search_Form.php:156
 #: src/Widgets/Site/Search_Form.php:192 src/Widgets/Site/Search_Form.php:205
 #: src/Widgets/Site/Search_Form.php:730 src/Widgets/Site/Search_Form.php:735
@@ -12822,114 +12829,114 @@ msgstr "Bitiş"
 msgid "Search"
 msgstr "Ara"
 
-#: src/Widgets/Forms/Submissions/Admin_Page.php:416
+#: src/Widgets/Forms/Submissions/Admin_Page.php:420
 msgid "Search submissions"
 msgstr "Kayıtlarda ara"
 
-#: src/Widgets/Forms/Submissions/Admin_Page.php:425
+#: src/Widgets/Forms/Submissions/Admin_Page.php:429
 msgid "Filter by status"
 msgstr "Duruma göre süz"
 
-#: src/Widgets/Forms/Submissions/Admin_Page.php:428
+#: src/Widgets/Forms/Submissions/Admin_Page.php:432
 msgid "Trash"
 msgstr "Çöp"
 
-#: src/Widgets/Forms/Submissions/Admin_Page.php:448
-#: src/Widgets/Forms/Submissions/Admin_Page.php:530
+#: src/Widgets/Forms/Submissions/Admin_Page.php:452
+#: src/Widgets/Forms/Submissions/Admin_Page.php:534
 msgid "Restore"
 msgstr "Geri yükle"
 
-#: src/Widgets/Forms/Submissions/Admin_Page.php:449
-#: src/Widgets/Forms/Submissions/Admin_Page.php:531
+#: src/Widgets/Forms/Submissions/Admin_Page.php:453
+#: src/Widgets/Forms/Submissions/Admin_Page.php:535
 msgid "Delete permanently"
 msgstr "Kalıcı olarak sil"
 
-#: src/Widgets/Forms/Submissions/Admin_Page.php:452
-#: src/Widgets/Forms/Submissions/Admin_Page.php:533
+#: src/Widgets/Forms/Submissions/Admin_Page.php:456
+#: src/Widgets/Forms/Submissions/Admin_Page.php:537
 msgid "Move to trash"
 msgstr "Çöpe taşı"
 
-#: src/Widgets/Forms/Submissions/Admin_Page.php:453
+#: src/Widgets/Forms/Submissions/Admin_Page.php:457
 msgid "Mark as read"
 msgstr "Okundu olarak işaretle"
 
-#: src/Widgets/Forms/Submissions/Admin_Page.php:454
+#: src/Widgets/Forms/Submissions/Admin_Page.php:458
 msgid "Mark as unread"
 msgstr "Okunmadı olarak işaretle"
 
-#: src/Widgets/Forms/Submissions/Admin_Page.php:457
+#: src/Widgets/Forms/Submissions/Admin_Page.php:461
 msgid "Delete the selected submissions permanently? This cannot be undone."
 msgstr "Seçili kayıtlar kalıcı olarak silinsin mi? Bu işlem geri alınamaz."
 
-#: src/Widgets/Forms/Submissions/Admin_Page.php:463
-#: src/Widgets/Forms/Submissions/Admin_Page.php:464
+#: src/Widgets/Forms/Submissions/Admin_Page.php:467
+#: src/Widgets/Forms/Submissions/Admin_Page.php:468
 msgid "Bulk actions"
 msgstr "Toplu işlemler"
 
-#: src/Widgets/Forms/Submissions/Admin_Page.php:468
+#: src/Widgets/Forms/Submissions/Admin_Page.php:472
 #: src/Widgets/Woo/Checkout.php:300
 msgid "Apply"
 msgstr "Uygula"
 
-#: src/Widgets/Forms/Submissions/Admin_Page.php:471
+#: src/Widgets/Forms/Submissions/Admin_Page.php:475
 msgid "Select all"
 msgstr "Tümünü seç"
 
-#: src/Widgets/Forms/Submissions/Admin_Page.php:472
+#: src/Widgets/Forms/Submissions/Admin_Page.php:476
 msgid "Main field"
 msgstr "Ana alan"
 
 #. translators: %d: submission number.
-#: src/Widgets/Forms/Submissions/Admin_Page.php:487
+#: src/Widgets/Forms/Submissions/Admin_Page.php:491
 #, php-format
 msgid "Select submission #%d"
 msgstr "#%d numaralı kaydı seç"
 
-#: src/Widgets/Forms/Submissions/Admin_Page.php:490
+#: src/Widgets/Forms/Submissions/Admin_Page.php:494
 msgid "New"
 msgstr "Yeni"
 
-#: src/Widgets/Forms/Submissions/Admin_Page.php:546
+#: src/Widgets/Forms/Submissions/Admin_Page.php:550
 #: src/Widgets/Forms/Submissions/Rest.php:294
 msgid "Submission not found"
 msgstr "Kayıt bulunamadı"
 
-#: src/Widgets/Forms/Submissions/Admin_Page.php:547
+#: src/Widgets/Forms/Submissions/Admin_Page.php:551
 msgid "Back to submissions"
 msgstr "Kayıtlara dön"
 
-#: src/Widgets/Forms/Submissions/Admin_Page.php:566
+#: src/Widgets/Forms/Submissions/Admin_Page.php:570
 #: src/Widgets/Loop/Loop_Builder.php:135
 msgid "Back"
 msgstr "Geri"
 
 #. translators: %d: submission number.
-#: src/Widgets/Forms/Submissions/Admin_Page.php:568
+#: src/Widgets/Forms/Submissions/Admin_Page.php:572
 #, php-format
 msgid "Submission #%d"
 msgstr "Kayıt #%d"
 
-#: src/Widgets/Forms/Submissions/Admin_Page.php:582
+#: src/Widgets/Forms/Submissions/Admin_Page.php:586
 msgid "Guest"
 msgstr "Misafir"
 
-#: src/Widgets/Forms/Submissions/Admin_Page.php:583
+#: src/Widgets/Forms/Submissions/Admin_Page.php:587
 msgid "IP address"
 msgstr "IP adresi"
 
-#: src/Widgets/Forms/Submissions/Admin_Page.php:584
+#: src/Widgets/Forms/Submissions/Admin_Page.php:588
 msgid "Browser"
 msgstr "Tarayıcı"
 
-#: src/Widgets/Forms/Submissions/Admin_Page.php:586
+#: src/Widgets/Forms/Submissions/Admin_Page.php:590
 msgid "Details"
 msgstr "Ayrıntılar"
 
-#: src/Widgets/Forms/Submissions/Admin_Page.php:597
+#: src/Widgets/Forms/Submissions/Admin_Page.php:601
 msgid "Done"
 msgstr "Tamamlandı"
 
-#: src/Widgets/Forms/Submissions/Admin_Page.php:597
+#: src/Widgets/Forms/Submissions/Admin_Page.php:601
 msgid "Failed"
 msgstr "Başarısız"
 
@@ -14581,7 +14588,7 @@ msgstr "Taksonomi süzgeci kenar yuvarlaklığı"
 msgid "Taxonomy filter padding"
 msgstr "Taksonomi süzgeci iç boşluğu"
 
-#: src/Widgets/Loop/Loop_Builder.php:131 views/assets/settings.php:24
+#: src/Widgets/Loop/Loop_Builder.php:131 views/assets/settings.php:25
 msgid "Save Changes"
 msgstr "Değişiklikleri Kaydet"
 
@@ -15214,11 +15221,11 @@ msgstr "Açılır pencereyi kapat"
 msgid "Open or close a popup"
 msgstr "Bir açılır pencereyi aç ya da kapat"
 
-#: src/Widgets/Roles/Module.php:45
+#: src/Widgets/Roles/Module.php:64
 msgid "Access to edit content only"
 msgstr "Yalnızca içerik düzenleme erişimi"
 
-#: src/Widgets/Roles/Module.php:192
+#: src/Widgets/Roles/Module.php:276
 msgid "Content-only access does not allow changes to the design or structure."
 msgstr ""
 "Yalnızca içerik erişimi, tasarımda ya da yapıda değişikliğe izin vermez."
@@ -15826,7 +15833,7 @@ msgstr "%s Yorum"
 msgid "Choose Icon"
 msgstr "Simge Seç"
 
-#: src/Widgets/Site/Post_Info.php:494 views/assets/fonts.php:22
+#: src/Widgets/Site/Post_Info.php:494 views/assets/fonts.php:23
 msgid "Weight"
 msgstr "Kalınlık"
 
@@ -16067,7 +16074,7 @@ msgstr "Galeri Alanı"
 msgid "Image Field"
 msgstr "Görsel Alanı"
 
-#: src/Widgets/Tags/Acf/Integration.php:194
+#: src/Widgets/Tags/Acf/Integration.php:204
 #: src/Widgets/Tags/Pods/Integration.php:126
 #: src/Widgets/Tags/Post_Custom_Field.php:80
 #: src/Widgets/Tags/Toolset/Integration.php:97
@@ -16460,7 +16467,8 @@ msgstr "Tahmin için kullanılan ortalama okuma hızı."
 msgid "Label Format"
 msgstr "Etiket Biçimi"
 
-#: src/Widgets/TagsPlus/Reading_Time.php:79
+#. translators: %d: placeholder, replaced with the number of minutes.
+#: src/Widgets/TagsPlus/Reading_Time.php:80
 #, php-format
 msgid "%d is replaced with the number of minutes."
 msgstr "%d, dakika sayısıyla değiştirilir."
@@ -19384,6 +19392,32 @@ msgstr "Sekme adı"
 msgid "In the editor, the latest order is shown when no order is chosen."
 msgstr "Editörde, sipariş seçilmediğinde en son sipariş gösterilir."
 
+#: src/Widgets/Woo/controls/woocommerce-my-account.php:120
+#: src/Widgets/Woo/controls/woocommerce-my-account.php:121
+msgid "Orders"
+msgstr "Siparişler"
+
+#: src/Widgets/Woo/controls/woocommerce-my-account.php:125
+#: src/Widgets/Woo/controls/woocommerce-my-account.php:126
+#: src/Widgets/Woo/controls/woocommerce-purchase-summary.php:153
+msgid "Downloads"
+msgstr "İndirmeler"
+
+#: src/Widgets/Woo/controls/woocommerce-my-account.php:130
+#: src/Widgets/Woo/controls/woocommerce-my-account.php:131
+msgid "Addresses"
+msgstr "Adresler"
+
+#: src/Widgets/Woo/controls/woocommerce-my-account.php:135
+#: src/Widgets/Woo/controls/woocommerce-my-account.php:136
+msgid "Account Details"
+msgstr "Hesap detayları"
+
+#: src/Widgets/Woo/controls/woocommerce-my-account.php:140
+#: src/Widgets/Woo/controls/woocommerce-my-account.php:141
+msgid "Logout"
+msgstr "Çıkış yap"
+
 #: src/Widgets/Woo/controls/woocommerce-my-account.php:196
 msgid "Customize dashboard check"
 msgstr "Pano için şablon kullan"
@@ -19980,10 +20014,6 @@ msgstr "Banka bilgileri metni"
 msgid "Bank details alignment"
 msgstr "Banka bilgileri hizalaması"
 
-#: src/Widgets/Woo/controls/woocommerce-purchase-summary.php:153
-msgid "Downloads"
-msgstr "İndirmeler"
-
 #: src/Widgets/Woo/controls/woocommerce-purchase-summary.php:158
 msgid "Downloads text"
 msgstr "İndirmeler metni"
@@ -20300,7 +20330,7 @@ msgstr "WooCommerce Sayfaları"
 msgid "Your cart is currently empty."
 msgstr "Sepetiniz şu anda boş."
 
-#: src/Widgets/Woo/Loop_Products.php:74 src/Widgets/Woo/Loop_Products.php:88
+#: src/Widgets/Woo/Loop_Products.php:78 src/Widgets/Woo/Loop_Products.php:96
 #: src/Widgets/Woo/Skins/Skin_Loop_Product_Taxonomy.php:39
 msgid "Product taxonomy"
 msgstr "Ürün taksonomisi"
@@ -20741,65 +20771,65 @@ msgstr "Bu şablon nerede gösterilsin?"
 msgid "Cancel"
 msgstr "Vazgeç"
 
-#: views/assets/fonts.php:16
+#: views/assets/fonts.php:17
 msgid "Font variation"
 msgstr "Yazı tipi çeşidi"
 
-#: views/assets/fonts.php:18
+#: views/assets/fonts.php:19
 msgid "Static"
 msgstr "Sabit"
 
-#: views/assets/fonts.php:19
+#: views/assets/fonts.php:20
 msgid "Variable"
 msgstr "Değişken"
 
-#: views/assets/fonts.php:30
+#: views/assets/fonts.php:31
 msgid "Variable weight"
 msgstr "Değişken kalınlık"
 
-#: views/assets/fonts.php:30
+#: views/assets/fonts.php:31
 msgid "Variable width"
 msgstr "Değişken genişlik"
 
-#: views/assets/fonts.php:32
+#: views/assets/fonts.php:33
 msgid "Minimum"
 msgstr "En az"
 
-#: views/assets/fonts.php:32
+#: views/assets/fonts.php:33
 msgid "Maximum"
 msgstr "En fazla"
 
-#: views/assets/fonts.php:39
+#: views/assets/fonts.php:40
 msgid "Select / Upload"
 msgstr "Seç / Yükle"
 
-#: views/assets/fonts.php:41
+#: views/assets/fonts.php:42
 msgid "Remove variation"
 msgstr "Çeşidi kaldır"
 
-#: views/assets/fonts.php:45
+#: views/assets/fonts.php:46
 msgid "Add variation"
 msgstr "Çeşit ekle"
 
-#: views/assets/icons.php:11
+#: views/assets/icons.php:12
 msgid "Fontello, IcoMoon or Fontastic ZIP export"
 msgstr "Fontello, IcoMoon ya da Fontastic ZIP dışa aktarımı"
 
-#: views/assets/icons.php:13
+#: views/assets/icons.php:14
 msgid "Save the post to import. Leave this empty to keep the current set."
 msgstr ""
 "İçe aktarmak için yazıyı kaydedin. Geçerli seti korumak için burayı boş "
 "bırakın."
 
-#: views/assets/icons.php:15
+#: views/assets/icons.php:16
 msgid "icons"
 msgstr "simge"
 
-#: views/assets/icons.php:16
+#: views/assets/icons.php:17
 msgid "CSS prefix:"
 msgstr "CSS ön eki:"
 
-#: views/assets/settings.php:14
+#: views/assets/settings.php:15
 msgid ""
 "Settings saved. Adobe synchronization failed; any previous data for this "
 "project was preserved."
@@ -20807,24 +20837,24 @@ msgstr ""
 "Ayarlar kaydedildi. Adobe eşitlemesi başarısız oldu; bu projenin önceki "
 "verileri korundu."
 
-#: views/assets/settings.php:14
+#: views/assets/settings.php:15
 msgid "Settings saved."
 msgstr "Ayarlar kaydedildi."
 
-#: views/assets/settings.php:20
+#: views/assets/settings.php:21
 msgid "Adobe Fonts project ID"
 msgstr "Adobe Fonts proje kimliği"
 
-#: views/assets/settings.php:20
+#: views/assets/settings.php:21
 msgid "Save and sync to load the project’s font families into Elementor."
 msgstr ""
 "Projenin yazı tipi ailelerini Elementor'a yüklemek için kaydedip eşitleyin."
 
-#: views/assets/settings.php:21
+#: views/assets/settings.php:22
 msgid "Font Awesome Pro kit ID"
 msgstr "Font Awesome Pro kit kimliği"
 
-#: views/assets/settings.php:25
+#: views/assets/settings.php:26
 msgid "Save and Sync Adobe Fonts"
 msgstr "Kaydet ve Adobe Fonts ile Eşitle"
 
