@@ -23,6 +23,11 @@ class Admin {
 	const SLUG = 'openbuilder';
 
 	/**
+	 * Post types whose list and edit screens are shown inside the OpenBuilder frame.
+	 */
+	const SHELL_POST_TYPES = array( 'elementor_snippet', 'elementor_font', 'elementor_icons' );
+
+	/**
 	 * Module registry.
 	 *
 	 * @var Modules
@@ -55,6 +60,9 @@ class Admin {
 		add_filter( 'plugin_action_links_' . plugin_basename( OPENBUILDER_FILE ), array( $this, 'action_links' ) );
 		add_filter( 'admin_body_class', array( $this, 'body_class' ) );
 		add_action( 'in_admin_header', array( $this, 'render_shell_nav' ) );
+		foreach ( array_merge( self::SHELL_POST_TYPES, array( 'elementor_library' ) ) as $post_type ) {
+			add_filter( 'views_edit-' . $post_type, array( $this, 'list_intro' ) );
+		}
 		// Run after Elementor's library source adds elementor_library at priority 10.
 		add_filter( 'elementor/editor-one/menu/elementor_post_types', array( $this, 'release_post_types' ), 100 );
 		add_filter( 'parent_file', array( $this, 'parent_file' ), 100 );
@@ -393,6 +401,8 @@ class Admin {
 			$classes .= ' openbuilder-admin openbuilder-admin--shell';
 			if ( 'edit' === $screen->base ) {
 				$classes .= ' openbuilder-admin--list';
+			} elseif ( 'post' === $screen->base ) {
+				$classes .= ' openbuilder-admin--edit';
 			}
 		}
 		return $classes;
@@ -474,7 +484,36 @@ class Admin {
 			return $this->is_popups_list_screen() && $this->modules->is_active( 'popups' );
 		}
 
+		// The add and edit screens of the same post types, so the frame does not change between list and form.
+		if ( 'post' === $screen->base && in_array( $screen->post_type, self::SHELL_POST_TYPES, true ) ) {
+			return 'elementor_snippet' !== $screen->post_type || $this->modules->is_active( 'custom-code' );
+		}
+
 		return false;
+	}
+
+	/**
+	 * Prints a short description above the filters of a list screen.
+	 *
+	 * @param array $views List table views.
+	 * @return array
+	 */
+	public function list_intro( $views ) {
+		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+		if ( ! $screen || ! $this->is_shell_screen( $screen ) ) {
+			return $views;
+		}
+
+		$nav_id  = $this->detect_nav_id( $screen );
+		$context = new ViewContext( $this->modules, $nav_id, $this->pages() );
+		foreach ( $context->nav_items() as $item ) {
+			if ( $item['id'] === $nav_id && ! empty( $item['description'] ) ) {
+				echo '<p class="ob-list-intro">' . esc_html( $item['description'] ) . '</p>';
+				break;
+			}
+		}
+
+		return $views;
 	}
 
 	/**
@@ -523,13 +562,13 @@ class Admin {
 		if ( $this->is_submissions_screen( $screen ) ) {
 			return 'openbuilder-submissions';
 		}
-		if ( 'edit-elementor_snippet' === $screen->id ) {
+		if ( 'elementor_snippet' === $screen->post_type ) {
 			return 'custom-code';
 		}
-		if ( 'edit-elementor_font' === $screen->id ) {
+		if ( 'elementor_font' === $screen->post_type ) {
 			return 'custom-fonts';
 		}
-		if ( 'edit-elementor_icons' === $screen->id ) {
+		if ( 'elementor_icons' === $screen->post_type ) {
 			return 'custom-icons';
 		}
 		if ( 'edit-elementor_library' === $screen->id && $this->is_popups_list_screen() ) {
