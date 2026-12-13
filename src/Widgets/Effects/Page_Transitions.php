@@ -35,6 +35,9 @@ class Page_Transitions {
 			return;
 		}
 
+		// Registered at boot, ahead of the Custom Code body-start hook, like Pro's module order.
+		add_action( 'wp_body_open', array( $this, 'print_element' ) );
+
 		Elementor_Ready::run( array( $this, 'add_hooks' ) );
 	}
 
@@ -44,7 +47,6 @@ class Page_Transitions {
 	public function add_hooks() {
 		add_action( 'elementor/element/after_section_end', array( $this, 'replace_teaser' ), 10, 2 );
 		add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_scripts' ) );
-		add_action( 'wp_body_open', array( $this, 'print_element' ) );
 		add_action( 'elementor/editor/after_enqueue_scripts', array( $this, 'enqueue_editor_script' ) );
 	}
 
