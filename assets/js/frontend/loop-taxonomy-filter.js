@@ -216,7 +216,6 @@
 				var bar = this.elements.$bar[ 0 ];
 				var startX = null;
 				var moved = false;
-				var lastDragAt = 0;
 
 				if ( ! bar ) {
 					return;
@@ -224,7 +223,7 @@
 
 				this.elements.$bar.on( 'mousedown.obLoopFilterScroll', function ( event ) {
 					startX = event.pageX;
-					moved = false;
+					moved = false; // A new press starts a new gesture.
 					bar.classList.add( 'e-scroll' );
 				} );
 
@@ -238,7 +237,6 @@
 						return;
 					}
 					moved = true;
-					lastDragAt = Date.now();
 					bar.scrollLeft -= delta;
 					startX = event.pageX;
 					bar.classList.add( 'e-scroll-active' );
@@ -249,13 +247,15 @@
 					bar.classList.remove( 'e-scroll', 'e-scroll-active' );
 				} );
 
-				// A drag must not count as a click on the item under the pointer. Only the
-				// mouse click that ends it counts: a drag released outside the bar leaves
-				// `moved` set, and a later keyboard click (no pointer, detail 0) or a click
-				// long after the drag must still go through.
+				// A drag, from the press to the release, must not count as a click on the item under the
+				// pointer, however long the pointer rested before the release. Only the mouse click that
+				// ends the drag is swallowed: keyboard clicks (detail 0) always pass, and a drag released
+				// outside the bar leaves `moved` set until the next press or the next pointer click.
 				this.onDragClick = function ( event ) {
-					var wasDrag = moved && event.detail > 0 && Date.now() - lastDragAt < 400;
-					moved = false;
+					var wasDrag = moved && event.detail > 0;
+					if ( event.detail > 0 ) {
+						moved = false;
+					}
 					if ( wasDrag ) {
 						event.preventDefault();
 						event.stopImmediatePropagation();
