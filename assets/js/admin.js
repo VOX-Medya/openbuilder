@@ -135,14 +135,9 @@
 	const dialog = document.getElementById( 'ob-conditions-dialog' );
 	const conditions = config.conditions || {};
 
-	if ( ! dialog || ! conditions.general ) {
+	if ( ! conditions.general ) {
 		return;
 	}
-
-	const rulesList = dialog.querySelector( '[data-rules]' );
-	const conflictsBox = dialog.querySelector( '[data-conflicts]' );
-	const saveButton = dialog.querySelector( '[data-save-rules]' );
-	let currentId = 0;
 
 	// Top-level choices: "Entire site" plus the direct children of "general".
 	const topLevel = [ 'general' ].concat( conditions.general.sub_conditions || [] ).filter( ( name ) => conditions[ name ] );
@@ -162,15 +157,20 @@
 	}
 
 	function parse( string ) {
-		const [ type = 'include', name = 'general', subName = '', subId = '' ] = String( string ).split( '/' );
-		return { type, name, subName, subId };
+		const parts = String( string ).split( '/' );
+		return {
+			type: 'exclude' === parts[ 0 ] ? 'exclude' : 'include',
+			name: parts[ 1 ] || 'general',
+			subName: parts[ 2 ] || '',
+			subId: parts[ 3 ] || '',
+		};
 	}
 
 	function buildString( rule ) {
 		return [ rule.type, rule.name, rule.subName, rule.subId ].join( '/' ).replace( /\/+$/, '' );
 	}
 
-	function renderRule( rule ) {
+	function renderRule( rule, list ) {
 		const row = el( 'li', { class: 'ob-rule is-' + rule.type } );
 
 		const typeSelect = el( 'select', { 'aria-label': __( 'Include or exclude', 'openbuilder' ) }, [
@@ -262,58 +262,113 @@
 		};
 
 		[ typeSelect, nameSelect, subSelect, idInput, remove, dataList ].forEach( ( node ) => row.appendChild( node ) );
-		rulesList.appendChild( row );
+		list.appendChild( row );
 	}
 
-	dialog.querySelector( '[data-add-rule]' ).addEventListener( 'click', () => {
-		renderRule( parse( 'include/general' ) );
-	} );
+	if ( dialog ) {
+		const rulesList = dialog.querySelector( '[data-rules]' );
+		const conflictsBox = dialog.querySelector( '[data-conflicts]' );
+		const saveButton = dialog.querySelector( '[data-save-rules]' );
+		let currentId = 0;
 
-	document.querySelectorAll( '[data-edit-conditions]' ).forEach( ( button ) => {
-		button.addEventListener( 'click', () => {
-			currentId = parseInt( button.dataset.editConditions, 10 );
-			rulesList.textContent = '';
-			conflictsBox.hidden = true;
-			dialog.querySelector( '[data-dialog-subtitle]' ).textContent = button.dataset.title || '';
-			button.disabled = true;
-			apiFetch( { path: ns + '/templates/' + currentId + '/conditions' } )
+		dialog.querySelector( '[data-add-rule]' ).addEventListener( 'click', () => {
+			renderRule( parse( 'include/general' ), rulesList );
+		} );
+
+		document.querySelectorAll( '[data-edit-conditions]' ).forEach( ( button ) => {
+			button.addEventListener( 'click', () => {
+				currentId = parseInt( button.dataset.editConditions, 10 );
+				rulesList.textContent = '';
+				conflictsBox.hidden = true;
+				dialog.querySelector( '[data-dialog-subtitle]' ).textContent = button.dataset.title || '';
+				button.disabled = true;
+				apiFetch( { path: ns + '/templates/' + currentId + '/conditions' } )
+					.then( ( result ) => {
+						( result.conditions.filter( Boolean ).length ? result.conditions.filter( Boolean ) : [ 'include/general' ] ).forEach( ( string ) => renderRule( parse( string ), rulesList ) );
+						dialog.showModal();
+					} )
+					.catch( ( error ) => toast( errorMessage( error ), 'rose' ) )
+					.finally( () => {
+						button.disabled = false;
+					} );
+			} );
+		} );
+
+		saveButton.addEventListener( 'click', () => {
+			const strings = Array.from( rulesList.children ).map( ( row ) => row.readRule() );
+			saveButton.disabled = true;
+			apiFetch( {
+				path: ns + '/templates/' + currentId + '/conditions',
+				method: 'POST',
+				data: { conditions: strings },
+			} )
 				.then( ( result ) => {
-					( result.conditions.length ? result.conditions : [ 'include/general' ] ).forEach( ( string ) => renderRule( parse( string ) ) );
-					dialog.showModal();
+					if ( result.conflicts && result.conflicts.length ) {
+						conflictsBox.textContent = sprintf(
+							/* translators: %s: template names. */
+							__( 'Saved. These templates use the same condition, so the more specific one wins: %s', 'openbuilder' ),
+							result.conflicts.map( ( item ) => item.template_title ).join( ', ' )
+						);
+						conflictsBox.hidden = false;
+						dialog.addEventListener( 'close', () => window.location.reload(), { once: true } );
+						return;
+					}
+					dialog.close();
+					window.location.reload();
 				} )
 				.catch( ( error ) => toast( errorMessage( error ), 'rose' ) )
 				.finally( () => {
-					button.disabled = false;
+					saveButton.disabled = false;
 				} );
 		} );
-	} );
+	}
 
-	saveButton.addEventListener( 'click', () => {
-		const strings = Array.from( rulesList.children ).map( ( row ) => row.readRule() );
-		saveButton.disabled = true;
-		apiFetch( {
-			path: ns + '/templates/' + currentId + '/conditions',
-			method: 'POST',
-			data: { conditions: strings },
-		} )
-			.then( ( result ) => {
-				if ( result.conflicts && result.conflicts.length ) {
-					conflictsBox.textContent = sprintf(
-						/* translators: %s: template names. */
-						__( 'Saved. These templates use the same condition, so the more specific one wins: %s', 'openbuilder' ),
-						result.conflicts.map( ( item ) => item.template_title ).join( ', ' )
-					);
-					conflictsBox.hidden = false;
-					dialog.addEventListener( 'close', () => window.location.reload(), { once: true } );
-					return;
-				}
-				dialog.close();
-				window.location.reload();
-			} )
-			.catch( ( error ) => toast( errorMessage( error ), 'rose' ) )
-			.finally( () => {
-				saveButton.disabled = false;
-			} );
+	/* Conditions as a form field (custom code) ----------------------------- */
+	document.querySelectorAll( '[data-ob-rules-field]' ).forEach( ( field ) => {
+		const list = field.querySelector( '[data-rules]' );
+		const store = document.getElementById( field.dataset.obRulesField );
+		const add = field.querySelector( '[data-add-rule]' );
+		if ( ! list || ! store || ! add ) {
+			return;
+		}
+
+		// A saved rule this screen does not know (its plugin may be off) is kept as it is.
+		function renderRaw( string ) {
+			const row = el( 'li', { class: 'ob-rule ob-rule--raw' }, [ el( 'code', { text: string } ) ] );
+			const remove = el( 'button', { type: 'button', class: 'ob-icon-button ob-icon-button--danger', 'aria-label': __( 'Remove condition', 'openbuilder' ) }, [ icon( 'trash', 18 ) ] );
+			remove.addEventListener( 'click', () => row.remove() );
+			row.appendChild( remove );
+			row.readRule = () => string;
+			list.appendChild( row );
+		}
+
+		const sync = () => {
+			store.value = Array.from( list.children ).map( ( row ) => row.readRule() ).join( '\n' );
+		};
+
+		store.value.split( '\n' ).map( ( line ) => line.trim() ).filter( Boolean ).forEach( ( string ) => {
+			const rule = parse( string );
+			if ( conditions[ rule.name ] && ( ! rule.subName || conditions[ rule.subName ] ) ) {
+				renderRule( rule, list );
+			} else {
+				renderRaw( string );
+			}
+		} );
+
+		add.addEventListener( 'click', () => {
+			renderRule( parse( 'include/general' ), list );
+			sync();
+		} );
+		[ 'change', 'input' ].forEach( ( type ) => list.addEventListener( type, sync ) );
+		list.addEventListener( 'click', () => setTimeout( sync, 0 ) );
+		if ( store.form ) {
+			store.form.addEventListener( 'submit', sync );
+		}
+
+		// The plain text field stays as the fallback when this script does not run.
+		field.hidden = false;
+		const fallback = store.closest( '[data-ob-rules-fallback]' );
+		( fallback || store ).hidden = true;
 	} );
 }() );
 

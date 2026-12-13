@@ -12,8 +12,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Menu entry, list columns and a meta box with location, priority, options,
- * conditions and a code editor. Saves the same meta keys the front end reads.
+ * Menu entry, list columns and meta boxes with the code editor, the conditions,
+ * location, priority and options. Saves the same meta keys the front end reads.
  */
 class Custom_Code_Admin {
 
@@ -80,6 +80,7 @@ class Custom_Code_Admin {
 	public function add_meta_boxes() {
 		remove_meta_box( 'authordiv', Custom_Code::CPT, 'normal' );
 		add_meta_box( 'openbuilder-custom-code', esc_html__( 'Code', 'openbuilder' ), array( $this, 'render_code_box' ), Custom_Code::CPT, 'normal', 'high' );
+		add_meta_box( 'openbuilder-custom-code-conditions', esc_html__( 'Conditions', 'openbuilder' ), array( $this, 'render_conditions_box' ), Custom_Code::CPT, 'normal', 'high' );
 		add_meta_box( 'openbuilder-custom-code-settings', esc_html__( 'Where it runs', 'openbuilder' ), array( $this, 'render_settings_box' ), Custom_Code::CPT, 'side' );
 	}
 
@@ -114,15 +115,36 @@ class Custom_Code_Admin {
 	}
 
 	/**
-	 * Location, priority, options and conditions.
+	 * Pages the snippet runs on: the same rule picker as on the Theme Builder screen. Without its script
+	 * (or with the Theme Builder module off) the rules are typed as text, one per line.
+	 *
+	 * @param \WP_Post $post Snippet.
+	 */
+	public function render_conditions_box( $post ) {
+		$conditions = (array) get_post_meta( $post->ID, '_elementor_conditions', true );
+		?>
+		<div class="ob-rules-field" data-ob-rules-field="openbuilder-code-conditions" hidden>
+			<p class="description"><?php esc_html_e( 'Choose the pages this code runs on. With no condition it runs on every page.', 'openbuilder' ); ?></p>
+			<ol class="ob-rules" data-rules></ol>
+			<p><button type="button" class="ob-button ob-button--ghost" data-add-rule><?php esc_html_e( 'Add a condition', 'openbuilder' ); ?></button></p>
+		</div>
+		<div data-ob-rules-fallback>
+			<label class="screen-reader-text" for="openbuilder-code-conditions"><?php esc_html_e( 'Conditions', 'openbuilder' ); ?></label>
+			<textarea id="openbuilder-code-conditions" name="openbuilder_conditions" rows="4" class="widefat code" placeholder="include/general"><?php echo esc_textarea( implode( "\n", array_filter( $conditions, 'is_string' ) ) ); ?></textarea>
+			<span class="description"><?php esc_html_e( 'One rule per line, for example include/general, include/singular/page/12 or exclude/archive. Empty: every page.', 'openbuilder' ); ?></span>
+		</div>
+		<?php
+	}
+
+	/**
+	 * Location, priority and options.
 	 *
 	 * @param \WP_Post $post Snippet.
 	 */
 	public function render_settings_box( $post ) {
-		$location   = get_post_meta( $post->ID, '_elementor_location', true );
-		$priority   = (int) get_post_meta( $post->ID, '_elementor_priority', true );
-		$options    = (array) get_post_meta( $post->ID, '_elementor_extra_options', true );
-		$conditions = (array) get_post_meta( $post->ID, '_elementor_conditions', true );
+		$location = get_post_meta( $post->ID, '_elementor_location', true );
+		$priority = (int) get_post_meta( $post->ID, '_elementor_priority', true );
+		$options  = (array) get_post_meta( $post->ID, '_elementor_extra_options', true );
 		?>
 		<p>
 			<label for="openbuilder-code-location"><strong><?php esc_html_e( 'Location', 'openbuilder' ); ?></strong></label><br>
@@ -143,11 +165,6 @@ class Custom_Code_Admin {
 		</p>
 		<p>
 			<label><input type="checkbox" name="openbuilder_ensure_jquery" value="1" <?php checked( in_array( 'ensure_jquery', $options, true ) ); ?>> <?php esc_html_e( 'Load jQuery before this code', 'openbuilder' ); ?></label>
-		</p>
-		<p>
-			<label for="openbuilder-code-conditions"><strong><?php esc_html_e( 'Conditions', 'openbuilder' ); ?></strong></label>
-			<textarea id="openbuilder-code-conditions" name="openbuilder_conditions" rows="4" class="widefat code" placeholder="include/general"><?php echo esc_textarea( implode( "\n", array_filter( $conditions, 'is_string' ) ) ); ?></textarea>
-			<span class="description"><?php esc_html_e( 'One rule per line, for example include/general, include/singular/page/12 or exclude/archive. Empty: every page.', 'openbuilder' ); ?></span>
 		</p>
 		<?php
 	}

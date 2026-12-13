@@ -551,3 +551,9 @@
 .ob-submissions__bulk-bar select { margin: 0; }
 .ob-table .ob-check { width: 28px; padding-right: 0; }
 .ob-table .ob-check input { margin: 0; }
+
+/* Conditions as a form field (custom code edit screen). */
+.ob-rules-field .ob-rules { margin: 12px 0; }
+.ob-rules-field .ob-rule { max-width: 860px; }
+.ob-rule--raw { grid-template-columns: 1fr 32px; background: var(--ob-bg); }
+.ob-rule--raw code { background: transparent; overflow-wrap: anywhere; }
