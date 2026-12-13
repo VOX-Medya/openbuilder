@@ -14,6 +14,18 @@ final class Icons {
 	const META = 'elementor_custom_icon_set_config';
 	const OPTION = 'elementor_custom_icon_sets_config';
 
+	/**
+	 * Catalog of this request, so one page load reads it once.
+	 *
+	 * @var array|null
+	 */
+	private static $catalog = null;
+
+	/** Forgets the catalog of this request (an icon set was saved, trashed or deleted). */
+	public static function flush() {
+		self::$catalog = null;
+	}
+
 	public function register() {
 		add_action( 'save_post_elementor_icons', array( $this, 'save' ) );
 		add_filter( 'elementor/icons_manager/additional_tabs', array( $this, 'tabs' ) );
@@ -40,11 +52,28 @@ final class Icons {
 			// Pro expects a JSON string, not a serialized PHP array.
 			update_post_meta( $id, self::META, wp_slash( wp_json_encode( $config ) ) );
 		}
-		$this->catalog();
+		$this->catalog( true );
 	}
 
-	/** Always rebuild from published records so trash/restore/title changes cannot stale the cache. */
-	public function catalog() {
+	/**
+	 * Icon sets keyed by name. Read from the stored option; rebuilt from the published records only when
+	 * asked to or when the option is missing. Every status change and deletion clears the option
+	 * (Manager::deleted), so trash, restore and title changes cannot leave it stale.
+	 *
+	 * @param bool $rebuild Whether to rebuild from the records.
+	 * @return array
+	 */
+	public function catalog( $rebuild = false ) {
+		if ( ! $rebuild ) {
+			if ( null !== self::$catalog ) {
+				return self::$catalog;
+			}
+			$stored = get_option( self::OPTION, null );
+			if ( is_array( $stored ) ) {
+				self::$catalog = $stored;
+				return $stored;
+			}
+		}
 		$sets = array();
 		foreach ( get_posts( array( 'post_type' => 'elementor_icons', 'post_status' => 'publish', 'numberposts' => -1 ) ) as $post ) {
 			$config = json_decode( (string) get_post_meta( $post->ID, self::META, true ), true );
@@ -61,6 +90,7 @@ final class Icons {
 		if ( get_option( self::OPTION ) !== $sets ) {
 			update_option( self::OPTION, $sets );
 		}
+		self::$catalog = $sets;
 		return $sets;
 	}
 

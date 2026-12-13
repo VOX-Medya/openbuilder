@@ -1,7 +1,7 @@
 <?php
 /**
  * Effects: sticky elements, motion effects, display conditions, scroll snap,
- * page transitions and custom code. Features only, no widgets.
+ * page transitions. Features only, no widgets. Custom code has its own family.
  *
  * @package OpenBuilder
  */
@@ -11,6 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 return array(
+	'module'  => 'effects',
 	'widgets' => array(),
 	'styles'  => array(
 		'e-sticky'    => array( 'file' => 'e-sticky.css' ),
@@ -35,6 +36,5 @@ return array(
 		\OpenBuilder\Widgets\Effects\Display_Conditions::class,
 		\OpenBuilder\Widgets\Effects\Scroll_Snap::class,
 		\OpenBuilder\Widgets\Effects\Page_Transitions::class,
-		\OpenBuilder\Widgets\Effects\Custom_Code::class,
 	),
 );

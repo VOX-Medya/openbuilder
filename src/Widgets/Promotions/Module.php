@@ -35,6 +35,25 @@ class Module {
 		add_action( 'elementor/editor/after_enqueue_scripts', array( $this, 'editor_assets' ) );
 		add_action( 'admin_enqueue_scripts', array( $this, 'admin_assets' ), 100 );
 		add_action( 'elementor/app/init', array( $this, 'admin_assets' ) );
+		add_action( 'elementor/element/after_section_end', array( $this, 'clean_common_base' ), 20 );
+	}
+
+	/**
+	 * The shared "common-base" control stack keeps the upgrade teasers that the feature modules
+	 * remove from "common" and "common-optimized". Removes the same ones there.
+	 *
+	 * @param \Elementor\Controls_Stack $element Control stack.
+	 */
+	public function clean_common_base( $element ) {
+		if ( ! is_object( $element ) || ! method_exists( $element, 'get_name' ) || 'common-base' !== $element->get_name() ) {
+			return;
+		}
+		$controls = $element->get_controls();
+		foreach ( array( 'display_conditions_pro', 'motion_effects_promotion_divider', 'mouse_effects_pro', 'scrolling_effects_pro', 'sticky_pro' ) as $id ) {
+			if ( isset( $controls[ $id ] ) ) {
+				$element->remove_control( $id );
+			}
+		}
 	}
 
 	/** This filter, unlike the copy-only promotion filters, has a visibility flag. */

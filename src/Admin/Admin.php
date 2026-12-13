@@ -244,15 +244,6 @@ class Admin {
 			);
 		}
 
-		if ( current_user_can( 'manage_options' ) ) {
-			add_submenu_page(
-				self::SLUG,
-				__( 'Display Conditions', 'openbuilder' ),
-				__( 'Display Conditions', 'openbuilder' ),
-				'manage_options',
-				'admin.php?page=' . self::SLUG . '-modules#ob-display-conditions'
-			);
-		}
 	}
 
 	/**
@@ -340,7 +331,6 @@ class Admin {
 		}
 		$order[] = self::SLUG . '-asset-settings';
 
-		$order[] = 'admin.php?page=' . self::SLUG . '-modules#ob-display-conditions';
 		$order[] = self::SLUG . '-modules';
 		$order[] = self::SLUG . '-migration';
 

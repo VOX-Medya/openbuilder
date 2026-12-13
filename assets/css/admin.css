@@ -541,3 +541,5 @@
 @media (max-width: 1100px) {
 	.ob-sidenav__item.is-active { border-block-end-color: var(--ob-primary); }
 }
+.ob-stat__link { font-size: 12px; font-weight: 600; color: var(--ob-primary); text-decoration: none; }
+.ob-stat__link:hover { text-decoration: underline; }

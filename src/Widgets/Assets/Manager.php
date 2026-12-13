@@ -38,6 +38,7 @@ final class Manager {
 		add_action( 'post_edit_form_tag', array( $this, 'form_encoding' ) );
 		add_action( 'admin_notices', array( $this, 'notice' ) );
 		add_action( 'transition_post_status', array( $this, 'invalidate' ), 10, 3 );
+		add_action( 'before_delete_post', array( $this, 'remove_icon_files' ), 5 );
 		add_action( 'before_delete_post', array( $this, 'deleted' ) );
 	}
 
@@ -128,9 +129,39 @@ final class Manager {
 		if ( 'elementor_font' === get_post_type( $id ) ) {
 			delete_option( Fonts::FONTS );
 			delete_option( Fonts::TYPES );
+			Fonts::flush();
 		} elseif ( 'elementor_icons' === get_post_type( $id ) ) {
 			delete_option( Icons::OPTION );
+			Icons::flush();
 		}
+	}
+
+	/**
+	 * Removes the extracted files of an icon set that is deleted for good.
+	 * Only a folder inside uploads/elementor/custom-icons is ever touched.
+	 *
+	 * @param int $id Post ID.
+	 */
+	public function remove_icon_files( $id ) {
+		if ( 'elementor_icons' !== get_post_type( $id ) ) {
+			return;
+		}
+		$path   = (string) get_post_meta( $id, '_elementor_icon_set_path', true );
+		$upload = wp_upload_dir();
+		$base   = realpath( trailingslashit( $upload['basedir'] ) . 'elementor/custom-icons' );
+		$real   = '' !== $path ? realpath( $path ) : false;
+		if ( ! $base || ! $real || $real === $base || ! is_dir( $real ) || 0 !== strpos( trailingslashit( $real ), trailingslashit( $base ) ) ) {
+			return;
+		}
+		$items = new \RecursiveIteratorIterator( new \RecursiveDirectoryIterator( $real, \FilesystemIterator::SKIP_DOTS ), \RecursiveIteratorIterator::CHILD_FIRST );
+		foreach ( $items as $item ) {
+			if ( $item->isLink() || $item->isFile() ) {
+				wp_delete_file( $item->getPathname() );
+			} elseif ( $item->isDir() ) {
+				rmdir( $item->getPathname() ); // phpcs:ignore WordPress.WP.AlternativeFunctions -- Empty folder inside the verified icon set folder.
+			}
+		}
+		rmdir( $real ); // phpcs:ignore WordPress.WP.AlternativeFunctions
 	}
 
 	/** Redirect carries a generic error only; uploaded content is never echoed. */

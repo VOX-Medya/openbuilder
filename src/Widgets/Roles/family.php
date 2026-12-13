@@ -4,7 +4,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 return array(
-	'module' => 'widgets',
+	'module' => '', // Role restrictions stay on whatever is switched off on the Modules screen.
 	'widgets' => array(),
 	'styles' => array(),
 	'scripts' => array(),

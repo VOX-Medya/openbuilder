@@ -44,6 +44,9 @@ $ob_features = $ob->feature_cards();
 			<?php $ob->icon( 'shield', 'ob-stat__icon', 22 ); ?>
 			<span class="ob-stat__value"><?php echo $ob_report ? esc_html( (int) $ob_report['health'] . '%' ) : '&ndash;'; ?></span>
 			<span class="ob-stat__label"><?php esc_html_e( 'Widgets covered', 'openbuilder' ); ?></span>
+			<?php if ( ! $ob_report && current_user_can( 'manage_options' ) ) : ?>
+				<a class="ob-stat__link" href="<?php echo esc_url( $ob->url( 'openbuilder-migration' ) ); ?>"><?php esc_html_e( 'Run the first scan', 'openbuilder' ); ?></a>
+			<?php endif; ?>
 		</div>
 		<div class="ob-stat ob-tone--sky">
 			<?php $ob->icon( 'modules', 'ob-stat__icon', 22 ); ?>

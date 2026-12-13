@@ -61,14 +61,5 @@ if ( ! defined( 'ABSPATH' ) ) {
 				<?php endif; ?>
 			</article>
 		<?php endforeach; ?>
-
-		<article class="ob-card ob-module" id="ob-display-conditions">
-			<div class="ob-card__head">
-				<span class="ob-badge-icon ob-tone--sky"><?php $ob->icon( 'filter', '', 20 ); ?></span>
-				<h2><?php esc_html_e( 'Display Conditions', 'openbuilder' ); ?></h2>
-				<span class="ob-pill ob-pill--mint"><?php esc_html_e( 'On', 'openbuilder' ); ?></span>
-			</div>
-			<p class="ob-muted"><?php esc_html_e( 'Show or hide any element by user, date, archive and other rules. Edit conditions from the element Advanced tab in the editor.', 'openbuilder' ); ?></p>
-		</article>
 	</section>
 </main>

@@ -4,6 +4,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 return array(
+	'module' => '',
 	'widgets' => array(),
 	'styles' => array(),
 	'scripts' => array(),

@@ -17,6 +17,18 @@ final class Fonts {
 	const TYPES = 'elementor_fonts_manager_font_types';
 	private $printed = array();
 
+	/**
+	 * Catalog of this request, so one page load reads it once.
+	 *
+	 * @var array|null
+	 */
+	private static $catalog = null;
+
+	/** Forgets the catalog of this request (a font was saved, trashed or deleted). */
+	public static function flush() {
+		self::$catalog = null;
+	}
+
 	public function register() {
 		add_action( 'save_post_elementor_font', array( $this, 'save' ) );
 		add_action( 'elementor/css-file/post/parse', array( $this, 'parse' ) );
@@ -158,15 +170,31 @@ final class Fonts {
 		update_post_meta( $id, self::FILES, $rows );
 		update_post_meta( $id, self::FACE, wp_slash( self::face( get_the_title( $id ), $rows ) ) );
 		wp_set_object_terms( $id, 'custom', 'elementor_font_type' );
-		$this->catalog();
+		$this->catalog( true );
 		// Invalidate Elementor's generated page CSS when an existing font changes.
 		if ( isset( \Elementor\Plugin::$instance->files_manager ) ) {
 			\Elementor\Plugin::$instance->files_manager->clear_cache();
 		}
 	}
 
-	/** Rebuild derived caches from published source records, as Pro does. */
-	public function catalog() {
+	/**
+	 * Fonts keyed by name. Read from the stored option; rebuilt from the published records only when
+	 * asked to or when the option is missing (saving, trashing and deleting a font clear it).
+	 *
+	 * @param bool $rebuild Whether to rebuild from the records.
+	 * @return array
+	 */
+	public function catalog( $rebuild = false ) {
+		if ( ! $rebuild ) {
+			if ( null !== self::$catalog ) {
+				return self::$catalog;
+			}
+			$stored = get_option( self::FONTS, null );
+			if ( is_array( $stored ) && is_array( get_option( self::TYPES, null ) ) ) {
+				self::$catalog = $stored;
+				return $stored;
+			}
+		}
 		$fonts = array();
 		$types = array();
 		foreach ( get_posts( array( 'post_type' => 'elementor_font', 'post_status' => 'publish', 'numberposts' => -1 ) ) as $post ) {
@@ -191,6 +219,7 @@ final class Fonts {
 		if ( get_option( self::TYPES ) !== $types ) {
 			update_option( self::TYPES, $types );
 		}
+		self::$catalog = $fonts;
 		return $fonts;
 	}
 

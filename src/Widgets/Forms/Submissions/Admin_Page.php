@@ -39,6 +39,20 @@ class Admin_Page {
 		add_action( 'admin_post_' . self::ACTION, array( $this, 'handle_action' ) );
 		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue' ) );
 		add_filter( 'admin_body_class', array( $this, 'body_class' ) );
+		add_action( 'admin_init', array( $this, 'redirect_promotion_page' ) );
+	}
+
+	/**
+	 * Elementor's own "Submissions" menu item opens this screen instead of the upgrade page.
+	 */
+	public function redirect_promotion_page() {
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only page check.
+		$page = isset( $_GET['page'] ) ? sanitize_key( wp_unslash( $_GET['page'] ) ) : '';
+		if ( 'e-form-submissions' !== $page || defined( 'ELEMENTOR_PRO_VERSION' ) || ! current_user_can( self::CAPABILITY ) ) {
+			return;
+		}
+		wp_safe_redirect( $this->url() );
+		exit;
 	}
 
 	/**

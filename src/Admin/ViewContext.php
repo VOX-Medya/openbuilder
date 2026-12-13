@@ -210,17 +210,6 @@ class ViewContext {
 		}
 
 		$items[] = array(
-			'id'          => 'display-conditions',
-			'label'       => __( 'Display Conditions', 'openbuilder' ),
-			'url'         => $this->url( 'openbuilder-modules' ) . '#ob-display-conditions',
-			'cap'         => 'manage_options',
-			'icon'        => 'dashicons-visibility',
-			'module'      => null,
-			'always_on'   => true,
-			'description' => __( 'Show or hide any element by user, date, archive and other rules — free.', 'openbuilder' ),
-		);
-
-		$items[] = array(
 			'id'          => 'openbuilder-modules',
 			'label'       => __( 'Modules', 'openbuilder' ),
 			'url'         => $this->url( 'openbuilder-modules' ),
@@ -290,18 +279,6 @@ class ViewContext {
 				'toggle'      => true,
 			);
 		}
-
-		$cards[] = array(
-			'id'          => 'display-conditions',
-			'title'       => __( 'Display Conditions', 'openbuilder' ),
-			'description' => __( 'Show or hide any element by user, date, archive and other rules — free.', 'openbuilder' ),
-			'icon'        => 'filter',
-			'tone'        => 'sky',
-			'active'      => true,
-			'planned'     => false,
-			'url'         => $this->url( 'openbuilder-modules' ) . '#ob-display-conditions',
-			'toggle'      => false,
-		);
 
 		return $cards;
 	}

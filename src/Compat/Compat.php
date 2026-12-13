@@ -81,9 +81,9 @@ class Compat {
 			( new LibraryModule() )->register();
 		}
 
-		if ( $this->modules->is_active( 'widgets' ) ) {
-			( new Registry() )->register();
-		}
+		// Always built: every family follows its own switch on the Modules screen (see Registry::families()).
+		( new Registry() )->register();
+		( new Experiments() )->register();
 
 		if ( $this->modules->is_active( 'dynamic-tags' ) || $this->modules->is_active( 'theme-builder' ) ) {
 			// Theme widgets depend on these tags, so they load with the theme builder too.

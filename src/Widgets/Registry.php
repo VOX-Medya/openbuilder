@@ -21,7 +21,8 @@ if ( ! defined( 'ABSPATH' ) ) {
  *  - scripts: handle => array( file, deps?, version? ). Files live in assets/js
  *             or assets/lib.
  *  - boot:    class names with a register() method (features, hooks).
- *  - module:  optional module slug that switches the family on and off.
+ *  - module:  module slug that switches the family on and off. Without this key the
+ *             family follows "widgets"; an empty string means it is always on.
  *
  * Families only add files, so they can be built side by side.
  */
@@ -58,12 +59,16 @@ final class Registry {
 		}
 
 		self::$families = array();
+		$modules        = new \OpenBuilder\Modules();
 		$files          = glob( __DIR__ . '/*/family.php' );
 		sort( $files );
 		foreach ( (array) $files as $file ) {
 			$config = include $file;
-			if ( is_array( $config ) && ! empty( $config['module'] ) && ! ( new \OpenBuilder\Modules() )->is_active( $config['module'] ) ) {
-				continue; // Switched off on the Modules screen.
+			if ( is_array( $config ) ) {
+				$module = array_key_exists( 'module', $config ) ? (string) $config['module'] : 'widgets';
+				if ( '' !== $module && ! $modules->is_active( $module ) ) {
+					continue; // Switched off on the Modules screen.
+				}
 			}
 			if ( is_array( $config ) ) {
 				self::$families[ basename( dirname( $file ) ) ] = $config + array(
@@ -83,6 +88,13 @@ final class Registry {
 		self::$families = apply_filters( 'openbuilder/widgets/families', self::$families );
 
 		return self::$families;
+	}
+
+	/**
+	 * Forgets the loaded families, so the next call reads the switches again.
+	 */
+	public static function reset() {
+		self::$families = null;
 	}
 
 	/**

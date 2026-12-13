@@ -41,7 +41,7 @@ final class Modules {
 			),
 			'widgets'       => array(
 				'title'       => __( 'Premium Widgets', 'openbuilder' ),
-				'description' => __( 'Menus, post lists, sliders, galleries, forms and more, with the names your pages already use.', 'openbuilder' ),
+				'description' => __( 'Menus, post lists, sliders, galleries, loop grids, WooCommerce and atomic widgets, with the names your pages already use. Forms, popups, effects, custom code and fonts have their own switches.', 'openbuilder' ),
 				'icon'        => 'widget',
 				'tone'        => 'mint',
 				'status'      => 'stable',
@@ -95,6 +95,13 @@ final class Modules {
 				'tone'        => 'rose',
 				'status'      => 'stable',
 			),
+			'effects'       => array(
+				'title'       => __( 'Effects & Display Conditions', 'openbuilder' ),
+				'description' => __( 'Motion effects, sticky elements, display conditions, scroll snap and page transitions. Edit them on the Advanced tab of any element.', 'openbuilder' ),
+				'icon'        => 'filter',
+				'tone'        => 'sky',
+				'status'      => 'stable',
+			),
 			'pro-hooks'     => array(
 				'title'       => __( 'Premium Add-on Hooks', 'openbuilder' ),
 				'description' => __( 'Keeps custom code and add-ons running that were written for the premium add-on\'s form, theme condition and popup hooks.', 'openbuilder' ),
@@ -136,6 +143,7 @@ final class Modules {
 			'popups'        => 'stable',
 			'custom-code'   => 'stable',
 			'custom-assets' => 'stable',
+			'effects'       => 'stable',
 			'pro-hooks'     => 'stable',
 		);
 

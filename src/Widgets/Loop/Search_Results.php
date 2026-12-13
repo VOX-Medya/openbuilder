@@ -135,7 +135,15 @@ class Search_Results {
 		$args = ( new Post_Query( $widget, 'search_query' ) )->build_args();
 		add_action( 'pre_get_posts', array( $this, 'narrow_main_search' ) );
 
-		$args['posts_per_page'] = -1;
+		/**
+		 * Filters how many results one live-search request may load. The premium add-on loads every match;
+		 * a public address should not be able to pull the whole site in one query. Return 0 for no limit.
+		 *
+		 * @param int                    $limit  Maximum number of posts.
+		 * @param \Elementor\Widget_Base $widget Search widget of the request.
+		 */
+		$limit                  = (int) apply_filters( 'openbuilder/search/max_results', 100, $widget );
+		$args['posts_per_page'] = $limit > 0 ? $limit : -1;
 		foreach ( $args as $key => $value ) {
 			$query->set( $key, $value );
 		}
