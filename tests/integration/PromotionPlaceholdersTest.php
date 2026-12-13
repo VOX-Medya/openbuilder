@@ -145,16 +145,22 @@ class PromotionPlaceholdersTest extends TestCase {
 			++$requests;
 			return new \WP_Error( 'ob_test', 'No network in this test.' );
 		};
-		$editor = wp_insert_user( array( 'user_login' => 'ob_promo_editor_' . uniqid(), 'user_pass' => wp_generate_password(), 'role' => 'editor' ) );
-		wp_set_current_user( $editor );
+		// An editor that exists only in memory (no id in the users table), so nothing is left behind on Multisite.
+		$previous             = $GLOBALS['current_user'] ?? null;
+		$editor               = new \WP_User();
+		$editor->ID           = PHP_INT_MAX;
+		$editor->roles        = array( 'editor' );
+		$editor->allcaps      = array_merge( get_role( 'editor' )->capabilities, array( 'editor' => true ) );
+		$GLOBALS['current_user'] = $editor;
+		$this->assertFalse( current_user_can( 'manage_options' ) );
+		$this->assertTrue( current_user_can( 'edit_posts' ) );
 		add_filter( 'pre_http_request', $count, 10, 3 );
 		try {
 			( new \OpenBuilder\Widgets\Promotions\Module() )->editor_settings( array() );
 		} finally {
 			remove_filter( 'pre_http_request', $count, 10 );
+			$GLOBALS['current_user'] = $previous;
 			wp_set_current_user( $user );
-			require_once ABSPATH . 'wp-admin/includes/user.php';
-			wp_delete_user( $editor );
 			$this->restore_feed_cache( $key, $saved );
 		}
 		$this->assertSame( 0, $requests );
