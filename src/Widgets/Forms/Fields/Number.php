@@ -44,21 +44,31 @@ class Number extends Field_Base {
 	 * {@inheritdoc}
 	 */
 	public function validation( $field, Form_Record $record, Ajax_Handler $handler ) {
-		$value = (int) $field['value'];
-		if ( ! empty( $field['field_max'] ) && $field['field_max'] < $value ) {
+		// A blank optional number has nothing to range-check (a blank required one fails the required check).
+		if ( '' === (string) $field['value'] || ! is_numeric( $field['value'] ) ) {
+			return;
+		}
+		$value = $field['value'] + 0;
+		if ( isset( $field['field_max'] ) && is_numeric( $field['field_max'] ) && $field['field_max'] < $value ) {
 			/* translators: %s: maximum value. */
 			$handler->add_error( $field['id'], sprintf( esc_html__( 'The value must be %s or less.', 'openbuilder' ), $field['field_max'] ) );
 		}
-		if ( ! empty( $field['field_min'] ) && $field['field_min'] > $value ) {
+		if ( isset( $field['field_min'] ) && is_numeric( $field['field_min'] ) && $field['field_min'] > $value ) {
 			/* translators: %s: minimum value. */
 			$handler->add_error( $field['id'], sprintf( esc_html__( 'The value must be %s or more.', 'openbuilder' ), $field['field_min'] ) );
 		}
 	}
 
 	/**
+	 * Keeps what was typed when it is a number (blank stays blank, decimals are not cut); anything else is dropped.
+	 *
 	 * {@inheritdoc}
 	 */
 	public function sanitize_field( $value, $field ) {
-		return intval( $value );
+		$value = is_string( $value ) ? trim( $value ) : $value;
+		if ( '' === $value || null === $value || ! is_numeric( $value ) ) {
+			return '';
+		}
+		return (string) ( $value + 0 );
 	}
 }
