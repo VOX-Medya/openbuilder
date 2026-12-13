@@ -122,6 +122,9 @@ class Hotspot extends Widget_Image {
 			$is_link   = ! empty( $item['hotspot_link']['url'] );
 			$tag       = $is_link ? 'a' : 'div';
 			$no_tip    = 'click' === $s['tooltip_trigger'] && $is_link;
+			// Items saved before the offsets existed (older Elementor) have none.
+			$offset_x_unit = isset( $item['hotspot_offset_x']['unit'] ) ? $item['hotspot_offset_x']['unit'] : '';
+			$offset_y_unit = isset( $item['hotspot_offset_y']['unit'] ) ? $item['hotspot_offset_y']['unit'] : '';
 
 			$key = $this->get_repeater_setting_key( 'hotspot', 'hotspots', $index );
 			$this->add_render_attribute(
@@ -131,8 +134,8 @@ class Hotspot extends Widget_Image {
 						'e-hotspot',
 						'elementor-repeater-item-' . $item['_id'],
 						$sequenced,
-						'%' === $item['hotspot_offset_x']['unit'] ? 'e-hotspot--position-' . $item['hotspot_horizontal'] : '',
-						'%' === $item['hotspot_offset_y']['unit'] ? 'e-hotspot--position-' . $item['hotspot_vertical'] : '',
+						'%' === $offset_x_unit ? 'e-hotspot--position-' . $item['hotspot_horizontal'] : '',
+						'%' === $offset_y_unit ? 'e-hotspot--position-' . $item['hotspot_vertical'] : '',
 						$is_link ? 'e-hotspot--link' : '',
 						$no_tip ? 'e-hotspot--no-tooltip' : '',
 					),
