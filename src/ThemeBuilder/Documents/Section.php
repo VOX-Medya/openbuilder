@@ -83,11 +83,11 @@ class Section extends Theme_Section_Document {
 		$this->add_control(
 			'location',
 			array(
-				'label'   => __( 'Location', 'openbuilder' ),
-				'type'    => Controls_Manager::SELECT,
-				'default' => $this->get_location(),
+				'label'        => __( 'Location', 'openbuilder' ),
+				'type'         => Controls_Manager::SELECT,
+				'default'      => $this->get_location(),
 				'save_default' => true,
-				'options' => $options,
+				'options'      => $options,
 			)
 		);
 

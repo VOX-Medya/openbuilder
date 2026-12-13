@@ -93,8 +93,8 @@ abstract class Theme_Page_Document extends Theme_Document {
 				'label'   => __( 'Page Layout', 'openbuilder' ),
 				'type'    => Controls_Manager::SELECT,
 				'options' => array(
-					''                                         => __( 'Default', 'openbuilder' ),
-					PageTemplatesModule::TEMPLATE_CANVAS        => __( 'Canvas', 'openbuilder' ),
+					''                                   => __( 'Default', 'openbuilder' ),
+					PageTemplatesModule::TEMPLATE_CANVAS => __( 'Canvas', 'openbuilder' ),
 					PageTemplatesModule::TEMPLATE_HEADER_FOOTER => __( 'Full Width', 'openbuilder' ),
 				),
 			)

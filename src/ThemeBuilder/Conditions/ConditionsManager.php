@@ -450,9 +450,9 @@ class ConditionsManager {
 			$template_id = apply_filters( 'elementor/theme/get_location_templates/template_id', $template_id, $location );
 
 			foreach ( (array) $conditions as $condition ) {
-				$parsed    = $this->parse_condition( $condition );
+				$parsed     = $this->parse_condition( $condition );
 				$is_include = 'include' === $parsed['type'];
-				$instance  = $this->get_condition( $parsed['name'] );
+				$instance   = $this->get_condition( $parsed['name'] );
 
 				if ( ! $instance ) {
 					continue;
