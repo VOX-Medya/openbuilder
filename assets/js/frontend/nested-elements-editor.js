@@ -24,7 +24,9 @@
 			elementor.modules.elements.types &&
 			elementor.modules.elements.types.NestedElementBase &&
 			window.$e &&
-			$e.components.get( 'nested-elements' )
+			$e.components.get( 'nested-elements' ) &&
+			$e.components.get( 'nested-elements' ).exports &&
+			$e.components.get( 'nested-elements' ).exports.NestedView
 		);
 	}
 
