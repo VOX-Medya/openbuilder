@@ -27,45 +27,45 @@ class Mailing_Services {
 	 * Site-wide credentials: option names as Elementor's settings page stores them (it adds "elementor_").
 	 */
 	const OPTIONS = array(
-		'mailchimp'		 => array( 'key' => 'pro_mailchimp_api_key' ),
-		'drip'			 => array( 'key' => 'pro_drip_api_token' ),
+		'mailchimp'      => array( 'key' => 'pro_mailchimp_api_key' ),
+		'drip'           => array( 'key' => 'pro_drip_api_token' ),
 		'activecampaign' => array(
 			'key' => 'pro_activecampaign_api_key',
 			'url' => 'pro_activecampaign_api_url',
 		),
-		'getresponse'	 => array( 'key' => 'pro_getresponse_api_key' ),
-		'convertkit'	 => array( 'key' => 'pro_convertkit_api_key' ),
-		'mailerlite'	 => array( 'key' => 'pro_mailerlite_api_key' ),
+		'getresponse'    => array( 'key' => 'pro_getresponse_api_key' ),
+		'convertkit'     => array( 'key' => 'pro_convertkit_api_key' ),
+		'mailerlite'     => array( 'key' => 'pro_mailerlite_api_key' ),
 	);
 
 	/**
 	 * Per-form credentials: setting IDs of the key source and of the custom values.
 	 */
 	const SETTINGS = array(
-		'mailchimp'		 => array(
+		'mailchimp'      => array(
 			'source' => 'mailchimp_api_key_source',
-			'key'	 => 'mailchimp_api_key',
+			'key'    => 'mailchimp_api_key',
 		),
-		'drip'			 => array(
+		'drip'           => array(
 			'source' => 'drip_api_token_source',
-			'key'	 => 'drip_custom_api_token',
+			'key'    => 'drip_custom_api_token',
 		),
 		'activecampaign' => array(
 			'source' => 'activecampaign_api_credentials_source',
-			'key'	 => 'activecampaign_api_key',
-			'url'	 => 'activecampaign_api_url',
+			'key'    => 'activecampaign_api_key',
+			'url'    => 'activecampaign_api_url',
 		),
-		'getresponse'	 => array(
+		'getresponse'    => array(
 			'source' => 'getresponse_api_key_source',
-			'key'	 => 'getresponse_custom_api_key',
+			'key'    => 'getresponse_custom_api_key',
 		),
-		'convertkit'	 => array(
+		'convertkit'     => array(
 			'source' => 'convertkit_api_key_source',
-			'key'	 => 'convertkit_custom_api_key',
+			'key'    => 'convertkit_custom_api_key',
 		),
-		'mailerlite'	 => array(
+		'mailerlite'     => array(
 			'source' => 'mailerlite_api_key_source',
-			'key'	 => 'mailerlite_custom_api_key',
+			'key'    => 'mailerlite_custom_api_key',
 		),
 	);
 
@@ -89,7 +89,7 @@ class Mailing_Services {
 
 		$field = function ( $label ) {
 			return array(
-				'label'		 => $label,
+				'label'      => $label,
 				'field_args' => array( 'type' => 'text' ),
 			);
 		};
@@ -103,13 +103,13 @@ class Mailing_Services {
 					echo '<p>' . esc_html__( 'Site-wide API keys for the form actions. A form uses them when its "API key" setting is "Default". Leave a service empty if you do not use it.', 'openbuilder' ) . '</p>';
 				},
 				'fields'   => array(
-					self::OPTIONS['mailchimp']['key']	   => $field( esc_html__( 'Mailchimp API key', 'openbuilder' ) ),
-					self::OPTIONS['drip']['key']		   => $field( esc_html__( 'Drip API token', 'openbuilder' ) ),
+					self::OPTIONS['mailchimp']['key']      => $field( esc_html__( 'Mailchimp API key', 'openbuilder' ) ),
+					self::OPTIONS['drip']['key']           => $field( esc_html__( 'Drip API token', 'openbuilder' ) ),
 					self::OPTIONS['activecampaign']['key'] => $field( esc_html__( 'ActiveCampaign API key', 'openbuilder' ) ),
 					self::OPTIONS['activecampaign']['url'] => $field( esc_html__( 'ActiveCampaign API URL', 'openbuilder' ) ),
-					self::OPTIONS['getresponse']['key']	   => $field( esc_html__( 'GetResponse API key', 'openbuilder' ) ),
-					self::OPTIONS['convertkit']['key']	   => $field( esc_html__( 'ConvertKit (Kit) API key', 'openbuilder' ) ),
-					self::OPTIONS['mailerlite']['key']	   => $field( esc_html__( 'MailerLite API key', 'openbuilder' ) ),
+					self::OPTIONS['getresponse']['key']    => $field( esc_html__( 'GetResponse API key', 'openbuilder' ) ),
+					self::OPTIONS['convertkit']['key']     => $field( esc_html__( 'ConvertKit (Kit) API key', 'openbuilder' ) ),
+					self::OPTIONS['mailerlite']['key']     => $field( esc_html__( 'MailerLite API key', 'openbuilder' ) ),
 				),
 			)
 		);
@@ -118,7 +118,7 @@ class Mailing_Services {
 	/**
 	 * Sends one submission to a service. Throws when the service did not take it.
 	 *
-	 * @param string								 $service Service name.
+	 * @param string                                 $service Service name.
 	 * @param \OpenBuilder\Widgets\Forms\Form_Record $record  Submission.
 	 * @throws \Exception With a short reason an editor can act on.
 	 */
@@ -159,14 +159,14 @@ class Mailing_Services {
 	 * Credentials of a form: its own, or the site-wide ones.
 	 *
 	 * @param string $service  Service name.
-	 * @param array	 $settings Form settings (or the values the editor sent).
+	 * @param array  $settings Form settings (or the values the editor sent).
 	 * @return array key and, for ActiveCampaign, url.
 	 * @throws \Exception When a value is missing.
 	 */
 	public static function credentials( $service, array $settings ) {
-		$ids	= self::SETTINGS[ $service ];
+		$ids    = self::SETTINGS[ $service ];
 		$custom = isset( $settings[ $ids['source'] ] ) && 'custom' === $settings[ $ids['source'] ];
-		$out	= array();
+		$out    = array();
 
 		foreach ( self::OPTIONS[ $service ] as $part => $option ) {
 			$value = $custom
@@ -186,11 +186,11 @@ class Mailing_Services {
 	 * Values of the mapped fields, keyed by the service's field ID. Blank values are left out; zero is kept.
 	 *
 	 * @param \OpenBuilder\Widgets\Forms\Form_Record $record  Submission.
-	 * @param string								 $setting Field map setting.
+	 * @param string                                 $setting Field map setting.
 	 * @return array
 	 */
 	private static function mapped( $record, $setting ) {
-		$out	= array();
+		$out    = array();
 		$fields = (array) $record->get( 'fields' );
 		foreach ( (array) $record->get_form_settings( $setting ) as $item ) {
 			if ( ! is_array( $item ) || empty( $item['remote_id'] ) || empty( $item['local_id'] ) || ! isset( $fields[ $item['local_id'] ]['value'] ) ) {
@@ -222,11 +222,11 @@ class Mailing_Services {
 	/**
 	 * One HTTP request. Returns the status code and the decoded body.
 	 *
-	 * @param string	   $method	Method.
-	 * @param string	   $url		Address.
-	 * @param array		   $headers Headers.
-	 * @param string|array $body	Body, or null.
-	 * @param int[]		   $ok		Status codes that count as success.
+	 * @param string       $method  Method.
+	 * @param string       $url     Address.
+	 * @param array        $headers Headers.
+	 * @param string|array $body    Body, or null.
+	 * @param int[]        $ok      Status codes that count as success.
 	 * @return array code, body.
 	 * @throws \Exception On a connection error or any other status.
 	 */
@@ -300,7 +300,7 @@ class Mailing_Services {
 	private static function mailchimp_headers( $key ) {
 		return array(
 			'Authorization' => 'Basic ' . base64_encode( 'user:' . $key ), // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions -- HTTP basic authentication.
-			'Content-Type'	=> 'application/json; charset=utf-8',
+			'Content-Type'  => 'application/json; charset=utf-8',
 		);
 	}
 
@@ -308,7 +308,7 @@ class Mailing_Services {
 	 * Adds or updates a Mailchimp audience member, with groups, tags and double opt-in.
 	 *
 	 * @param \OpenBuilder\Widgets\Forms\Form_Record $record   Submission.
-	 * @param array									 $settings Form settings.
+	 * @param array                                  $settings Form settings.
 	 * @throws \Exception On failure.
 	 */
 	private static function send_mailchimp( $record, array $settings ) {
@@ -326,12 +326,12 @@ class Mailing_Services {
 	/**
 	 * The Mailchimp call itself, shared with the atomic form.
 	 *
-	 * @param string   $key	   API key.
+	 * @param string   $key    API key.
 	 * @param string   $list   Audience ID.
-	 * @param array	   $fields Values by merge tag, with the address under "email".
+	 * @param array    $fields Values by merge tag, with the address under "email".
 	 * @param string[] $groups Interest IDs.
 	 * @param string[] $tags   Tag names.
-	 * @param bool	   $double Whether new members confirm by email first.
+	 * @param bool     $double Whether new members confirm by email first.
 	 * @throws \Exception On failure.
 	 */
 	public static function mailchimp_subscribe( $key, $list, array $fields, array $groups, array $tags, $double ) {
@@ -344,8 +344,8 @@ class Mailing_Services {
 		unset( $fields['email'] );
 
 		$headers = self::mailchimp_headers( $key );
-		$member	 = $base . 'lists/' . $list . '/members/' . md5( strtolower( $email ) );
-		$body	 = array(
+		$member  = $base . 'lists/' . $list . '/members/' . md5( strtolower( $email ) );
+		$body    = array(
 			'email_address' => $email,
 			'status_if_new' => $double ? 'pending' : 'subscribed',
 		);
@@ -391,7 +391,7 @@ class Mailing_Services {
 				$set = array();
 				foreach ( array_unique( array_merge( $current, $tags ) ) as $name ) {
 					$set[] = array(
-						'name'	 => $name,
+						'name'   => $name,
 						'status' => 'active',
 					);
 				}
@@ -411,7 +411,7 @@ class Mailing_Services {
 	private static function drip_headers( $token ) {
 		return array(
 			'Authorization' => 'Basic ' . base64_encode( $token . ':' ), // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions -- HTTP basic authentication.
-			'Content-Type'	=> 'application/vnd.api+json',
+			'Content-Type'  => 'application/vnd.api+json',
 		);
 	}
 
@@ -419,7 +419,7 @@ class Mailing_Services {
 	 * Creates or updates a Drip subscriber.
 	 *
 	 * @param \OpenBuilder\Widgets\Forms\Form_Record $record   Submission.
-	 * @param array									 $settings Form settings.
+	 * @param array                                  $settings Form settings.
 	 * @throws \Exception On failure.
 	 */
 	private static function send_drip( $record, array $settings ) {
@@ -428,13 +428,13 @@ class Mailing_Services {
 			throw new \Exception( 'Integration requires an email field.' );
 		}
 		$credentials = self::credentials( 'drip', $settings );
-		$account	 = isset( $settings['drip_account'] ) ? (string) $settings['drip_account'] : '';
+		$account     = isset( $settings['drip_account'] ) ? (string) $settings['drip_account'] : '';
 		if ( ! preg_match( '/^\d+$/', $account ) ) {
 			throw new \Exception( 'Integration requires a selected account.' );
 		}
 
 		$subscriber = array(
-			'email'		 => $map['email'],
+			'email'      => $map['email'],
 			'ip_address' => Module::client_ip(),
 		);
 		if ( ! empty( $settings['tags'] ) && is_string( $settings['tags'] ) ) {
@@ -472,9 +472,9 @@ class Mailing_Services {
 	/**
 	 * Address of an ActiveCampaign API action.
 	 *
-	 * @param array	 $credentials key and url.
-	 * @param string $action	  API action.
-	 * @param array	 $query		  More query arguments.
+	 * @param array  $credentials key and url.
+	 * @param string $action      API action.
+	 * @param array  $query       More query arguments.
 	 * @return string
 	 * @throws \Exception When the account address is not a web address.
 	 */
@@ -489,7 +489,7 @@ class Mailing_Services {
 				array(
 					'api_action' => $action,
 					'api_output' => 'json',
-					'api_key'	 => $credentials['key'],
+					'api_key'    => $credentials['key'],
 				) + $query
 			),
 			trailingslashit( $base ) . 'admin/api.php'
@@ -500,18 +500,18 @@ class Mailing_Services {
 	 * Adds or updates an ActiveCampaign contact and puts it on the list.
 	 *
 	 * @param \OpenBuilder\Widgets\Forms\Form_Record $record   Submission.
-	 * @param array									 $settings Form settings.
+	 * @param array                                  $settings Form settings.
 	 * @throws \Exception On failure.
 	 */
 	private static function send_activecampaign( $record, array $settings ) {
 		$contact = self::mapped( $record, 'activecampaign_fields_map' );
-		$list	 = isset( $settings['activecampaign_list'] ) ? (string) $settings['activecampaign_list'] : '';
+		$list    = isset( $settings['activecampaign_list'] ) ? (string) $settings['activecampaign_list'] : '';
 		if ( empty( $contact['email'] ) || ! preg_match( '/^\d+$/', $list ) ) {
 			throw new \Exception( 'Integration requires an email field and a selected list.' );
 		}
 		$credentials = self::credentials( 'activecampaign', $settings );
 
-		$contact['ip4']				   = Module::client_ip();
+		$contact['ip4']                = Module::client_ip();
 		$contact[ 'p[' . $list . ']' ] = $list;
 		if ( ! empty( $settings['activecampaign_tags'] ) && is_string( $settings['activecampaign_tags'] ) ) {
 			$contact['tags'] = $settings['activecampaign_tags'];
@@ -546,7 +546,7 @@ class Mailing_Services {
 	 * Adds a GetResponse contact. A contact that is already on the list counts as done.
 	 *
 	 * @param \OpenBuilder\Widgets\Forms\Form_Record $record   Submission.
-	 * @param array									 $settings Form settings.
+	 * @param array                                  $settings Form settings.
 	 * @throws \Exception On failure.
 	 */
 	private static function send_getresponse( $record, array $settings ) {
@@ -561,7 +561,7 @@ class Mailing_Services {
 		$credentials = self::credentials( 'getresponse', $settings );
 
 		$contact = array(
-			'email'				=> $map['email'],
+			'email'             => $map['email'],
 			'customFieldValues' => array(),
 		);
 		if ( ! empty( $map['name'] ) ) {
@@ -573,7 +573,7 @@ class Mailing_Services {
 			}
 			$contact['customFieldValues'][] = array(
 				'customFieldId' => $id,
-				'value'			=> array_values( (array) $value ),
+				'value'         => array_values( (array) $value ),
 			);
 		}
 		if ( isset( $settings['getresponse_dayofcycle'] ) && '' !== $settings['getresponse_dayofcycle'] ) {
@@ -591,7 +591,7 @@ class Mailing_Services {
 	 * Subscribes an address to a ConvertKit form.
 	 *
 	 * @param \OpenBuilder\Widgets\Forms\Form_Record $record   Submission.
-	 * @param array									 $settings Form settings.
+	 * @param array                                  $settings Form settings.
 	 * @throws \Exception On failure.
 	 */
 	private static function send_convertkit( $record, array $settings ) {
@@ -607,7 +607,7 @@ class Mailing_Services {
 
 		$subscriber = array(
 			'api_key' => $credentials['key'],
-			'email'	  => $map['email'],
+			'email'   => $map['email'],
 		);
 		if ( ! empty( $map['first_name'] ) ) {
 			$subscriber['first_name'] = $map['first_name'];
@@ -647,13 +647,13 @@ class Mailing_Services {
 		if ( self::mailerlite_is_new( $key ) ) {
 			return array(
 				'Authorization' => 'Bearer ' . $key,
-				'Content-Type'	=> 'application/json',
-				'Accept'		=> 'application/json',
+				'Content-Type'  => 'application/json',
+				'Accept'        => 'application/json',
 			);
 		}
 		return array(
 			'X-MailerLite-ApiKey' => $key,
-			'Content-Type'		  => 'application/json',
+			'Content-Type'        => 'application/json',
 		);
 	}
 
@@ -661,7 +661,7 @@ class Mailing_Services {
 	 * Adds a subscriber to a MailerLite group, on MailerLite Classic or the current platform.
 	 *
 	 * @param \OpenBuilder\Widgets\Forms\Form_Record $record   Submission.
-	 * @param array									 $settings Form settings.
+	 * @param array                                  $settings Form settings.
 	 * @throws \Exception On failure.
 	 */
 	private static function send_mailerlite( $record, array $settings ) {
@@ -682,10 +682,10 @@ class Mailing_Services {
 
 		if ( self::mailerlite_is_new( $credentials['key'] ) ) {
 			$subscriber = array(
-				'email'	 => $email,
+				'email'  => $email,
 				'groups' => array( $group ),
 			);
-			$fields		= $map + ( '' !== $name ? array( 'name' => $name ) : array() );
+			$fields     = $map + ( '' !== $name ? array( 'name' => $name ) : array() );
 			if ( $fields ) {
 				$subscriber['fields'] = $fields;
 			}
@@ -698,7 +698,7 @@ class Mailing_Services {
 
 		$subscriber = array(
 			'email' => $email,
-			'name'	=> $name,
+			'name'  => $name,
 		);
 		if ( $map ) {
 			$subscriber['fields'] = $map;
@@ -715,7 +715,7 @@ class Mailing_Services {
 	 * Adds a subscriber through MailPoet 2 on the same site.
 	 *
 	 * @param \OpenBuilder\Widgets\Forms\Form_Record $record   Submission.
-	 * @param array									 $settings Form settings.
+	 * @param array                                  $settings Form settings.
 	 * @throws \Exception On failure.
 	 */
 	private static function send_mailpoet( $record, array $settings ) {
@@ -727,7 +727,7 @@ class Mailing_Services {
 			throw new \Exception( 'Integration requires an email field.' );
 		}
 		$subscriber = array(
-			'user'		=> $map,
+			'user'      => $map,
 			'user_list' => array( 'list_ids' => isset( $settings['mailpoet_lists'] ) ? (array) $settings['mailpoet_lists'] : array() ),
 		);
 		\WYSIJA::get( 'user', 'helper' )->addSubscriber( $subscriber );
@@ -737,7 +737,7 @@ class Mailing_Services {
 	 * Adds a subscriber through MailPoet 3 on the same site, or puts an existing one on the lists.
 	 *
 	 * @param \OpenBuilder\Widgets\Forms\Form_Record $record   Submission.
-	 * @param array									 $settings Form settings.
+	 * @param array                                  $settings Form settings.
 	 * @throws \Exception On failure.
 	 */
 	private static function send_mailpoet3( $record, array $settings ) {
@@ -771,30 +771,30 @@ class Mailing_Services {
 	 * Lists (and, where the service has them, fields, groups and tags) for the form editor.
 	 *
 	 * @param string $service  Service name.
-	 * @param array	 $settings Values of the credential settings, and the chosen list under "list".
+	 * @param array  $settings Values of the credential settings, and the chosen list under "list".
 	 * @return array lists, fields, groups, tags.
 	 * @throws \Exception On failure.
 	 */
 	public static function editor_data( $service, array $settings ) {
 		$email = array(
-			'remote_id'		  => 'email',
-			'remote_label'	  => __( 'Email', 'openbuilder' ),
-			'remote_type'	  => 'email',
+			'remote_id'       => 'email',
+			'remote_label'    => __( 'Email', 'openbuilder' ),
+			'remote_type'     => 'email',
 			'remote_required' => true,
 		);
 		$text  = function ( $id, $label ) {
 			return array(
-				'remote_id'		  => (string) $id,
-				'remote_label'	  => (string) $label,
-				'remote_type'	  => 'text',
+				'remote_id'       => (string) $id,
+				'remote_label'    => (string) $label,
+				'remote_type'     => 'text',
 				'remote_required' => false,
 			);
 		};
 		$out   = array(
-			'lists'	 => array(),
+			'lists'  => array(),
 			'fields' => array( $email ),
 			'groups' => array(),
-			'tags'	 => array(),
+			'tags'   => array(),
 		);
 
 		if ( 'mailpoet3' === $service ) {
@@ -807,10 +807,10 @@ class Mailing_Services {
 			}
 			$out['fields'] = array();
 			foreach ( (array) $api->getSubscriberFields() as $field ) {
-				$row					= $text( $field['id'], $field['name'] );
-				$row['remote_type']		= 'email' === $field['id'] ? 'email' : 'text';
+				$row                    = $text( $field['id'], $field['name'] );
+				$row['remote_type']     = 'email' === $field['id'] ? 'email' : 'text';
 				$row['remote_required'] = 'email' === $field['id'];
-				$out['fields'][]		= $row;
+				$out['fields'][]        = $row;
 			}
 			return $out;
 		}
@@ -830,23 +830,23 @@ class Mailing_Services {
 			throw new \Exception( 'Unknown service.' );
 		}
 		$credentials = self::credentials( $service, $settings );
-		$key		 = $credentials['key'];
-		$list		 = isset( $settings['list'] ) && is_string( $settings['list'] ) ? $settings['list'] : '';
+		$key         = $credentials['key'];
+		$list        = isset( $settings['list'] ) && is_string( $settings['list'] ) ? $settings['list'] : '';
 
 		switch ( $service ) {
 			case 'mailchimp':
-				$base	 = self::mailchimp_base( $key );
+				$base    = self::mailchimp_base( $key );
 				$headers = self::mailchimp_headers( $key );
-				$result	 = self::request( 'GET', $base . 'lists?count=999&fields=lists.id,lists.name', $headers, null, array( 200 ) );
+				$result  = self::request( 'GET', $base . 'lists?count=999&fields=lists.id,lists.name', $headers, null, array( 200 ) );
 				foreach ( isset( $result['body']['lists'] ) ? (array) $result['body']['lists'] : array() as $item ) {
 					$out['lists'][ (string) $item['id'] ] = $item['name'];
 				}
 				if ( preg_match( '/^[A-Za-z0-9]+$/', $list ) ) {
 					$result = self::request( 'GET', $base . 'lists/' . $list . '/merge-fields?count=999', $headers, null, array( 200 ) );
 					foreach ( isset( $result['body']['merge_fields'] ) ? (array) $result['body']['merge_fields'] : array() as $field ) {
-						$row					= $text( $field['tag'], $field['name'] );
+						$row                    = $text( $field['tag'], $field['name'] );
 						$row['remote_required'] = ! empty( $field['required'] );
-						$out['fields'][]		= $row;
+						$out['fields'][]        = $row;
 					}
 					$result = self::request( 'GET', $base . 'lists/' . $list . '/interest-categories?count=999', $headers, null, array( 200 ) );
 					foreach ( isset( $result['body']['categories'] ) ? (array) $result['body']['categories'] : array() as $category ) {
@@ -873,26 +873,26 @@ class Mailing_Services {
 					}
 				}
 				$out['fields'] = array( $email, $text( 'first_name', __( 'First name', 'openbuilder' ) ), $text( 'last_name', __( 'Last name', 'openbuilder' ) ), $text( 'phone', __( 'Phone', 'openbuilder' ) ), $text( 'orgname', __( 'Organization', 'openbuilder' ) ) );
-				$result		   = self::request( 'GET', self::activecampaign_url( $credentials, 'list_field_view', array( 'ids' => 'all' ) ), array(), null, array( 200 ) );
+				$result        = self::request( 'GET', self::activecampaign_url( $credentials, 'list_field_view', array( 'ids' => 'all' ) ), array(), null, array( 200 ) );
 				foreach ( $result['body'] as $field ) {
 					if ( is_array( $field ) && isset( $field['id'], $field['title'] ) ) {
-						$row					= $text( 'field[' . $field['id'] . ',0]', $field['title'] );
+						$row                    = $text( 'field[' . $field['id'] . ',0]', $field['title'] );
 						$row['remote_required'] = ! empty( $field['isrequired'] );
-						$out['fields'][]		= $row;
+						$out['fields'][]        = $row;
 					}
 				}
 				break;
 
 			case 'getresponse':
 				$headers = self::getresponse_headers( $key );
-				$result	 = self::request( 'GET', 'https://api.getresponse.com/v3/campaigns?perPage=1000', $headers, null, array( 200 ) );
+				$result  = self::request( 'GET', 'https://api.getresponse.com/v3/campaigns?perPage=1000', $headers, null, array( 200 ) );
 				foreach ( $result['body'] as $item ) {
 					if ( is_array( $item ) && isset( $item['campaignId'], $item['name'] ) ) {
 						$out['lists'][ (string) $item['campaignId'] ] = $item['name'];
 					}
 				}
 				$out['fields'][] = $text( 'name', __( 'Name', 'openbuilder' ) );
-				$result			 = self::request( 'GET', 'https://api.getresponse.com/v3/custom-fields?perPage=1000', $headers, null, array( 200 ) );
+				$result          = self::request( 'GET', 'https://api.getresponse.com/v3/custom-fields?perPage=1000', $headers, null, array( 200 ) );
 				foreach ( $result['body'] as $field ) {
 					if ( is_array( $field ) && isset( $field['customFieldId'], $field['name'] ) ) {
 						$out['fields'][] = $text( $field['customFieldId'], $field['name'] );
@@ -901,7 +901,7 @@ class Mailing_Services {
 				break;
 
 			case 'convertkit':
-				$query	= '?api_key=' . rawurlencode( $key );
+				$query  = '?api_key=' . rawurlencode( $key );
 				$result = self::request( 'GET', 'https://api.convertkit.com/v3/forms' . $query, array(), null, array( 200 ) );
 				foreach ( isset( $result['body']['forms'] ) ? (array) $result['body']['forms'] : array() as $item ) {
 					$out['lists'][ (string) $item['id'] ] = $item['name'];
@@ -957,9 +957,9 @@ class Mailing_Services {
 		$service  = isset( $_POST['service'] ) ? sanitize_key( wp_unslash( $_POST['service'] ) ) : '';
 		$settings = array( 'list' => isset( $_POST['list'] ) ? sanitize_text_field( wp_unslash( $_POST['list'] ) ) : '' );
 		if ( isset( self::SETTINGS[ $service ] ) ) {
-			$ids						= self::SETTINGS[ $service ];
+			$ids                        = self::SETTINGS[ $service ];
 			$settings[ $ids['source'] ] = isset( $_POST['source'] ) && 'custom' === $_POST['source'] ? 'custom' : 'default';
-			$settings[ $ids['key'] ]	= isset( $_POST['key'] ) ? sanitize_text_field( wp_unslash( $_POST['key'] ) ) : '';
+			$settings[ $ids['key'] ]    = isset( $_POST['key'] ) ? sanitize_text_field( wp_unslash( $_POST['key'] ) ) : '';
 			if ( isset( $ids['url'] ) ) {
 				$settings[ $ids['url'] ] = isset( $_POST['url'] ) ? esc_url_raw( wp_unslash( $_POST['url'] ) ) : '';
 			}

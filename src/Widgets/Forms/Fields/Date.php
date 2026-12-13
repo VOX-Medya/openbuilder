@@ -47,7 +47,10 @@ class Date extends Field_Base {
 		if ( isset( $item['use_native_date'] ) && 'yes' === $item['use_native_date'] ) {
 			$form->add_render_attribute( $key, 'class', 'elementor-use-native' );
 		}
-		foreach ( array( 'min' => 'min_date', 'max' => 'max_date' ) as $attribute => $setting ) {
+		foreach ( array(
+			'min' => 'min_date',
+			'max' => 'max_date',
+		) as $attribute => $setting ) {
 			if ( ! empty( $item[ $setting ] ) ) {
 				$form->add_render_attribute( $key, $attribute, esc_attr( $item[ $setting ] ) );
 			}

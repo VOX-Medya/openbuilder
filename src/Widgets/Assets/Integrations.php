@@ -11,9 +11,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 final class Integrations {
-	const ADOBE = 'elementor_typekit-kit-id';
+	const ADOBE      = 'elementor_typekit-kit-id';
 	const ADOBE_DATA = 'elementor_typekit-data';
-	const AWESOME = 'elementor_font_awesome_pro_kit_id';
+	const AWESOME    = 'elementor_font_awesome_pro_kit_id';
 
 	public function register() {
 		add_action( 'admin_menu', array( $this, 'menu' ), 60 );
@@ -46,7 +46,7 @@ final class Integrations {
 			wp_die( esc_html__( 'Access denied.', 'openbuilder' ), '', array( 'response' => 403 ) );
 		}
 		check_admin_referer( 'openbuilder-asset-settings' );
-		$adobe = self::id( isset( $_POST['adobe_id'] ) ? wp_unslash( $_POST['adobe_id'] ) : '' );
+		$adobe   = self::id( isset( $_POST['adobe_id'] ) ? wp_unslash( $_POST['adobe_id'] ) : '' );
 		$awesome = self::id( isset( $_POST['awesome_id'] ) ? wp_unslash( $_POST['awesome_id'] ) : '' );
 		if ( get_option( self::ADOBE, '' ) !== $adobe ) {
 			delete_option( self::ADOBE_DATA );
@@ -56,8 +56,14 @@ final class Integrations {
 		$status = 'saved';
 		// Remote synchronization is an explicit administrator action, never a page-load side effect.
 		if ( $adobe && isset( $_POST['sync_adobe'] ) ) {
-			$result = wp_safe_remote_get( 'https://typekit.com/api/v1/json/kits/' . rawurlencode( $adobe ) . '/published', array( 'timeout' => 15, 'limit_response_size' => MB_IN_BYTES ) );
-			$body = is_wp_error( $result ) ? null : json_decode( wp_remote_retrieve_body( $result ), true );
+			$result = wp_safe_remote_get(
+				'https://typekit.com/api/v1/json/kits/' . rawurlencode( $adobe ) . '/published',
+				array(
+					'timeout'             => 15,
+					'limit_response_size' => MB_IN_BYTES,
+				)
+			);
+			$body   = is_wp_error( $result ) ? null : json_decode( wp_remote_retrieve_body( $result ), true );
 			if ( ! is_wp_error( $result ) && 200 === wp_remote_retrieve_response_code( $result ) && isset( $body['kit']['families'] ) && is_array( $body['kit']['families'] ) ) {
 				$fonts = array();
 				foreach ( $body['kit']['families'] as $family ) {
@@ -71,7 +77,15 @@ final class Integrations {
 				$status = 'sync-error';
 			}
 		}
-		wp_safe_redirect( add_query_arg( array( 'page' => 'openbuilder-asset-settings', 'asset_status' => $status ), admin_url( 'admin.php' ) ) );
+		wp_safe_redirect(
+			add_query_arg(
+				array(
+					'page'         => 'openbuilder-asset-settings',
+					'asset_status' => $status,
+				),
+				admin_url( 'admin.php' )
+			)
+		);
 		exit;
 	}
 
@@ -91,12 +105,41 @@ final class Integrations {
 		if ( ! self::id( get_option( self::AWESOME, '' ) ) ) {
 			return $tabs;
 		}
-		$catalog = require __DIR__ . '/icon-names.php';
-		$prefixes = array( 'regular' => 'far', 'solid' => 'fas', 'brands' => 'fab', 'light' => 'fal', 'duotone' => 'fad' );
-		$label_icons = array( 'regular' => 'fab fa-font-awesome-alt', 'solid' => 'fab fa-font-awesome', 'brands' => 'fab fa-font-awesome-flag', 'light' => 'fal fa-flag', 'duotone' => 'fad fa-flag' );
-		$labels = array( 'regular' => __( 'Font Awesome - Regular Pro', 'openbuilder' ), 'solid' => __( 'Font Awesome - Solid Pro', 'openbuilder' ), 'brands' => __( 'Font Awesome - Brands Pro', 'openbuilder' ), 'light' => __( 'Font Awesome - Light Pro', 'openbuilder' ), 'duotone' => __( 'Font Awesome - Duotone Pro', 'openbuilder' ) );
+		$catalog     = require __DIR__ . '/icon-names.php';
+		$prefixes    = array(
+			'regular' => 'far',
+			'solid'   => 'fas',
+			'brands'  => 'fab',
+			'light'   => 'fal',
+			'duotone' => 'fad',
+		);
+		$label_icons = array(
+			'regular' => 'fab fa-font-awesome-alt',
+			'solid'   => 'fab fa-font-awesome',
+			'brands'  => 'fab fa-font-awesome-flag',
+			'light'   => 'fal fa-flag',
+			'duotone' => 'fad fa-flag',
+		);
+		$labels      = array(
+			'regular' => __( 'Font Awesome - Regular Pro', 'openbuilder' ),
+			'solid'   => __( 'Font Awesome - Solid Pro', 'openbuilder' ),
+			'brands'  => __( 'Font Awesome - Brands Pro', 'openbuilder' ),
+			'light'   => __( 'Font Awesome - Light Pro', 'openbuilder' ),
+			'duotone' => __( 'Font Awesome - Duotone Pro', 'openbuilder' ),
+		);
 		foreach ( $prefixes as $style => $prefix ) {
-			$tabs[ 'fa-' . $style ] = array( 'name' => 'fa-' . $style, 'label' => $labels[ $style ], 'url' => false, 'enqueue' => false, 'prefix' => 'fa-', 'displayPrefix' => $prefix, 'labelIcon' => $label_icons[ $style ], 'ver' => '5.15.1-pro', 'native' => true, 'icons' => explode( ' ', $catalog[ $style ] ) );
+			$tabs[ 'fa-' . $style ] = array(
+				'name'          => 'fa-' . $style,
+				'label'         => $labels[ $style ],
+				'url'           => false,
+				'enqueue'       => false,
+				'prefix'        => 'fa-',
+				'displayPrefix' => $prefix,
+				'labelIcon'     => $label_icons[ $style ],
+				'ver'           => '5.15.1-pro',
+				'native'        => true,
+				'icons'         => explode( ' ', $catalog[ $style ] ),
+			);
 		}
 		return $tabs;
 	}

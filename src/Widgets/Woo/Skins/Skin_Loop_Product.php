@@ -106,8 +106,8 @@ class Skin_Loop_Product extends Skin_Loop_Base {
 		);
 
 		$notes = array(
-			'related_products_note'   => array( 'related_products', __( 'Related products need a single product context, such as a single product template.', 'openbuilder' ) ),
-			'upsells_products_note'   => array( 'upsells', __( 'Upsells need a single product context, such as a single product template.', 'openbuilder' ) ),
+			'related_products_note'     => array( 'related_products', __( 'Related products need a single product context, such as a single product template.', 'openbuilder' ) ),
+			'upsells_products_note'     => array( 'upsells', __( 'Upsells need a single product context, such as a single product template.', 'openbuilder' ) ),
 			'cross_sells_products_note' => array( 'cross_sells', __( 'Cross-sells show products linked to the items in the cart; use this on a cart page.', 'openbuilder' ) ),
 		);
 		foreach ( $notes as $id => $note ) {

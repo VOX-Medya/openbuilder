@@ -343,7 +343,10 @@ class Site_Settings extends Tab_Base {
 	 */
 	private function add_link_color_tabs( $prefix, $normal, $hover, $variable ) {
 		$this->start_controls_tabs( $prefix . '_links' );
-		foreach ( array( 'normal' => __( 'Normal', 'openbuilder' ), 'hover' => __( 'Hover', 'openbuilder' ) ) as $state => $label ) {
+		foreach ( array(
+			'normal' => __( 'Normal', 'openbuilder' ),
+			'hover'  => __( 'Hover', 'openbuilder' ),
+		) as $state => $label ) {
 			$this->start_controls_tab( $prefix . '_' . $state . '_links', array( 'label' => $label ) );
 			$this->add_control(
 				$prefix . '_' . $state . '_links_color',
@@ -410,7 +413,7 @@ class Site_Settings extends Tab_Base {
 	 * @return array
 	 */
 	private function button_background_fields() {
-		$rules = array(
+		$rules  = array(
 			'image'             => 'background-image: url("{{URL}}") !important;',
 			'color'             => 'background-color: {{VALUE}} !important; background-image: none !important',
 			'gradient_angle'    => 'background-color: transparent !important; background-image: linear-gradient({{SIZE}}{{UNIT}}, {{color.VALUE}} {{color_stop.SIZE}}{{color_stop.UNIT}}, {{color_b.VALUE}} {{color_b_stop.SIZE}}{{color_b_stop.UNIT}}) !important',

@@ -421,7 +421,7 @@ class Submit_Handler {
 			}
 		}
 
-		$required = __( 'This field is required.', 'openbuilder' );
+		$required       = __( 'This field is required.', 'openbuilder' );
 		$checked_groups = array();
 		foreach ( $elements as $element_id => $element ) {
 			if ( in_array( $element['type'], array( 'e-form-honeypot', 'e-form-file-upload', 'e-form-hidden' ), true ) ) {
@@ -694,7 +694,7 @@ class Submit_Handler {
 	 * @return array|string Data overrides, stored paths and field settings, or an error.
 	 */
 	private function handle_uploads( array $elements, array $fields ) {
-		$result = array(
+		$result  = array(
 			'data'     => array(),
 			'files'    => array(),
 			'settings' => array(),
@@ -962,8 +962,8 @@ class Submit_Handler {
 			'popup'     => __( 'Popup', 'openbuilder' ),
 			'mailchimp' => __( 'Mailchimp', 'openbuilder' ),
 		);
-		$label = isset( $labels[ $type ] ) ? $labels[ $type ] : ucwords( str_replace( array( '-', '_' ), ' ', $type ) );
-		$entry = new class( $type, $label ) {
+		$label  = isset( $labels[ $type ] ) ? $labels[ $type ] : ucwords( str_replace( array( '-', '_' ), ' ', $type ) );
+		$entry  = new class( $type, $label ) {
 			/**
 			 * Name.
 			 *

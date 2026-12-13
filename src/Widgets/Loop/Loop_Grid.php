@@ -76,7 +76,7 @@ class Loop_Grid extends Loop_Base {
 	 */
 	public static function on_import_update_dynamic_content( array $element_config, array $data, $controls = null ): array {
 		if ( isset( $element_config['settings']['template_id'], $data['post_ids'] ) ) {
-			$old = $element_config['settings']['template_id'];
+			$old                                       = $element_config['settings']['template_id'];
 			$element_config['settings']['template_id'] = isset( $data['post_ids'][ $old ] ) ? $data['post_ids'][ $old ] : 0;
 		}
 		return $element_config;

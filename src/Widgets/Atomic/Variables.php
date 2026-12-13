@@ -190,7 +190,7 @@ class Variables {
 				continue;
 			}
 
-			$entry                     = $this->entry( (string) $id, $variable );
+			$entry = $this->entry( (string) $id, $variable );
 			if ( null === $entry ) {
 				continue;
 			}

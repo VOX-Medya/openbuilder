@@ -128,68 +128,189 @@ class Display_Conditions {
 	 * @return array
 	 */
 	private function editor_schema() {
-		$options = static function ( $labels ) {
+		$options     = static function ( $labels ) {
 			$result = array();
 			foreach ( $labels as $value => $label ) {
-				$result[] = array( 'value' => $value, 'label' => $label );
+				$result[] = array(
+					'value' => $value,
+					'label' => $label,
+				);
 			}
 			return $result;
 		};
 		$comparators = array(
-			'is' => __( 'Is', 'openbuilder' ),
-			'is_not' => __( 'Is not', 'openbuilder' ),
-			'is_one_of' => __( 'Is one of', 'openbuilder' ),
-			'is_none_of' => __( 'Is none of', 'openbuilder' ),
-			'contains' => __( 'Contains', 'openbuilder' ),
-			'not_contain' => __( 'Does not contain', 'openbuilder' ),
-			'is_before' => __( 'Is before', 'openbuilder' ),
-			'is_after' => __( 'Is after', 'openbuilder' ),
-			'is_before_inclusive' => __( 'Is on or before', 'openbuilder' ),
-			'is_after_inclusive' => __( 'Is on or after', 'openbuilder' ),
-			'is_less_than_inclusive' => __( 'Less than or equal', 'openbuilder' ),
+			'is'                        => __( 'Is', 'openbuilder' ),
+			'is_not'                    => __( 'Is not', 'openbuilder' ),
+			'is_one_of'                 => __( 'Is one of', 'openbuilder' ),
+			'is_none_of'                => __( 'Is none of', 'openbuilder' ),
+			'contains'                  => __( 'Contains', 'openbuilder' ),
+			'not_contain'               => __( 'Does not contain', 'openbuilder' ),
+			'is_before'                 => __( 'Is before', 'openbuilder' ),
+			'is_after'                  => __( 'Is after', 'openbuilder' ),
+			'is_before_inclusive'       => __( 'Is on or before', 'openbuilder' ),
+			'is_after_inclusive'        => __( 'Is on or after', 'openbuilder' ),
+			'is_less_than_inclusive'    => __( 'Less than or equal', 'openbuilder' ),
 			'is_greater_than_inclusive' => __( 'Greater than or equal', 'openbuilder' ),
-			'is_empty' => __( 'Is empty', 'openbuilder' ),
-			'is_not_empty' => __( 'Is not empty', 'openbuilder' ),
+			'is_empty'                  => __( 'Is empty', 'openbuilder' ),
+			'is_not_empty'              => __( 'Is not empty', 'openbuilder' ),
 		);
-		$equal = array( 'is', 'is_not' );
-		$lists = array( 'is_one_of', 'is_none_of' );
-		$dates = array_merge( $equal, array( 'is_before', 'is_after', 'is_before_inclusive', 'is_after_inclusive' ) );
-		$text = array_merge( $equal, array( 'contains', 'not_contain' ) );
-		$field = static function ( $key, $label, $type, $extra = array() ) {
-			return array_merge( array( 'key' => $key, 'label' => $label, 'type' => $type, 'options' => array() ), $extra );
+		$equal       = array( 'is', 'is_not' );
+		$lists       = array( 'is_one_of', 'is_none_of' );
+		$dates       = array_merge( $equal, array( 'is_before', 'is_after', 'is_before_inclusive', 'is_after_inclusive' ) );
+		$text        = array_merge( $equal, array( 'contains', 'not_contain' ) );
+		$field       = static function ( $key, $label, $type, $extra = array() ) {
+			return array_merge(
+				array(
+					'key'     => $key,
+					'label'   => $label,
+					'type'    => $type,
+					'options' => array(),
+				),
+				$extra
+			);
 		};
-		$query = static function ( $key, $label, $object, $args = array() ) use ( $field ) {
-			return $field( $key, $label, 'autocomplete', array( 'autocomplete' => array( 'object' => $object, 'query' => $args ) ) );
+		$query       = static function ( $key, $label, $object, $args = array() ) use ( $field ) {
+			return $field(
+				$key,
+				$label,
+				'autocomplete',
+				array(
+					'autocomplete' => array(
+						'object' => $object,
+						'query'  => $args,
+					),
+				)
+			);
 		};
-		$roles = array();
+		$roles       = array();
 		foreach ( wp_roles()->roles as $slug => $role ) {
 			$roles[ $slug ] = translate_user_role( $role['name'] );
 		}
-		$weekdays = $options( array(
-			'monday' => __( 'Monday', 'openbuilder' ), 'tuesday' => __( 'Tuesday', 'openbuilder' ),
-			'wednesday' => __( 'Wednesday', 'openbuilder' ), 'thursday' => __( 'Thursday', 'openbuilder' ),
-			'friday' => __( 'Friday', 'openbuilder' ), 'saturday' => __( 'Saturday', 'openbuilder' ), 'sunday' => __( 'Sunday', 'openbuilder' ),
-		) );
+		$weekdays   = $options(
+			array(
+				'monday'    => __( 'Monday', 'openbuilder' ),
+				'tuesday'   => __( 'Tuesday', 'openbuilder' ),
+				'wednesday' => __( 'Wednesday', 'openbuilder' ),
+				'thursday'  => __( 'Thursday', 'openbuilder' ),
+				'friday'    => __( 'Friday', 'openbuilder' ),
+				'saturday'  => __( 'Saturday', 'openbuilder' ),
+				'sunday'    => __( 'Sunday', 'openbuilder' ),
+			)
+		);
 		$conditions = array();
-		$add = static function ( $name, $label, $group, $compare, $fields ) use ( &$conditions, $comparators, $options ) {
-			$conditions[] = array( 'name' => $name, 'label' => $label, 'group' => $group, 'comparators' => $options( array_intersect_key( $comparators, array_flip( $compare ) ) ), 'fields' => $fields );
+		$add        = static function ( $name, $label, $group, $compare, $fields ) use ( &$conditions, $comparators, $options ) {
+			$conditions[] = array(
+				'name'        => $name,
+				'label'       => $label,
+				'group'       => $group,
+				'comparators' => $options( array_intersect_key( $comparators, array_flip( $compare ) ) ),
+				'fields'      => $fields,
+			);
 		};
-		$add( 'page_title', __( 'Page Title', 'openbuilder' ), 'page', $equal, array( $query( 'titles', __( 'Pages', 'openbuilder' ), 'post', array( 'post_type' => 'page', 'post_status' => 'publish' ) ) ) );
-		$add( 'post_title', __( 'Post Title', 'openbuilder' ), 'post', $equal, array( $query( 'titles', __( 'Posts', 'openbuilder' ), 'post', array( 'post_type' => 'post', 'post_status' => 'publish' ) ) ) );
-		$add( 'page_parent', __( 'Page Parent', 'openbuilder' ), 'page', $lists, array( $query( 'pages', __( 'Pages', 'openbuilder' ), 'post', array( 'post_type' => 'page', 'post_status' => 'publish' ) ) ) );
+		$add(
+			'page_title',
+			__( 'Page Title', 'openbuilder' ),
+			'page',
+			$equal,
+			array(
+				$query(
+					'titles',
+					__( 'Pages', 'openbuilder' ),
+					'post',
+					array(
+						'post_type'   => 'page',
+						'post_status' => 'publish',
+					)
+				),
+			)
+		);
+		$add(
+			'post_title',
+			__( 'Post Title', 'openbuilder' ),
+			'post',
+			$equal,
+			array(
+				$query(
+					'titles',
+					__( 'Posts', 'openbuilder' ),
+					'post',
+					array(
+						'post_type'   => 'post',
+						'post_status' => 'publish',
+					)
+				),
+			)
+		);
+		$add(
+			'page_parent',
+			__( 'Page Parent', 'openbuilder' ),
+			'page',
+			$lists,
+			array(
+				$query(
+					'pages',
+					__( 'Pages', 'openbuilder' ),
+					'post',
+					array(
+						'post_type'   => 'page',
+						'post_status' => 'publish',
+					)
+				),
+			)
+		);
 		$authors = array( $query( 'authors', __( 'Authors', 'openbuilder' ), 'author' ) );
 		$add( 'page_author', __( 'Page Author', 'openbuilder' ), 'page', $equal, $authors );
 		$add( 'post_author', __( 'Post Author', 'openbuilder' ), 'post', $equal, $authors );
 		$categories = array( $query( 'categories', __( 'Categories', 'openbuilder' ), 'tax', array( 'taxonomy' => 'category' ) ) );
-		$tags = array( $query( 'tags', __( 'Tags', 'openbuilder' ), 'tax', array( 'taxonomy' => 'post_tag' ) ) );
+		$tags       = array( $query( 'tags', __( 'Tags', 'openbuilder' ), 'tax', array( 'taxonomy' => 'post_tag' ) ) );
 		$add( 'in_categories', __( 'In Categories', 'openbuilder' ), 'post', $equal, $categories );
 		$add( 'in_tags', __( 'In Tags', 'openbuilder' ), 'post', $equal, $tags );
 		$date = array( $field( 'date', __( 'Date (MM-DD-YYYY)', 'openbuilder' ), 'date' ) );
 		$add( 'date_of_modification', __( 'Date Modified', 'openbuilder' ), 'post', $dates, $date );
 		$add( 'date_of_publish', __( 'Date of Publish', 'openbuilder' ), 'post', $dates, $date );
 		$add( 'number_of_comments', __( 'Number of Comments', 'openbuilder' ), 'post', array_merge( $equal, array( 'is_less_than_inclusive', 'is_greater_than_inclusive' ) ), array( $field( 'number_of_comments', __( 'Number of Comments', 'openbuilder' ), 'number' ) ) );
-		$add( 'featured_image', __( 'Featured Image', 'openbuilder' ), 'post', array( 'is' ), array( $field( 'status', __( 'Status', 'openbuilder' ), 'select', array( 'options' => $options( array( 'set' => __( 'Set', 'openbuilder' ), 'not_set' => __( 'Not set', 'openbuilder' ) ) ) ) ) ) );
-		$add( 'login_status', __( 'Login Status', 'openbuilder' ), 'user', array( 'is' ), array( $field( 'status', __( 'Status', 'openbuilder' ), 'select', array( 'options' => $options( array( 'logged_in' => __( 'Logged in', 'openbuilder' ), 'logged_out' => __( 'Logged out', 'openbuilder' ) ) ) ) ) ) );
+		$add(
+			'featured_image',
+			__( 'Featured Image', 'openbuilder' ),
+			'post',
+			array( 'is' ),
+			array(
+				$field(
+					'status',
+					__( 'Status', 'openbuilder' ),
+					'select',
+					array(
+						'options' => $options(
+							array(
+								'set'     => __( 'Set', 'openbuilder' ),
+								'not_set' => __( 'Not set', 'openbuilder' ),
+							)
+						),
+					)
+				),
+			)
+		);
+		$add(
+			'login_status',
+			__( 'Login Status', 'openbuilder' ),
+			'user',
+			array( 'is' ),
+			array(
+				$field(
+					'status',
+					__( 'Status', 'openbuilder' ),
+					'select',
+					array(
+						'options' => $options(
+							array(
+								'logged_in'  => __( 'Logged in', 'openbuilder' ),
+								'logged_out' => __( 'Logged out', 'openbuilder' ),
+							)
+						),
+					)
+				),
+			)
+		);
 		$add( 'user_role', __( 'Role', 'openbuilder' ), 'user', $lists, array( $field( 'roles', __( 'Roles', 'openbuilder' ), 'multi-select', array( 'options' => $options( $roles ) ) ) ) );
 		$add( 'user_registration_date', __( 'Registration Date', 'openbuilder' ), 'user', $dates, $date );
 		$add( 'day_of_the_week', __( 'Day of the week', 'openbuilder' ), 'date', $lists, array( $field( 'days', __( 'Days', 'openbuilder' ), 'multi-select', array( 'options' => $weekdays ) ) ) );
@@ -199,35 +320,52 @@ class Display_Conditions {
 		$add( 'archive_of_tags', __( 'Of Tags', 'openbuilder' ), 'archive', $equal, $tags );
 		$add( 'archive_of_authors', __( 'Of Authors', 'openbuilder' ), 'archive', $equal, $authors );
 		$add( 'from_url', __( 'From URL', 'openbuilder' ), 'other', $text, array( $field( 'from_url', __( 'URL', 'openbuilder' ), 'text' ) ) );
-		$dynamic_options = $options( array(
-			'archive_title' => __( 'Archive title', 'openbuilder' ),
-			'featured_image_data_title' => __( 'Featured image title', 'openbuilder' ),
-			'featured_image_data_alt' => __( 'Featured image alt text', 'openbuilder' ),
-			'featured_image_data_caption' => __( 'Featured image caption', 'openbuilder' ),
-			'author_info_bio' => __( 'Author biography', 'openbuilder' ),
-			'author_info_email' => __( 'Author email', 'openbuilder' ),
-			'author_info_website' => __( 'Author website', 'openbuilder' ),
-		) );
-		$add( 'dynamic_tags', __( 'Dynamic Tags', 'openbuilder' ), 'other', array_merge( $text, array( 'is_empty', 'is_not_empty' ) ), array(
-			$field( 'dynamic_tag', __( 'Dynamic tag or custom field key', 'openbuilder' ), 'text', array( 'options' => $dynamic_options ) ),
-			$field( 'dynamic_tag_value', __( 'Value', 'openbuilder' ), 'text', array( 'optionalWhen' => array( 'is_empty', 'is_not_empty' ) ) ),
-		) );
+		$dynamic_options = $options(
+			array(
+				'archive_title'               => __( 'Archive title', 'openbuilder' ),
+				'featured_image_data_title'   => __( 'Featured image title', 'openbuilder' ),
+				'featured_image_data_alt'     => __( 'Featured image alt text', 'openbuilder' ),
+				'featured_image_data_caption' => __( 'Featured image caption', 'openbuilder' ),
+				'author_info_bio'             => __( 'Author biography', 'openbuilder' ),
+				'author_info_email'           => __( 'Author email', 'openbuilder' ),
+				'author_info_website'         => __( 'Author website', 'openbuilder' ),
+			)
+		);
+		$add(
+			'dynamic_tags',
+			__( 'Dynamic Tags', 'openbuilder' ),
+			'other',
+			array_merge( $text, array( 'is_empty', 'is_not_empty' ) ),
+			array(
+				$field( 'dynamic_tag', __( 'Dynamic tag or custom field key', 'openbuilder' ), 'text', array( 'options' => $dynamic_options ) ),
+				$field( 'dynamic_tag_value', __( 'Value', 'openbuilder' ), 'text', array( 'optionalWhen' => array( 'is_empty', 'is_not_empty' ) ) ),
+			)
+		);
 		// OpenBuilder additions (ob_ prefix): rules Pro ignores.
 		$conditions = array_merge( $conditions, Ob_Conditions::schema() );
 		// Term pickers search lazily through openbuilder_query_search; the
 		// endpoint answers term_id when the autocomplete names a taxonomy.
 		$group_labels = array(
-			'page' => __( 'Page', 'openbuilder' ), 'post' => __( 'Post', 'openbuilder' ), 'archive' => __( 'Archive', 'openbuilder' ),
-			'user' => __( 'User', 'openbuilder' ), 'date' => __( 'Date', 'openbuilder' ), 'other' => __( 'Other', 'openbuilder' ),
+			'page'    => __( 'Page', 'openbuilder' ),
+			'post'    => __( 'Post', 'openbuilder' ),
+			'archive' => __( 'Archive', 'openbuilder' ),
+			'user'    => __( 'User', 'openbuilder' ),
+			'date'    => __( 'Date', 'openbuilder' ),
+			'other'   => __( 'Other', 'openbuilder' ),
 		);
 		foreach ( Ob_Conditions::groups() as $value => $label ) {
 			$group_labels[ $value ] = $label;
 		}
 		return array(
 			'conditions' => $conditions,
-			'groups' => $options( $group_labels ),
-			'roles' => $options( $roles ), 'weekdays' => $weekdays,
-			'formats' => array( 'date' => 'm-d-Y', 'time' => 'H:i', 'datetime' => 'm-d-Y H:i' ),
+			'groups'     => $options( $group_labels ),
+			'roles'      => $options( $roles ),
+			'weekdays'   => $weekdays,
+			'formats'    => array(
+				'date'     => 'm-d-Y',
+				'time'     => 'H:i',
+				'datetime' => 'm-d-Y H:i',
+			),
 		);
 	}
 

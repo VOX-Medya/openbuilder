@@ -29,9 +29,9 @@ abstract class Field_Base {
 	/**
 	 * Prints the field control.
 	 *
-	 * @param array                                $item  Field settings.
-	 * @param int                                  $index Field index.
-	 * @param \OpenBuilder\Widgets\Forms\Form      $form  Widget.
+	 * @param array                           $item  Field settings.
+	 * @param int                             $index Field index.
+	 * @param \OpenBuilder\Widgets\Forms\Form $form  Widget.
 	 */
 	public function render( $item, $index, $form ) {}
 

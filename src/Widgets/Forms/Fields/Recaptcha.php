@@ -119,9 +119,9 @@ class Recaptcha extends Field_Base {
 			$form->add_render_attribute(
 				$key,
 				array(
-					'class'         => 'elementor-g-recaptcha',
-					'data-sitekey'  => $this->site_key(),
-					'data-type'     => $this->recaptcha_type(),
+					'class'        => 'elementor-g-recaptcha',
+					'data-sitekey' => $this->site_key(),
+					'data-type'    => $this->recaptcha_type(),
 				)
 			);
 			$form->add_render_attribute( $key, $this->widget_attributes( $item ) );

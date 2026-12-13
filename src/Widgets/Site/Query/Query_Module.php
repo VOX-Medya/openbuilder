@@ -136,14 +136,14 @@ class Query_Module {
 	private static function request( array $data ) {
 		$autocomplete = isset( $data['autocomplete'] ) && is_array( $data['autocomplete'] ) ? $data['autocomplete'] : array();
 		return array(
-			'object'  => isset( $autocomplete['object'] ) ? sanitize_key( $autocomplete['object'] ) : 'post',
-			'display' => isset( $autocomplete['display'] ) ? sanitize_key( $autocomplete['display'] ) : 'minimal',
-			'types'   => isset( $data['object_type'] ) ? array_map( 'sanitize_key', (array) $data['object_type'] ) : array(),
-			'source'  => isset( $data['post_type'] ) ? sanitize_key( $data['post_type'] ) : '',
-			'search'  => isset( $data['q'] ) ? sanitize_text_field( wp_unslash( $data['q'] ) ) : '',
-			'ids'     => isset( $data['id'] ) ? array_filter( array_map( 'absint', (array) $data['id'] ) ) : array(),
-			'tpl'     => self::template_types( $autocomplete ),
-			'status'  => isset( $autocomplete['query']['post_status'] ) ? array_map( 'sanitize_key', (array) $autocomplete['query']['post_status'] ) : array(),
+			'object'   => isset( $autocomplete['object'] ) ? sanitize_key( $autocomplete['object'] ) : 'post',
+			'display'  => isset( $autocomplete['display'] ) ? sanitize_key( $autocomplete['display'] ) : 'minimal',
+			'types'    => isset( $data['object_type'] ) ? array_map( 'sanitize_key', (array) $data['object_type'] ) : array(),
+			'source'   => isset( $data['post_type'] ) ? sanitize_key( $data['post_type'] ) : '',
+			'search'   => isset( $data['q'] ) ? sanitize_text_field( wp_unslash( $data['q'] ) ) : '',
+			'ids'      => isset( $data['id'] ) ? array_filter( array_map( 'absint', (array) $data['id'] ) ) : array(),
+			'tpl'      => self::template_types( $autocomplete ),
+			'status'   => isset( $autocomplete['query']['post_status'] ) ? array_map( 'sanitize_key', (array) $autocomplete['query']['post_status'] ) : array(),
 			'taxonomy' => isset( $autocomplete['query']['taxonomy'] ) ? sanitize_key( $autocomplete['query']['taxonomy'] ) : '',
 		);
 	}

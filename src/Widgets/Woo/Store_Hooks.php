@@ -87,12 +87,12 @@ class Store_Hooks {
 		add_filter( 'woocommerce_rest_prepare_system_status', array( $this, 'system_status_pages' ), 10, 1 );
 
 		$messages = array(
-			'woocommerce_shipping_may_be_available_html'    => 'woocommerce-shipping-may-be-available-html e-checkout-message e-cart-content',
+			'woocommerce_shipping_may_be_available_html'  => 'woocommerce-shipping-may-be-available-html e-checkout-message e-cart-content',
 			'woocommerce_shipping_not_enabled_on_cart_html' => 'woocommerce-shipping-not_enabled-on-cart-html e-checkout-message e-cart-content',
-			'woocommerce_shipping_estimate_html'            => 'woocommerce-shipping-estimate-html e-checkout-message e-cart-content',
-			'woocommerce_cart_no_shipping_available_html'   => 'woocommerce-cart-no-shipping-available-html e-checkout-message e-cart-content',
+			'woocommerce_shipping_estimate_html'          => 'woocommerce-shipping-estimate-html e-checkout-message e-cart-content',
+			'woocommerce_cart_no_shipping_available_html' => 'woocommerce-cart-no-shipping-available-html e-checkout-message e-cart-content',
 			'woocommerce_no_available_payment_methods_message' => 'woocommerce-no-available-payment-methods-message e-description',
-			'woocommerce_no_shipping_available_html'        => 'woocommerce-no-shipping-available-html e-checkout-message',
+			'woocommerce_no_shipping_available_html'      => 'woocommerce-no-shipping-available-html e-checkout-message',
 		);
 		foreach ( $messages as $filter => $classes ) {
 			add_filter(
@@ -198,7 +198,7 @@ class Store_Hooks {
 				'</strong>'
 			);
 		} else {
-			$user = wp_signon(
+			$user  = wp_signon(
 				array(
 					'user_login'    => isset( $_POST['username'] ) ? trim( sanitize_user( wp_unslash( $_POST['username'] ) ) ) : '',
 					'user_password' => isset( $_POST['password'] ) ? wp_unslash( $_POST['password'] ) : '', // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- passwords are not sanitized.

@@ -96,7 +96,10 @@ class Image extends \Elementor\Core\DynamicTags\Data_Tag {
 				$raw   = Integration::raw_value( $this->get_settings( 'key' ) );
 				$id    = is_array( $raw ) && 'media_library' === ( $raw['type'] ?? '' ) && is_numeric( $raw['value'] ?? null ) ? (int) $raw['value'] : 0;
 				$url   = $id ? wp_get_attachment_url( $id ) : false;
-				$value = $url ? array( 'id' => $id, 'url' => $url ) : array();
+				$value = $url ? array(
+					'id'  => $id,
+					'url' => $url,
+				) : array();
 			} elseif ( 'object' === $format || 'array' === $format ) {
 				$value = $field['value'];
 			} elseif ( 'url' === $format ) {
@@ -117,9 +120,15 @@ class Image extends \Elementor\Core\DynamicTags\Data_Tag {
 			$value = get_field( $meta_key );
 		}
 		if ( is_numeric( $value ) && $value ) {
-			$value = array( 'id' => $value, 'url' => wp_get_attachment_url( $value ) ?: '' );
+			$value = array(
+				'id'  => $value,
+				'url' => wp_get_attachment_url( $value ) ?: '',
+			);
 		} elseif ( is_string( $value ) && $value ) {
-			$value = array( 'id' => 0, 'url' => $value );
+			$value = array(
+				'id'  => 0,
+				'url' => $value,
+			);
 		}
 		if ( empty( $value ) && $this->get_settings( 'fallback' ) ) {
 			$value = $this->get_settings( 'fallback' );

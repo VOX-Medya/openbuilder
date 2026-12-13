@@ -214,13 +214,16 @@ class Ob_Woo_Conditions {
 		}
 
 		$products = array(
-			'key'   => 'products',
-			'label' => __( 'Products', 'openbuilder' ),
-			'type'  => 'autocomplete',
-			'options' => array(),
+			'key'          => 'products',
+			'label'        => __( 'Products', 'openbuilder' ),
+			'type'         => 'autocomplete',
+			'options'      => array(),
 			'autocomplete' => array(
 				'object' => 'post',
-				'query'  => array( 'post_type' => 'product', 'post_status' => 'publish' ),
+				'query'  => array(
+					'post_type'   => 'product',
+					'post_status' => 'publish',
+				),
 			),
 		);
 
@@ -230,8 +233,14 @@ class Ob_Woo_Conditions {
 				'label'       => __( 'Cart Contains', 'openbuilder' ),
 				'group'       => 'woo',
 				'comparators' => array(
-					array( 'value' => 'is', 'label' => __( 'Is', 'openbuilder' ) ),
-					array( 'value' => 'is_not', 'label' => __( 'Is not', 'openbuilder' ) ),
+					array(
+						'value' => 'is',
+						'label' => __( 'Is', 'openbuilder' ),
+					),
+					array(
+						'value' => 'is_not',
+						'label' => __( 'Is not', 'openbuilder' ),
+					),
 				),
 				'fields'      => array( $products ),
 			),
@@ -240,13 +249,30 @@ class Ob_Woo_Conditions {
 				'label'       => __( 'Cart Total', 'openbuilder' ),
 				'group'       => 'woo',
 				'comparators' => array(
-					array( 'value' => 'is', 'label' => __( 'Is', 'openbuilder' ) ),
-					array( 'value' => 'is_not', 'label' => __( 'Is not', 'openbuilder' ) ),
-					array( 'value' => 'is_greater_than_inclusive', 'label' => __( 'Greater than or equal', 'openbuilder' ) ),
-					array( 'value' => 'is_less_than_inclusive', 'label' => __( 'Less than or equal', 'openbuilder' ) ),
+					array(
+						'value' => 'is',
+						'label' => __( 'Is', 'openbuilder' ),
+					),
+					array(
+						'value' => 'is_not',
+						'label' => __( 'Is not', 'openbuilder' ),
+					),
+					array(
+						'value' => 'is_greater_than_inclusive',
+						'label' => __( 'Greater than or equal', 'openbuilder' ),
+					),
+					array(
+						'value' => 'is_less_than_inclusive',
+						'label' => __( 'Less than or equal', 'openbuilder' ),
+					),
 				),
 				'fields'      => array(
-					array( 'key' => 'woo_cart_total', 'label' => __( 'Total', 'openbuilder' ), 'type' => 'number', 'options' => array() ),
+					array(
+						'key'     => 'woo_cart_total',
+						'label'   => __( 'Total', 'openbuilder' ),
+						'type'    => 'number',
+						'options' => array(),
+					),
 				),
 				'note'        => __( 'What the customer pays, taxes included, in the shop currency.', 'openbuilder' ),
 			),
@@ -255,8 +281,14 @@ class Ob_Woo_Conditions {
 				'label'       => __( 'Product In Stock', 'openbuilder' ),
 				'group'       => 'woo',
 				'comparators' => array(
-					array( 'value' => 'is', 'label' => __( 'Is', 'openbuilder' ) ),
-					array( 'value' => 'is_not', 'label' => __( 'Is not', 'openbuilder' ) ),
+					array(
+						'value' => 'is',
+						'label' => __( 'Is', 'openbuilder' ),
+					),
+					array(
+						'value' => 'is_not',
+						'label' => __( 'Is not', 'openbuilder' ),
+					),
 				),
 				'fields'      => array(
 					array(
@@ -264,8 +296,14 @@ class Ob_Woo_Conditions {
 						'label'   => __( 'Status', 'openbuilder' ),
 						'type'    => 'select',
 						'options' => array(
-							array( 'value' => 'in_stock', 'label' => __( 'In stock', 'openbuilder' ) ),
-							array( 'value' => 'out_of_stock', 'label' => __( 'Out of stock', 'openbuilder' ) ),
+							array(
+								'value' => 'in_stock',
+								'label' => __( 'In stock', 'openbuilder' ),
+							),
+							array(
+								'value' => 'out_of_stock',
+								'label' => __( 'Out of stock', 'openbuilder' ),
+							),
 						),
 					),
 				),
@@ -276,8 +314,14 @@ class Ob_Woo_Conditions {
 				'label'       => __( 'Product On Sale', 'openbuilder' ),
 				'group'       => 'woo',
 				'comparators' => array(
-					array( 'value' => 'is', 'label' => __( 'Is', 'openbuilder' ) ),
-					array( 'value' => 'is_not', 'label' => __( 'Is not', 'openbuilder' ) ),
+					array(
+						'value' => 'is',
+						'label' => __( 'Is', 'openbuilder' ),
+					),
+					array(
+						'value' => 'is_not',
+						'label' => __( 'Is not', 'openbuilder' ),
+					),
 				),
 				'fields'      => array(
 					array(
@@ -285,8 +329,14 @@ class Ob_Woo_Conditions {
 						'label'   => __( 'Status', 'openbuilder' ),
 						'type'    => 'select',
 						'options' => array(
-							array( 'value' => 'on_sale', 'label' => __( 'On sale', 'openbuilder' ) ),
-							array( 'value' => 'not_on_sale', 'label' => __( 'Not on sale', 'openbuilder' ) ),
+							array(
+								'value' => 'on_sale',
+								'label' => __( 'On sale', 'openbuilder' ),
+							),
+							array(
+								'value' => 'not_on_sale',
+								'label' => __( 'Not on sale', 'openbuilder' ),
+							),
 						),
 					),
 				),
@@ -297,8 +347,14 @@ class Ob_Woo_Conditions {
 				'label'       => __( 'Purchased', 'openbuilder' ),
 				'group'       => 'woo',
 				'comparators' => array(
-					array( 'value' => 'is', 'label' => __( 'Is', 'openbuilder' ) ),
-					array( 'value' => 'is_not', 'label' => __( 'Is not', 'openbuilder' ) ),
+					array(
+						'value' => 'is',
+						'label' => __( 'Is', 'openbuilder' ),
+					),
+					array(
+						'value' => 'is_not',
+						'label' => __( 'Is not', 'openbuilder' ),
+					),
 				),
 				'fields'      => array( $products ),
 				'note'        => __( 'Whether the logged-in user has bought any of the chosen products.', 'openbuilder' ),

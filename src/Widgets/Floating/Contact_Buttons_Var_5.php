@@ -44,11 +44,11 @@ class Contact_Buttons_Var_5 extends Contact_Buttons_Base {
 	 */
 	protected static function config_changes() {
 		return array(
-			'content.chat_button_section.has_notification_dot'                 => true,
+			'content.chat_button_section.has_notification_dot' => true,
 			'content.chat_button_section.has_notification_dot_default_enabled' => false,
-			'content.chat_button_section.platform.group'                       => static::platforms( false ),
-			'content.chat_button_section.chat_aria_label'                      => Config::text( 'Chat' ),
-			'style.send_button_section.has_typography'                         => false,
+			'content.chat_button_section.platform.group'  => static::platforms( false ),
+			'content.chat_button_section.chat_aria_label' => Config::text( 'Chat' ),
+			'style.send_button_section.has_typography'    => false,
 		);
 	}
 

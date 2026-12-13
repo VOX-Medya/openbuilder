@@ -18,11 +18,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Lets other tools read and manage the stored submissions:
  *
- * GET	  openbuilder/v1/submissions		  list (status, search, form, after, before, page, per_page)
- * GET	  openbuilder/v1/submissions/forms	  the forms that have submissions
- * GET	  openbuilder/v1/submissions/<id>	  one submission with its values and action log
- * POST	  openbuilder/v1/submissions/<id>	  change status (new, trash) or is_read
- * DELETE openbuilder/v1/submissions/<id>	  move to the trash, or delete for good with force=true
+ * GET    openbuilder/v1/submissions          list (status, search, form, after, before, page, per_page)
+ * GET    openbuilder/v1/submissions/forms    the forms that have submissions
+ * GET    openbuilder/v1/submissions/<id>     one submission with its values and action log
+ * POST   openbuilder/v1/submissions/<id>     change status (new, trash) or is_read
+ * DELETE openbuilder/v1/submissions/<id>     move to the trash, or delete for good with force=true
  *
  * Only users who may open the submissions screen may use them.
  */
@@ -46,42 +46,42 @@ class Rest {
 			self::NAMESPACE_V1,
 			'/submissions',
 			array(
-				'methods'			  => WP_REST_Server::READABLE,
-				'callback'			  => array( $this, 'get_items' ),
+				'methods'             => WP_REST_Server::READABLE,
+				'callback'            => array( $this, 'get_items' ),
 				'permission_callback' => array( $this, 'can_manage' ),
-				'args'				  => array(
+				'args'                => array(
 					'status'   => array(
-						'type'	  => 'string',
-						'enum'	  => array( 'all', 'trash' ),
+						'type'    => 'string',
+						'enum'    => array( 'all', 'trash' ),
 						'default' => 'all',
 					),
 					'search'   => array(
-						'type'				=> 'string',
-						'default'			=> '',
+						'type'              => 'string',
+						'default'           => '',
 						'sanitize_callback' => 'sanitize_text_field',
 					),
-					'form'	   => array(
-						'type'	  => 'string',
+					'form'     => array(
+						'type'    => 'string',
 						'default' => '',
 						'pattern' => '^(\d+:[A-Za-z0-9_-]+)?$',
 					),
-					'after'	   => array(
-						'type'				=> 'string',
-						'default'			=> '',
+					'after'    => array(
+						'type'              => 'string',
+						'default'           => '',
 						'validate_callback' => array( $this, 'is_date_or_empty' ),
 					),
 					'before'   => array(
-						'type'				=> 'string',
-						'default'			=> '',
+						'type'              => 'string',
+						'default'           => '',
 						'validate_callback' => array( $this, 'is_date_or_empty' ),
 					),
-					'page'	   => array(
-						'type'	  => 'integer',
+					'page'     => array(
+						'type'    => 'integer',
 						'default' => 1,
 						'minimum' => 1,
 					),
 					'per_page' => array(
-						'type'	  => 'integer',
+						'type'    => 'integer',
 						'default' => 20,
 						'minimum' => 1,
 						'maximum' => self::MAX_PER_PAGE,
@@ -94,8 +94,8 @@ class Rest {
 			self::NAMESPACE_V1,
 			'/submissions/forms',
 			array(
-				'methods'			  => WP_REST_Server::READABLE,
-				'callback'			  => array( $this, 'get_forms' ),
+				'methods'             => WP_REST_Server::READABLE,
+				'callback'            => array( $this, 'get_forms' ),
 				'permission_callback' => array( $this, 'can_manage' ),
 			)
 		);
@@ -105,15 +105,15 @@ class Rest {
 			'/submissions/(?P<id>\d+)',
 			array(
 				array(
-					'methods'			  => WP_REST_Server::READABLE,
-					'callback'			  => array( $this, 'get_item' ),
+					'methods'             => WP_REST_Server::READABLE,
+					'callback'            => array( $this, 'get_item' ),
 					'permission_callback' => array( $this, 'can_manage' ),
 				),
 				array(
-					'methods'			  => WP_REST_Server::EDITABLE,
-					'callback'			  => array( $this, 'update_item' ),
+					'methods'             => WP_REST_Server::EDITABLE,
+					'callback'            => array( $this, 'update_item' ),
 					'permission_callback' => array( $this, 'can_manage' ),
-					'args'				  => array(
+					'args'                => array(
 						'status'  => array(
 							'type' => 'string',
 							'enum' => array( Query::STATUS_NEW, Query::STATUS_TRASH ),
@@ -124,12 +124,12 @@ class Rest {
 					),
 				),
 				array(
-					'methods'			  => WP_REST_Server::DELETABLE,
-					'callback'			  => array( $this, 'delete_item' ),
+					'methods'             => WP_REST_Server::DELETABLE,
+					'callback'            => array( $this, 'delete_item' ),
 					'permission_callback' => array( $this, 'can_manage' ),
-					'args'				  => array(
+					'args'                => array(
 						'force' => array(
-							'type'	  => 'boolean',
+							'type'    => 'boolean',
 							'default' => false,
 						),
 					),
@@ -165,8 +165,8 @@ class Rest {
 	 */
 	public function get_items( WP_REST_Request $request ) {
 		$per_page = min( self::MAX_PER_PAGE, max( 1, (int) $request['per_page'] ) );
-		$result	  = array(
-			'rows'	=> array(),
+		$result   = array(
+			'rows'  => array(),
 			'total' => 0,
 		);
 		if ( Query::tables_exist() ) {
@@ -174,20 +174,20 @@ class Rest {
 				array(
 					'status'   => $request['status'],
 					'search'   => (string) $request['search'],
-					'form'	   => (string) $request['form'],
-					'after'	   => (string) $request['after'],
+					'form'     => (string) $request['form'],
+					'after'    => (string) $request['after'],
 					'before'   => (string) $request['before'],
-					'page'	   => (int) $request['page'],
+					'page'     => (int) $request['page'],
 					'per_page' => $per_page,
 				)
 			);
 		}
 		$values = Query::get_values( wp_list_pluck( $result['rows'], 'id' ) );
-		$items	= array();
+		$items  = array();
 		foreach ( $result['rows'] as $row ) {
 			$items[] = $this->prepare( $row, isset( $values[ (int) $row['id'] ] ) ? $values[ (int) $row['id'] ] : array() );
 		}
-		$pages	  = (int) ceil( $result['total'] / $per_page );
+		$pages    = (int) ceil( $result['total'] / $per_page );
 		$response = rest_ensure_response(
 			array(
 				'items' => $items,
@@ -220,15 +220,15 @@ class Rest {
 		if ( is_wp_error( $row ) ) {
 			return $row;
 		}
-		$item		 = $this->prepare( $row, $row['values'] );
-		$item['user_id']	= (int) $row['user_id'];
-		$item['user_ip']	= (string) $row['user_ip'];
+		$item               = $this->prepare( $row, $row['values'] );
+		$item['user_id']    = (int) $row['user_id'];
+		$item['user_ip']    = (string) $row['user_ip'];
 		$item['user_agent'] = (string) $row['user_agent'];
-		$item['log']		= array();
+		$item['log']        = array();
 		foreach ( (array) $row['log'] as $entry ) {
 			$item['log'][] = array(
 				'action'  => (string) $entry['action_name'],
-				'label'	  => (string) $entry['action_label'],
+				'label'   => (string) $entry['action_label'],
 				'status'  => (string) $entry['status'],
 				'message' => (string) $entry['log'],
 			);
@@ -243,7 +243,7 @@ class Rest {
 	 * @return \WP_REST_Response|WP_Error
 	 */
 	public function update_item( WP_REST_Request $request ) {
-		$id	 = (int) $request['id'];
+		$id  = (int) $request['id'];
 		$row = $this->find( $id );
 		if ( is_wp_error( $row ) ) {
 			return $row;
@@ -264,7 +264,7 @@ class Rest {
 	 * @return \WP_REST_Response|WP_Error
 	 */
 	public function delete_item( WP_REST_Request $request ) {
-		$id	 = (int) $request['id'];
+		$id  = (int) $request['id'];
 		$row = $this->find( $id );
 		if ( is_wp_error( $row ) ) {
 			return $row;
@@ -274,7 +274,7 @@ class Rest {
 			return rest_ensure_response(
 				array(
 					'deleted' => true,
-					'id'	  => $id,
+					'id'      => $id,
 				)
 			);
 		}
@@ -299,27 +299,27 @@ class Rest {
 	/**
 	 * The public shape of a submission.
 	 *
-	 * @param array $row	Table row.
+	 * @param array $row    Table row.
 	 * @param array $values Its key and value pairs.
 	 * @return array
 	 */
 	private function prepare( array $row, $values ) {
 		$fields = array();
 		foreach ( (array) $values as $pair ) {
-			$key			= (string) $pair['key'];
+			$key            = (string) $pair['key'];
 			$fields[ $key ] = isset( $fields[ $key ] ) ? $fields[ $key ] . ', ' . $pair['value'] : (string) $pair['value'];
 		}
 		return array(
-			'id'			 => (int) $row['id'],
-			'form'			 => (int) $row['post_id'] . ':' . $row['element_id'],
-			'form_name'		 => (string) $row['form_name'],
-			'status'		 => (string) $row['status'],
-			'is_read'		 => ! empty( $row['is_read'] ),
-			'page_title'	 => (string) $row['referer_title'],
-			'page_url'		 => (string) $row['referer'],
-			'created_at'	 => (string) $row['created_at'],
+			'id'             => (int) $row['id'],
+			'form'           => (int) $row['post_id'] . ':' . $row['element_id'],
+			'form_name'      => (string) $row['form_name'],
+			'status'         => (string) $row['status'],
+			'is_read'        => ! empty( $row['is_read'] ),
+			'page_title'     => (string) $row['referer_title'],
+			'page_url'       => (string) $row['referer'],
+			'created_at'     => (string) $row['created_at'],
 			'created_at_gmt' => (string) $row['created_at_gmt'],
-			'values'		 => (object) $fields,
+			'values'         => (object) $fields,
 		);
 	}
 }

@@ -31,9 +31,9 @@ abstract class Field_Element extends Atomic_Widget_Base {
 
 	use Has_Template;
 
-	const CSSID = '_cssid';
+	const CSSID          = '_cssid';
 	const DEFAULT_TOGGLE = 'has-default-value';
-	const WEBMCP = 'webmcp-param-description';
+	const WEBMCP         = 'webmcp-param-description';
 
 	/**
 	 * Whether the element gets a stable field ID from its element ID.

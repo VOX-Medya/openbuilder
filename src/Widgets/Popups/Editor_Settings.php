@@ -69,7 +69,16 @@ class Editor_Settings {
 				'tab'   => Controls_Manager::TAB_SETTINGS,
 			)
 		);
-		self::mirror( $document, new Triggers( array( 'id' => 0, 'settings' => array() ) ), self::TRIGGERS_PREFIX );
+		self::mirror(
+			$document,
+			new Triggers(
+				array(
+					'id'       => 0,
+					'settings' => array(),
+				)
+			),
+			self::TRIGGERS_PREFIX
+		);
 		$document->end_controls_section();
 
 		$document->start_controls_section(
@@ -79,16 +88,25 @@ class Editor_Settings {
 				'tab'   => Controls_Manager::TAB_SETTINGS,
 			)
 		);
-		self::mirror( $document, new Timing( array( 'id' => 0, 'settings' => array() ) ), self::TIMING_PREFIX );
+		self::mirror(
+			$document,
+			new Timing(
+				array(
+					'id'       => 0,
+					'settings' => array(),
+				)
+			),
+			self::TIMING_PREFIX
+		);
 		$document->end_controls_section();
 	}
 
 	/**
 	 * Copies the rule controls into the document under a prefix.
 	 *
-	 * @param Document                              $document Popup.
-	 * @param \Elementor\Controls_Stack             $stack    Triggers or timing.
-	 * @param string                                $prefix   Control ID prefix.
+	 * @param Document                  $document Popup.
+	 * @param \Elementor\Controls_Stack $stack    Triggers or timing.
+	 * @param string                    $prefix   Control ID prefix.
 	 */
 	private static function mirror( Document $document, $stack, $prefix ) {
 		$keep = array( 'type', 'label', 'default', 'options', 'min', 'max', 'step', 'placeholder', 'multiple', 'picker_options', 'select2options', 'description' );
@@ -237,7 +255,10 @@ class Editor_Settings {
 
 		$display = get_post_meta( $post_id, Document::DISPLAY_SETTINGS_META_KEY, true );
 		if ( is_array( $display ) ) {
-			foreach ( array( 'triggers' => self::TRIGGERS_PREFIX, 'timing' => self::TIMING_PREFIX ) as $group => $prefix ) {
+			foreach ( array(
+				'triggers' => self::TRIGGERS_PREFIX,
+				'timing'   => self::TIMING_PREFIX,
+			) as $group => $prefix ) {
 				if ( ! empty( $display[ $group ] ) && is_array( $display[ $group ] ) ) {
 					foreach ( $display[ $group ] as $key => $value ) {
 						$values[ $prefix . $key ] = $value;
@@ -250,7 +271,7 @@ class Editor_Settings {
 		$conditions = get_post_meta( $post_id, '_elementor_conditions', true );
 		foreach ( is_array( $conditions ) ? $conditions : array() as $condition ) {
 			list( $type, $name, $sub_name, $sub_id ) = array_pad( explode( '/', (string) $condition ), 4, '' );
-			$items[] = array(
+			$items[]                                 = array(
 				'_id'       => substr( md5( $condition ), 0, 7 ),
 				'type'      => $type,
 				'condition' => $sub_name ? $name . '/' . $sub_name : $name,
@@ -304,7 +325,7 @@ class Editor_Settings {
 			if ( empty( $item['condition'] ) ) {
 				continue;
 			}
-			$parts = explode( '/', sanitize_text_field( $item['condition'] ), 2 );
+			$parts  = explode( '/', sanitize_text_field( $item['condition'] ), 2 );
 			$list[] = array(
 				'type'     => isset( $item['type'] ) && 'exclude' === $item['type'] ? 'exclude' : 'include',
 				'name'     => $parts[0],

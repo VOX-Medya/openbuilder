@@ -45,13 +45,13 @@ final class Icon_Importer {
 			$this->fail();
 		}
 		$entries = array();
-		$total = 0;
-		$root = null;
+		$total   = 0;
+		$root    = null;
 		for ( $i = 0; $i < $zip->numFiles; ++$i ) {
-			$stat = $zip->statIndex( $i );
-			$path = $stat['name'];
-			$total += $stat['size'];
-			$opsys = 0;
+			$stat       = $zip->statIndex( $i );
+			$path       = $stat['name'];
+			$total     += $stat['size'];
+			$opsys      = 0;
 			$attributes = 0;
 			$zip->getExternalAttributesIndex( $i, $opsys, $attributes );
 			if ( $total > 50 * MB_IN_BYTES || $stat['size'] > 10 * MB_IN_BYTES || strlen( $path ) > 240 || preg_match( '~(^/|\\\\|\x00|:|(^|/)\.\.?(/|$))~', $path ) || ( ( $attributes >> 16 ) & 0170000 ) === 0120000 ) {
@@ -77,31 +77,31 @@ final class Icon_Importer {
 		if ( null === $root ) {
 			$this->fail();
 		}
-		$get = function ( $name ) use ( $zip, $entries, $root ) {
+		$get     = function ( $name ) use ( $zip, $entries, $root ) {
 			return isset( $entries[ $root . $name ] ) ? $zip->getFromIndex( $entries[ $root . $name ] ) : '';
 		};
-		$glyphs = array();
+		$glyphs  = array();
 		$display = '';
 		if ( $get( 'config.json' ) ) {
-			$data = json_decode( $get( 'config.json' ), true );
-			$type = 'Fontello';
-			$name = isset( $data['name'] ) && is_string( $data['name'] ) && '' !== trim( $data['name'] ) ? $data['name'] : 'fontello';
+			$data   = json_decode( $get( 'config.json' ), true );
+			$type   = 'Fontello';
+			$name   = isset( $data['name'] ) && is_string( $data['name'] ) && '' !== trim( $data['name'] ) ? $data['name'] : 'fontello';
 			$prefix = $data['css_prefix_text'] ?? null;
 			foreach ( (array) ( $data['glyphs'] ?? array() ) as $glyph ) {
 				$glyphs[ $this->token( $glyph['css'] ?? null ) ] = $glyph['code'] ?? null;
 			}
 		} elseif ( $get( 'selection.json' ) ) {
-			$data = json_decode( $get( 'selection.json' ), true );
-			$type = 'Icomoon';
-			$name = isset( $data['metadata']['name'] ) && is_string( $data['metadata']['name'] ) && '' !== trim( $data['metadata']['name'] ) ? $data['metadata']['name'] : 'icomoon';
-			$prefix = $data['preferences']['fontPref']['prefix'] ?? null;
+			$data    = json_decode( $get( 'selection.json' ), true );
+			$type    = 'Icomoon';
+			$name    = isset( $data['metadata']['name'] ) && is_string( $data['metadata']['name'] ) && '' !== trim( $data['metadata']['name'] ) ? $data['metadata']['name'] : 'icomoon';
+			$prefix  = $data['preferences']['fontPref']['prefix'] ?? null;
 			$display = str_replace( '.', '', $data['preferences']['fontPref']['classSelector'] ?? '' );
 			foreach ( (array) ( $data['icons'] ?? array() ) as $glyph ) {
 				$glyphs[ $this->token( $glyph['properties']['name'] ?? null ) ] = $glyph['properties']['code'] ?? null;
 			}
 		} elseif ( $get( 'icons-reference.html' ) && $get( 'styles.css' ) ) {
 			$type = 'Fontastic';
-			$css = $get( 'styles.css' );
+			$css  = $get( 'styles.css' );
 			preg_match( '/font-family\s*:\s*["\x27]([^"\x27]+)["\x27]/i', $css, $match );
 			$name = $match[1] ?? 'fontastic';
 			preg_match( '/class\^=["\x27]([^"\x27]*)["\x27]/', $css, $match );
@@ -132,7 +132,7 @@ final class Icon_Importer {
 		if ( ! empty( $upload['error'] ) ) {
 			$this->fail();
 		}
-		$base = $upload['basedir'] . '/elementor/custom-icons/';
+		$base   = $upload['basedir'] . '/elementor/custom-icons/';
 		$unique = $name;
 		for ( $suffix = 1; file_exists( $base . $unique ); ++$suffix ) {
 			$unique = $name . '-' . $suffix;
@@ -152,9 +152,9 @@ final class Icon_Importer {
 				if ( ! preg_match( '~^(font|fonts)/([^/]+)\.(woff2?|ttf|eot|otf|svg)$~i', $relative, $match ) ) {
 					continue;
 				}
-				$ext = strtolower( $match[3] );
+				$ext      = strtolower( $match[3] );
 				$filename = sanitize_file_name( basename( $path ) );
-				$target = $directory . 'fonts/' . $filename;
+				$target   = $directory . 'fonts/' . $filename;
 				if ( isset( $written[ $target ] ) ) {
 					$this->fail();
 				}
@@ -173,31 +173,51 @@ final class Icon_Importer {
 						$this->fail();
 					}
 				}
-				$format = array( 'ttf' => 'truetype', 'otf' => 'opentype', 'eot' => 'embedded-opentype' );
+				$format    = array(
+					'ttf' => 'truetype',
+					'otf' => 'opentype',
+					'eot' => 'embedded-opentype',
+				);
 				$sources[] = 'url("fonts/' . rawurlencode( $filename ) . '") format("' . ( $format[ $ext ] ?? $ext ) . '")';
 			}
 			if ( ! $sources ) {
 				$this->fail();
 			}
 			// Compile only known declarations: archive CSS and HTML are never published.
-			$family = 'ob-icons-' . sanitize_key( $unique );
-			$css = '@font-face{font-family:"' . $family . '";src:' . implode( ',', $sources ) . ';font-weight:normal;font-style:normal;font-display:block;}' . "\n";
+			$family    = 'ob-icons-' . sanitize_key( $unique );
+			$css       = '@font-face{font-family:"' . $family . '";src:' . implode( ',', $sources ) . ';font-weight:normal;font-style:normal;font-display:block;}' . "\n";
 			$selectors = array();
 			foreach ( $glyphs as $icon => $code ) {
-				$class = preg_replace_callback( '/^(-?)([0-9])/', static function ( $match ) {
-					return $match[1] . '\\3' . $match[2] . ' ';
-				}, $prefix . $icon );
-				$selector = '.' . $class . ':before';
+				$class       = preg_replace_callback(
+					'/^(-?)([0-9])/',
+					static function ( $match ) {
+						return $match[1] . '\\3' . $match[2] . ' ';
+					},
+					$prefix . $icon
+				);
+				$selector    = '.' . $class . ':before';
 				$selectors[] = $selector;
-				$css .= $selector . '{content:"\\' . dechex( (int) $code ) . '";}' . "\n";
+				$css        .= $selector . '{content:"\\' . dechex( (int) $code ) . '";}' . "\n";
 			}
-			$css .= implode( ',', $selectors ) . '{font-family:"' . $family . '"!important;font-style:normal;font-weight:normal;font-variant:normal;text-transform:none;line-height:1;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;}' . "\n";
+			$css                                .= implode( ',', $selectors ) . '{font-family:"' . $family . '"!important;font-style:normal;font-weight:normal;font-variant:normal;text-transform:none;line-height:1;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;}' . "\n";
 			$written[ $directory . 'style.css' ] = true;
 			if ( false === file_put_contents( $directory . 'style.css', $css ) ) {
 				$this->fail();
 			}
-			$url = trailingslashit( $upload['baseurl'] ) . 'elementor/custom-icons/' . rawurlencode( $unique );
-			$config = array( 'name' => $unique, 'label' => ucwords( str_replace( array( '-', '_' ), ' ', $unique ) ), 'url' => $url . '/style.css', 'enqueue' => false, 'prefix' => $prefix, 'displayPrefix' => $display, 'labelIcon' => 'eicon eicon-folder', 'ver' => '1.0.0', 'custom_icon_type' => $type, 'count' => count( $glyphs ), 'icons' => array_keys( $glyphs ) );
+			$url    = trailingslashit( $upload['baseurl'] ) . 'elementor/custom-icons/' . rawurlencode( $unique );
+			$config = array(
+				'name'             => $unique,
+				'label'            => ucwords( str_replace( array( '-', '_' ), ' ', $unique ) ),
+				'url'              => $url . '/style.css',
+				'enqueue'          => false,
+				'prefix'           => $prefix,
+				'displayPrefix'    => $display,
+				'labelIcon'        => 'eicon eicon-folder',
+				'ver'              => '1.0.0',
+				'custom_icon_type' => $type,
+				'count'            => count( $glyphs ),
+				'icons'            => array_keys( $glyphs ),
+			);
 			if ( count( $glyphs ) > 25 ) {
 				$written[ $directory . 'e_icons.js' ] = true;
 				if ( false === file_put_contents( $directory . 'e_icons.js', wp_json_encode( array( 'icons' => $config['icons'] ) ) ) ) {

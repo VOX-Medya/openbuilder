@@ -44,13 +44,13 @@ class Contact_Buttons_Var_1 extends Contact_Buttons_Base {
 	 */
 	protected static function config_changes() {
 		return array(
-			'style.has_platform_colors'                          => false,
-			'content.chat_button_section.has_platform'           => false,
-			'content.chat_button_section.has_icon'               => true,
+			'style.has_platform_colors'                   => false,
+			'content.chat_button_section.has_platform'    => false,
+			'content.chat_button_section.has_icon'        => true,
 			'content.message_bubble_section.has_typing_animation' => false,
-			'style.message_bubble_section.has_chat_background'   => false,
-			'style.send_button_section.has_typography'           => false,
-			'content.contact_section.has_accessible_name'        => false,
+			'style.message_bubble_section.has_chat_background' => false,
+			'style.send_button_section.has_typography'    => false,
+			'content.contact_section.has_accessible_name' => false,
 		);
 	}
 

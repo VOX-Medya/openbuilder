@@ -44,20 +44,20 @@ class Contact_Buttons_Var_7 extends Contact_Buttons_Base {
 	 */
 	protected static function config_changes() {
 		return array(
-			'content.chat_button_section.has_notification_dot'   => false,
-			'content.chat_button_section.platform.group'         => static::platforms(),
-			'content.chat_button_section.platform.default'       => Networks::TELEPHONE,
-			'content.chat_button_section.defaults.number'        => Config::text( '+1.212.555.7979' ),
-			'content.chat_button_section.has_display_text'       => true,
-			'style.chat_button_section.has_entrance_animation'   => false,
-			'style.chat_button_section.has_box_shadow'           => false,
-			'style.chat_button_section.has_padding'              => true,
-			'style.chat_button_section.has_button_size'          => false,
-			'style.chat_button_section.has_typography'           => true,
-			'style.chat_button_section.has_icon_position'        => true,
-			'style.chat_button_section.has_icon_spacing'         => true,
-			'advanced.has_mobile_full_width'                     => true,
-			'style.send_button_section.has_typography'           => false,
+			'content.chat_button_section.has_notification_dot' => false,
+			'content.chat_button_section.platform.group'   => static::platforms(),
+			'content.chat_button_section.platform.default' => Networks::TELEPHONE,
+			'content.chat_button_section.defaults.number'  => Config::text( '+1.212.555.7979' ),
+			'content.chat_button_section.has_display_text' => true,
+			'style.chat_button_section.has_entrance_animation' => false,
+			'style.chat_button_section.has_box_shadow'     => false,
+			'style.chat_button_section.has_padding'        => true,
+			'style.chat_button_section.has_button_size'    => false,
+			'style.chat_button_section.has_typography'     => true,
+			'style.chat_button_section.has_icon_position'  => true,
+			'style.chat_button_section.has_icon_spacing'   => true,
+			'advanced.has_mobile_full_width'               => true,
+			'style.send_button_section.has_typography'     => false,
 		);
 	}
 

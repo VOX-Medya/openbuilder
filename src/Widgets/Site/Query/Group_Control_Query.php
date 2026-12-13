@@ -86,17 +86,17 @@ class Group_Control_Query extends Group_Control_Base {
 	 * @return array
 	 */
 	protected function query_fields( $name ) {
-		$tabs     = $name . '_query_args';
-		$include  = $name . '_query_include';
-		$exclude  = $name . '_query_exclude';
-		$prefix   = $name . '_';
-		$in_tab   = function ( $tab, $field ) use ( $tabs ) {
+		$tabs    = $name . '_query_args';
+		$include = $name . '_query_include';
+		$exclude = $name . '_query_exclude';
+		$prefix  = $name . '_';
+		$in_tab  = function ( $tab, $field ) use ( $tabs ) {
 			return $field + array(
 				'tabs_wrapper' => $tabs,
 				'inner_tab'    => $tab,
 			);
 		};
-		$lookup   = function ( $label, $object, $condition, $extra = array() ) {
+		$lookup  = function ( $label, $object, $condition, $extra = array() ) {
 			return array_merge(
 				array(
 					'label'        => $label,
@@ -354,13 +354,13 @@ class Group_Control_Query extends Group_Control_Base {
 	protected static function define_presets() {
 		$tabs = array( 'query_args', 'query_include', 'query_exclude' );
 
-		static::$presets = array(
-			'include'          => array_merge( $tabs, array( 'include', 'include_ids', 'include_term_ids', 'include_authors' ) ),
-			'exclude'          => array_merge( $tabs, array( 'exclude', 'exclude_ids', 'exclude_term_ids', 'exclude_authors' ) ),
-			'date'             => array( 'select_date', 'date_before', 'date_after' ),
-			'pagination'       => array( 'posts_per_page', 'ignore_sticky_posts' ),
-			'order'            => array( 'orderby', 'order' ),
-			'query_id'         => array( 'query_id' ),
+		static::$presets                     = array(
+			'include'    => array_merge( $tabs, array( 'include', 'include_ids', 'include_term_ids', 'include_authors' ) ),
+			'exclude'    => array_merge( $tabs, array( 'exclude', 'exclude_ids', 'exclude_term_ids', 'exclude_authors' ) ),
+			'date'       => array( 'select_date', 'date_before', 'date_after' ),
+			'pagination' => array( 'posts_per_page', 'ignore_sticky_posts' ),
+			'order'      => array( 'orderby', 'order' ),
+			'query_id'   => array( 'query_id' ),
 		);
 		static::$presets['advanced_exclude'] = array_merge( static::$presets['exclude'], array( 'avoid_duplicates', 'offset' ) );
 	}
@@ -421,8 +421,8 @@ class Group_Control_Query extends Group_Control_Base {
 		$type_args = empty( $args['post_type'] ) ? array() : array( 'post_type' => $args['post_type'] );
 		$types     = self::public_post_types( $type_args );
 
-		$fields['post_type']['options']    = array_merge( $types, $fields['post_type']['options'] );
-		$fields['post_type']['default']    = key( $types );
+		$fields['post_type']['options']     = array_merge( $types, $fields['post_type']['options'] );
+		$fields['post_type']['default']     = key( $types );
 		$fields['posts_ids']['object_type'] = array_keys( $types );
 
 		return Group_Control_Base::prepare_fields( $fields );

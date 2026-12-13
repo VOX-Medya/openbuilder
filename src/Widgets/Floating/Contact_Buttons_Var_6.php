@@ -44,19 +44,19 @@ class Contact_Buttons_Var_6 extends Contact_Buttons_Base {
 	 */
 	protected static function config_changes() {
 		return array(
-			'style.has_platform_colors'                     => false,
-			'content.contact_section.section_name'          => __( 'Contact Buttons', 'openbuilder' ),
-			'content.contact_section.has_cta_text'          => false,
-			'content.contact_section.platform.limit'        => 4,
-			'content.contact_section.platform.min_items'    => 2,
-			'content.contact_section.platform.group-1'      => static::platforms( false ),
-			'content.contact_section.default'               => static::contacts( array( Networks::TELEPHONE, Networks::EMAIL, Networks::WHATSAPP, Networks::WAZE ) ),
-			'style.contact_section.has_buttons_heading'     => true,
-			'style.contact_section.buttons_heading_label'   => __( 'Icons', 'openbuilder' ),
-			'style.contact_section.has_icon_bg_color'       => false,
-			'style.contact_section.has_button_bar'          => true,
-			'advanced.horizontal_position_default'          => 'center',
-			'style.send_button_section.has_typography'      => false,
+			'style.has_platform_colors'                   => false,
+			'content.contact_section.section_name'        => __( 'Contact Buttons', 'openbuilder' ),
+			'content.contact_section.has_cta_text'        => false,
+			'content.contact_section.platform.limit'      => 4,
+			'content.contact_section.platform.min_items'  => 2,
+			'content.contact_section.platform.group-1'    => static::platforms( false ),
+			'content.contact_section.default'             => static::contacts( array( Networks::TELEPHONE, Networks::EMAIL, Networks::WHATSAPP, Networks::WAZE ) ),
+			'style.contact_section.has_buttons_heading'   => true,
+			'style.contact_section.buttons_heading_label' => __( 'Icons', 'openbuilder' ),
+			'style.contact_section.has_icon_bg_color'     => false,
+			'style.contact_section.has_button_bar'        => true,
+			'advanced.horizontal_position_default'        => 'center',
+			'style.send_button_section.has_typography'    => false,
 		);
 	}
 

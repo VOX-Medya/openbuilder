@@ -107,12 +107,12 @@ abstract class Posts_Base extends Widget_Base {
 	 */
 	protected function pagination_type_choices() {
 		return array(
-			''                    => __( 'None', 'openbuilder' ),
-			'numbers'             => __( 'Numbers', 'openbuilder' ),
-			'prev_next'           => __( 'Previous/Next', 'openbuilder' ),
+			''                      => __( 'None', 'openbuilder' ),
+			'numbers'               => __( 'Numbers', 'openbuilder' ),
+			'prev_next'             => __( 'Previous/Next', 'openbuilder' ),
 			'numbers_and_prev_next' => __( 'Numbers + Previous/Next', 'openbuilder' ),
-			self::LOAD_ON_CLICK   => __( 'Load on Click', 'openbuilder' ),
-			self::INFINITE        => __( 'Infinite Scroll', 'openbuilder' ),
+			self::LOAD_ON_CLICK     => __( 'Load on Click', 'openbuilder' ),
+			self::INFINITE          => __( 'Infinite Scroll', 'openbuilder' ),
 		);
 	}
 
@@ -129,12 +129,12 @@ abstract class Posts_Base extends Widget_Base {
 			)
 		);
 
-		$ajax       = array( self::LOAD_ON_CLICK, self::INFINITE );
-		$links      = array( 'numbers', 'numbers_and_prev_next', 'prev_next' );
-		$no_links   = array( 'pagination_type!' => array( self::LOAD_ON_CLICK, self::INFINITE, '' ) );
-		$prev_next  = array( 'pagination_type' => array( 'prev_next', 'numbers_and_prev_next' ) );
-		$is_ajax    = array( 'pagination_type' => $ajax );
-		$on_click   = array( 'pagination_type' => self::LOAD_ON_CLICK );
+		$ajax      = array( self::LOAD_ON_CLICK, self::INFINITE );
+		$links     = array( 'numbers', 'numbers_and_prev_next', 'prev_next' );
+		$no_links  = array( 'pagination_type!' => array( self::LOAD_ON_CLICK, self::INFINITE, '' ) );
+		$prev_next = array( 'pagination_type' => array( 'prev_next', 'numbers_and_prev_next' ) );
+		$is_ajax   = array( 'pagination_type' => $ajax );
+		$on_click  = array( 'pagination_type' => self::LOAD_ON_CLICK );
 
 		$this->add_control(
 			'pagination_type',
@@ -416,9 +416,9 @@ abstract class Posts_Base extends Widget_Base {
 				'range'      => $range,
 				'selectors'  => array(
 					"body:not(.rtl) $num:not(:first-child)" => 'margin-left: calc( {{SIZE}}{{UNIT}}/2 );',
-					"body:not(.rtl) $num:not(:last-child)"  => 'margin-right: calc( {{SIZE}}{{UNIT}}/2 );',
-					"body.rtl $num:not(:first-child)"       => 'margin-right: calc( {{SIZE}}{{UNIT}}/2 );',
-					"body.rtl $num:not(:last-child)"        => 'margin-left: calc( {{SIZE}}{{UNIT}}/2 );',
+					"body:not(.rtl) $num:not(:last-child)" => 'margin-right: calc( {{SIZE}}{{UNIT}}/2 );',
+					"body.rtl $num:not(:first-child)"      => 'margin-right: calc( {{SIZE}}{{UNIT}}/2 );',
+					"body.rtl $num:not(:last-child)"       => 'margin-left: calc( {{SIZE}}{{UNIT}}/2 );',
 				),
 			)
 		);

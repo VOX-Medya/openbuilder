@@ -30,19 +30,19 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 class Collection_Loop extends Part {
 
-	const ELEMENT_TYPE      = 'e-collection-loop';
-	const TEMPLATE          = 'collection-loop';
-	const LOCKED            = false;
-	const CONTEXT_KEY       = 'collection-loop';
-	const LAYOUT_ID_PREFIX  = 'e-collection-loop-layout-';
-	const PAGINATION        = 'pagination';
-	const PAGINATION_TYPE   = 'pagination_type';
-	const PAGINATION_LOAD   = 'pagination_load_type';
-	const EMPTY_STATE       = 'empty_state';
-	const LOAD_PAGE_RELOAD  = 'page_reload';
-	const LOAD_AJAX         = 'ajax';
-	const TYPE_PREV_NEXT    = 'prev_next';
-	const SCRIPT_HANDLE     = 'ob-collection-loop';
+	const ELEMENT_TYPE     = 'e-collection-loop';
+	const TEMPLATE         = 'collection-loop';
+	const LOCKED           = false;
+	const CONTEXT_KEY      = 'collection-loop';
+	const LAYOUT_ID_PREFIX = 'e-collection-loop-layout-';
+	const PAGINATION       = 'pagination';
+	const PAGINATION_TYPE  = 'pagination_type';
+	const PAGINATION_LOAD  = 'pagination_load_type';
+	const EMPTY_STATE      = 'empty_state';
+	const LOAD_PAGE_RELOAD = 'page_reload';
+	const LOAD_AJAX        = 'ajax';
+	const TYPE_PREV_NEXT   = 'prev_next';
+	const SCRIPT_HANDLE    = 'ob-collection-loop';
 
 	/**
 	 * {@inheritdoc}

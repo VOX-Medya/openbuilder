@@ -109,8 +109,8 @@ class Current_Date_Time extends \Elementor\Core\DynamicTags\Tag {
 		if ( 'custom' === $settings['date_format'] ) {
 			$format = (string) $settings['custom_format'];
 		} else {
-			$date = 'default' === $settings['date_format'] ? get_option( 'date_format' ) : $settings['date_format'];
-			$time = 'default' === $settings['time_format'] ? get_option( 'time_format' ) : $settings['time_format'];
+			$date   = 'default' === $settings['date_format'] ? get_option( 'date_format' ) : $settings['date_format'];
+			$time   = 'default' === $settings['time_format'] ? get_option( 'time_format' ) : $settings['time_format'];
 			$format = implode( ' ', array_filter( array( (string) $date, (string) $time ) ) );
 		}
 

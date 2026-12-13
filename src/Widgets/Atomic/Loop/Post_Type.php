@@ -157,7 +157,10 @@ class Post_Type extends Template_Type {
 		}
 		if ( 'exact' === $select ) {
 			$query = array();
-			foreach ( array( 'after' => 'date_after', 'before' => 'date_before' ) as $arg => $key ) {
+			foreach ( array(
+				'after'  => 'date_after',
+				'before' => 'date_before',
+			) as $arg => $key ) {
 				$value = $this->setting( $settings, $key );
 				if ( is_string( $value ) && '' !== $value ) {
 					$query[ $arg ] = $value;

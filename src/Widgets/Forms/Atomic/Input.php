@@ -88,7 +88,14 @@ class Input extends Field_Element {
 	 */
 	protected function define_atomic_controls(): array {
 		$types = array();
-		foreach ( array( 'text' => __( 'Text', 'openbuilder' ), 'email' => __( 'Email', 'openbuilder' ), 'number' => __( 'Number', 'openbuilder' ), 'tel' => __( 'Phone', 'openbuilder' ), 'password' => __( 'Password', 'openbuilder' ), 'url' => __( 'URL', 'openbuilder' ) ) as $value => $label ) {
+		foreach ( array(
+			'text'     => __( 'Text', 'openbuilder' ),
+			'email'    => __( 'Email', 'openbuilder' ),
+			'number'   => __( 'Number', 'openbuilder' ),
+			'tel'      => __( 'Phone', 'openbuilder' ),
+			'password' => __( 'Password', 'openbuilder' ),
+			'url'      => __( 'URL', 'openbuilder' ),
+		) as $value => $label ) {
 			$types[] = array(
 				'label' => $label,
 				'value' => $value,

@@ -168,7 +168,7 @@ class Boot {
 	/**
 	 * Adds the location class to floating elements printed by this class.
 	 *
-	 * @param array                          $attributes Wrapper attributes.
+	 * @param array                         $attributes Wrapper attributes.
 	 * @param \Elementor\Core\Base\Document $document   Document.
 	 * @return array
 	 */

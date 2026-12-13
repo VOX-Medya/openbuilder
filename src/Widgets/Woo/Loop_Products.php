@@ -43,9 +43,9 @@ class Loop_Products {
 	 * Adds a source option to a select control of a form or document.
 	 *
 	 * @param \Elementor\Controls_Stack $form    Form or document.
-	 * @param string                     $control Control id.
-	 * @param string                     $key     Option key.
-	 * @param string                     $label   Option label.
+	 * @param string                    $control Control id.
+	 * @param string                    $key     Option key.
+	 * @param string                    $label   Option label.
 	 */
 	private function add_source_option( $form, $control, $key, $label ) {
 		if ( empty( $form ) || ! method_exists( $form, 'get_controls' ) ) {

@@ -29,16 +29,16 @@ class Export {
 	 */
 	public static function rows( array $args ) {
 		$submissions = array();
-		$page		 = 1;
+		$page        = 1;
 		do {
-			$batch		 = Query::get_submissions(
+			$batch       = Query::get_submissions(
 				array(
 					'status'   => isset( $args['status'] ) ? $args['status'] : 'all',
 					'search'   => isset( $args['search'] ) ? $args['search'] : '',
 					'form'     => isset( $args['form'] ) ? $args['form'] : '',
 					'after'    => isset( $args['after'] ) ? $args['after'] : '',
 					'before'   => isset( $args['before'] ) ? $args['before'] : '',
-					'page'	   => $page,
+					'page'     => $page,
 					'per_page' => 500,
 				)
 			);
@@ -71,7 +71,7 @@ class Export {
 			$submission = (array) $submission;
 			$by_key     = array();
 			foreach ( isset( $values[ (int) $submission['id'] ] ) ? $values[ (int) $submission['id'] ] : array() as $pair ) {
-				$key			= (string) $pair['key'];
+				$key            = (string) $pair['key'];
 				$by_key[ $key ] = isset( $by_key[ $key ] ) ? $by_key[ $key ] . ', ' . $pair['value'] : (string) $pair['value'];
 			}
 			$row = array(

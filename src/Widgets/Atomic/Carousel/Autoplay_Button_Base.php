@@ -80,13 +80,13 @@ abstract class Autoplay_Button_Base extends Child_Base {
 			'cursor'          => String_Prop_Type::generate( 'pointer' ),
 			'border-style'    => String_Prop_Type::generate( 'none' ),
 			'padding'         => Dimensions_Prop_Type::generate(
-					array(
-						'block-start'  => static::px( 8 ),
-						'block-end'    => static::px( 8 ),
-						'inline-start' => static::px( 8 ),
-						'inline-end'   => static::px( 8 ),
-					)
-				),
+				array(
+					'block-start'  => static::px( 8 ),
+					'block-end'    => static::px( 8 ),
+					'inline-start' => static::px( 8 ),
+					'inline-end'   => static::px( 8 ),
+				)
+			),
 		);
 
 		return array(

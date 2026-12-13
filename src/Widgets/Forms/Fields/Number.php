@@ -32,7 +32,10 @@ class Number extends Field_Base {
 	public function render( $item, $index, $form ) {
 		$key = 'input' . $index;
 		$form->add_render_attribute( $key, 'class', 'elementor-field-textual' );
-		foreach ( array( 'min' => 'field_min', 'max' => 'field_max' ) as $attribute => $setting ) {
+		foreach ( array(
+			'min' => 'field_min',
+			'max' => 'field_max',
+		) as $attribute => $setting ) {
 			if ( isset( $item[ $setting ] ) ) {
 				$form->add_render_attribute( $key, $attribute, esc_attr( $item[ $setting ] ) );
 			}

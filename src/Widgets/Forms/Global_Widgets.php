@@ -19,9 +19,9 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 class Global_Widgets {
 
-	const TEMPLATE_TYPE             = 'widget';
-	const WIDGET_TYPE_META_KEY      = '_elementor_template_widget_type';
-	const INCLUDED_POSTS_META_KEY   = '_elementor_global_widget_included_posts';
+	const TEMPLATE_TYPE           = 'widget';
+	const WIDGET_TYPE_META_KEY    = '_elementor_template_widget_type';
+	const INCLUDED_POSTS_META_KEY = '_elementor_global_widget_included_posts';
 
 	/**
 	 * Hooks into Elementor.
@@ -175,8 +175,8 @@ class Global_Widgets {
 			}
 		);
 		foreach ( array_unique( $ids ) as $id ) {
-			$posts = get_post_meta( $id, self::INCLUDED_POSTS_META_KEY, true );
-			$posts = is_array( $posts ) ? $posts : array();
+			$posts             = get_post_meta( $id, self::INCLUDED_POSTS_META_KEY, true );
+			$posts             = is_array( $posts ) ? $posts : array();
 			$posts[ $post_id ] = true;
 			update_post_meta( $id, self::INCLUDED_POSTS_META_KEY, $posts );
 		}
@@ -185,7 +185,7 @@ class Global_Widgets {
 	/**
 	 * Saves global elements as `global` with their original type.
 	 *
-	 * @param array                          $data     Document data.
+	 * @param array                         $data     Document data.
 	 * @param \Elementor\Core\Base\Document $document Document.
 	 * @return array
 	 */

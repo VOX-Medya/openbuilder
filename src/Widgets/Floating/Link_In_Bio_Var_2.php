@@ -37,14 +37,14 @@ class Link_In_Bio_Var_2 extends Link_In_Bio_Base {
 	 */
 	protected static function config_changes() {
 		return array(
-			'content.bio_section.description.default'                => '',
-			'content.identity_section.has_heading_text'              => __( 'Profile', 'openbuilder' ),
-			'content.identity_section.has_profile_image_controls'    => true,
-			'content.identity_section.identity_image_style'          => false,
-			'content.cta_section.cta_repeater_defaults'              => static::ctas( array( 'Get Healthy', 'Top 10 Recipes', 'Meal Prep' ) ),
-			'style.cta_section.has_corners.default'                  => 'sharp',
-			'style.identity_section.has_profile_image_shape'         => false,
-			'style.identity_section.profile_image_max'               => 200,
+			'content.bio_section.description.default'   => '',
+			'content.identity_section.has_heading_text' => __( 'Profile', 'openbuilder' ),
+			'content.identity_section.has_profile_image_controls' => true,
+			'content.identity_section.identity_image_style' => false,
+			'content.cta_section.cta_repeater_defaults' => static::ctas( array( 'Get Healthy', 'Top 10 Recipes', 'Meal Prep' ) ),
+			'style.cta_section.has_corners.default'     => 'sharp',
+			'style.identity_section.has_profile_image_shape' => false,
+			'style.identity_section.profile_image_max'  => 200,
 		);
 	}
 

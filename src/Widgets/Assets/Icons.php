@@ -11,7 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 final class Icons {
-	const META = 'elementor_custom_icon_set_config';
+	const META   = 'elementor_custom_icon_set_config';
 	const OPTION = 'elementor_custom_icon_sets_config';
 
 	/**
@@ -39,9 +39,12 @@ final class Icons {
 		if ( isset( $_FILES['openbuilder_icon_zip'] ) && UPLOAD_ERR_NO_FILE !== $_FILES['openbuilder_icon_zip']['error'] ) {
 			$config = ( new Icon_Importer() )->import( $_FILES['openbuilder_icon_zip'], $id );
 			if ( is_wp_error( $config ) ) {
-				add_filter( 'redirect_post_location', static function ( $url ) {
-					return add_query_arg( 'openbuilder_asset_error', '1', $url );
-				} );
+				add_filter(
+					'redirect_post_location',
+					static function ( $url ) {
+						return add_query_arg( 'openbuilder_asset_error', '1', $url );
+					}
+				);
 				return;
 			}
 			foreach ( $this->catalog() as $existing ) {
@@ -75,13 +78,19 @@ final class Icons {
 			}
 		}
 		$sets = array();
-		foreach ( get_posts( array( 'post_type' => 'elementor_icons', 'post_status' => 'publish', 'numberposts' => -1 ) ) as $post ) {
+		foreach ( get_posts(
+			array(
+				'post_type'   => 'elementor_icons',
+				'post_status' => 'publish',
+				'numberposts' => -1,
+			)
+		) as $post ) {
 			$config = json_decode( (string) get_post_meta( $post->ID, self::META, true ), true );
 			if ( ! is_array( $config ) || empty( $config['name'] ) || ! is_string( $config['name'] ) ) {
 				continue;
 			}
 			$config['custom_icon_post_id'] = $post->ID;
-			$config['label'] = $post->post_title;
+			$config['label']               = $post->post_title;
 			if ( ! empty( $config['fetchJson'] ) ) {
 				unset( $config['icons'] );
 			}

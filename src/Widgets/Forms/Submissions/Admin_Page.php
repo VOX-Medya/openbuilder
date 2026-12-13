@@ -257,7 +257,14 @@ class Admin_Page {
 				Query::delete_submission( $id );
 			}
 		}
-		wp_safe_redirect( $this->url( array( 'status' => 'delete' === $do ? 'trash' : 'all', 'done' => $do ) ) );
+		wp_safe_redirect(
+			$this->url(
+				array(
+					'status' => 'delete' === $do ? 'trash' : 'all',
+					'done'   => $do,
+				)
+			)
+		);
 		exit;
 	}
 
@@ -369,7 +376,7 @@ class Admin_Page {
 	private function render_list() {
 		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- Read-only filters.
 		$filters = $this->filters( $_GET );
-		$paged	 = isset( $_GET['paged'] ) ? max( 1, absint( $_GET['paged'] ) ) : 1;
+		$paged   = isset( $_GET['paged'] ) ? max( 1, absint( $_GET['paged'] ) ) : 1;
 		// phpcs:enable
 		$status = $filters['status'];
 		$search = $filters['search'];
@@ -379,13 +386,13 @@ class Admin_Page {
 			array_merge(
 				$filters,
 				array(
-					'page'	   => $paged,
+					'page'     => $paged,
 					'per_page' => self::PER_PAGE,
 				)
 			)
 		);
 		$values = Query::get_values( wp_list_pluck( $result['rows'], 'id' ) );
-		$forms	= 'trash' === $status ? array() : Query::get_forms();
+		$forms  = 'trash' === $status ? array() : Query::get_forms();
 
 		$search_form  = '<form method="get" class="ob-submissions__search">';
 		$search_form .= '<input type="hidden" name="page" value="' . esc_attr( self::SLUG ) . '">';
@@ -399,7 +406,7 @@ class Admin_Page {
 			$search_form .= '</select></label>';
 		}
 		foreach ( array(
-			'after'	 => __( 'From', 'openbuilder' ),
+			'after'  => __( 'From', 'openbuilder' ),
 			'before' => __( 'To', 'openbuilder' ),
 		) as $key => $label ) {
 			$search_form .= '<label class="ob-field"><span>' . esc_html( $label ) . '</span>';
@@ -408,17 +415,16 @@ class Admin_Page {
 		$search_form .= '<label class="ob-field ob-field--grow"><span>' . esc_html__( 'Search', 'openbuilder' ) . '</span>';
 		$search_form .= '<input type="search" id="ob-submissions-search" name="s" value="' . esc_attr( $search ) . '" placeholder="' . esc_attr__( 'Search submissions', 'openbuilder' ) . '"></label>';
 		$search_form .= '<button type="submit" class="ob-button ob-button--ghost">' . Icons::get( 'search', '', 16 ) . '<span>' . esc_html__( 'Search', 'openbuilder' ) . '</span></button>';
-		$filtered	  = '' !== $search || '' !== $filters['form'] || '' !== $filters['after'] || '' !== $filters['before'];
+		$filtered     = '' !== $search || '' !== $filters['form'] || '' !== $filters['after'] || '' !== $filters['before'];
 		if ( $filtered ) {
 			$search_form .= '<a class="ob-button ob-button--ghost" href="' . esc_url( $this->url( array( 'status' => $status ) ) ) . '">' . esc_html__( 'Clear filters', 'openbuilder' ) . '</a>';
 		}
 		$search_form .= '</form>';
 
-
 		echo '<div class="ob-submissions__toolbar">';
 		echo '<ul class="ob-pills" aria-label="' . esc_attr__( 'Filter by status', 'openbuilder' ) . '">';
 		foreach ( array(
-			'all'	=> __( 'All', 'openbuilder' ),
+			'all'   => __( 'All', 'openbuilder' ),
 			'trash' => __( 'Trash', 'openbuilder' ),
 		) as $key => $label ) {
 			printf(
@@ -443,8 +449,8 @@ class Admin_Page {
 				'delete'  => __( 'Delete permanently', 'openbuilder' ),
 			)
 			: array(
-				'trash'	 => __( 'Move to trash', 'openbuilder' ),
-				'read'	 => __( 'Mark as read', 'openbuilder' ),
+				'trash'  => __( 'Move to trash', 'openbuilder' ),
+				'read'   => __( 'Mark as read', 'openbuilder' ),
 				'unread' => __( 'Mark as unread', 'openbuilder' ),
 			);
 
@@ -468,7 +474,7 @@ class Admin_Page {
 		}
 		echo '</tr></thead><tbody>';
 		foreach ( $result['rows'] as $row ) {
-			$id	  = (int) $row['id'];
+			$id   = (int) $row['id'];
 			$main = '';
 			foreach ( isset( $values[ $id ] ) ? $values[ $id ] : array() as $value ) {
 				if ( '' === $main && '' !== (string) $value['value'] ) {
@@ -497,10 +503,10 @@ class Admin_Page {
 			echo '<nav class="ob-actions" aria-label="' . esc_attr__( 'Pages', 'openbuilder' ) . '">';
 			echo paginate_links( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Core escapes the links.
 				array(
-					'base'	  => add_query_arg( 'paged', '%#%', $this->url( $this->filter_args( $filters ) ) ),
+					'base'    => add_query_arg( 'paged', '%#%', $this->url( $this->filter_args( $filters ) ) ),
 					'format'  => '',
 					'current' => $paged,
-					'total'	  => $pages,
+					'total'   => $pages,
 				)
 			);
 			echo '</nav>';
@@ -519,7 +525,7 @@ class Admin_Page {
 		$button = function ( $url, $icon, $label, $class = '' ) {
 			return sprintf( '<a class="ob-icon-button%1$s" href="%2$s" title="%3$s" aria-label="%3$s">%4$s</a>', $class, esc_url( $url ), esc_attr( $label ), Icons::get( $icon, '', 18 ) );
 		};
-		$out = '' !== $view ? $button( $view, 'eye', __( 'View', 'openbuilder' ) ) : '';
+		$out    = '' !== $view ? $button( $view, 'eye', __( 'View', 'openbuilder' ) ) : '';
 		if ( $in_trash ) {
 			$out .= $button( $this->action_url( 'restore', $id ), 'refresh', __( 'Restore', 'openbuilder' ) );
 			$out .= $button( $this->action_url( 'delete', $id ), 'trash', __( 'Delete permanently', 'openbuilder' ), ' ob-icon-button--danger' );

@@ -11,10 +11,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 final class Fonts {
-	const FILES = 'elementor_font_files';
-	const FACE = 'elementor_font_face';
-	const FONTS = 'elementor_fonts_manager_fonts';
-	const TYPES = 'elementor_fonts_manager_font_types';
+	const FILES      = 'elementor_font_files';
+	const FACE       = 'elementor_font_face';
+	const FONTS      = 'elementor_fonts_manager_fonts';
+	const TYPES      = 'elementor_fonts_manager_font_types';
 	private $printed = array();
 
 	/**
@@ -47,7 +47,13 @@ final class Fonts {
 	}
 
 	public static function formats() {
-		return array( 'woff2' => 'font/woff2', 'woff' => 'font/woff', 'ttf' => 'font/ttf', 'svg' => 'image/svg+xml', 'eot' => 'application/vnd.ms-fontobject' );
+		return array(
+			'woff2' => 'font/woff2',
+			'woff'  => 'font/woff',
+			'ttf'   => 'font/ttf',
+			'svg'   => 'image/svg+xml',
+			'eot'   => 'application/vnd.ms-fontobject',
+		);
 	}
 
 	private function font_upload() {
@@ -60,18 +66,23 @@ final class Fonts {
 
 	/** Validate binary headers before allowing WordPress's font MIME workaround. */
 	public static function valid_binary( $bytes, $ext ) {
-		$magic = substr( $bytes, 0, 4 );
-		$expected = array( 'woff' => array( 'wOFF' ), 'woff2' => array( 'wOF2' ), 'ttf' => array( "\x00\x01\x00\x00", 'true', 'ttcf' ), 'otf' => array( 'OTTO' ) );
+		$magic    = substr( $bytes, 0, 4 );
+		$expected = array(
+			'woff'  => array( 'wOFF' ),
+			'woff2' => array( 'wOF2' ),
+			'ttf'   => array( "\x00\x01\x00\x00", 'true', 'ttcf' ),
+			'otf'   => array( 'OTTO' ),
+		);
 		if ( isset( $expected[ $ext ] ) ) {
 			return in_array( $magic, $expected[ $ext ], true );
 		}
-		return 'eot' === $ext && strlen( $bytes ) >= 36 && "LP" === substr( $bytes, 34, 2 );
+		return 'eot' === $ext && strlen( $bytes ) >= 36 && 'LP' === substr( $bytes, 34, 2 );
 	}
 
 	public function filetype( $data, $file, $filename, $mimes ) {
 		$ext = strtolower( pathinfo( $filename, PATHINFO_EXTENSION ) );
 		if ( $this->font_upload() && isset( self::formats()[ $ext ] ) && 'svg' !== $ext && self::valid_binary( (string) file_get_contents( $file, false, null, 0, 64 ), $ext ) ) {
-			$data['ext'] = $ext;
+			$data['ext']  = $ext;
 			$data['type'] = self::formats()[ $ext ];
 		}
 		return $data;
@@ -98,7 +109,7 @@ final class Fonts {
 
 	/** Whitelist the persisted schema, including Pro's variable font fields. */
 	public static function clean_row( $row ) {
-		$row = is_array( $row ) ? $row : array();
+		$row   = is_array( $row ) ? $row : array();
 		$clean = array(
 			'font_type'   => isset( $row['font_type'] ) && 'variable' === $row['font_type'] ? 'variable' : '',
 			'font_weight' => isset( $row['font_weight'] ) && in_array( (string) $row['font_weight'], array( 'normal', 'bold', '100', '200', '300', '400', '500', '600', '700', '800', '900' ), true ) ? (string) $row['font_weight'] : 'normal',
@@ -107,17 +118,20 @@ final class Fonts {
 		foreach ( array( 'weight', 'width' ) as $axis ) {
 			$clean[ 'variable_' . $axis ] = ! empty( $row[ 'variable_' . $axis ] ) ? 'yes' : '';
 			foreach ( array( 'min', 'max' ) as $end ) {
-				$key = 'variable_' . $axis . '_' . $end;
+				$key           = 'variable_' . $axis . '_' . $end;
 				$clean[ $key ] = isset( $row[ $key ] ) && is_scalar( $row[ $key ] ) && is_numeric( $row[ $key ] ) ? (string) max( 0, min( 1000, (int) $row[ $key ] ) ) : '';
 			}
 		}
 		foreach ( self::formats() as $ext => $mime ) {
 			$file = isset( $row[ $ext ] ) && is_array( $row[ $ext ] ) ? $row[ $ext ] : array();
-			$url = isset( $file['url'] ) && is_string( $file['url'] ) ? esc_url_raw( $file['url'], array( 'http', 'https' ) ) : '';
+			$url  = isset( $file['url'] ) && is_string( $file['url'] ) ? esc_url_raw( $file['url'], array( 'http', 'https' ) ) : '';
 			if ( $url && strtolower( pathinfo( (string) wp_parse_url( $url, PHP_URL_PATH ), PATHINFO_EXTENSION ) ) !== $ext ) {
 				$url = '';
 			}
-			$clean[ $ext ] = array( 'id' => isset( $file['id'] ) && is_scalar( $file['id'] ) ? absint( $file['id'] ) : 0, 'url' => $url );
+			$clean[ $ext ] = array(
+				'id'  => isset( $file['id'] ) && is_scalar( $file['id'] ) ? absint( $file['id'] ) : 0,
+				'url' => $url,
+			);
 		}
 		return $clean;
 	}
@@ -130,9 +144,15 @@ final class Fonts {
 	public static function face( $family, $rows ) {
 		$css = '';
 		foreach ( (array) $rows as $row ) {
-			$data = self::clean_row( $row );
+			$data    = self::clean_row( $row );
 			$sources = array();
-			foreach ( array( 'eot' => 'embedded-opentype', 'woff2' => 'woff2', 'woff' => 'woff', 'ttf' => 'truetype', 'svg' => 'svg' ) as $ext => $format ) {
+			foreach ( array(
+				'eot'   => 'embedded-opentype',
+				'woff2' => 'woff2',
+				'woff'  => 'woff',
+				'ttf'   => 'truetype',
+				'svg'   => 'svg',
+			) as $ext => $format ) {
 				$url = $data[ $ext ]['url'];
 				if ( ! $url ) {
 					continue;
@@ -149,7 +169,7 @@ final class Fonts {
 			}
 			$display = apply_filters( 'elementor_pro/custom_fonts/font_display', 'auto', $family, $data );
 			$display = in_array( $display, array( 'auto', 'block', 'swap', 'fallback', 'optional' ), true ) ? $display : 'auto';
-			$css .= "@font-face {\n\tfont-family: '" . self::css_string( $family ) . "';\n";
+			$css    .= "@font-face {\n\tfont-family: '" . self::css_string( $family ) . "';\n";
 			if ( 'variable' !== $data['font_type'] ) {
 				$css .= "\tfont-style: " . $data['font_style'] . ";\n\tfont-weight: " . $data['font_weight'] . ";\n";
 			}
@@ -197,18 +217,33 @@ final class Fonts {
 		}
 		$fonts = array();
 		$types = array();
-		foreach ( get_posts( array( 'post_type' => 'elementor_font', 'post_status' => 'publish', 'numberposts' => -1 ) ) as $post ) {
+		foreach ( get_posts(
+			array(
+				'post_type'   => 'elementor_font',
+				'post_status' => 'publish',
+				'numberposts' => -1,
+			)
+		) as $post ) {
 			$rows = get_post_meta( $post->ID, self::FILES, true );
 			if ( ! is_array( $rows ) ) {
 				continue;
 			}
-			$first = $rows ? self::clean_row( reset( $rows ) ) : array();
+			$first                      = $rows ? self::clean_row( reset( $rows ) ) : array();
 			$types[ $post->post_title ] = isset( $first['font_type'] ) && 'variable' === $first['font_type'] ? 'variable' : 'custom';
-			$data = array( 'font_face' => self::face( $post->post_title, $rows ), 'post_id' => $post->ID );
-			foreach ( array( 'weight' => array( 1, 1000 ), 'width' => array( 0, 150 ) ) as $axis => $limits ) {
+			$data                       = array(
+				'font_face' => self::face( $post->post_title, $rows ),
+				'post_id'   => $post->ID,
+			);
+			foreach ( array(
+				'weight' => array( 1, 1000 ),
+				'width'  => array( 0, 150 ),
+			) as $axis => $limits ) {
 				if ( ! empty( $first[ 'variable_' . $axis ] ) ) {
-					$data['variables'][] = $axis;
-					$data['variable_ranges'][ $axis ] = array( 'min' => ! empty( $first[ 'variable_' . $axis . '_min' ] ) ? (int) $first[ 'variable_' . $axis . '_min' ] : $limits[0], 'max' => ! empty( $first[ 'variable_' . $axis . '_max' ] ) ? (int) $first[ 'variable_' . $axis . '_max' ] : $limits[1] );
+					$data['variables'][]              = $axis;
+					$data['variable_ranges'][ $axis ] = array(
+						'min' => ! empty( $first[ 'variable_' . $axis . '_min' ] ) ? (int) $first[ 'variable_' . $axis . '_min' ] : $limits[0],
+						'max' => ! empty( $first[ 'variable_' . $axis . '_max' ] ) ? (int) $first[ 'variable_' . $axis . '_max' ] : $limits[1],
+					);
 				}
 			}
 			$fonts[ $post->post_title ] = $data;
@@ -224,7 +259,14 @@ final class Fonts {
 	}
 
 	public function groups( $groups ) {
-		return array_replace( array( 'custom' => __( 'Custom Fonts', 'openbuilder' ), 'typekit' => __( 'Adobe Fonts (TypeKit)', 'openbuilder' ), 'variable' => __( 'Variable Fonts', 'openbuilder' ) ), $groups );
+		return array_replace(
+			array(
+				'custom'   => __( 'Custom Fonts', 'openbuilder' ),
+				'typekit'  => __( 'Adobe Fonts (TypeKit)', 'openbuilder' ),
+				'variable' => __( 'Variable Fonts', 'openbuilder' ),
+			),
+			$groups
+		);
 	}
 
 	public function control( $fonts ) {

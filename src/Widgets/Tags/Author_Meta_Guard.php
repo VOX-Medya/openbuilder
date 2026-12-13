@@ -22,7 +22,7 @@ class Author_Meta_Guard {
 	/**
 	 * Filters the data before a document is saved.
 	 *
-	 * @param array                          $data     Document data.
+	 * @param array                         $data     Document data.
 	 * @param \Elementor\Core\Base\Document $document Document.
 	 * @return array
 	 */

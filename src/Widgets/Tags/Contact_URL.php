@@ -237,7 +237,10 @@ class Contact_URL extends \Elementor\Core\DynamicTags\Tag {
 					'body'     => empty( $s['event_description'] ) ? '' : urlencode( $s['event_description'] ),
 					'location' => empty( $s['event_location'] ) ? '' : urlencode( $s['event_location'] ),
 				);
-				foreach ( array( 'startdt' => 'event_start_date', 'enddt' => 'event_end_date' ) as $arg => $key ) {
+				foreach ( array(
+					'startdt' => 'event_start_date',
+					'enddt'   => 'event_end_date',
+				) as $arg => $key ) {
 					if ( ! empty( $s[ $key ] ) ) {
 						$args[ $arg ] = urlencode( gmdate( 'Y-m-d\Th:i:s', strtotime( $s[ $key ] ) ) );
 					}
@@ -250,7 +253,10 @@ class Contact_URL extends \Elementor\Core\DynamicTags\Tag {
 					'desc'   => empty( $s['event_description'] ) ? '' : urlencode( $s['event_description'] ),
 					'in_loc' => empty( $s['event_location'] ) ? '' : urlencode( $s['event_location'] ),
 				);
-				foreach ( array( 'st' => 'event_start_date', 'et' => 'event_end_date' ) as $arg => $key ) {
+				foreach ( array(
+					'st' => 'event_start_date',
+					'et' => 'event_end_date',
+				) as $arg => $key ) {
 					if ( ! empty( $s[ $key ] ) ) {
 						$args[ $arg ] = urlencode( gmdate( 'Ymd\This', strtotime( $s[ $key ] ) ) );
 					}
@@ -279,4 +285,3 @@ class Contact_URL extends \Elementor\Core\DynamicTags\Tag {
 		echo esc_html( $this->build( $settings ) );
 	}
 }
-

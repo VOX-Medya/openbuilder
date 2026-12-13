@@ -89,14 +89,14 @@ class Stripe_Checkout {
 		$success  = ! empty( $settings['redirect_after_success']['url'] ) ? $settings['redirect_after_success']['url'] : $page_url;
 
 		$body = array(
-			'cancel_url'                                    => $page_url,
-			'payment_method_types'                          => array( 'card' ),
-			'success_url'                                   => $success,
-			'mode'                                          => 'payment',
-			'line_items[0][quantity]'                       => ! empty( $settings['stripe_quantity'] ) ? (int) $settings['stripe_quantity'] : 1,
-			'line_items[0][price_data][currency]'           => $currency,
+			'cancel_url'                             => $page_url,
+			'payment_method_types'                   => array( 'card' ),
+			'success_url'                            => $success,
+			'mode'                                   => 'payment',
+			'line_items[0][quantity]'                => ! empty( $settings['stripe_quantity'] ) ? (int) $settings['stripe_quantity'] : 1,
+			'line_items[0][price_data][currency]'    => $currency,
 			'line_items[0][price_data][product_data][name]' => ! empty( $settings['product_name'] ) ? $settings['product_name'] : 'Product',
-			'line_items[0][price_data][unit_amount]'        => in_array( $currency, self::ZERO_DECIMAL, true ) ? floor( $price ) : self::to_cents( $price ),
+			'line_items[0][price_data][unit_amount]' => in_array( $currency, self::ZERO_DECIMAL, true ) ? floor( $price ) : self::to_cents( $price ),
 		);
 
 		if ( ! empty( $settings['shipping_amount'] ) ) {

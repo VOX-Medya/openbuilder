@@ -136,7 +136,7 @@ class Product_Archive extends Archive {
 	 * {@inheritdoc}
 	 */
 	protected static function get_editor_panel_categories() {
-		$categories = array(
+		$categories  = array(
 			'woocommerce-elements' => array(
 				'title'  => __( 'WooCommerce', 'openbuilder' ),
 				'active' => true,

@@ -91,7 +91,10 @@ class Gallery extends \Elementor\Core\DynamicTags\Data_Tag {
 					$id  = is_numeric( $image ) ? (int) $image : attachment_url_to_postid( $image );
 					$url = $id ? wp_get_attachment_url( $id ) : false;
 					if ( $url ) {
-						$images[] = array( 'id' => $id, 'url' => $url );
+						$images[] = array(
+							'id'  => $id,
+							'url' => $url,
+						);
 					}
 				}
 			}

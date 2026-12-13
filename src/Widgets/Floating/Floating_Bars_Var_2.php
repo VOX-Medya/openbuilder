@@ -35,12 +35,12 @@ class Floating_Bars_Var_2 extends Floating_Bars_Base {
 	 */
 	protected static function config_changes() {
 		return array(
-			'content.floating_bar_section.close_switch_default'      => 'no',
-			'content.floating_bar_section.has_pause_switch'          => true,
-			'style.floating_bar_section.has_close_bg'                => true,
-			'style.floating_bar_section.close_offset'                => '0',
-			'style.floating_bar_section.close_position_selector'     => 'align-self: {{VALUE}}',
-			'style.floating_bar_section.has_close_position_control'  => false,
+			'content.floating_bar_section.close_switch_default' => 'no',
+			'content.floating_bar_section.has_pause_switch' => true,
+			'style.floating_bar_section.has_close_bg' => true,
+			'style.floating_bar_section.close_offset' => '0',
+			'style.floating_bar_section.close_position_selector' => 'align-self: {{VALUE}}',
+			'style.floating_bar_section.has_close_position_control' => false,
 		);
 	}
 

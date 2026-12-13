@@ -110,7 +110,10 @@ class Email extends Action_Base {
 			)
 		);
 		$this->add_reply_to_control( $form );
-		foreach ( array( 'email_to_cc' => __( 'Cc', 'openbuilder' ), 'email_to_bcc' => __( 'Bcc', 'openbuilder' ) ) as $id => $label ) {
+		foreach ( array(
+			'email_to_cc'  => __( 'Cc', 'openbuilder' ),
+			'email_to_bcc' => __( 'Bcc', 'openbuilder' ),
+		) as $id => $label ) {
 			$this->text(
 				$form,
 				$this->get_control_id( $id ),
@@ -290,7 +293,7 @@ class Email extends Action_Base {
 		 */
 		$fields = apply_filters( 'openbuilder/forms/wp_mail_fields', $fields, $record );
 
-		$headers = sprintf( "From: %s <%s>\r\n", self::header_value( $fields['email_from_name'] ), self::header_value( $fields['email_from'] ) );
+		$headers  = sprintf( "From: %s <%s>\r\n", self::header_value( $fields['email_from_name'] ), self::header_value( $fields['email_from'] ) );
 		$headers .= sprintf( "Reply-To: %s\r\n", self::header_value( $reply_to ) );
 		if ( $html ) {
 			$headers .= "Content-Type: text/html; charset=UTF-8\r\n";
@@ -383,9 +386,9 @@ class Email extends Action_Base {
 		// so a value can sit inside a template shortcode (a formatting wrapper) yet is
 		// never parsed as one. The tokens turn back into brackets once shortcodes ran.
 		// Digits only: a wrapping shortcode may change letter case.
-		$salt   = wp_rand( 100000000, 999999999 ) . wp_rand( 100000000, 999999999 );
-		$open   = '%%0' . $salt . '%%';
-		$close  = '%%1' . $salt . '%%';
+		$salt    = wp_rand( 100000000, 999999999 ) . wp_rand( 100000000, 999999999 );
+		$open    = '%%0' . $salt . '%%';
+		$close   = '%%1' . $salt . '%%';
 		$content = preg_replace_callback(
 			'/\[field[^]]*id="\w+"[^]]*\]/',
 			function ( $matches ) use ( $record, $open, $close ) {

@@ -11,32 +11,64 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 return array(
-	'rtl' => array(
-		5 => array( 'responsive', 'alignment', array(
-		'label' => __( 'Alignment', 'openbuilder' ),
-		'type' => 'choose',
-		'options' => array(
-			'start' => array( 'title' => __( 'Start', 'openbuilder' ), 'icon' => 'eicon-text-align-left' ),
-			'center' => array( 'title' => __( 'Center', 'openbuilder' ), 'icon' => 'eicon-text-align-center' ),
-			'end' => array( 'title' => __( 'End', 'openbuilder' ), 'icon' => 'eicon-text-align-right' ),
+	'rtl'        => array(
+		5 => array(
+			'responsive',
+			'alignment',
+			array(
+				'label'                => __( 'Alignment', 'openbuilder' ),
+				'type'                 => 'choose',
+				'options'              => array(
+					'start'  => array(
+						'title' => __( 'Start', 'openbuilder' ),
+						'icon'  => 'eicon-text-align-left',
+					),
+					'center' => array(
+						'title' => __( 'Center', 'openbuilder' ),
+						'icon'  => 'eicon-text-align-center',
+					),
+					'end'    => array(
+						'title' => __( 'End', 'openbuilder' ),
+						'icon'  => 'eicon-text-align-right',
+					),
+				),
+				'classes'              => 'elementor-control-start-end',
+				'selectors_dictionary' => array(
+					'left'  => 'end',
+					'right' => 'start',
+				),
+				'selectors'            => array( '{{WRAPPER}} .woocommerce-breadcrumb' => 'text-align: {{VALUE}}' ),
+			),
 		),
-		'classes' => 'elementor-control-start-end',
-		'selectors_dictionary' => array( 'left' => 'end', 'right' => 'start' ),
-		'selectors' => array( '{{WRAPPER}} .woocommerce-breadcrumb' => 'text-align: {{VALUE}}' ),
-	) ),
 	),
 	'rtl-markup' => array(
-		5 => array( 'responsive', 'alignment', array(
-		'label' => __( 'Alignment', 'openbuilder' ),
-		'type' => 'choose',
-		'options' => array(
-			'start' => array( 'title' => __( 'Start', 'openbuilder' ), 'icon' => 'eicon-text-align-left' ),
-			'center' => array( 'title' => __( 'Center', 'openbuilder' ), 'icon' => 'eicon-text-align-center' ),
-			'end' => array( 'title' => __( 'End', 'openbuilder' ), 'icon' => 'eicon-text-align-right' ),
+		5 => array(
+			'responsive',
+			'alignment',
+			array(
+				'label'                => __( 'Alignment', 'openbuilder' ),
+				'type'                 => 'choose',
+				'options'              => array(
+					'start'  => array(
+						'title' => __( 'Start', 'openbuilder' ),
+						'icon'  => 'eicon-text-align-left',
+					),
+					'center' => array(
+						'title' => __( 'Center', 'openbuilder' ),
+						'icon'  => 'eicon-text-align-center',
+					),
+					'end'    => array(
+						'title' => __( 'End', 'openbuilder' ),
+						'icon'  => 'eicon-text-align-right',
+					),
+				),
+				'classes'              => 'elementor-control-start-end',
+				'selectors_dictionary' => array(
+					'left'  => 'end',
+					'right' => 'start',
+				),
+				'selectors'            => array( '{{WRAPPER}} .woocommerce-breadcrumb' => 'text-align: {{VALUE}}' ),
+			),
 		),
-		'classes' => 'elementor-control-start-end',
-		'selectors_dictionary' => array( 'left' => 'end', 'right' => 'start' ),
-		'selectors' => array( '{{WRAPPER}} .woocommerce-breadcrumb' => 'text-align: {{VALUE}}' ),
-	) ),
 	),
 );

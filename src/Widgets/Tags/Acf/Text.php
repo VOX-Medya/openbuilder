@@ -132,7 +132,15 @@ class Text extends \Elementor\Core\DynamicTags\Tag {
 					$value = is_array( $value ) ? ( ! empty( $value['title'] ) ? $value['title'] : ( $value['url'] ?? '' ) ) : $value;
 					break;
 				case 'user':
-					$value = implode( ', ', array_map( static function ( $user ) { return $user->display_name; }, Integration::users( $value ) ) );
+					$value = implode(
+						', ',
+						array_map(
+							static function ( $user ) {
+								return $user->display_name;
+							},
+							Integration::users( $value )
+						)
+					);
 					break;
 				case 'icon_picker':
 					$raw   = Integration::raw_value( $this->get_settings( 'key' ) );

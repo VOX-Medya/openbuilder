@@ -107,8 +107,8 @@ class Group_Control_Posts extends Group_Control_Base {
 		$options['by_id']         = __( 'Manual Selection', 'openbuilder' );
 		$options['current_query'] = __( 'Current Query', 'openbuilder' );
 
-		$fields['post_type']['options']    = $options;
-		$fields['post_type']['default']    = key( $post_types );
+		$fields['post_type']['options']     = $options;
+		$fields['post_type']['default']     = key( $post_types );
 		$fields['posts_ids']['object_type'] = array_keys( $post_types );
 
 		$taxonomies = get_taxonomies( array( 'show_in_nav_menus' => true ), 'objects' );
@@ -137,7 +137,12 @@ class Group_Control_Posts extends Group_Control_Base {
 				$field['filter_type'] = 'taxonomy';
 			} else {
 				$field['type'] = Controls_Manager::SELECT2;
-				foreach ( get_terms( array( 'taxonomy' => $taxonomy, 'hide_empty' => false ) ) as $term ) {
+				foreach ( get_terms(
+					array(
+						'taxonomy'   => $taxonomy,
+						'hide_empty' => false,
+					)
+				) as $term ) {
 					$field['options'][ $term->term_id ] = $term->name;
 				}
 			}

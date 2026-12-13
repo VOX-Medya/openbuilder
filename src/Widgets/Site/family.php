@@ -11,9 +11,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 return array(
 	'widgets' => array(
-		'nav-menu'      => \OpenBuilder\Widgets\Site\Nav_Menu::class,
-		'posts'         => \OpenBuilder\Widgets\Site\Posts\Posts::class,
-		'portfolio'     => \OpenBuilder\Widgets\Site\Posts\Portfolio::class,
+		'nav-menu'        => \OpenBuilder\Widgets\Site\Nav_Menu::class,
+		'posts'           => \OpenBuilder\Widgets\Site\Posts\Posts::class,
+		'portfolio'       => \OpenBuilder\Widgets\Site\Posts\Portfolio::class,
 		'archive-posts'   => \OpenBuilder\Widgets\Site\Posts\Archive_Posts::class,
 		'post-info'       => \OpenBuilder\Widgets\Site\Post_Info::class,
 		'search-form'     => \OpenBuilder\Widgets\Site\Search_Form::class,
@@ -25,12 +25,12 @@ return array(
 		// only while Yoast SEO is active.
 	),
 	'styles'  => array(
-		'widget-nav-menu' => array(
+		'widget-nav-menu'        => array(
 			'file'       => 'widget-nav-menu.min.css',
 			'responsive' => true,
 			'deps'       => array( 'elementor-frontend' ),
 		),
-		'widget-posts'    => array(
+		'widget-posts'           => array(
 			'file' => 'widget-posts.min.css',
 			'deps' => array( 'elementor-frontend' ),
 		),
@@ -60,16 +60,16 @@ return array(
 		),
 	),
 	'scripts' => array(
-		'smartmenus'       => array(
+		'smartmenus'          => array(
 			'file'    => 'lib/smartmenus/jquery.smartmenus.min.js',
 			'deps'    => array( 'jquery' ),
 			'version' => '1.2.1',
 		),
-		'ob-site-nav-menu' => array(
+		'ob-site-nav-menu'    => array(
 			'file' => 'js/frontend/site-nav-menu.js',
 			'deps' => array( 'openbuilder-frontend', 'smartmenus' ),
 		),
-		'ob-site-posts'    => array(
+		'ob-site-posts'       => array(
 			'file' => 'js/frontend/site-posts.js',
 			'deps' => array( 'openbuilder-frontend', 'imagesloaded' ),
 		),

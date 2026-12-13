@@ -48,29 +48,54 @@ final class Manager {
 		foreach ( array( 'edit_post', 'read_post', 'delete_post', 'edit_posts', 'edit_others_posts', 'publish_posts', 'read_private_posts', 'delete_posts', 'delete_private_posts', 'delete_published_posts', 'delete_others_posts', 'edit_private_posts', 'edit_published_posts', 'create_posts' ) as $capability ) {
 			$capabilities[ $capability ] = 'manage_options';
 		}
-		foreach ( array( 'elementor_font' => __( 'Custom Fonts', 'openbuilder' ), 'elementor_icons' => __( 'Custom Icons', 'openbuilder' ) ) as $type => $label ) {
-			register_post_type( $type, array(
-				'labels'              => array( 'name' => $label, 'singular_name' => $label, 'add_new_item' => __( 'Add New', 'openbuilder' ), 'edit_item' => __( 'Edit Asset', 'openbuilder' ) ),
-				'public'              => false,
-				'show_ui'             => true,
-				'show_in_menu'        => false,
-				'show_in_nav_menus'   => false,
-				'exclude_from_search' => true,
-				'rewrite'             => false,
-				'supports'            => array( 'title' ),
-				'map_meta_cap'        => false,
-				'capabilities'        => $capabilities,
-			) );
+		foreach ( array(
+			'elementor_font'  => __( 'Custom Fonts', 'openbuilder' ),
+			'elementor_icons' => __( 'Custom Icons', 'openbuilder' ),
+		) as $type => $label ) {
+			register_post_type(
+				$type,
+				array(
+					'labels'              => array(
+						'name'          => $label,
+						'singular_name' => $label,
+						'add_new_item'  => __( 'Add New', 'openbuilder' ),
+						'edit_item'     => __( 'Edit Asset', 'openbuilder' ),
+					),
+					'public'              => false,
+					'show_ui'             => true,
+					'show_in_menu'        => false,
+					'show_in_nav_menus'   => false,
+					'exclude_from_search' => true,
+					'rewrite'             => false,
+					'supports'            => array( 'title' ),
+					'map_meta_cap'        => false,
+					'capabilities'        => $capabilities,
+				)
+			);
 		}
-		register_taxonomy( 'elementor_font_type', 'elementor_font', array(
-			'public' => false, 'show_ui' => false, 'rewrite' => false,
-			'capabilities' => array( 'manage_terms' => 'manage_options', 'edit_terms' => 'manage_options', 'delete_terms' => 'manage_options', 'assign_terms' => 'manage_options' ),
-		) );
+		register_taxonomy(
+			'elementor_font_type',
+			'elementor_font',
+			array(
+				'public'       => false,
+				'show_ui'      => false,
+				'rewrite'      => false,
+				'capabilities' => array(
+					'manage_terms' => 'manage_options',
+					'edit_terms'   => 'manage_options',
+					'delete_terms' => 'manage_options',
+					'assign_terms' => 'manage_options',
+				),
+			)
+		);
 	}
 
 	/** OpenBuilder owns the navigation, Elementor owns the data identifiers. */
 	public function menu() {
-		foreach ( array( 'elementor_font' => __( 'Custom Fonts', 'openbuilder' ), 'elementor_icons' => __( 'Custom Icons', 'openbuilder' ) ) as $type => $label ) {
+		foreach ( array(
+			'elementor_font'  => __( 'Custom Fonts', 'openbuilder' ),
+			'elementor_icons' => __( 'Custom Icons', 'openbuilder' ),
+		) as $type => $label ) {
 			add_submenu_page( 'openbuilder', $label, $label, 'manage_options', 'edit.php?post_type=' . $type );
 		}
 	}
@@ -83,7 +108,14 @@ final class Manager {
 		}
 		wp_enqueue_media();
 		wp_enqueue_script( 'openbuilder-assets-admin', OPENBUILDER_URL . 'assets/js/assets-admin.js', array( 'jquery', 'media-views' ), OPENBUILDER_VERSION, true );
-		wp_localize_script( 'openbuilder-assets-admin', 'openbuilderAssets', array( 'nonce' => wp_create_nonce( 'openbuilder-font-upload' ), 'select' => __( 'Select font file', 'openbuilder' ) ) );
+		wp_localize_script(
+			'openbuilder-assets-admin',
+			'openbuilderAssets',
+			array(
+				'nonce'  => wp_create_nonce( 'openbuilder-font-upload' ),
+				'select' => __( 'Select font file', 'openbuilder' ),
+			)
+		);
 		wp_enqueue_style( 'openbuilder-assets-admin', OPENBUILDER_URL . 'assets/css/assets-admin.css', array(), OPENBUILDER_VERSION );
 	}
 

@@ -246,7 +246,7 @@ class Products_Renderer extends \WC_Shortcode_Products {
 
 		$by_taxonomy = array();
 		foreach ( $ids as $id ) {
-			$term                                = get_term_by( 'term_taxonomy_id', $id );
+			$term                             = get_term_by( 'term_taxonomy_id', $id );
 			$by_taxonomy[ $term->taxonomy ][] = $id;
 		}
 

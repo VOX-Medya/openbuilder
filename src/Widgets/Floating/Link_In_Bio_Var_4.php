@@ -37,20 +37,20 @@ class Link_In_Bio_Var_4 extends Link_In_Bio_Base {
 	 */
 	protected static function config_changes() {
 		return array(
-			'content.bio_section.title.default'                  => '',
-			'content.identity_section.identity_image_style'      => false,
-			'content.identity_section.has_heading_text'          => __( 'Profile', 'openbuilder' ),
-			'style.cta_section.has_link_type'                    => false,
-			'style.cta_section.has_corners'                      => false,
-			'style.cta_section.has_padding'                      => false,
-			'style.cta_section.has_dividers'                     => true,
-			'style.cta_section.has_border_control'               => false,
-			'style.cta_section.has_background_control'           => false,
-			'style.cta_section.has_cta_control_text'             => __( 'Links', 'openbuilder' ),
-			'style.border_section.field_options'                 => array(
+			'content.bio_section.title.default'         => '',
+			'content.identity_section.identity_image_style' => false,
+			'content.identity_section.has_heading_text' => __( 'Profile', 'openbuilder' ),
+			'style.cta_section.has_link_type'           => false,
+			'style.cta_section.has_corners'             => false,
+			'style.cta_section.has_padding'             => false,
+			'style.cta_section.has_dividers'            => true,
+			'style.cta_section.has_border_control'      => false,
+			'style.cta_section.has_background_control'  => false,
+			'style.cta_section.has_cta_control_text'    => __( 'Links', 'openbuilder' ),
+			'style.border_section.field_options'        => array(
 				'image' => array( 'default' => array( 'url' => \Elementor\Utils::get_placeholder_image_src() ) ),
 			),
-			'content.cta_section.cta_repeater_defaults'          => static::ctas( array( 'Get Healthy', 'Top 10 Recipes', 'Meal Prep', 'Healthful Resources' ) ),
+			'content.cta_section.cta_repeater_defaults' => static::ctas( array( 'Get Healthy', 'Top 10 Recipes', 'Meal Prep', 'Healthful Resources' ) ),
 		);
 	}
 

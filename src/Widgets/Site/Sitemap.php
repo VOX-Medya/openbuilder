@@ -572,10 +572,10 @@ class Sitemap extends Widget_Base {
 
 		$this->add_render_attribute(
 			array(
-				'section' . $source    => array( 'class' => array( 'elementor-sitemap-section' ) ),
-				'list' . $source       => array( 'class' => array( 'elementor-sitemap-list', 'elementor-sitemap-' . $source . '-list' ) ),
-				$title_tag . $source   => array( 'class' => array( 'elementor-sitemap-title', 'elementor-sitemap-' . $source . '-title' ) ),
-				'item' . $source       => array( 'class' => array( 'elementor-sitemap-item', 'elementor-sitemap-item-' . $source ) ),
+				'section' . $source  => array( 'class' => array( 'elementor-sitemap-section' ) ),
+				'list' . $source     => array( 'class' => array( 'elementor-sitemap-list', 'elementor-sitemap-' . $source . '-list' ) ),
+				$title_tag . $source => array( 'class' => array( 'elementor-sitemap-title', 'elementor-sitemap-' . $source . '-title' ) ),
+				'item' . $source     => array( 'class' => array( 'elementor-sitemap-item', 'elementor-sitemap-item-' . $source ) ),
 			)
 		);
 

@@ -174,7 +174,7 @@ class Ob_Conditions {
 		if ( ! $start || ! $end ) {
 			return false;
 		}
-		$end = $end->setTime( 23, 59, 59 ); // Immutable: keep the returned copy.
+		$end   = $end->setTime( 23, 59, 59 ); // Immutable: keep the returned copy.
 		$now   = current_datetime();
 		$found = $now >= $start && $now <= $end;
 		return 'is_not' === $rule['comparator'] ? ! $found : $found;
@@ -299,9 +299,9 @@ class Ob_Conditions {
 	 * else strings. `before_date`/`after_date` compare the meta value, parsed
 	 * from any of the common formats, with the rule's m-d-Y date.
 	 *
-	 * @param string      $comparator Comparator.
-	 * @param mixed       $raw        Meta value or null when missing.
-	 * @param string      $set        Rule value.
+	 * @param string $comparator Comparator.
+	 * @param mixed  $raw        Meta value or null when missing.
+	 * @param string $set        Rule value.
 	 * @return bool
 	 */
 	private static function compare_meta( $comparator, $raw, $set ) {
@@ -471,26 +471,42 @@ class Ob_Conditions {
 		$options = static function ( array $labels ) {
 			$result = array();
 			foreach ( $labels as $value => $label ) {
-				$result[] = array( 'value' => $value, 'label' => $label );
+				$result[] = array(
+					'value' => $value,
+					'label' => $label,
+				);
 			}
 			return $result;
 		};
-		$field = static function ( $key, $label, $type, $extra = array() ) {
-			return array_merge( array( 'key' => $key, 'label' => $label, 'type' => $type, 'options' => array() ), $extra );
+		$field   = static function ( $key, $label, $type, $extra = array() ) {
+			return array_merge(
+				array(
+					'key'     => $key,
+					'label'   => $label,
+					'type'    => $type,
+					'options' => array(),
+				),
+				$extra
+			);
 		};
-		$add = static function ( array &$conditions, $name, $label, $group, array $comparators, array $fields, $note = '' ) use ( $options ) {
-			$conditions[] = array_filter( array(
-				'name'       => $name,
-				'label'      => $label,
-				'group'      => $group,
-				'comparators' => $options( $comparators ),
-				'fields'     => $fields,
-				'note'       => $note,
-			) );
+		$add     = static function ( array &$conditions, $name, $label, $group, array $comparators, array $fields, $note = '' ) use ( $options ) {
+			$conditions[] = array_filter(
+				array(
+					'name'        => $name,
+					'label'       => $label,
+					'group'       => $group,
+					'comparators' => $options( $comparators ),
+					'fields'      => $fields,
+					'note'        => $note,
+				)
+			);
 		};
 
-		$equal = array( 'is' => __( 'Is', 'openbuilder' ), 'is_not' => __( 'Is not', 'openbuilder' ) );
-		$meta  = array(
+		$equal             = array(
+			'is'     => __( 'Is', 'openbuilder' ),
+			'is_not' => __( 'Is not', 'openbuilder' ),
+		);
+		$meta              = array(
 			'is'           => __( 'Is', 'openbuilder' ),
 			'is_not'       => __( 'Is not', 'openbuilder' ),
 			'contains'     => __( 'Contains', 'openbuilder' ),
@@ -502,7 +518,7 @@ class Ob_Conditions {
 			'before_date'  => __( 'Is before date', 'openbuilder' ),
 			'after_date'   => __( 'Is after date', 'openbuilder' ),
 		);
-		$date_comparators = array( 'before_date', 'after_date' );
+		$date_comparators  = array( 'before_date', 'after_date' );
 		$empty_comparators = array( 'is_empty', 'is_not_empty' );
 
 		$post_types = array();
@@ -510,66 +526,145 @@ class Ob_Conditions {
 			$post_types[ $type->name ] = $type->labels->singular_name;
 		}
 		$weekdays = array(
-			'monday' => __( 'Monday', 'openbuilder' ), 'tuesday' => __( 'Tuesday', 'openbuilder' ),
-			'wednesday' => __( 'Wednesday', 'openbuilder' ), 'thursday' => __( 'Thursday', 'openbuilder' ),
-			'friday' => __( 'Friday', 'openbuilder' ), 'saturday' => __( 'Saturday', 'openbuilder' ), 'sunday' => __( 'Sunday', 'openbuilder' ),
+			'monday'    => __( 'Monday', 'openbuilder' ),
+			'tuesday'   => __( 'Tuesday', 'openbuilder' ),
+			'wednesday' => __( 'Wednesday', 'openbuilder' ),
+			'thursday'  => __( 'Thursday', 'openbuilder' ),
+			'friday'    => __( 'Friday', 'openbuilder' ),
+			'saturday'  => __( 'Saturday', 'openbuilder' ),
+			'sunday'    => __( 'Sunday', 'openbuilder' ),
 		);
 
-		$conditions = array();
+		$conditions  = array();
 		$value_field = static function ( $key, $label ) use ( $field, $date_comparators, $empty_comparators ) {
-			return $field( $key, $label, 'text', array(
-				'dateWhen'     => $date_comparators,
-				'optionalWhen' => $empty_comparators,
-			) );
+			return $field(
+				$key,
+				$label,
+				'text',
+				array(
+					'dateWhen'     => $date_comparators,
+					'optionalWhen' => $empty_comparators,
+				)
+			);
 		};
-		$add( $conditions, 'ob_custom_field', __( 'Custom Field', 'openbuilder' ), 'post', $meta, array(
-			$field( 'custom_field_key', __( 'Field key', 'openbuilder' ), 'text' ),
-			$value_field( 'custom_field_value', __( 'Value', 'openbuilder' ) ),
-		), __( 'Post meta or ACF field of the current post (loop item). Dates for the date comparators use MM-DD-YYYY; meta dates are parsed from common formats.', 'openbuilder' ) );
-		$add( $conditions, 'ob_post_type', __( 'Post Type', 'openbuilder' ), 'post', $equal, array(
-			$field( 'post_types', __( 'Post types', 'openbuilder' ), 'multi-select', array( 'options' => $options( $post_types ) ) ),
-		) );
-		$add( $conditions, 'ob_user_meta', __( 'User Meta', 'openbuilder' ), 'user', $meta, array(
-			$field( 'user_meta_key', __( 'Meta key', 'openbuilder' ), 'text' ),
-			$value_field( 'user_meta_value', __( 'Value', 'openbuilder' ) ),
-		), __( 'Meta of the logged-in user. Keys containing pass, token, secret or session are treated as missing.', 'openbuilder' ) );
-		$add( $conditions, 'ob_device', __( 'Device', 'openbuilder' ), 'other', $equal, array(
-			$field( 'device', __( 'Device', 'openbuilder' ), 'select', array( 'options' => $options( array(
-				'desktop' => __( 'Desktop', 'openbuilder' ),
-				'tablet'  => __( 'Tablet', 'openbuilder' ),
-				'mobile'  => __( 'Mobile', 'openbuilder' ),
-			) ) ) ),
-		), __( 'Best effort user-agent detection. Page caching plugins and CDNs can serve one cached page to every device, which makes this condition unreliable on cached sites.', 'openbuilder' ) );
-		$add( $conditions, 'ob_date_range', __( 'Date Range', 'openbuilder' ), 'date', array(
-			'is' => __( 'Between', 'openbuilder' ),
-			'is_not' => __( 'Not between', 'openbuilder' ),
-		), array(
-			$field( 'start_date', __( 'Start date (MM-DD-YYYY)', 'openbuilder' ), 'date' ),
-			$field( 'end_date', __( 'End date (MM-DD-YYYY)', 'openbuilder' ), 'date' ),
-		), __( 'Both dates are inclusive and use the site timezone.', 'openbuilder' ) );
-		$add( $conditions, 'ob_weekday_time', __( 'Weekday & Time', 'openbuilder' ), 'date', array(
-			'is' => __( 'Matches', 'openbuilder' ),
-			'is_not' => __( 'Does not match', 'openbuilder' ),
-		), array(
-			$field( 'weekdays', __( 'Days', 'openbuilder' ), 'multi-select', array( 'options' => $options( $weekdays ) ) ),
-			$field( 'start_time', __( 'Start time (HH:MM)', 'openbuilder' ), 'time-of-day' ),
-			$field( 'end_time', __( 'End time (HH:MM)', 'openbuilder' ), 'time-of-day' ),
-		), __( 'Site timezone. A window that starts later than it ends (22:00 - 06:00) runs past midnight; both times are inclusive.', 'openbuilder' ) );
-		$add( $conditions, 'ob_url_param', __( 'URL Parameter', 'openbuilder' ), 'other', array(
-			'is'         => __( 'Equals', 'openbuilder' ),
-			'is_not'     => __( 'Does not equal', 'openbuilder' ),
-			'exists'     => __( 'Exists', 'openbuilder' ),
-			'not_exists' => __( 'Does not exist', 'openbuilder' ),
-		), array(
-			$field( 'url_param', __( 'Parameter name', 'openbuilder' ), 'text' ),
-			$field( 'url_param_value', __( 'Value', 'openbuilder' ), 'text', array( 'optionalWhen' => array( 'exists', 'not_exists' ) ) ),
-		) );
-		$add( $conditions, 'ob_referrer', __( 'Referrer', 'openbuilder' ), 'other', array(
-			'contains'   => __( 'Contains', 'openbuilder' ),
-			'not_contain' => __( 'Does not contain', 'openbuilder' ),
-		), array(
-			$field( 'referrer', __( 'Referrer contains', 'openbuilder' ), 'text' ),
-		) );
+		$add(
+			$conditions,
+			'ob_custom_field',
+			__( 'Custom Field', 'openbuilder' ),
+			'post',
+			$meta,
+			array(
+				$field( 'custom_field_key', __( 'Field key', 'openbuilder' ), 'text' ),
+				$value_field( 'custom_field_value', __( 'Value', 'openbuilder' ) ),
+			),
+			__( 'Post meta or ACF field of the current post (loop item). Dates for the date comparators use MM-DD-YYYY; meta dates are parsed from common formats.', 'openbuilder' )
+		);
+		$add(
+			$conditions,
+			'ob_post_type',
+			__( 'Post Type', 'openbuilder' ),
+			'post',
+			$equal,
+			array(
+				$field( 'post_types', __( 'Post types', 'openbuilder' ), 'multi-select', array( 'options' => $options( $post_types ) ) ),
+			)
+		);
+		$add(
+			$conditions,
+			'ob_user_meta',
+			__( 'User Meta', 'openbuilder' ),
+			'user',
+			$meta,
+			array(
+				$field( 'user_meta_key', __( 'Meta key', 'openbuilder' ), 'text' ),
+				$value_field( 'user_meta_value', __( 'Value', 'openbuilder' ) ),
+			),
+			__( 'Meta of the logged-in user. Keys containing pass, token, secret or session are treated as missing.', 'openbuilder' )
+		);
+		$add(
+			$conditions,
+			'ob_device',
+			__( 'Device', 'openbuilder' ),
+			'other',
+			$equal,
+			array(
+				$field(
+					'device',
+					__( 'Device', 'openbuilder' ),
+					'select',
+					array(
+						'options' => $options(
+							array(
+								'desktop' => __( 'Desktop', 'openbuilder' ),
+								'tablet'  => __( 'Tablet', 'openbuilder' ),
+								'mobile'  => __( 'Mobile', 'openbuilder' ),
+							)
+						),
+					)
+				),
+			),
+			__( 'Best effort user-agent detection. Page caching plugins and CDNs can serve one cached page to every device, which makes this condition unreliable on cached sites.', 'openbuilder' )
+		);
+		$add(
+			$conditions,
+			'ob_date_range',
+			__( 'Date Range', 'openbuilder' ),
+			'date',
+			array(
+				'is'     => __( 'Between', 'openbuilder' ),
+				'is_not' => __( 'Not between', 'openbuilder' ),
+			),
+			array(
+				$field( 'start_date', __( 'Start date (MM-DD-YYYY)', 'openbuilder' ), 'date' ),
+				$field( 'end_date', __( 'End date (MM-DD-YYYY)', 'openbuilder' ), 'date' ),
+			),
+			__( 'Both dates are inclusive and use the site timezone.', 'openbuilder' )
+		);
+		$add(
+			$conditions,
+			'ob_weekday_time',
+			__( 'Weekday & Time', 'openbuilder' ),
+			'date',
+			array(
+				'is'     => __( 'Matches', 'openbuilder' ),
+				'is_not' => __( 'Does not match', 'openbuilder' ),
+			),
+			array(
+				$field( 'weekdays', __( 'Days', 'openbuilder' ), 'multi-select', array( 'options' => $options( $weekdays ) ) ),
+				$field( 'start_time', __( 'Start time (HH:MM)', 'openbuilder' ), 'time-of-day' ),
+				$field( 'end_time', __( 'End time (HH:MM)', 'openbuilder' ), 'time-of-day' ),
+			),
+			__( 'Site timezone. A window that starts later than it ends (22:00 - 06:00) runs past midnight; both times are inclusive.', 'openbuilder' )
+		);
+		$add(
+			$conditions,
+			'ob_url_param',
+			__( 'URL Parameter', 'openbuilder' ),
+			'other',
+			array(
+				'is'         => __( 'Equals', 'openbuilder' ),
+				'is_not'     => __( 'Does not equal', 'openbuilder' ),
+				'exists'     => __( 'Exists', 'openbuilder' ),
+				'not_exists' => __( 'Does not exist', 'openbuilder' ),
+			),
+			array(
+				$field( 'url_param', __( 'Parameter name', 'openbuilder' ), 'text' ),
+				$field( 'url_param_value', __( 'Value', 'openbuilder' ), 'text', array( 'optionalWhen' => array( 'exists', 'not_exists' ) ) ),
+			)
+		);
+		$add(
+			$conditions,
+			'ob_referrer',
+			__( 'Referrer', 'openbuilder' ),
+			'other',
+			array(
+				'contains'    => __( 'Contains', 'openbuilder' ),
+				'not_contain' => __( 'Does not contain', 'openbuilder' ),
+			),
+			array(
+				$field( 'referrer', __( 'Referrer contains', 'openbuilder' ), 'text' ),
+			)
+		);
 
 		foreach ( Ob_Woo_Conditions::schema() as $definition ) {
 			$conditions[] = $definition;

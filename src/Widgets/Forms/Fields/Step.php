@@ -29,7 +29,10 @@ class Step extends Field_Base {
 	 * {@inheritdoc}
 	 */
 	public function render( $item, $index, $form ) {
-		$icon      = isset( $item['selected_icon'] ) && is_array( $item['selected_icon'] ) ? $item['selected_icon'] : array( 'value' => '', 'library' => '' );
+		$icon      = isset( $item['selected_icon'] ) && is_array( $item['selected_icon'] ) ? $item['selected_icon'] : array(
+			'value'   => '',
+			'library' => '',
+		);
 		$is_svg    = 'svg' === $icon['library'];
 		$font_icon = '';
 

@@ -11,34 +11,66 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 return array(
-	'rtl' => array(
-		11 => array( 'control', 'icon_align', array(
-		'label' => __( 'Icon align', 'openbuilder' ),
-		'type' => 'choose',
-		'default' => 'row-reverse',
-		'options' => array(
-			'row' => array( 'title' => __( 'Row', 'openbuilder' ), 'icon' => 'eicon-h-align-left' ),
-			'row-reverse' => array( 'title' => __( 'Row reverse', 'openbuilder' ), 'icon' => 'eicon-h-align-right' ),
+	'rtl'        => array(
+		11 => array(
+			'control',
+			'icon_align',
+			array(
+				'label'                => __( 'Icon align', 'openbuilder' ),
+				'type'                 => 'choose',
+				'default'              => 'row-reverse',
+				'options'              => array(
+					'row'         => array(
+						'title' => __( 'Row', 'openbuilder' ),
+						'icon'  => 'eicon-h-align-left',
+					),
+					'row-reverse' => array(
+						'title' => __( 'Row reverse', 'openbuilder' ),
+						'icon'  => 'eicon-h-align-right',
+					),
+				),
+				'classes'              => 'elementor-control-start-end',
+				'selectors_dictionary' => array(
+					'left'  => 'row-reverse',
+					'right' => 'row',
+				),
+				'selectors'            => array( '{{WRAPPER}} .elementor-button-content-wrapper' => 'flex-direction: {{VALUE}};' ),
+				'condition'            => array(
+					'text!'                 => '',
+					'selected_icon[value]!' => '',
+				),
+			),
 		),
-		'classes' => 'elementor-control-start-end',
-		'selectors_dictionary' => array( 'left' => 'row-reverse', 'right' => 'row' ),
-		'selectors' => array( '{{WRAPPER}} .elementor-button-content-wrapper' => 'flex-direction: {{VALUE}};' ),
-		'condition' => array( 'text!' => '', 'selected_icon[value]!' => '' ),
-	) ),
 	),
 	'rtl-markup' => array(
-		11 => array( 'control', 'icon_align', array(
-		'label' => __( 'Icon align', 'openbuilder' ),
-		'type' => 'choose',
-		'default' => 'row-reverse',
-		'options' => array(
-			'row' => array( 'title' => __( 'Row', 'openbuilder' ), 'icon' => 'eicon-h-align-left' ),
-			'row-reverse' => array( 'title' => __( 'Row reverse', 'openbuilder' ), 'icon' => 'eicon-h-align-right' ),
+		11 => array(
+			'control',
+			'icon_align',
+			array(
+				'label'                => __( 'Icon align', 'openbuilder' ),
+				'type'                 => 'choose',
+				'default'              => 'row-reverse',
+				'options'              => array(
+					'row'         => array(
+						'title' => __( 'Row', 'openbuilder' ),
+						'icon'  => 'eicon-h-align-left',
+					),
+					'row-reverse' => array(
+						'title' => __( 'Row reverse', 'openbuilder' ),
+						'icon'  => 'eicon-h-align-right',
+					),
+				),
+				'classes'              => 'elementor-control-start-end',
+				'selectors_dictionary' => array(
+					'left'  => 'row-reverse',
+					'right' => 'row',
+				),
+				'selectors'            => array( '{{WRAPPER}} .elementor-button-content-wrapper' => 'flex-direction: {{VALUE}};' ),
+				'condition'            => array(
+					'text!'                 => '',
+					'selected_icon[value]!' => '',
+				),
+			),
 		),
-		'classes' => 'elementor-control-start-end',
-		'selectors_dictionary' => array( 'left' => 'row-reverse', 'right' => 'row' ),
-		'selectors' => array( '{{WRAPPER}} .elementor-button-content-wrapper' => 'flex-direction: {{VALUE}};' ),
-		'condition' => array( 'text!' => '', 'selected_icon[value]!' => '' ),
-	) ),
 	),
 );

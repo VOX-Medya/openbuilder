@@ -175,7 +175,10 @@ class Integration {
 			}
 		}
 		if ( $options ) {
-			$groups[] = array( 'label' => $label, 'options' => $options );
+			$groups[] = array(
+				'label'   => $label,
+				'options' => $options,
+			);
 		}
 	}
 

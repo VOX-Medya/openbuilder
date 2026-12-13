@@ -89,7 +89,11 @@ class Breadcrumbs extends Widget_Base {
 		);
 
 		$align = array();
-		foreach ( array( 'left' => __( 'Left', 'openbuilder' ), 'center' => __( 'Center', 'openbuilder' ), 'right' => __( 'Right', 'openbuilder' ) ) as $key => $label ) {
+		foreach ( array(
+			'left'   => __( 'Left', 'openbuilder' ),
+			'center' => __( 'Center', 'openbuilder' ),
+			'right'  => __( 'Right', 'openbuilder' ),
+		) as $key => $label ) {
 			$align[ $key ] = array(
 				'title' => $label,
 				'icon'  => 'eicon-text-align-' . $key,

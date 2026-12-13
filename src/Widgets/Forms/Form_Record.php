@@ -294,25 +294,43 @@ class Form_Record {
 	public function get_form_meta( $keys = array() ) {
 		// phpcs:disable WordPress.Security.NonceVerification.Missing -- public form.
 		$values = array(
-			'date'       => array( __( 'Date', 'openbuilder' ), function () {
-				return date_i18n( get_option( 'date_format' ) );
-			} ),
-			'time'       => array( __( 'Time', 'openbuilder' ), function () {
-				return date_i18n( get_option( 'time_format' ) );
-			} ),
-			'page_url'   => array( __( 'Page URL', 'openbuilder' ), function () {
-				return isset( $_POST['referrer'] ) ? esc_url_raw( wp_unslash( $_POST['referrer'] ) ) : '';
-			} ),
-			'page_title' => array( __( 'Page Title', 'openbuilder' ), function () {
-				return isset( $_POST['referer_title'] ) ? sanitize_text_field( wp_unslash( $_POST['referer_title'] ) ) : '';
-			} ),
-			'user_agent' => array( __( 'User Agent', 'openbuilder' ), function () {
-				return isset( $_SERVER['HTTP_USER_AGENT'] ) ? sanitize_textarea_field( wp_unslash( $_SERVER['HTTP_USER_AGENT'] ) ) : '';
-			} ),
+			'date'       => array(
+				__( 'Date', 'openbuilder' ),
+				function () {
+						return date_i18n( get_option( 'date_format' ) );
+				},
+			),
+			'time'       => array(
+				__( 'Time', 'openbuilder' ),
+				function () {
+						return date_i18n( get_option( 'time_format' ) );
+				},
+			),
+			'page_url'   => array(
+				__( 'Page URL', 'openbuilder' ),
+				function () {
+						return isset( $_POST['referrer'] ) ? esc_url_raw( wp_unslash( $_POST['referrer'] ) ) : '';
+				},
+			),
+			'page_title' => array(
+				__( 'Page Title', 'openbuilder' ),
+				function () {
+						return isset( $_POST['referer_title'] ) ? sanitize_text_field( wp_unslash( $_POST['referer_title'] ) ) : '';
+				},
+			),
+			'user_agent' => array(
+				__( 'User Agent', 'openbuilder' ),
+				function () {
+						return isset( $_SERVER['HTTP_USER_AGENT'] ) ? sanitize_textarea_field( wp_unslash( $_SERVER['HTTP_USER_AGENT'] ) ) : '';
+				},
+			),
 			'remote_ip'  => array( __( 'Remote IP', 'openbuilder' ), array( Module::class, 'client_ip' ) ),
-			'credit'     => array( __( 'Powered by', 'openbuilder' ), function () {
-				return 'OpenBuilder';
-			} ),
+			'credit'     => array(
+				__( 'Powered by', 'openbuilder' ),
+				function () {
+						return 'OpenBuilder';
+				},
+			),
 		);
 		// phpcs:enable
 

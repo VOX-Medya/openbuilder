@@ -440,7 +440,7 @@ class Motion_Fx_Group extends Group_Control_Base {
 				}
 
 				$field['condition']          = array(
-					$switch            => 'yes',
+					$switch             => 'yes',
 					$effect . '_effect' => 'yes',
 				);
 				$field['render_type']        = 'none';

@@ -96,14 +96,24 @@ class Module {
 		unset( $settings['proSetupPromotion'] );
 		$names = \OpenBuilder\Widgets\Registry::widget_names();
 		if ( isset( $settings['promotionWidgets'] ) && is_array( $settings['promotionWidgets'] ) ) {
-			$settings['promotionWidgets'] = array_values( array_filter( $settings['promotionWidgets'], static function ( $widget ) use ( $names ) {
-				return ! is_array( $widget ) || ! isset( $widget['name'] ) || ! in_array( $widget['name'], $names, true );
-			} ) );
+			$settings['promotionWidgets'] = array_values(
+				array_filter(
+					$settings['promotionWidgets'],
+					static function ( $widget ) use ( $names ) {
+						return ! is_array( $widget ) || ! isset( $widget['name'] ) || ! in_array( $widget['name'], $names, true );
+					}
+				)
+			);
 		}
 		if ( isset( $settings['atomicWidgetPromotions'] ) && is_array( $settings['atomicWidgetPromotions'] ) ) {
-			$settings['atomicWidgetPromotions'] = array_values( array_filter( $settings['atomicWidgetPromotions'], static function ( $promotion ) {
-				return ! in_array( $promotion['type'] ?? '', array( 'atomic-form', 'collection-loop', 'atomic-carousel' ), true );
-			} ) );
+			$settings['atomicWidgetPromotions'] = array_values(
+				array_filter(
+					$settings['atomicWidgetPromotions'],
+					static function ( $promotion ) {
+						return ! in_array( $promotion['type'] ?? '', array( 'atomic-form', 'collection-loop', 'atomic-carousel' ), true );
+					}
+				)
+			);
 		}
 		if ( isset( $settings['initial_document'] ) && is_array( $settings['initial_document'] ) ) {
 			$settings['initial_document'] = $this->document_config( $settings['initial_document'] );
@@ -145,15 +155,20 @@ class Module {
 		if ( defined( 'ELEMENTOR_PRO_VERSION' ) || ! is_array( $data ) || ! isset( $data['sidebar_promotion_variants'] ) || ! is_array( $data['sidebar_promotion_variants'] ) ) {
 			return $data;
 		}
-		$data['sidebar_promotion_variants'] = array_values( array_filter( $data['sidebar_promotion_variants'], static function ( $variant ) {
-			$url = $variant['data']['cta']['url'] ?? $variant['data']['link'] ?? '';
-			if ( ! is_string( $url ) ) {
-				return true;
-			}
-			$host = wp_parse_url( $url, PHP_URL_HOST );
-			$path = wp_parse_url( $url, PHP_URL_PATH );
-			return 'go.elementor.com' !== $host || ! is_string( $path ) || ! preg_match( '~^/(?:pro/?$|go-pro-(?:wp-dash|home-screen|elementor-home|theme-builder|popup-builder|custom-code)(?:[-/]|$))~', $path );
-		} ) );
+		$data['sidebar_promotion_variants'] = array_values(
+			array_filter(
+				$data['sidebar_promotion_variants'],
+				static function ( $variant ) {
+					$url = $variant['data']['cta']['url'] ?? $variant['data']['link'] ?? '';
+					if ( ! is_string( $url ) ) {
+						return true;
+					}
+					$host = wp_parse_url( $url, PHP_URL_HOST );
+					$path = wp_parse_url( $url, PHP_URL_PATH );
+					return 'go.elementor.com' !== $host || ! is_string( $path ) || ! preg_match( '~^/(?:pro/?$|go-pro-(?:wp-dash|home-screen|elementor-home|theme-builder|popup-builder|custom-code)(?:[-/]|$))~', $path );
+				}
+			)
+		);
 		return $data;
 	}
 
@@ -229,7 +244,7 @@ class Module {
 	}
 
 	private function can_edit() {
-		$editor = \Elementor\Plugin::$instance->editor;
+		$editor  = \Elementor\Plugin::$instance->editor;
 		$post_id = $editor ? $editor->get_post_id() : 0;
 		return $post_id ? current_user_can( 'edit_post', $post_id ) : current_user_can( 'edit_posts' );
 	}

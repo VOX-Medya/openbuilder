@@ -163,9 +163,9 @@ abstract class Form_Widget_Base extends Widget_Base {
 		}
 		echo "\t\t\t</div>\n\t\t\t<select " . $this->get_render_attribute_string( $select ) . ">\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		foreach ( $options as $key => $option ) {
-			$option_key = esc_attr( $item['custom_id'] . $key );
+			$option_key            = esc_attr( $item['custom_id'] . $key );
 			list( $label, $value ) = self::parse_option( $option );
-			$value = esc_attr( $value );
+			$value                 = esc_attr( $value );
 
 			$this->add_render_attribute( $option_key, 'value', $value );
 			if ( $selected && in_array( $value, $selected ) ) { // phpcs:ignore WordPress.PHP.StrictInArray.MissingTrueStrict -- loose match like the saved behaviour.
@@ -192,8 +192,8 @@ abstract class Form_Widget_Base extends Widget_Base {
 		$count   = count( $options );
 
 		foreach ( $options as $key => $option ) {
-			$element_key = esc_attr( $item['custom_id'] ) . $key;
-			$html_id     = $this->get_attribute_id( $item ) . '-' . $key;
+			$element_key           = esc_attr( $item['custom_id'] ) . $key;
+			$html_id               = $this->get_attribute_id( $item ) . '-' . $key;
 			list( $label, $value ) = self::parse_option( $option );
 
 			$this->add_render_attribute(

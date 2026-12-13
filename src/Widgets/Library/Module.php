@@ -16,9 +16,9 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 class Module {
 
-	const SOURCE = 'openbuilder';
+	const SOURCE      = 'openbuilder';
 	const AJAX_ACTION = 'openbuilder_library_templates';
-	const SCRIPT = 'openbuilder-library-tab';
+	const SCRIPT      = 'openbuilder-library-tab';
 
 	/**
 	 * Adds the template source and editor assets.

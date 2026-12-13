@@ -35,10 +35,12 @@ class Module {
 			return;
 		}
 		$options = get_option( self::OPTION, array() );
-		$id = 'openbuilder-role-design-' . $role;
+		$id      = 'openbuilder-role-design-' . $role;
 		printf(
 			'<div class="elementor-role-control"><label for="%1$s"><input type="hidden" name="%2$s[%3$s][]" value=""><input type="checkbox" id="%1$s" name="%2$s[%3$s][]" value="design" %4$s> %5$s</label></div>',
-			esc_attr( $id ), esc_attr( self::OPTION ), esc_attr( $role ),
+			esc_attr( $id ),
+			esc_attr( self::OPTION ),
+			esc_attr( $role ),
 			checked( in_array( 'design', (array) ( $options[ $role ] ?? array() ), true ), true, false ),
 			esc_html__( 'Access to edit content only', 'openbuilder' )
 		);
@@ -127,7 +129,7 @@ class Module {
 				$this->reject();
 			}
 			$this->validate_tree( $new['elements'] ?? array(), $old['elements'] ?? array() );
-			$element = \Elementor\Plugin::$instance->elements_manager->create_element_instance( $old );
+			$element  = \Elementor\Plugin::$instance->elements_manager->create_element_instance( $old );
 			$controls = $element && 'widget' === ( $old['elType'] ?? '' ) ? $element->get_controls() : array();
 			$this->validate_settings( $new['settings'] ?? array(), $old['settings'] ?? array(), $controls, false );
 		}
@@ -138,12 +140,12 @@ class Module {
 			$this->reject();
 		}
 		$incoming = (array) $incoming;
-		$saved = (array) $saved;
+		$saved    = (array) $saved;
 		// Element settings are complete snapshots; document settings are patches.
 		$keys = $partial ? array_keys( $incoming ) : array_unique( array_merge( array_keys( $incoming ), array_keys( $saved ) ) );
 		foreach ( $keys as $key ) {
 			$value = $incoming[ $key ] ?? null;
-			$old = $saved[ $key ] ?? null;
+			$old   = $saved[ $key ] ?? null;
 			if ( $value === $old ) {
 				continue;
 			}
@@ -170,7 +172,7 @@ class Module {
 
 	private function validate_repeater( $incoming, $saved, $fields ) {
 		$incoming = (array) $incoming;
-		$saved = (array) $saved;
+		$saved    = (array) $saved;
 		if ( array_keys( $incoming ) !== array_keys( $saved ) ) {
 			$this->reject();
 		}

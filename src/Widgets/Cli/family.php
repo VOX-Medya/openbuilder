@@ -4,9 +4,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 return array(
-	'module' => '',
+	'module'  => '',
 	'widgets' => array(),
-	'styles' => array(),
+	'styles'  => array(),
 	'scripts' => array(),
-	'boot' => array( \OpenBuilder\Cli\Commands::class ),
+	'boot'    => array( \OpenBuilder\Cli\Commands::class ),
 );

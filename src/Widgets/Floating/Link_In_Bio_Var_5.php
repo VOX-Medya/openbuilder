@@ -37,13 +37,13 @@ class Link_In_Bio_Var_5 extends Link_In_Bio_Base {
 	 */
 	protected static function config_changes() {
 		return array(
-			'content.cta_section.cta_has_image'                          => true,
-			'content.bio_section.description.default'                    => '',
-			'content.identity_section.identity_image_style.default'      => 'cover',
-			'content.cta_section.cta_repeater_defaults'                  => static::ctas( array( 'Get Healthy', 'Top Recipes', 'Meal Prep', 'Resources' ) ),
-			'style.cta_section.has_link_type'                            => false,
-			'style.cta_section.has_corners'                              => false,
-			'style.cta_section.has_padding'                              => false,
+			'content.cta_section.cta_has_image'         => true,
+			'content.bio_section.description.default'   => '',
+			'content.identity_section.identity_image_style.default' => 'cover',
+			'content.cta_section.cta_repeater_defaults' => static::ctas( array( 'Get Healthy', 'Top Recipes', 'Meal Prep', 'Resources' ) ),
+			'style.cta_section.has_link_type'           => false,
+			'style.cta_section.has_corners'             => false,
+			'style.cta_section.has_padding'             => false,
 		) + static::unconditional_border();
 	}
 }

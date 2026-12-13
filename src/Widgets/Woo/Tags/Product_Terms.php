@@ -50,7 +50,13 @@ class Product_Terms extends Base_Tag {
 	 */
 	protected function register_controls() {
 		$options = array();
-		foreach ( get_taxonomies( array( 'show_in_nav_menus' => true, 'object_type' => array( 'product' ) ), 'objects' ) as $taxonomy => $object ) {
+		foreach ( get_taxonomies(
+			array(
+				'show_in_nav_menus' => true,
+				'object_type'       => array( 'product' ),
+			),
+			'objects'
+		) as $taxonomy => $object ) {
 			$options[ $taxonomy ] = $object->label;
 		}
 		$this->add_control(

@@ -35,17 +35,17 @@ class Floating_Bars_Var_3 extends Floating_Bars_Base {
 	 */
 	protected static function config_changes() {
 		return array(
-			'content.announcement_section.icon_default'            => array(
+			'content.announcement_section.icon_default' => array(
 				'value'   => 'fas fa-star',
 				'library' => 'fa-solid',
 			),
-			'content.announcement_section.text_label'              => __( 'Offer text', 'openbuilder' ),
-			'content.announcement_section.text_default'            => Config::text( '10% off on your first order!' ),
+			'content.announcement_section.text_label'   => __( 'Offer text', 'openbuilder' ),
+			'content.announcement_section.text_default' => Config::text( '10% off on your first order!' ),
 			'content.floating_bar_section.accessible_name_default' => Config::text( 'Coupon Banner' ),
-			'style.floating_bar_section.align_elements_selector'   => array(
-				'{{WRAPPER}} .e-floating-bars'                      => 'justify-content: {{VALUE}};',
-				'{{WRAPPER}} .e-floating-bars__coupon-button'       => 'justify-self: {{VALUE}};',
-				'{{WRAPPER}} .e-floating-bars__announcement-text'   => 'text-align: {{VALUE}};',
+			'style.floating_bar_section.align_elements_selector' => array(
+				'{{WRAPPER}} .e-floating-bars' => 'justify-content: {{VALUE}};',
+				'{{WRAPPER}} .e-floating-bars__coupon-button' => 'justify-self: {{VALUE}};',
+				'{{WRAPPER}} .e-floating-bars__announcement-text' => 'text-align: {{VALUE}};',
 			),
 		);
 	}
