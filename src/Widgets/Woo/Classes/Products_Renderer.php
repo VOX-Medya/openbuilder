@@ -303,14 +303,18 @@ class Products_Renderer extends \WC_Shortcode_Products {
 		if ( in_array( 'terms', $exclude, true ) && ! empty( $term_ids ) ) {
 			$by_taxonomy = array();
 			foreach ( $term_ids as $id ) {
-				$term                                = get_term_by( 'term_taxonomy_id', $id );
+				$term = get_term_by( 'term_taxonomy_id', $id );
+				if ( ! $term ) {
+					continue;
+				}
 				$by_taxonomy[ $term->taxonomy ][] = $id;
 			}
 			$tax_query = array();
 			foreach ( $by_taxonomy as $taxonomy => $ids ) {
 				$tax_query[] = array(
 					'taxonomy' => $taxonomy,
-					'field'    => 'term_id',
+					// The picker saves term_taxonomy_id values, which differ from term_id on imported sites.
+					'field'    => 'term_taxonomy_id',
 					'terms'    => $ids,
 					'operator' => 'NOT IN',
 				);
