@@ -62,6 +62,51 @@
 	}
 
 	/**
+	 * Filter bars that realign on window resize. One shared listener serves them
+	 * all and drops bars that left the page (popups rebuild their content on every
+	 * open without destroying the handlers), so nothing piles up.
+	 */
+	var scrollBars = [];
+	var resizeTimer = null;
+
+	function onWindowResize() {
+		clearTimeout( resizeTimer );
+		resizeTimer = setTimeout( function () {
+			pruneScrollBars();
+			scrollBars.slice().forEach( function ( handler ) {
+				handler.setScrollAlignment();
+			} );
+		}, 100 );
+	}
+
+	function pruneScrollBars() {
+		scrollBars = scrollBars.filter( function ( handler ) {
+			var bar = handler.elements && handler.elements.$bar[ 0 ];
+			return bar && bar.isConnected;
+		} );
+		if ( ! scrollBars.length ) {
+			clearTimeout( resizeTimer );
+			window.removeEventListener( 'resize', onWindowResize );
+		}
+	}
+
+	function trackScrollBar( handler ) {
+		pruneScrollBars();
+		if ( -1 === scrollBars.indexOf( handler ) ) {
+			scrollBars.push( handler );
+		}
+		window.removeEventListener( 'resize', onWindowResize ); // Never twice.
+		window.addEventListener( 'resize', onWindowResize );
+	}
+
+	function untrackScrollBar( handler ) {
+		scrollBars = scrollBars.filter( function ( other ) {
+			return other !== handler;
+		} );
+		pruneScrollBars();
+	}
+
+	/**
 	 * Replaces an element on the page with its copy from a fetched page and
 	 * starts its handlers again.
 	 *
@@ -171,6 +216,7 @@
 				var bar = this.elements.$bar[ 0 ];
 				var startX = null;
 				var moved = false;
+				var lastDragAt = 0;
 
 				if ( ! bar ) {
 					return;
@@ -192,6 +238,7 @@
 						return;
 					}
 					moved = true;
+					lastDragAt = Date.now();
 					bar.scrollLeft -= delta;
 					startX = event.pageX;
 					bar.classList.add( 'e-scroll-active' );
@@ -202,23 +249,21 @@
 					bar.classList.remove( 'e-scroll', 'e-scroll-active' );
 				} );
 
-				// A drag must not count as a click on the item under the pointer.
+				// A drag must not count as a click on the item under the pointer. Only the
+				// mouse click that ends it counts: a drag released outside the bar leaves
+				// `moved` set, and a later keyboard click (no pointer, detail 0) or a click
+				// long after the drag must still go through.
 				this.onDragClick = function ( event ) {
-					if ( moved ) {
-						moved = false;
+					var wasDrag = moved && event.detail > 0 && Date.now() - lastDragAt < 400;
+					moved = false;
+					if ( wasDrag ) {
 						event.preventDefault();
 						event.stopImmediatePropagation();
 					}
 				};
 				bar.addEventListener( 'click', this.onDragClick, true );
 
-				this.resizeEvent = 'resize.obLoopFilterScroll' + this.getUniqueHandlerID();
-				$( window ).on( this.resizeEvent, function () {
-					clearTimeout( self.resizeTimer );
-					self.resizeTimer = setTimeout( function () {
-						self.setScrollAlignment();
-					}, 100 );
-				} );
+				trackScrollBar( this );
 				this.setScrollAlignment();
 			},
 
@@ -242,10 +287,7 @@
 				if ( this.onDragClick && this.elements.$bar[ 0 ] ) {
 					this.elements.$bar[ 0 ].removeEventListener( 'click', this.onDragClick, true );
 				}
-				clearTimeout( this.resizeTimer );
-				if ( this.resizeEvent ) {
-					$( window ).off( this.resizeEvent );
-				}
+				untrackScrollBar( this );
 			},
 
 			onItemClick: function ( $item ) {
