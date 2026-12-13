@@ -65,14 +65,69 @@ class CacheReset {
 
 	/**
 	 * Clears right away when Elementor is loaded, otherwise on the next request.
+	 *
+	 * WordPress passes the network-wide flag to deactivation callbacks. A network
+	 * deactivation turns the plugin off on every site, so every site is cleared
+	 * now: the callback is gone afterwards, so nothing could do it later.
+	 *
+	 * @param bool $network_wide Whether the plugin is deactivated for the whole network.
 	 */
-	public static function clear_now() {
+	public static function clear_now( $network_wide = false ) {
+		self::clear_sites( self::sites_to_clear( true === $network_wide ) );
+	}
+
+	/**
+	 * Ids of the sites a clear applies to.
+	 *
+	 * @param bool $network_wide Whether the change applies to the whole network.
+	 * @return int[]
+	 */
+	public static function sites_to_clear( $network_wide ) {
+		if ( $network_wide && is_multisite() ) {
+			return array_map( 'intval', get_sites( array( 'fields' => 'ids', 'number' => 0 ) ) );
+		}
+		return array( get_current_blog_id() );
+	}
+
+	/**
+	 * Clears the cache of each given site.
+	 *
+	 * @param int[] $site_ids Site ids.
+	 */
+	public static function clear_sites( array $site_ids ) {
+		foreach ( $site_ids as $site_id ) {
+			$switched = get_current_blog_id() !== (int) $site_id;
+			if ( $switched ) {
+				switch_to_blog( $site_id );
+			}
+			self::clear_current_site();
+			if ( $switched ) {
+				restore_current_blog();
+			}
+		}
+	}
+
+	/**
+	 * Clears the current site's cache now, or on its next request when Elementor is not loaded.
+	 */
+	private static function clear_current_site() {
 		if ( did_action( 'elementor/init' ) && isset( \Elementor\Plugin::$instance->files_manager ) ) {
-			\Elementor\Plugin::$instance->files_manager->clear_cache();
+			$manager = \Elementor\Plugin::$instance->files_manager;
+			// With optimized CSS files Elementor clears once per request; each site needs its own pass.
+			\Closure::bind(
+				static function ( $manager ) {
+					if ( property_exists( $manager, 'has_cleared_cache_this_request' ) ) {
+						$manager->has_cleared_cache_this_request = false;
+					}
+				},
+				null,
+				$manager
+			)( $manager );
+			$manager->clear_cache();
 			delete_option( self::OPTION );
 			return;
 		}
-		self::schedule();
+		update_option( self::OPTION, 1, true );
 	}
 
 	/**
