@@ -73,7 +73,7 @@ class Template extends Widget_Base {
 	protected function render() {
 		$template_id = $this->get_settings( 'template_id' );
 
-		if ( empty( $template_id ) || ! Access::can_render( $template_id ) ) {
+		if ( empty( $template_id ) || ! Access::is_public( $template_id ) ) {
 			return;
 		}
 

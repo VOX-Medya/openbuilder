@@ -19,6 +19,18 @@ if ( ! defined( 'ABSPATH' ) ) {
 class Access {
 
 	/**
+	 * Whether a template is public: published and not locked by a password.
+	 * Used by the widgets, which show nothing else on the live front end.
+	 *
+	 * @param int|string $template_id Template post ID.
+	 * @return bool
+	 */
+	public static function is_public( $template_id ) {
+		$post = absint( $template_id ) ? get_post( absint( $template_id ) ) : null;
+		return $post && 'publish' === $post->post_status && ! post_password_required( $post );
+	}
+
+	/**
 	 * Whether the current viewer may see the template's content.
 	 *
 	 * Published templates are public (unless password protected and the

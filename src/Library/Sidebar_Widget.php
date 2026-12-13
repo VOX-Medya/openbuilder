@@ -51,7 +51,7 @@ class Sidebar_Widget extends \WP_Widget {
 			echo $args['before_title'] . esc_html( $title ) . $args['after_title']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Theme markup.
 		}
 
-		if ( ! empty( $instance['template_id'] ) && Access::can_render( $instance['template_id'] ) ) {
+		if ( ! empty( $instance['template_id'] ) && Access::is_public( $instance['template_id'] ) ) {
 			$this->sidebar_id = isset( $args['id'] ) ? $args['id'] : null;
 			add_filter( 'elementor/frontend/builder_content_data', array( $this, 'avoid_nesting' ) );
 			echo \Elementor\Plugin::$instance->frontend->get_builder_content_for_display( $instance['template_id'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Builder output.

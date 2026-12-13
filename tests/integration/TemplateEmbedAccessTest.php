@@ -165,4 +165,18 @@ class TemplateEmbedAccessTest extends TestCase {
 		$this->assertFalse( Access::can_render( 999999999 ) );
 		$this->assertSame( '', $this->embed( 999999999 ) );
 	}
+
+	public function test_widgets_show_published_templates_only_even_to_editors() {
+		$published = $this->template( 'publish' );
+		$draft     = $this->template( 'draft' );
+		$private   = $this->template( 'private' );
+		$locked    = $this->template( 'publish', 'open-sesame' );
+
+		wp_set_current_user( 1 );
+		$this->assertTrue( Access::is_public( $published ) );
+		$this->assertFalse( Access::is_public( $draft ) );
+		$this->assertFalse( Access::is_public( $private ) );
+		$this->assertFalse( Access::is_public( $locked ) );
+		$this->assertFalse( Access::is_public( 0 ) );
+	}
 }
