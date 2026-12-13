@@ -69,4 +69,5 @@ Changed and fixed in the finishing pass:
 - Network deactivation clears the cache on every site. Head snippets that need jQuery receive it before they run.
 - Navigation menu anchor items become active as their sections scroll into view.
 - Translations: hard-coded English in the call to action, gallery and checkout controls and in carousel and payment messages is translatable. The Turkish translation covers all 3,991 strings, with a context for the date filter's From and To. German, Spanish and French translations of OpenBuilder's own texts (3,623 strings) are machine-assisted and not yet reviewed by native speakers.
+- Tests: 289 integration tests (176 before).
 - Coding standards: PHP formatting, docblocks and documented security decisions across source files, views and templates; the ruleset allows Elementor-style hook names.

@@ -18,7 +18,7 @@ Elementor Ltd.
 ## Stand
 
 Version 0.1.0, in Entwicklung, nicht veröffentlicht. Geprüft mit WordPress 7.2,
-PHP 8.3 und Elementor 4.4.3, mit 176 Integrationstests.
+PHP 8.3 und Elementor 4.4.3, mit 289 Integrationstests.
 
 ## Funktionen
 
