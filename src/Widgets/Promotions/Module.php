@@ -117,7 +117,7 @@ class Module {
 		}
 		$settings['editingPanelStickyPromotion'] = array();
 		unset( $settings['proSetupPromotion'] );
-		$names = \OpenBuilder\Widgets\Registry::widget_names();
+		$names = array_merge( \OpenBuilder\Widgets\Registry::widget_names(), \OpenBuilder\Widgets\Registry::withheld_widget_names() );
 		if ( isset( $settings['promotionWidgets'] ) && is_array( $settings['promotionWidgets'] ) ) {
 			$settings['promotionWidgets'] = array_values(
 				array_filter(
@@ -157,7 +157,7 @@ class Module {
 		// Elementor filters an *additional* config then merges it recursively.
 		// Null overrides a promotion; unsetting it here cannot remove the original.
 		$categories = $config['panel']['elements_categories'] ?? \Elementor\Plugin::$instance->elements_manager->get_categories();
-		foreach ( array( 'pro-elements', 'theme-elements', 'woocommerce-elements', 'single-elements', 'atomic-form' ) as $category ) {
+		foreach ( array( 'pro-elements', 'theme-elements', 'woocommerce-elements', 'theme-elements-single', 'single-elements', 'atomic-form' ) as $category ) {
 			if ( isset( $categories[ $category ] ) ) {
 				$config['panel']['elements_categories'][ $category ]['promotion'] = null;
 			}

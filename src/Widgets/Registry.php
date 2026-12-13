@@ -112,6 +112,26 @@ final class Registry {
 	}
 
 	/**
+	 * Widget names this plugin leaves unregistered on purpose: the store widgets
+	 * while WooCommerce is off and the breadcrumbs without an SEO plugin. Pro does
+	 * not offer them in those cases either, so no locked placeholder is shown.
+	 *
+	 * @return string[]
+	 */
+	public static function withheld_widget_names() {
+		$names = array();
+		foreach ( self::families() as $family ) {
+			if ( ! empty( $family['withheld'] ) ) {
+				$names = array_merge( $names, array_values( (array) $family['withheld'] ) );
+			}
+		}
+		if ( isset( self::families()['Site'] ) && ! \OpenBuilder\Widgets\Site\Breadcrumbs_Integration::is_enabled() ) {
+			$names[] = 'breadcrumbs';
+		}
+		return array_values( array_unique( $names ) );
+	}
+
+	/**
 	 * Saved widget names this plugin renders, for the migration scan.
 	 *
 	 * @return string[]
@@ -265,6 +285,9 @@ final class Registry {
 			foreach ( array_keys( $family['widgets'] ) as $name ) {
 				$own[ $name ] = true;
 			}
+		}
+		foreach ( self::withheld_widget_names() as $name ) {
+			$own[ $name ] = true;
 		}
 		$data['pro_widgets'] = array_values(
 			array_filter(
