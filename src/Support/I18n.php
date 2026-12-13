@@ -28,6 +28,18 @@ class I18n {
 	const FALLBACK_DOMAINS = array( 'elementor-pro', 'elementor' );
 
 	/**
+	 * Private text domain that holds the site's own Elementor Pro language file while Pro is not loaded.
+	 */
+	const PACK_DOMAIN = 'openbuilder-pro-pack';
+
+	/**
+	 * Locale the pack domain was loaded for ('' when none exists; null: not checked yet).
+	 *
+	 * @var string|null
+	 */
+	private static $pack_locale = null;
+
+	/**
 	 * Whether the current language can have translations at all (null: not checked yet).
 	 *
 	 * @var bool|null
@@ -52,6 +64,33 @@ class I18n {
 	 */
 	public static function reset() {
 		self::$translatable = null;
+		self::$pack_locale  = null;
+	}
+
+	/**
+	 * Loads the Elementor Pro language file a site already has for the current language.
+	 *
+	 * A site moved from Elementor Pro keeps its elementor-pro-<locale>.mo in the languages folder. Its words
+	 * are what visitors saw before, so they win over OpenBuilder's own for the same English text. Loaded once
+	 * per language, under a private domain so nothing else mistakes it for Pro.
+	 *
+	 * @return bool Whether a pack is available for the current language.
+	 */
+	private static function has_pack() {
+		$locale = determine_locale();
+		if ( self::$pack_locale !== $locale ) {
+			self::$pack_locale = $locale;
+			unload_textdomain( self::PACK_DOMAIN, true );
+			$file = WP_LANG_DIR . '/plugins/elementor-pro-' . $locale . '.mo';
+			// Pro itself loaded: its own domain is already borrowed from, and it is the only user of the file.
+			if ( 'en_US' === $locale || is_textdomain_loaded( 'elementor-pro' ) || ! is_readable( $file ) ) {
+				return false;
+			}
+			if ( ! load_textdomain( self::PACK_DOMAIN, $file, $locale ) ) {
+				return false;
+			}
+		}
+		return is_textdomain_loaded( self::PACK_DOMAIN );
 	}
 
 	/**
@@ -62,6 +101,13 @@ class I18n {
 	 * @return string
 	 */
 	public static function fallback( $translation, $text ) {
+		if ( '' !== $text && self::has_pack() ) {
+			$packed = translate( $text, self::PACK_DOMAIN ); // phpcs:ignore WordPress.WP.I18n -- the text is an OpenBuilder string that Elementor Pro also has.
+			if ( $packed !== $text ) {
+				return $packed;
+			}
+		}
+
 		if ( $translation !== $text || '' === $text || ! self::is_translatable() ) {
 			return $translation;
 		}
@@ -94,6 +140,13 @@ class I18n {
 	 * @return string
 	 */
 	public static function fallback_with_context( $translation, $text, $context ) {
+		if ( '' !== $text && self::has_pack() ) {
+			$packed = translate_with_gettext_context( $text, $context, self::PACK_DOMAIN ); // phpcs:ignore WordPress.WP.I18n
+			if ( $packed !== $text ) {
+				return $packed;
+			}
+		}
+
 		if ( $translation !== $text || '' === $text || ! self::is_translatable() ) {
 			return $translation;
 		}
