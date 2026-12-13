@@ -32,6 +32,7 @@
 
 	const picker = window.openBuilderRulePicker( config.conditions, {
 		search: ( condition, text ) => apiFetch( { path: ns + '/conditions/objects?condition=' + encodeURIComponent( condition ) + '&search=' + encodeURIComponent( text ) } ),
+		label: ( condition, id ) => apiFetch( { path: ns + '/conditions/label?condition=' + encodeURIComponent( condition ) + '&id=' + encodeURIComponent( id ) } ),
 		removeIcon: () => el( 'i', { class: 'eicon-trash-o', 'aria-hidden': 'true' } ),
 	} );
 
@@ -40,6 +41,7 @@
 	let notice = null;
 	let saveButton = null;
 	let currentId = 0;
+	let opener = null;
 
 	function toast( message ) {
 		const editor = window.elementor;
@@ -111,6 +113,25 @@
 
 		add.addEventListener( 'click', () => picker.renderRule( picker.parse( 'include/general' ), list ) );
 		cancel.addEventListener( 'click', () => dialog.close() );
+		// The editor's own Escape shortcut swallows the native cancel, so Escape closes the dialog here, like Cancel.
+		dialog.addEventListener( 'keydown', ( event ) => {
+			if ( 'Escape' === event.key ) {
+				event.preventDefault();
+				event.stopPropagation();
+				dialog.close();
+			}
+		} );
+		dialog.addEventListener( 'cancel', ( event ) => {
+			event.preventDefault();
+			dialog.close();
+		} );
+		// Focus goes back to the button that opened the dialog.
+		dialog.addEventListener( 'close', () => {
+			if ( opener && opener.isConnected && opener.focus ) {
+				opener.focus();
+			}
+			opener = null;
+		} );
 		saveButton.addEventListener( 'click', save );
 		document.body.appendChild( dialog );
 	}
@@ -121,6 +142,7 @@
 		if ( ! currentId || dialog.open ) {
 			return;
 		}
+		opener = document.activeElement && document.activeElement !== document.body ? document.activeElement : null;
 		list.textContent = '';
 		notice.hidden = true;
 		apiFetch( { path: ns + '/templates/' + currentId + '/conditions' } )
