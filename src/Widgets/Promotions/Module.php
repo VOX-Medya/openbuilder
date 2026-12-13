@@ -118,6 +118,12 @@ class Module {
 		// Elementor adds its own widget list to this one after the filter, straight from the feed. On a cold
 		// cache that fetch returns the fresh data without the cache read filter; fetching it here first stores
 		// it, so the later read is the filtered, cached copy.
+		// Limitation: this relies on the cache write succeeding. Elementor (3.20 to 4.4.3) merges the feed into
+		// the editor config after the last filter that sees that config ('elementor/editor/localize_settings'),
+		// and there is no later hook to filter the final list. If the transient cannot be stored (a failing
+		// persistent object cache), the merge reads the feed again unfiltered and withheld names can reach the
+		// editor's promotionWidgets list. The registration guard in Widgets\Registry still keeps them from
+		// being registered as placeholders.
 		if ( class_exists( '\\Elementor\\Api' ) && is_callable( array( '\\Elementor\\Api', 'get_promotion_widgets' ) ) ) {
 			\Elementor\Api::get_promotion_widgets();
 		}

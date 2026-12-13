@@ -15,6 +15,8 @@ use PHPUnit\Framework\TestCase;
 class PromotionPlaceholdersTest extends TestCase {
 
 	protected function tearDown(): void {
+		remove_filter( 'openbuilder/site/breadcrumbs/enabled', '__return_false' );
+		remove_filter( 'openbuilder/site/breadcrumbs/enabled', '__return_true' );
 		Registry::reset();
 	}
 
@@ -40,8 +42,7 @@ class PromotionPlaceholdersTest extends TestCase {
 		$this->assertContains( 'breadcrumbs', Registry::withheld_widget_names() );
 		remove_filter( 'openbuilder/site/breadcrumbs/enabled', '__return_false' );
 		add_filter( 'openbuilder/site/breadcrumbs/enabled', '__return_true' );
-		$this->assertNotContains( 'breadcrumbs', Registry::withheld_widget_names() );
-		remove_filter( 'openbuilder/site/breadcrumbs/enabled', '__return_true' );
+		$this->assertNotContains( 'breadcrumbs', Registry::withheld_widget_names() ); // Filters are removed in tearDown().
 	}
 
 	/**
@@ -55,7 +56,11 @@ class PromotionPlaceholdersTest extends TestCase {
 		add_filter( 'openbuilder/site/breadcrumbs/enabled', '__return_false' );
 		Registry::reset();
 		$key  = Registry::INFO_TRANSIENT_PREFIX . ELEMENTOR_VERSION;
-		$mock = static function () {
+		$mock = static function ( $pre, $args, $url ) {
+			// Only Elementor's info endpoint is answered; every other request goes on as usual.
+			if ( 0 !== strpos( (string) $url, \Elementor\Api::$api_info_url ) ) {
+				return $pre;
+			}
 			return array(
 				'headers'  => array(),
 				'body'     => wp_json_encode(
@@ -71,15 +76,24 @@ class PromotionPlaceholdersTest extends TestCase {
 				'filename' => null,
 			);
 		};
+		// Keep the installation's own feed cache: value and expiry are put back afterwards.
+		// The raw option is read where there is one: get_transient() would run the plugin's own read filter on it.
+		$ext      = wp_using_ext_object_cache();
+		$previous = $ext ? get_transient( $key ) : get_option( '_transient_' . $key, false );
+		$expires  = $ext ? 0 : (int) get_option( '_transient_timeout_' . $key, 0 );
 		delete_transient( $key );
-		add_filter( 'pre_http_request', $mock );
+		add_filter( 'pre_http_request', $mock, 10, 3 );
 		try {
 			( new \OpenBuilder\Widgets\Promotions\Module() )->editor_settings( array() );
 			$list = \Elementor\Api::get_promotion_widgets(); // What Elementor merges into the editor config.
 		} finally {
-			remove_filter( 'pre_http_request', $mock );
+			remove_filter( 'pre_http_request', $mock, 10 );
 			remove_filter( 'openbuilder/site/breadcrumbs/enabled', '__return_false' );
 			delete_transient( $key );
+			if ( false !== $previous ) {
+				$left = $expires > time() ? $expires - time() : ( $expires ? 1 : 12 * HOUR_IN_SECONDS ); // Unknown expiry: Elementor's own 12 hours.
+				set_transient( $key, $previous, $left );
+			}
 		}
 		$this->assertSame( array( 'not-an-openbuilder-widget' ), array_column( $list, 'name' ) );
 	}
@@ -95,6 +109,5 @@ class PromotionPlaceholdersTest extends TestCase {
 		};
 		$this->assertFalse( ( new Registry() )->skip_promotion_placeholder( true, $make( 'breadcrumbs' ) ) );
 		$this->assertTrue( ( new Registry() )->skip_promotion_placeholder( true, $make( 'not-an-openbuilder-widget' ) ) );
-		remove_filter( 'openbuilder/site/breadcrumbs/enabled', '__return_false' );
 	}
 }
