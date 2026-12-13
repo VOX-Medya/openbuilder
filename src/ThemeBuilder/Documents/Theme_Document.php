@@ -343,14 +343,22 @@ abstract class Theme_Document extends Library_Document {
 			)
 		);
 
+		// With the query control (module "widgets") the preview item is searched by name; without it the ID is typed.
+		$picker = class_exists( '\\OpenBuilder\\Widgets\\Site\\Query\\Query_Control' ) && \Elementor\Plugin::$instance->controls_manager->get_control( 'query' );
 		$this->add_control(
 			'preview_id',
-			array(
-				'label'       => __( 'Preview ID', 'openbuilder' ),
-				'type'        => Controls_Manager::NUMBER,
-				'label_block' => true,
-				'export'      => false,
-				'condition'   => array( 'preview_type!' => array( '', 'search' ) ),
+			array_merge(
+				array(
+					'label'       => $picker ? __( 'Search & Select', 'openbuilder' ) : __( 'Preview ID', 'openbuilder' ),
+					'type'        => $picker ? 'query' : Controls_Manager::NUMBER,
+					'label_block' => true,
+					'export'      => false,
+					'condition'   => array( 'preview_type!' => array( '', 'search' ) ),
+				),
+				$picker ? array(
+					'options'      => array(),
+					'autocomplete' => array( 'object' => 'ob_preview' ),
+				) : array()
 			)
 		);
 
@@ -360,6 +368,27 @@ abstract class Theme_Document extends Library_Document {
 				'label'     => __( 'Search Term', 'openbuilder' ),
 				'export'    => false,
 				'condition' => array( 'preview_type' => 'search' ),
+			)
+		);
+
+		$this->end_controls_section();
+
+		$this->start_controls_section(
+			'ob_conditions_section',
+			array(
+				'label' => __( 'Display Conditions', 'openbuilder' ),
+				'tab'   => Controls_Manager::TAB_SETTINGS,
+			)
+		);
+
+		$this->add_control(
+			'ob_conditions_button',
+			array(
+				'type'        => Controls_Manager::BUTTON,
+				'label'       => __( 'Where this template shows', 'openbuilder' ),
+				'text'        => __( 'Edit conditions', 'openbuilder' ),
+				'event'       => 'openbuilder:conditions:open',
+				'label_block' => true,
 			)
 		);
 

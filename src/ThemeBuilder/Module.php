@@ -125,6 +125,37 @@ class Module {
 
 		add_action( 'manage_' . Source_Local::CPT . '_posts_columns', array( $this, 'admin_columns_headers' ) );
 		add_action( 'manage_' . Source_Local::CPT . '_posts_custom_column', array( $this, 'admin_columns_content' ), 10, 2 );
+
+		add_action( 'elementor/editor/after_enqueue_scripts', array( $this, 'enqueue_editor_conditions' ) );
+		add_action( 'elementor/editor/after_enqueue_styles', array( $this, 'enqueue_editor_conditions_style' ) );
+	}
+
+	/**
+	 * Editor: the dialog that edits a template's display conditions (opened from the template's settings).
+	 */
+	public function enqueue_editor_conditions() {
+		if ( ! current_user_can( 'publish_posts' ) ) {
+			return;
+		}
+		wp_register_script( 'openbuilder-conditions-picker', OPENBUILDER_URL . 'assets/js/conditions-picker.js', array( 'wp-i18n' ), OPENBUILDER_VERSION, true );
+		wp_enqueue_script( 'openbuilder-template-conditions', OPENBUILDER_URL . 'assets/js/editor/template-conditions.js', array( 'elementor-editor', 'wp-api-fetch', 'wp-i18n', 'openbuilder-conditions-picker' ), OPENBUILDER_VERSION, true );
+		wp_add_inline_script(
+			'openbuilder-template-conditions',
+			'window.openBuilderTemplateConditions = ' . wp_json_encode(
+				array(
+					'restNamespace' => 'openbuilder/v1',
+					'conditions'    => $this->conditions->get_conditions_config(),
+				)
+			) . ';',
+			'before'
+		);
+	}
+
+	/**
+	 * Editor: styles of that dialog.
+	 */
+	public function enqueue_editor_conditions_style() {
+		wp_enqueue_style( 'openbuilder-template-conditions', OPENBUILDER_URL . 'assets/css/editor-template-conditions.css', array(), OPENBUILDER_VERSION );
 	}
 
 	/**

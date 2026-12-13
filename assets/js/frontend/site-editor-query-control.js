@@ -16,6 +16,18 @@
 					autocomplete: this.model.get( 'autocomplete' ) || {},
 					object_type: this.model.get( 'object_type' ) || [],
 				};
+				// The preview picker of a theme template follows its "Preview Dynamic Content as" choice.
+				if ( 'ob_preview' === data.autocomplete.object ) {
+					var preview = String( ( this.container && this.container.settings && this.container.settings.get( 'preview_type' ) ) || '' ).split( '/' );
+					if ( ( 'taxonomy' === preview[ 0 ] || 'post_taxonomy' === preview[ 0 ] ) && preview[ 1 ] ) {
+						data.autocomplete = { object: 'tax', query: { taxonomy: preview[ 1 ] } };
+					} else if ( 'archive' === preview[ 0 ] && 'author' === preview[ 1 ] ) {
+						data.autocomplete = { object: 'author' };
+					} else {
+						data.autocomplete = { object: 'post' };
+						data.object_type = 'single' === preview[ 0 ] && preview[ 1 ] ? [ preview[ 1 ] ] : [];
+					}
+				}
 				var prefix = this.model.get( 'group_prefix' );
 				if ( prefix && this.container && this.container.settings ) {
 					data.post_type = this.container.settings.get( prefix + 'post_type' );
@@ -30,7 +42,7 @@
 					minimumInputLength: 1,
 					ajax: {
 						delay: 250,
-						cache: true,
+						cache: 'ob_preview' !== ( self.model.get( 'autocomplete' ) || {} ).object,
 						data: function ( params ) {
 							return { q: params.term };
 						},

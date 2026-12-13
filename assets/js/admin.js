@@ -1,4 +1,4 @@
-/* OpenBuilder admin screens. No build step: plain ES2017 on top of wp.apiFetch and wp.i18n. */
+/* OpenBuilder admin screens. No build step: plain ES2017 on top of wp.apiFetch, wp.i18n and conditions-picker.js. */
 ( function () {
 	'use strict';
 
@@ -135,135 +135,17 @@
 	const dialog = document.getElementById( 'ob-conditions-dialog' );
 	const conditions = config.conditions || {};
 
-	if ( ! conditions.general ) {
+	if ( ! conditions.general || ! window.openBuilderRulePicker ) {
 		return;
 	}
 
-	// Top-level choices: "Entire site" plus the direct children of "general".
-	const topLevel = [ 'general' ].concat( conditions.general.sub_conditions || [] ).filter( ( name ) => conditions[ name ] );
-
-	// Every descendant of a condition, with its depth, for the second select.
-	function descendants( name, depth, seen ) {
-		const list = [];
-		( ( conditions[ name ] && conditions[ name ].sub_conditions ) || [] ).forEach( ( sub ) => {
-			if ( ! conditions[ sub ] || seen[ sub ] ) {
-				return;
-			}
-			seen[ sub ] = true;
-			list.push( { name: sub, depth } );
-			descendants( sub, depth + 1, seen ).forEach( ( item ) => list.push( item ) );
-		} );
-		return list;
-	}
-
-	function parse( string ) {
-		const parts = String( string ).split( '/' );
-		return {
-			type: 'exclude' === parts[ 0 ] ? 'exclude' : 'include',
-			name: parts[ 1 ] || 'general',
-			subName: parts[ 2 ] || '',
-			subId: parts[ 3 ] || '',
-		};
-	}
-
-	function buildString( rule ) {
-		return [ rule.type, rule.name, rule.subName, rule.subId ].join( '/' ).replace( /\/+$/, '' );
-	}
-
-	function renderRule( rule, list ) {
-		const row = el( 'li', { class: 'ob-rule is-' + rule.type } );
-
-		const typeSelect = el( 'select', { 'aria-label': __( 'Include or exclude', 'openbuilder' ) }, [
-			el( 'option', { value: 'include', text: __( 'Include', 'openbuilder' ) } ),
-			el( 'option', { value: 'exclude', text: __( 'Exclude', 'openbuilder' ) } ),
-		] );
-		typeSelect.value = rule.type;
-
-		const nameSelect = el( 'select', { 'aria-label': __( 'Where', 'openbuilder' ) } );
-		topLevel.forEach( ( name ) => {
-			nameSelect.appendChild( el( 'option', { value: name, text: 'general' === name ? conditions[ name ].all_label : conditions[ name ].label } ) );
-		} );
-		nameSelect.value = conditions[ rule.name ] ? rule.name : 'general';
-
-		const subSelect = el( 'select', { 'aria-label': __( 'Which', 'openbuilder' ) } );
-		const idInput = el( 'input', { type: 'search', 'aria-label': __( 'Specific item', 'openbuilder' ), placeholder: __( 'All', 'openbuilder' ), autocomplete: 'off' } );
-		const listId = 'ob-objects-' + Math.random().toString( 36 ).slice( 2 );
-		const dataList = el( 'datalist', { id: listId } );
-		idInput.setAttribute( 'list', listId );
-
-		function fillSub() {
-			subSelect.textContent = '';
-			const name = nameSelect.value;
-			const items = descendants( name, 0, {} );
-			subSelect.appendChild( el( 'option', { value: '', text: conditions[ name ].all_label } ) );
-			items.forEach( ( item ) => {
-				subSelect.appendChild( el( 'option', { value: item.name, text: '  '.repeat( item.depth ) + conditions[ item.name ].label } ) );
-			} );
-			subSelect.disabled = 0 === items.length;
-		}
-
-		function fillId() {
-			const sub = conditions[ subSelect.value ];
-			const targetable = !! ( sub && sub.id_object );
-			idInput.disabled = ! targetable;
-			if ( ! targetable ) {
-				idInput.value = '';
-			}
-		}
-
-		let searchTimer = 0;
-		idInput.addEventListener( 'input', () => {
-			clearTimeout( searchTimer );
-			searchTimer = setTimeout( () => {
-				if ( ! subSelect.value ) {
-					return;
-				}
-				apiFetch( {
-					path: ns + '/conditions/objects?condition=' + encodeURIComponent( subSelect.value ) + '&search=' + encodeURIComponent( idInput.value.replace( /\s*\(#\d+\)$/, '' ) ),
-				} ).then( ( result ) => {
-					dataList.textContent = '';
-					( result.items || [] ).forEach( ( item ) => {
-						dataList.appendChild( el( 'option', { value: item.text + ' (#' + item.id + ')' } ) );
-					} );
-				} ).catch( () => {} );
-			}, 250 );
-		} );
-
-		fillSub();
-		subSelect.value = rule.subName;
-		if ( subSelect.value !== rule.subName ) {
-			subSelect.value = '';
-		}
-		fillId();
-		if ( rule.subId ) {
-			idInput.value = '#' + rule.subId;
-		}
-
-		typeSelect.addEventListener( 'change', () => {
-			row.className = 'ob-rule is-' + typeSelect.value;
-		} );
-		nameSelect.addEventListener( 'change', () => {
-			fillSub();
-			fillId();
-		} );
-		subSelect.addEventListener( 'change', fillId );
-
-		const remove = el( 'button', { type: 'button', class: 'ob-icon-button ob-icon-button--danger', 'aria-label': __( 'Remove condition', 'openbuilder' ) }, [ icon( 'trash', 18 ) ] );
-		remove.addEventListener( 'click', () => row.remove() );
-
-		row.readRule = () => {
-			const match = idInput.value.match( /#?(\d+)\)?\s*$/ );
-			return buildString( {
-				type: typeSelect.value,
-				name: nameSelect.value,
-				subName: subSelect.value,
-				subId: idInput.disabled || ! match ? '' : match[ 1 ],
-			} );
-		};
-
-		[ typeSelect, nameSelect, subSelect, idInput, remove, dataList ].forEach( ( node ) => row.appendChild( node ) );
-		list.appendChild( row );
-	}
+	// The rule rows come from conditions-picker.js, which the editor uses too.
+	const picker = window.openBuilderRulePicker( conditions, {
+		search: ( condition, text ) => apiFetch( { path: ns + '/conditions/objects?condition=' + encodeURIComponent( condition ) + '&search=' + encodeURIComponent( text ) } ),
+		removeIcon: () => icon( 'trash', 18 ),
+	} );
+	const parse = picker.parse;
+	const renderRule = picker.renderRule;
 
 	if ( dialog ) {
 		const rulesList = dialog.querySelector( '[data-rules]' );
@@ -332,28 +214,11 @@
 			return;
 		}
 
-		// A saved rule this screen does not know (its plugin may be off) is kept as it is.
-		function renderRaw( string ) {
-			const row = el( 'li', { class: 'ob-rule ob-rule--raw' }, [ el( 'code', { text: string } ) ] );
-			const remove = el( 'button', { type: 'button', class: 'ob-icon-button ob-icon-button--danger', 'aria-label': __( 'Remove condition', 'openbuilder' ) }, [ icon( 'trash', 18 ) ] );
-			remove.addEventListener( 'click', () => row.remove() );
-			row.appendChild( remove );
-			row.readRule = () => string;
-			list.appendChild( row );
-		}
-
 		const sync = () => {
 			store.value = Array.from( list.children ).map( ( row ) => row.readRule() ).join( '\n' );
 		};
 
-		store.value.split( '\n' ).map( ( line ) => line.trim() ).filter( Boolean ).forEach( ( string ) => {
-			const rule = parse( string );
-			if ( conditions[ rule.name ] && ( ! rule.subName || conditions[ rule.subName ] ) ) {
-				renderRule( rule, list );
-			} else {
-				renderRaw( string );
-			}
-		} );
+		store.value.split( '\n' ).map( ( line ) => line.trim() ).filter( Boolean ).forEach( ( string ) => picker.render( string, list ) );
 
 		add.addEventListener( 'click', () => {
 			renderRule( parse( 'include/general' ), list );

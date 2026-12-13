@@ -415,7 +415,8 @@ class Admin {
 		wp_enqueue_style( 'openbuilder-admin', OPENBUILDER_URL . 'assets/css/admin.css', array(), OPENBUILDER_VERSION );
 
 		if ( $our_page || $shell ) {
-			wp_enqueue_script( 'openbuilder-admin', OPENBUILDER_URL . 'assets/js/admin.js', array( 'wp-api-fetch', 'wp-i18n' ), OPENBUILDER_VERSION, true );
+			wp_register_script( 'openbuilder-conditions-picker', OPENBUILDER_URL . 'assets/js/conditions-picker.js', array( 'wp-i18n' ), OPENBUILDER_VERSION, true );
+			wp_enqueue_script( 'openbuilder-admin', OPENBUILDER_URL . 'assets/js/admin.js', array( 'wp-api-fetch', 'wp-i18n', 'openbuilder-conditions-picker' ), OPENBUILDER_VERSION, true );
 			wp_set_script_translations( 'openbuilder-admin', 'openbuilder', OPENBUILDER_PATH . 'languages' );
 
 			$config = array(
