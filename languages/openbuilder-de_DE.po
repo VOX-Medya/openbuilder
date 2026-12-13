@@ -14817,9 +14817,8 @@ msgid "Menu"
 msgstr ""
 
 #: src/Widgets/Site/Nav_Menu.php:57
-msgctxt "widget title"
-msgid "Menu"
-msgstr "Navigationsmenü"
+msgid "WordPress Menu"
+msgstr "WordPress-Menü"
 
 #. translators: %d: item number.
 #: src/Widgets/Loop/Mega_Menu.php:90
