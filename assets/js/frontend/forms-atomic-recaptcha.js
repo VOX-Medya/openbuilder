@@ -2,14 +2,16 @@
  * OpenBuilder: score-based reCAPTCHA for atomic forms.
  *
  * Each `.e-form-recaptcha-score-base` placeholder gets an invisible
- * reCAPTCHA Enterprise widget. When its form is submitted, a fresh token is
- * fetched first and written to a hidden input named after the element's
- * `data-token-field`, then the submit continues.
+ * reCAPTCHA Enterprise widget. Elementor's form script builds its request
+ * from the form fields only, so the token is handed over through its
+ * `elementor/atomic-form/before-submit` event: a fresh token is fetched and
+ * sent as an extra field named after the element's `data-token-field`.
  */
 ( function () {
 	'use strict';
 
 	var SELECTOR = '.e-form-recaptcha-score-base[data-sitekey]';
+	var BEFORE_SUBMIT_EVENT = 'elementor/atomic-form/before-submit';
 	var loading = null;
 
 	function loadApi() {
@@ -35,17 +37,6 @@
 		return loading;
 	}
 
-	function tokenInput( form, name ) {
-		var input = form.querySelector( 'input[type="hidden"][name="' + name + '"]' );
-		if ( ! input ) {
-			input = document.createElement( 'input' );
-			input.type = 'hidden';
-			input.name = name;
-			form.appendChild( input );
-		}
-		return input;
-	}
-
 	function setup( holder ) {
 		var siteKey = holder.getAttribute( 'data-sitekey' );
 		var form = holder.closest( 'form' );
@@ -54,48 +45,44 @@
 		}
 		holder.setAttribute( 'data-ob-ready', '' );
 
-		var widgetId = null;
-		var passing = false;
 		var action = holder.getAttribute( 'data-action' ) || 'atomic_form_submit';
 		var field = holder.getAttribute( 'data-token-field' ) || 'recaptcha_score_token';
 
-		loadApi().then( function ( api ) {
-			api.ready( function () {
-				widgetId = api.render( holder, {
-					sitekey: siteKey,
-					badge: holder.getAttribute( 'data-badge' ) || 'bottomright',
-					size: 'invisible',
+		// The invisible widget, drawn once the API is ready.
+		var widget = loadApi().then( function ( api ) {
+			return new Promise( function ( resolve ) {
+				api.ready( function () {
+					resolve( {
+						api: api,
+						id: api.render( holder, {
+							sitekey: siteKey,
+							badge: holder.getAttribute( 'data-badge' ) || 'bottomright',
+							size: 'invisible',
+						} ),
+					} );
 				} );
 			} );
-		} ).catch( function () {} );
+		} );
+		widget.catch( function () {} );
 
-		// Capture on the document runs before any listener on the form itself.
-		document.addEventListener( 'submit', function ( event ) {
-			if ( event.target !== form ) {
+		form.addEventListener( BEFORE_SUBMIT_EVENT, function ( event ) {
+			if ( ! event.detail || 'function' !== typeof event.detail.addFields ) {
 				return;
 			}
-			if ( passing ) {
-				passing = false;
-				return;
-			}
-			event.preventDefault();
-			event.stopImmediatePropagation();
-
-			loadApi().then( function ( api ) {
-				return api.execute( null === widgetId ? siteKey : widgetId, { action: action } );
-			} ).then( function ( token ) {
-				tokenInput( form, field ).value = token || '';
-			} ).catch( function () {
-				tokenInput( form, field ).value = '';
-			} ).then( function () {
-				passing = true;
-				if ( 'function' === typeof form.requestSubmit ) {
-					form.requestSubmit();
-				} else {
-					form.dispatchEvent( new Event( 'submit', { bubbles: true, cancelable: true } ) );
-				}
-			} );
-		}, true );
+			event.detail.addFields(
+				widget.then( function ( ready ) {
+					return ready.api.execute( ready.id, { action: action } );
+				} ).then( function ( token ) {
+					var extra = {};
+					extra[ field ] = token || '';
+					return extra;
+				}, function () {
+					var extra = {};
+					extra[ field ] = '';
+					return extra;
+				} )
+			);
+		} );
 	}
 
 	function init() {
