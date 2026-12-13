@@ -47,4 +47,8 @@ class FormsScriptsTest extends TestCase {
 		$this->assertSame( array(), $popups['agent'], 'A submission made by an agent opens nothing.' );
 		$this->assertSame( array(), $popups['none'] );
 	}
+
+	public function test_editor_shows_why_a_mailing_service_could_not_be_read() {
+		$this->assertSame( array( 'HTTP 401 API Key Invalid' ), self::$report['editor']['toasts'] );
+	}
 }

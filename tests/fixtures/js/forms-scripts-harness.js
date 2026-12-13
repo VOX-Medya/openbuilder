@@ -111,9 +111,57 @@ function popups() {
 	report.popups = { opened, closed, failed, agent, none };
 }
 
+function editor() {
+	const toasts = [];
+	let initHandler = null;
+	let activated = null;
+	const answer = { value: null };
+	const settings = { get: () => '', on: () => {}, set: () => {} };
+	const model = { get: ( key ) => ( 'widgetType' === key ? 'form' : settings ), };
+	const jquery = ( target ) => ( {
+		on: ( type, handler ) => {
+			if ( 'elementor:init' === type ) {
+				initHandler = handler;
+			}
+		},
+	} );
+	jquery.post = () => {
+		const request = {
+			done: ( callback ) => {
+				callback( answer.value );
+				return request;
+			},
+			fail: () => request,
+		};
+		return request;
+	};
+	jquery.extend = Object.assign;
+	const sandbox = { console, Math, Array, Object, String };
+	sandbox.window = sandbox;
+	sandbox.obFormsEditor = { ajaxUrl: 'x', action: 'a', nonce: 'n', services: { drip: { list: 'drip_account', source: 'src', key: 'k', map: 'm' } } };
+	sandbox.elementor = {
+		modules: {},
+		notifications: { showToast: ( options ) => toasts.push( options.message ) },
+		addControlView: () => {},
+		channels: { editor: { on: ( name, handler ) => { activated = handler; } } },
+	};
+	sandbox.jQuery = jquery;
+	load( 'forms-editor.js', sandbox );
+	initHandler();
+
+	const open = ( value ) => {
+		answer.value = value;
+		activated( 'section_drip', { getOption: () => ( { getEditModel: () => model } ) } );
+	};
+	open( { success: false, data: { message: 'HTTP 401 API Key Invalid' } } );
+	open( { success: true, data: { lists: {}, fields: [] } } );
+	report.editor = { toasts };
+}
+
 ( async () => {
 	await recaptcha();
 	popups();
+	editor();
 	process.stdout.write( JSON.stringify( report ) );
 } )().catch( ( error ) => {
 	process.stderr.write( String( error && error.stack ? error.stack : error ) );

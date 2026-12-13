@@ -69,6 +69,16 @@
 		} );
 	}
 
+	// Shows why a service could not be read, the way Elementor reports editor errors.
+	function showError( response ) {
+		var data = response && response.data;
+		var message = text( data && data.message ) || text( response && response.message ) || __( 'The list could not be loaded.', 'openbuilder' );
+		var notifications = window.elementor && window.elementor.notifications;
+		if ( notifications && 'function' === typeof notifications.showToast ) {
+			notifications.showToast( { message: message } );
+		}
+	}
+
 	function loadService( service, editor, model ) {
 		var keys = config.services[ service ];
 		var settings = model.get( 'settings' );
@@ -84,12 +94,15 @@
 			list: list
 		} ).done( function ( response ) {
 			if ( ! response || ! response.success || ! response.data ) {
+				showError( response );
 				return;
 			}
 			setOptions( editor, keys.list, response.data.lists, !! keys.multiple );
 			setOptions( editor, keys.groups, response.data.groups, true );
 			setOptions( editor, keys.tags, response.data.tags, true );
 			fillMap( settings, keys.map, response.data.fields );
+		} ).fail( function ( xhr ) {
+			showError( xhr && xhr.responseJSON );
 		} );
 
 		// A Mailchimp audience has its own fields and groups: read them again when another one is picked.
