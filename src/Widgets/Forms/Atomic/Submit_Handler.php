@@ -153,7 +153,8 @@ class Submit_Handler {
 		if ( is_string( $upload ) ) {
 			$this->error( $upload );
 		}
-		$data = array_merge( $data, $upload['data'] );
+		// array_replace keeps all-digit element IDs, which array_merge would renumber.
+		$data = array_replace( $data, $upload['data'] );
 
 		$posted_name = sanitize_text_field( (string) self::posted( 'form_name' ) );
 		$form_name   = '' !== $posted_name ? $posted_name : $form_id;
@@ -191,6 +192,7 @@ class Submit_Handler {
 				'referer_title'       => is_string( $title ) ? sanitize_text_field( $title ) : '',
 				'referrer'            => is_string( $referrer ) ? esc_url_raw( $referrer ) : '',
 				'cssid_map'           => $cssid_map,
+				'field_group_members' => $this->field_group_members( $elements ),
 				'files'               => $upload['files'],
 				'file_field_settings' => $upload['settings'],
 			)
@@ -243,6 +245,35 @@ class Submit_Handler {
 			}
 		}
 		return $found;
+	}
+
+	/**
+	 * Checkbox and radio fields that share one group (their name, else their ID), by element ID, each
+	 * with every member of its group (Pro's field group members: a mapped value is read from any member).
+	 *
+	 * @param array $elements Field elements by element ID.
+	 * @return array
+	 */
+	private function field_group_members( array $elements ) {
+		$groups = array();
+		foreach ( $elements as $element_id => $element ) {
+			if ( ! in_array( $element['type'], array( 'e-form-checkbox', 'e-form-radio-button' ), true ) ) {
+				continue;
+			}
+			$settings = $element['settings'];
+			$name     = isset( $settings['name'] ) && is_string( $settings['name'] ) && '' !== $settings['name'] ? $settings['name'] : $element['cssid'];
+			if ( '' === $name ) {
+				$name = (string) $element_id;
+			}
+			$groups[ $name ][] = (string) $element_id;
+		}
+		$members = array();
+		foreach ( $groups as $ids ) {
+			foreach ( $ids as $id ) {
+				$members[ $id ] = $ids;
+			}
+		}
+		return $members;
 	}
 
 	/**
@@ -1384,7 +1415,17 @@ class Submit_Handler {
 				continue;
 			}
 			$element_id = isset( $cssid_map[ $item['value'] ] ) ? $cssid_map[ $item['value'] ] : $item['value'];
-			foreach ( isset( $members[ $element_id ] ) ? (array) $members[ $element_id ] : array( $element_id ) as $candidate ) {
+			// Values are posted under the element ID, or under the CSS ID: look under both.
+			$candidates = array();
+			foreach ( isset( $members[ $element_id ] ) ? (array) $members[ $element_id ] : array( $element_id ) as $member ) {
+				$candidates[] = $member;
+				foreach ( $cssid_map as $cssid => $mapped ) {
+					if ( (string) $mapped === (string) $member ) {
+						$candidates[] = $cssid;
+					}
+				}
+			}
+			foreach ( $candidates as $candidate ) {
 				if ( ! array_key_exists( $candidate, $data ) ) {
 					continue;
 				}

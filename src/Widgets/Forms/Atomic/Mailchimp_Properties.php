@@ -27,6 +27,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 class Mailchimp_Properties {
 
 	const ACTIONS_PROP        = 'actions-after-submit';
+	const API_KEY_NOTICE_PROP = '_mailchimp_api_key_notice';
 	const API_KEY_SOURCE_PROP = 'mailchimp-api-key-source';
 	const CUSTOM_API_KEY_PROP = 'mailchimp-api-key';
 	const AUDIENCE_PROP       = 'mailchimp-audience';
@@ -90,6 +91,18 @@ class Mailchimp_Properties {
 			'path'     => array( self::AUDIENCE_PROP ),
 			'effect'   => 'hide',
 		);
+
+		$description = isset( $schema[ self::ACTIONS_PROP ]->get_meta()['description'] ) ? $schema[ self::ACTIONS_PROP ]->get_meta()['description'] : '';
+		if ( false === strpos( $description, 'mailchimp (' ) ) {
+			$schema[ self::ACTIONS_PROP ]->description( trim( $description . ' Also valid: mailchimp (adds or updates the subscriber in a Mailchimp audience).' ) );
+		}
+
+		$schema[ self::API_KEY_NOTICE_PROP ] = String_Prop_Type::make()
+			->default( '' )
+			->set_dependencies( $this->dependencies() )
+			->meta( $ignore )
+			->meta( 'llm_configurable', false )
+			->description( 'Editor only: informational notice when no global Mailchimp API key is configured. Not rendered on the page.' );
 
 		$schema[ self::API_KEY_SOURCE_PROP ] = String_Prop_Type::make()
 			->enum( array( self::SOURCE_DEFAULT, self::SOURCE_CUSTOM ) )
