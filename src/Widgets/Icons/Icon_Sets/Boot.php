@@ -35,6 +35,8 @@ final class Boot {
 	 * @return void
 	 */
 	public function register() {
+		add_action( 'elementor/editor/after_enqueue_styles', array( __CLASS__, 'picker_style' ) );
+
 		if ( ! Catalog::variants() ) {
 			return;
 		}
@@ -43,6 +45,17 @@ final class Boot {
 		add_filter( 'elementor/editor/localize_settings', array( Library::class, 'editor_settings' ), 20 );
 		add_action( 'elementor/editor/after_enqueue_scripts', array( $this, 'enqueue_renderer' ) );
 		add_action( 'elementor/preview/enqueue_scripts', array( $this, 'enqueue_renderer' ) );
+	}
+
+	/**
+	 * Lets the library list of the icon picker scroll on its own. With many libraries (the built-in sets, an
+	 * icon plugin) the list is taller than the dialog; Elementor then scrolls the whole dialog body, and the
+	 * icon grid, which only draws the rows it thinks are on screen, is cut off halfway.
+	 *
+	 * @return void
+	 */
+	public static function picker_style() {
+		wp_add_inline_style( 'elementor-editor', '#elementor-icons-manager__sidebar{overflow-y:auto}' );
 	}
 
 	/**
