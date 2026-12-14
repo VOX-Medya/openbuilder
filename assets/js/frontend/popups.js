@@ -770,10 +770,13 @@
 				// Never let a storage problem stop the popup from opening or closing.
 				try {
 					var period = this.timesPeriod();
-					var count = this.getTimesCount() || 0;
+					// Pro always keeps the persisting counter, also next to a period counter.
+					this.setStorage( 'times', ( parseInt( this.getStorage( 'times' ), 10 ) || 0 ) + 1 );
 					if ( ! period ) {
-						this.setStorage( 'times', count + 1 );
-					} else if ( this.isEdit || frontend().isWPPreviewMode() ) {
+						return;
+					}
+					var count = this.getTimesCount() || 0;
+					if ( this.isEdit || frontend().isWPPreviewMode() ) {
 						// Preview must not use up the visitor's period counters, as in Pro.
 						return;
 					} else if ( 'session' === period ) {
