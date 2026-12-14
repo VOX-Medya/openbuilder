@@ -66,10 +66,22 @@ class Mailchimp_Properties {
 	}
 
 	/**
+	 * Whether this Elementor has the classes the Mailchimp props and controls are built on.
+	 * Elementor 4.1 and older lack the sensitivity meta and the notice control.
+	 *
+	 * @return bool
+	 */
+	public static function elementor_supports() {
+		return class_exists( Prop_Sensitivity::class )
+			&& class_exists( Overridable_Prop_Type::class )
+			&& class_exists( '\Elementor\Modules\AtomicWidgets\Controls\Types\Notice_Control' );
+	}
+
+	/**
 	 * Hooks the props into the schema of the atomic form.
 	 */
 	public function register() {
-		if ( self::pro_registers_props() ) {
+		if ( self::pro_registers_props() || ! self::elementor_supports() ) {
 			return;
 		}
 		add_filter( 'elementor/atomic-widgets/props-schema', array( $this, 'register_props' ), self::PRIORITY );
@@ -82,7 +94,7 @@ class Mailchimp_Properties {
 	 * @return array
 	 */
 	public function register_props( $schema ) {
-		if ( ! is_array( $schema ) || ! isset( $schema[ self::ACTIONS_PROP ] ) || ! class_exists( Prop_Sensitivity::class ) ) {
+		if ( ! is_array( $schema ) || ! isset( $schema[ self::ACTIONS_PROP ] ) ) {
 			return $schema;
 		}
 		$ignore   = Overridable_Prop_Type::ignore();

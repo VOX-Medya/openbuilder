@@ -126,7 +126,18 @@ class Module {
 	public static function widget_classes() {
 		$classes = array( Input::class, Label::class, Textarea::class, Submit_Button::class, Checkbox::class, Radio_Button::class );
 		if ( version_compare( ELEMENTOR_VERSION, '4.1', '>=' ) ) {
-			$classes = array_merge( $classes, array( Date_Picker::class, Time_Picker::class, Select::class, File_Upload::class, Hidden::class, Honeypot::class ) );
+			$ranges = '\\Elementor\\Modules\\AtomicWidgets\\';
+			$extra  = array( Date_Picker::class, Time_Picker::class, Select::class, File_Upload::class, Hidden::class, Honeypot::class );
+			// The pickers need Elementor's range prop and control, which some 4.x builds lack.
+			foreach ( array(
+				Date_Picker::class => 'Date',
+				Time_Picker::class => 'Time',
+			) as $picker => $kind ) {
+				if ( ! class_exists( $ranges . 'PropTypes\\' . $kind . '_Range_Prop_Type' ) || ! class_exists( $ranges . 'Controls\\Types\\' . $kind . '_Range_Control' ) ) {
+					$extra = array_diff( $extra, array( $picker ) );
+				}
+			}
+			$classes = array_merge( $classes, array_values( $extra ) );
 		}
 		if ( self::has_recaptcha_score() ) {
 			$classes[] = Recaptcha_Score::class;

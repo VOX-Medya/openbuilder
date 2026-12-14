@@ -40,7 +40,7 @@ class Mailchimp_Controls {
 	 * @return bool
 	 */
 	public static function is_available() {
-		return ! defined( 'ELEMENTOR_PRO_VERSION' ) && ! Mailchimp_Properties::pro_registers_props();
+		return ! defined( 'ELEMENTOR_PRO_VERSION' ) && ! Mailchimp_Properties::pro_registers_props() && Mailchimp_Properties::elementor_supports();
 	}
 
 	/**
