@@ -6,3 +6,6 @@
 /assets/css/mx-icons-editor.min.css export-ignore
 /assets/js/frontend/mx-icons-renderer.js export-ignore
 /assets/js/frontend/mx-icons-renderer.min.js export-ignore
+
+# Upstream licence text copied verbatim (CRLF line endings).
+/assets/icon-sets/phosphor/LICENSE -whitespace
