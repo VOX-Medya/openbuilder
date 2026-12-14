@@ -8,7 +8,9 @@
 
 namespace OpenBuilder\Widgets\Notes;
 
+use OpenBuilder\Widgets\Notes\Data\Controller;
 use OpenBuilder\Widgets\Notes\Database\Notes_Database_Updater;
+use OpenBuilder\Widgets\Notes\User\Capabilities;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -86,6 +88,27 @@ class Module {
 		add_action( 'switch_blog', array( $this, 'define_tables' ) );
 
 		( new Notes_Database_Updater() )->register();
+		( new Capabilities() )->register();
+
+		// The REST controller must exist before `rest_api_init`.
+		if ( did_action( 'elementor/init' ) ) {
+			$this->register_data_controller();
+		} else {
+			add_action( 'elementor/init', array( $this, 'register_data_controller' ) );
+		}
+	}
+
+	/**
+	 * Registers the `notes` data controller (REST routes under `elementor/v1/notes`).
+	 */
+	public function register_data_controller() {
+		$manager = \Elementor\Plugin::$instance->data_manager_v2;
+
+		if ( ! $manager || isset( $manager->get_controllers()['notes'] ) ) {
+			return;
+		}
+
+		$manager->register_controller( new Controller() );
 	}
 
 	/**
