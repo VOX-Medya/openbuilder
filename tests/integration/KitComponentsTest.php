@@ -1105,7 +1105,10 @@ class KitComponentsTest extends TestCase {
 					'description' => '',
 				),
 				'customization' => array(
-					'settings'    => array( 'probeB' => false ),
+					'settings'    => array(
+						'probeB'    => false,
+						'variables' => false,
+					),
 					'openbuilder' => array( 'components' => array( 'probe-code' => true ) ),
 				),
 			)
@@ -1142,7 +1145,8 @@ class KitComponentsTest extends TestCase {
 			$export['file_name'],
 			array(
 				'include'       => array( 'settings' ),
-				'customization' => null,
+				// The kit's global variables are not under test; importing them would duplicate them on every run.
+				'customization' => array( 'settings' => array( 'variables' => false ) ),
 			)
 		);
 		$this->sessions[] = $import->get_session_id();

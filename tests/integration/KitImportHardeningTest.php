@@ -157,7 +157,12 @@ class KitImportHardeningTest extends TestCase {
 				return array( 'templates' => 'oops' );
 			}
 		};
+		// Other kit components share one more runner; count the theme template runner by itself.
+		add_filter( 'openbuilder/kit/components', '__return_empty_array', 99 );
+		\OpenBuilder\ThemeBuilder\Kit\Components\Registry::reset();
 		$module->register_import_runner( $spy );
+		remove_filter( 'openbuilder/kit/components', '__return_empty_array', 99 );
+		\OpenBuilder\ThemeBuilder\Kit\Components\Registry::reset();
 		$this->assertSame( 1, $spy->registered );
 		$this->assertSame( array( 'content' ), $spy->include );
 	}
