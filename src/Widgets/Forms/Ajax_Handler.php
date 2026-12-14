@@ -102,12 +102,11 @@ class Ajax_Handler {
 	 * @return string
 	 */
 	public static function get_default_message( $id, $settings ) {
-		// Two controls are not named after their outcome: server_message and invalid_message.
-		$names = array(
-			self::SERVER_ERROR => 'server_message',
-			self::INVALID_FORM => 'invalid_message',
-		);
-		$name  = isset( $names[ $id ] ) ? $names[ $id ] : $id . '_message';
+		// The name is built as Elementor Pro builds it. The server_message and invalid_message controls never match
+		// (server_error_message, invalid_form_message), so Pro always shows its translated default for those two
+		// outcomes. OpenBuilder does the same: a site moved from Pro shows no saved text it never showed before,
+		// such as a message left untranslated on a translated page.
+		$name = $id . '_message';
 		if ( ! empty( $settings['custom_messages'] ) && isset( $settings[ $name ] ) ) {
 			return $settings[ $name ];
 		}
