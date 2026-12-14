@@ -49,7 +49,16 @@
 	}
 	function select( options, value ) {
 		var input = node( 'select' );
-		options.forEach( function ( option ) { var item = node( 'option', '', option.label ); item.value = option.value; input.appendChild( item ); } );
+		var groups = {};
+		options.forEach( function ( option ) {
+			var item = node( 'option', '', option.label ), parent = input;
+			item.value = option.value;
+			if ( option.group ) {
+				if ( ! groups[ option.group ] ) { groups[ option.group ] = node( 'optgroup' ); groups[ option.group ].label = option.group; input.appendChild( groups[ option.group ] ); }
+				parent = groups[ option.group ];
+			}
+			parent.appendChild( item );
+		} );
 		if ( value !== undefined && ! options.some( function ( option ) { return String( option.value ) === String( value ); } ) ) {
 			var legacy = node( 'option', '', String( value ) ); legacy.value = value; input.appendChild( legacy );
 		}

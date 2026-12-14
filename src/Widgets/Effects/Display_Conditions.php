@@ -123,6 +123,79 @@ class Display_Conditions {
 	}
 
 	/**
+	 * Choices of the Dynamic Tags rule, grouped as in the premium add-on: the dynamic data keys, then the
+	 * site's custom fields (post meta keys and the field names of ACF or Secure Custom Fields).
+	 *
+	 * @return array[] Options with value, label and group.
+	 */
+	private function dynamic_tag_options() {
+		$groups = array(
+			array(
+				__( 'Archive', 'openbuilder' ),
+				array( 'archive_title' => __( 'Archive title', 'openbuilder' ) ),
+			),
+			array(
+				__( 'Featured Image', 'openbuilder' ),
+				array(
+					'featured_image_data_title'   => __( 'Featured image title', 'openbuilder' ),
+					'featured_image_data_alt'     => __( 'Featured image alt text', 'openbuilder' ),
+					'featured_image_data_caption' => __( 'Featured image caption', 'openbuilder' ),
+				),
+			),
+			array(
+				__( 'Author', 'openbuilder' ),
+				array(
+					'author_info_bio'     => __( 'Author biography', 'openbuilder' ),
+					'author_info_email'   => __( 'Author email', 'openbuilder' ),
+					'author_info_website' => __( 'Author website', 'openbuilder' ),
+				),
+			),
+		);
+		$fields = self::custom_field_keys();
+		if ( $fields ) {
+			$groups[] = array( __( 'Custom Field', 'openbuilder' ), array_combine( $fields, $fields ) );
+		}
+
+		$options = array();
+		foreach ( $groups as $group ) {
+			foreach ( $group[1] as $value => $label ) {
+				$options[] = array(
+					'value' => (string) $value,
+					'label' => (string) $label,
+					'group' => $group[0],
+				);
+			}
+		}
+		return $options;
+	}
+
+	/**
+	 * Custom field keys for the Dynamic Tags rule: post meta keys that do not start with an underscore and the
+	 * field names of ACF or Secure Custom Fields (both store fields as acf-field posts), sorted and unique.
+	 *
+	 * @return string[]
+	 */
+	public static function custom_field_keys() {
+		global $wpdb;
+
+		/**
+		 * Filters how many post meta keys the Dynamic Tags rule lists (the premium add-on's filter name).
+		 *
+		 * @param int $limit Number of keys.
+		 */
+		$limit = (int) apply_filters( 'elementor_pro/display_conditions/dynamic_tags/custom_fields_meta_limit', 500 );
+
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- editor only, once per load.
+		$meta = (array) $wpdb->get_col( $wpdb->prepare( "SELECT DISTINCT meta_key FROM {$wpdb->postmeta} WHERE meta_key NOT LIKE %s ORDER BY meta_key LIMIT %d", $wpdb->esc_like( '_' ) . '%', max( 1, $limit ) ) );
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- editor only, once per load.
+		$acf = (array) $wpdb->get_col( $wpdb->prepare( "SELECT DISTINCT post_excerpt FROM {$wpdb->posts} WHERE post_type = %s AND post_status = %s AND post_excerpt <> ''", 'acf-field', 'publish' ) );
+
+		$keys = array_values( array_unique( array_filter( array_map( 'strval', array_merge( $meta, $acf ) ), 'strlen' ) ) );
+		sort( $keys, SORT_NATURAL | SORT_FLAG_CASE );
+		return $keys;
+	}
+
+	/**
 	 * Describes the checker's public storage fields without a Pro dependency.
 	 *
 	 * @return array
@@ -320,24 +393,14 @@ class Display_Conditions {
 		$add( 'archive_of_tags', __( 'Of Tags', 'openbuilder' ), 'archive', $equal, $tags );
 		$add( 'archive_of_authors', __( 'Of Authors', 'openbuilder' ), 'archive', $equal, $authors );
 		$add( 'from_url', __( 'From URL', 'openbuilder' ), 'other', $text, array( $field( 'from_url', __( 'URL', 'openbuilder' ), 'text' ) ) );
-		$dynamic_options = $options(
-			array(
-				'archive_title'               => __( 'Archive title', 'openbuilder' ),
-				'featured_image_data_title'   => __( 'Featured image title', 'openbuilder' ),
-				'featured_image_data_alt'     => __( 'Featured image alt text', 'openbuilder' ),
-				'featured_image_data_caption' => __( 'Featured image caption', 'openbuilder' ),
-				'author_info_bio'             => __( 'Author biography', 'openbuilder' ),
-				'author_info_email'           => __( 'Author email', 'openbuilder' ),
-				'author_info_website'         => __( 'Author website', 'openbuilder' ),
-			)
-		);
+		$dynamic_options = $this->dynamic_tag_options();
 		$add(
 			'dynamic_tags',
 			__( 'Dynamic Tags', 'openbuilder' ),
 			'other',
 			array_merge( $text, array( 'is_empty', 'is_not_empty' ) ),
 			array(
-				$field( 'dynamic_tag', __( 'Dynamic tag or custom field key', 'openbuilder' ), 'text', array( 'options' => $dynamic_options ) ),
+				$field( 'dynamic_tag', __( 'Dynamic tag or custom field', 'openbuilder' ), 'select', array( 'options' => $dynamic_options ) ),
 				$field( 'dynamic_tag_value', __( 'Value', 'openbuilder' ), 'text', array( 'optionalWhen' => array( 'is_empty', 'is_not_empty' ) ) ),
 			)
 		);
