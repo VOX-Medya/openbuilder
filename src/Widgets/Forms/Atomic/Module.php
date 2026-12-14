@@ -68,6 +68,11 @@ class Module {
 			return;
 		}
 		( new Mailchimp_Properties() )->register();
+		// Elementor Pro runs the same fixes for its own atomic form fields.
+		if ( ! defined( 'ELEMENTOR_PRO_VERSION' ) ) {
+			add_filter( 'elementor/document/load/data', array( Legacy_Defaults::class, 'normalize' ) );
+			add_action( 'elementor/editor/before_enqueue_scripts', array( $this, 'enqueue_editor_script' ) );
+		}
 		add_action( 'elementor/frontend/after_enqueue_styles', array( $this, 'add_inline_styles' ) );
 		add_action( 'elementor/widgets/register', array( $this, 'register_widgets' ) );
 		add_action( 'elementor/elements/elements_registered', array( $this, 'register_form_element' ), 20 );
@@ -75,6 +80,13 @@ class Module {
 		if ( Submit_Handler::is_form_submitted() ) {
 			( new Submit_Handler() )->register();
 		}
+	}
+
+	/**
+	 * Editor script that gives copies of fields new IDs and relinks their labels.
+	 */
+	public function enqueue_editor_script() {
+		wp_enqueue_script( 'openbuilder-atomic-form-editor', \OpenBuilder\Support\Assets::src( 'assets/js/editor/atomic-form.js' ), array( 'elementor-editor' ), OPENBUILDER_VERSION, true );
 	}
 
 	/**

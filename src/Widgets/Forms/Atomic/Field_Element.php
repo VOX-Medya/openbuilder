@@ -79,9 +79,7 @@ abstract class Field_Element extends Atomic_Widget_Base {
 		if ( '' === $id ) {
 			return $data;
 		}
-		$saved = isset( $data['settings'][ self::CSSID ] ) ? $data['settings'][ self::CSSID ] : null;
-		$value = is_array( $saved ) ? ( isset( $saved['value'] ) ? $saved['value'] : null ) : $saved;
-		if ( null !== $value && '' !== $value ) {
+		if ( self::has_saved_field_id( $data ) ) {
 			return $data;
 		}
 		if ( ! isset( $data['settings'] ) || ! is_array( $data['settings'] ) ) {
@@ -89,6 +87,18 @@ abstract class Field_Element extends Atomic_Widget_Base {
 		}
 		$data['settings'][ self::CSSID ] = String_Prop_Type::generate( self::field_id( $type, $id ) );
 		return $data;
+	}
+
+	/**
+	 * Whether the element data carries an explicitly saved field ID.
+	 *
+	 * @param array $data Element data.
+	 * @return bool
+	 */
+	private static function has_saved_field_id( $data ) {
+		$saved = isset( $data['settings'][ self::CSSID ] ) ? $data['settings'][ self::CSSID ] : null;
+		$value = is_array( $saved ) ? ( isset( $saved['value'] ) ? $saved['value'] : null ) : $saved;
+		return null !== $value && '' !== $value;
 	}
 
 	/**
