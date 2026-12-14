@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-14T05:48:40+00:00\n"
+"POT-Creation-Date: 2026-12-14T12:58:21+00:00\n"
 "Project-Id-Version: OpenBuilder 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/VOX-Medya/openbuilder/issues\n"
 "X-Domain: openbuilder\n"
@@ -29,7 +29,7 @@ msgid "Free and open-source theme builder, forms and popups for Elementor. Keeps
 msgstr ""
 
 #. Author of the plugin
-#: openbuilder.php:9
+#: openbuilder.php:11
 msgid "OpenBuilder contributors"
 msgstr ""
 
@@ -43,7 +43,7 @@ msgstr ""
 
 #: src/Admin/Admin.php:84
 #: src/Admin/ViewContext.php:132
-#: src/Modules.php:29
+#: src/Modules.php:42
 msgid "Theme Builder"
 msgstr ""
 
@@ -208,13 +208,13 @@ msgid "Status, shortcuts and every OpenBuilder feature in one place."
 msgstr ""
 
 #: src/Admin/ViewContext.php:137
-#: src/Modules.php:30
+#: src/Modules.php:43
 msgid "Headers, footers, single and archive templates with display conditions."
 msgstr ""
 
 #: src/Admin/ViewContext.php:144
 #: src/Admin/ViewContext.php:420
-#: src/Modules.php:78
+#: src/Modules.php:91
 #: src/Widgets/Popups/Document.php:75
 #: src/Widgets/Popups/Menu_Item.php:51
 #: src/Widgets/Popups/Module.php:556
@@ -228,7 +228,7 @@ msgid "Popup templates with triggers and display rules — free, no premium add-
 msgstr ""
 
 #: src/Admin/ViewContext.php:156
-#: src/Modules.php:92
+#: src/Modules.php:105
 #: src/Widgets/Effects/Custom_Code.php:107
 #: src/Widgets/Effects/Custom_Code_Admin.php:70
 #: src/Widgets/Effects/Custom_Code_Admin.php:71
@@ -1571,7 +1571,7 @@ msgid "Attributes"
 msgstr ""
 
 #: src/Features/CustomAttributes.php:79
-#: src/Modules.php:57
+#: src/Modules.php:70
 msgid "Custom Attributes"
 msgstr ""
 
@@ -1584,7 +1584,7 @@ msgid "One attribute per line. Separate the name and the value with |."
 msgstr ""
 
 #: src/Features/CustomCss.php:57
-#: src/Modules.php:50
+#: src/Modules.php:63
 msgid "Custom CSS"
 msgstr ""
 
@@ -1687,73 +1687,73 @@ msgstr ""
 msgid "Choose Template"
 msgstr ""
 
-#: src/Modules.php:36
+#: src/Modules.php:49
 #: src/Widgets/Effects/Display_Conditions.php:336
 msgid "Dynamic Tags"
 msgstr ""
 
-#: src/Modules.php:37
+#: src/Modules.php:50
 msgid "Post, archive and site data inside any widget field."
 msgstr ""
 
-#: src/Modules.php:43
+#: src/Modules.php:56
 msgid "Premium Widgets"
 msgstr ""
 
-#: src/Modules.php:44
+#: src/Modules.php:57
 msgid "Menus, post lists, sliders, galleries, loop grids, WooCommerce and atomic widgets, with the names your pages already use. Forms, popups, effects, custom code and fonts have their own switches."
 msgstr ""
 
-#: src/Modules.php:51
+#: src/Modules.php:64
 msgid "Your own CSS on any element, page or the whole site, with the \"selector\" shortcut."
 msgstr ""
 
-#: src/Modules.php:58
+#: src/Modules.php:71
 msgid "Extra HTML attributes on any element, one key|value pair per line."
 msgstr ""
 
-#: src/Modules.php:64
+#: src/Modules.php:77
 msgid "Saved Templates"
 msgstr ""
 
-#: src/Modules.php:65
+#: src/Modules.php:78
 msgid "Template widget, template shortcode and the sidebar widget for saved templates."
 msgstr ""
 
-#: src/Modules.php:71
+#: src/Modules.php:84
 #: src/Widgets/Woo/controls/woocommerce-my-account.php:793
 msgid "Forms"
 msgstr ""
 
-#: src/Modules.php:72
+#: src/Modules.php:85
 msgid "Form and login widgets, global widgets, submissions and actions after submit."
 msgstr ""
 
-#: src/Modules.php:79
+#: src/Modules.php:92
 msgid "Popup templates with triggers and display rules."
 msgstr ""
 
-#: src/Modules.php:85
+#: src/Modules.php:98
 msgid "Custom Fonts & Icons"
 msgstr ""
 
-#: src/Modules.php:86
+#: src/Modules.php:99
 msgid "Custom fonts, Adobe Fonts, custom icon sets and Font Awesome Pro kits."
 msgstr ""
 
-#: src/Modules.php:93
+#: src/Modules.php:106
 msgid "Code snippets in the head or body, with display conditions."
 msgstr ""
 
-#: src/Modules.php:99
+#: src/Modules.php:112
 msgid "Effects & Display Conditions"
 msgstr ""
 
-#: src/Modules.php:100
+#: src/Modules.php:113
 msgid "Motion effects, sticky elements, display conditions, scroll snap and page transitions. Edit them on the Advanced tab of any element."
 msgstr ""
 
-#: src/Modules.php:106
+#: src/Modules.php:119
 #: src/Widgets/Notes/Ui/Admin_Page.php:39
 #: src/Widgets/Notes/Ui/Admin_Page.php:40
 #: src/Widgets/Notes/Ui/Frontend.php:83
@@ -1762,16 +1762,40 @@ msgstr ""
 msgid "Notes"
 msgstr ""
 
-#: src/Modules.php:107
+#: src/Modules.php:120
 msgid "Private and shared notes on pages and widgets, with replies, mentions and read state. Switching it off keeps every saved note."
 msgstr ""
 
-#: src/Modules.php:113
+#: src/Modules.php:126
 msgid "Premium Add-on Hooks"
 msgstr ""
 
-#: src/Modules.php:114
+#: src/Modules.php:127
 msgid "Keeps custom code and add-ons running that were written for the premium add-on's form, theme condition and popup hooks."
+msgstr ""
+
+#: src/Modules.php:133
+msgid "Lucide Icons"
+msgstr ""
+
+#: src/Modules.php:134
+msgid "The Lucide line icons in the icon picker. A page loads only the icons it uses, as inline SVG. Switched off, the set leaves the picker and icons already on your pages keep showing."
+msgstr ""
+
+#: src/Modules.php:140
+msgid "Tabler Icons"
+msgstr ""
+
+#: src/Modules.php:141
+msgid "The Tabler icons, outline and filled, in the icon picker. A page loads only the icons it uses, as inline SVG. Switched off, the set leaves the picker and icons already on your pages keep showing."
+msgstr ""
+
+#: src/Modules.php:147
+msgid "Phosphor Icons"
+msgstr ""
+
+#: src/Modules.php:148
+msgid "The Phosphor icons, regular and fill, in the icon picker. A page loads only the icons it uses, as inline SVG. Switched off, the set leaves the picker and icons already on your pages keep showing."
 msgstr ""
 
 #: src/Plugin.php:134
@@ -1781,7 +1805,7 @@ msgstr ""
 #. translators: %s: minimum Elementor version.
 #: src/Plugin.php:150
 #, php-format
-msgid "OpenBuilder needs Elementor %s or newer. Please update Elementor."
+msgid "OpenBuilder needs Elementor %s or newer and stays switched off until then. Your templates and settings are kept. Please update Elementor."
 msgstr ""
 
 #: src/Support/Categories.php:39

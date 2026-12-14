@@ -4,8 +4,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OpenBuilder 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/VOX-Medya/openbuilder/issues\n"
-"POT-Creation-Date: 2026-12-14T05:48:40+00:00\n"
-"PO-Revision-Date: 2026-12-14T05:48:43+00:00\n"
+"POT-Creation-Date: 2026-12-14T12:58:21+00:00\n"
+"PO-Revision-Date: 2026-12-14T12:58:24+00:00\n"
 "Last-Translator: OpenBuilder contributors\n"
 "Language-Team: Turkish\n"
 "Language: tr_TR\n"
@@ -32,7 +32,7 @@ msgstr ""
 "da çalışmaya devam eder."
 
 #. Author of the plugin
-#: openbuilder.php:9
+#: openbuilder.php:11
 msgid "OpenBuilder contributors"
 msgstr "OpenBuilder katkıcıları"
 
@@ -42,7 +42,7 @@ msgstr "OpenBuilder katkıcıları"
 msgid "Dashboard"
 msgstr "Pano"
 
-#: src/Admin/Admin.php:84 src/Admin/ViewContext.php:132 src/Modules.php:29
+#: src/Admin/Admin.php:84 src/Admin/ViewContext.php:132 src/Modules.php:42
 msgid "Theme Builder"
 msgstr "Tema Oluşturucu"
 
@@ -204,13 +204,13 @@ msgstr "Koşullar kaydedilemedi."
 msgid "Status, shortcuts and every OpenBuilder feature in one place."
 msgstr "Durum, kısayollar ve tüm OpenBuilder özellikleri tek yerde."
 
-#: src/Admin/ViewContext.php:137 src/Modules.php:30
+#: src/Admin/ViewContext.php:137 src/Modules.php:43
 msgid "Headers, footers, single and archive templates with display conditions."
 msgstr ""
 "Görüntüleme koşullarıyla üst kısım, alt kısım, tekil ve arşiv şablonları."
 
 #: src/Admin/ViewContext.php:144 src/Admin/ViewContext.php:420
-#: src/Modules.php:78 src/Widgets/Popups/Document.php:75
+#: src/Modules.php:91 src/Widgets/Popups/Document.php:75
 #: src/Widgets/Popups/Menu_Item.php:51 src/Widgets/Popups/Module.php:556
 #: src/Widgets/Popups/Module.php:570 src/Widgets/Popups/Module.php:571
 msgid "Popups"
@@ -223,7 +223,7 @@ msgstr ""
 "Tetikleyicileri ve görüntüleme kuralları olan açılır pencere şablonları. "
 "Ücretsiz, ücretli eklenti gerekmez."
 
-#: src/Admin/ViewContext.php:156 src/Modules.php:92
+#: src/Admin/ViewContext.php:156 src/Modules.php:105
 #: src/Widgets/Effects/Custom_Code.php:107
 #: src/Widgets/Effects/Custom_Code_Admin.php:70
 #: src/Widgets/Effects/Custom_Code_Admin.php:71
@@ -1542,7 +1542,7 @@ msgstr "Site Adresi"
 msgid "Attributes"
 msgstr "Öznitelikler"
 
-#: src/Features/CustomAttributes.php:79 src/Modules.php:57
+#: src/Features/CustomAttributes.php:79 src/Modules.php:70
 msgid "Custom Attributes"
 msgstr "Özel Öznitelikler"
 
@@ -1554,7 +1554,7 @@ msgstr "anahtar|değer"
 msgid "One attribute per line. Separate the name and the value with |."
 msgstr "Her satıra bir öznitelik. Adı ve değeri | ile ayırın."
 
-#: src/Features/CustomCss.php:57 src/Modules.php:50
+#: src/Features/CustomCss.php:57 src/Modules.php:63
 msgid "Custom CSS"
 msgstr "Özel CSS"
 
@@ -1656,19 +1656,19 @@ msgstr "Şablonu düzenle"
 msgid "Choose Template"
 msgstr "Şablon Seç"
 
-#: src/Modules.php:36 src/Widgets/Effects/Display_Conditions.php:336
+#: src/Modules.php:49 src/Widgets/Effects/Display_Conditions.php:336
 msgid "Dynamic Tags"
 msgstr "Dinamik Etiketler"
 
-#: src/Modules.php:37
+#: src/Modules.php:50
 msgid "Post, archive and site data inside any widget field."
 msgstr "Her bileşen alanında yazı, arşiv ve site verileri."
 
-#: src/Modules.php:43
+#: src/Modules.php:56
 msgid "Premium Widgets"
 msgstr "Premium Bileşenler"
 
-#: src/Modules.php:44
+#: src/Modules.php:57
 msgid ""
 "Menus, post lists, sliders, galleries, loop grids, WooCommerce and atomic "
 "widgets, with the names your pages already use. Forms, popups, effects, "
@@ -1679,7 +1679,7 @@ msgstr ""
 "Formlar, açılır pencereler, efektler, özel kod ve yazı tiplerinin kendi "
 "anahtarları vardır."
 
-#: src/Modules.php:51
+#: src/Modules.php:64
 msgid ""
 "Your own CSS on any element, page or the whole site, with the \"selector\" "
 "shortcut."
@@ -1687,16 +1687,16 @@ msgstr ""
 "Herhangi bir öğeye, sayfaya ya da tüm siteye kendi CSS'iniz, \"selector\" "
 "kısayoluyla."
 
-#: src/Modules.php:58
+#: src/Modules.php:71
 msgid "Extra HTML attributes on any element, one key|value pair per line."
 msgstr ""
 "Herhangi bir öğeye ek HTML öznitelikleri, her satıra bir anahtar|değer çifti."
 
-#: src/Modules.php:64
+#: src/Modules.php:77
 msgid "Saved Templates"
 msgstr "Kayıtlı Şablonlar"
 
-#: src/Modules.php:65
+#: src/Modules.php:78
 msgid ""
 "Template widget, template shortcode and the sidebar widget for saved "
 "templates."
@@ -1704,41 +1704,41 @@ msgstr ""
 "Şablon bileşeni, şablon kısa kodu ve kayıtlı şablonlar için kenar çubuğu "
 "bileşeni."
 
-#: src/Modules.php:71 src/Widgets/Woo/controls/woocommerce-my-account.php:793
+#: src/Modules.php:84 src/Widgets/Woo/controls/woocommerce-my-account.php:793
 msgid "Forms"
 msgstr "Formlar"
 
-#: src/Modules.php:72
+#: src/Modules.php:85
 msgid ""
 "Form and login widgets, global widgets, submissions and actions after submit."
 msgstr ""
 "Form ve giriş bileşenleri, genel bileşenler, kayıtlar ve gönderim sonrası "
 "eylemler."
 
-#: src/Modules.php:79
+#: src/Modules.php:92
 msgid "Popup templates with triggers and display rules."
 msgstr ""
 "Tetikleyicileri ve görüntüleme kuralları olan açılır pencere şablonları."
 
-#: src/Modules.php:85
+#: src/Modules.php:98
 msgid "Custom Fonts & Icons"
 msgstr "Özel Yazı Tipleri ve Simgeler"
 
-#: src/Modules.php:86
+#: src/Modules.php:99
 msgid "Custom fonts, Adobe Fonts, custom icon sets and Font Awesome Pro kits."
 msgstr ""
 "Özel yazı tipleri, Adobe Fonts, özel simge setleri ve Font Awesome Pro "
 "kitleri."
 
-#: src/Modules.php:93
+#: src/Modules.php:106
 msgid "Code snippets in the head or body, with display conditions."
 msgstr "Görüntüleme koşullarıyla head ya da body içine kod parçaları."
 
-#: src/Modules.php:99
+#: src/Modules.php:112
 msgid "Effects & Display Conditions"
 msgstr "Efektler ve Görüntüleme Koşulları"
 
-#: src/Modules.php:100
+#: src/Modules.php:113
 msgid ""
 "Motion effects, sticky elements, display conditions, scroll snap and page "
 "transitions. Edit them on the Advanced tab of any element."
@@ -1747,14 +1747,14 @@ msgstr ""
 "ve sayfa geçişleri. Bunları herhangi bir öğenin Gelişmiş sekmesinden "
 "düzenleyin."
 
-#: src/Modules.php:106 src/Widgets/Notes/Ui/Admin_Page.php:39
+#: src/Modules.php:119 src/Widgets/Notes/Ui/Admin_Page.php:39
 #: src/Widgets/Notes/Ui/Admin_Page.php:40 src/Widgets/Notes/Ui/Frontend.php:83
 #: src/Widgets/Notes/Ui/Frontend.php:139
 #: src/Widgets/Notes/User/Capabilities.php:125
 msgid "Notes"
 msgstr "Notlar"
 
-#: src/Modules.php:107
+#: src/Modules.php:120
 msgid ""
 "Private and shared notes on pages and widgets, with replies, mentions and "
 "read state. Switching it off keeps every saved note."
@@ -1762,17 +1762,59 @@ msgstr ""
 "Sayfalarda ve bileşenlerde yanıtlar, bahsetmeler ve okunma durumuyla özel ve "
 "paylaşılan notlar. Kapattığınızda kaydedilmiş tüm notlar korunur."
 
-#: src/Modules.php:113
+#: src/Modules.php:126
 msgid "Premium Add-on Hooks"
 msgstr "Ücretli Eklenti Kancaları"
 
-#: src/Modules.php:114
+#: src/Modules.php:127
 msgid ""
 "Keeps custom code and add-ons running that were written for the premium add-"
 "on's form, theme condition and popup hooks."
 msgstr ""
 "Ücretli eklentinin form, tema koşulu ve açılır pencere kancaları için "
 "yazılmış özel kodların ve eklentilerin çalışmaya devam etmesini sağlar."
+
+#: src/Modules.php:133
+msgid "Lucide Icons"
+msgstr "Lucide Simgeleri"
+
+#: src/Modules.php:134
+msgid ""
+"The Lucide line icons in the icon picker. A page loads only the icons it "
+"uses, as inline SVG. Switched off, the set leaves the picker and icons "
+"already on your pages keep showing."
+msgstr ""
+"Simge seçicide Lucide çizgi simgeleri. Bir sayfa yalnızca kullandığı "
+"simgeleri satır içi SVG olarak yükler. Kapatıldığında set seçiciden kalkar, "
+"sayfalarınızdaki simgeler görünmeye devam eder."
+
+#: src/Modules.php:140
+msgid "Tabler Icons"
+msgstr "Tabler Simgeleri"
+
+#: src/Modules.php:141
+msgid ""
+"The Tabler icons, outline and filled, in the icon picker. A page loads only "
+"the icons it uses, as inline SVG. Switched off, the set leaves the picker "
+"and icons already on your pages keep showing."
+msgstr ""
+"Simge seçicide Tabler simgeleri, çizgi ve dolgulu. Bir sayfa yalnızca "
+"kullandığı simgeleri satır içi SVG olarak yükler. Kapatıldığında set "
+"seçiciden kalkar, sayfalarınızdaki simgeler görünmeye devam eder."
+
+#: src/Modules.php:147
+msgid "Phosphor Icons"
+msgstr "Phosphor Simgeleri"
+
+#: src/Modules.php:148
+msgid ""
+"The Phosphor icons, regular and fill, in the icon picker. A page loads only "
+"the icons it uses, as inline SVG. Switched off, the set leaves the picker "
+"and icons already on your pages keep showing."
+msgstr ""
+"Simge seçicide Phosphor simgeleri, normal ve dolgulu. Bir sayfa yalnızca "
+"kullandığı simgeleri satır içi SVG olarak yükler. Kapatıldığında set "
+"seçiciden kalkar, sayfalarınızdaki simgeler görünmeye devam eder."
 
 #: src/Plugin.php:134
 msgid ""
@@ -1785,9 +1827,12 @@ msgstr ""
 #. translators: %s: minimum Elementor version.
 #: src/Plugin.php:150
 #, php-format
-msgid "OpenBuilder needs Elementor %s or newer. Please update Elementor."
+msgid ""
+"OpenBuilder needs Elementor %s or newer and stays switched off until then. "
+"Your templates and settings are kept. Please update Elementor."
 msgstr ""
-"OpenBuilder için Elementor %s ya da daha yeni bir sürüm gerekir. Lütfen "
+"OpenBuilder için Elementor %s ya da daha yeni bir sürüm gerekir; o zamana "
+"kadar OpenBuilder kapalı kalır. Şablonlarınız ve ayarlarınız korunur. Lütfen "
 "Elementor'u güncelleyin."
 
 #: src/Support/Categories.php:39

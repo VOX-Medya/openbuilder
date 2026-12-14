@@ -5,8 +5,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OpenBuilder 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/VOX-Medya/openbuilder/issues\n"
-"POT-Creation-Date: 2026-12-14T05:48:40+00:00\n"
-"PO-Revision-Date: 2026-12-14T05:48:43+00:00\n"
+"POT-Creation-Date: 2026-12-14T12:58:21+00:00\n"
+"PO-Revision-Date: 2026-12-14T12:58:24+00:00\n"
 "Last-Translator: Machine-assisted translation\n"
 "Language-Team: Spanish\n"
 "Language: es_ES\n"
@@ -33,7 +33,7 @@ msgstr ""
 "complemento prémium después de desactivarlo."
 
 #. Author of the plugin
-#: openbuilder.php:9
+#: openbuilder.php:11
 msgid "OpenBuilder contributors"
 msgstr "Colaboradores de OpenBuilder"
 
@@ -43,7 +43,7 @@ msgstr "Colaboradores de OpenBuilder"
 msgid "Dashboard"
 msgstr ""
 
-#: src/Admin/Admin.php:84 src/Admin/ViewContext.php:132 src/Modules.php:29
+#: src/Admin/Admin.php:84 src/Admin/ViewContext.php:132 src/Modules.php:42
 msgid "Theme Builder"
 msgstr ""
 
@@ -207,14 +207,14 @@ msgstr ""
 "Estado, accesos directos y todas las funciones de OpenBuilder en un solo "
 "lugar."
 
-#: src/Admin/ViewContext.php:137 src/Modules.php:30
+#: src/Admin/ViewContext.php:137 src/Modules.php:43
 msgid "Headers, footers, single and archive templates with display conditions."
 msgstr ""
 "Cabeceras, pies de página y plantillas individuales y de archivo con "
 "condiciones de visualización."
 
 #: src/Admin/ViewContext.php:144 src/Admin/ViewContext.php:420
-#: src/Modules.php:78 src/Widgets/Popups/Document.php:75
+#: src/Modules.php:91 src/Widgets/Popups/Document.php:75
 #: src/Widgets/Popups/Menu_Item.php:51 src/Widgets/Popups/Module.php:556
 #: src/Widgets/Popups/Module.php:570 src/Widgets/Popups/Module.php:571
 msgid "Popups"
@@ -227,7 +227,7 @@ msgstr ""
 "Plantillas de ventanas emergentes con activadores y reglas de visualización "
 "— gratis, sin complemento prémium."
 
-#: src/Admin/ViewContext.php:156 src/Modules.php:92
+#: src/Admin/ViewContext.php:156 src/Modules.php:105
 #: src/Widgets/Effects/Custom_Code.php:107
 #: src/Widgets/Effects/Custom_Code_Admin.php:70
 #: src/Widgets/Effects/Custom_Code_Admin.php:71
@@ -1550,7 +1550,7 @@ msgstr "URL del sitio"
 msgid "Attributes"
 msgstr ""
 
-#: src/Features/CustomAttributes.php:79 src/Modules.php:57
+#: src/Features/CustomAttributes.php:79 src/Modules.php:70
 msgid "Custom Attributes"
 msgstr ""
 
@@ -1562,7 +1562,7 @@ msgstr "key|value"
 msgid "One attribute per line. Separate the name and the value with |."
 msgstr "Un atributo por línea. Separe el nombre y el valor con |."
 
-#: src/Features/CustomCss.php:57 src/Modules.php:50
+#: src/Features/CustomCss.php:57 src/Modules.php:63
 msgid "Custom CSS"
 msgstr ""
 
@@ -1664,20 +1664,20 @@ msgstr "Editar plantilla"
 msgid "Choose Template"
 msgstr ""
 
-#: src/Modules.php:36 src/Widgets/Effects/Display_Conditions.php:336
+#: src/Modules.php:49 src/Widgets/Effects/Display_Conditions.php:336
 msgid "Dynamic Tags"
 msgstr ""
 
-#: src/Modules.php:37
+#: src/Modules.php:50
 msgid "Post, archive and site data inside any widget field."
 msgstr ""
 "Datos de entradas, archivos y del sitio en cualquier campo de un widget."
 
-#: src/Modules.php:43
+#: src/Modules.php:56
 msgid "Premium Widgets"
 msgstr "Widgets prémium"
 
-#: src/Modules.php:44
+#: src/Modules.php:57
 msgid ""
 "Menus, post lists, sliders, galleries, loop grids, WooCommerce and atomic "
 "widgets, with the names your pages already use. Forms, popups, effects, "
@@ -1688,7 +1688,7 @@ msgstr ""
 "Los formularios, las ventanas emergentes, los efectos, el código "
 "personalizado y las fuentes tienen sus propios interruptores."
 
-#: src/Modules.php:51
+#: src/Modules.php:64
 msgid ""
 "Your own CSS on any element, page or the whole site, with the \"selector\" "
 "shortcut."
@@ -1696,16 +1696,16 @@ msgstr ""
 "Su propio CSS en cualquier elemento, página o en todo el sitio, con el atajo "
 "\"selector\"."
 
-#: src/Modules.php:58
+#: src/Modules.php:71
 msgid "Extra HTML attributes on any element, one key|value pair per line."
 msgstr ""
 "Atributos HTML adicionales en cualquier elemento, un par key|value por línea."
 
-#: src/Modules.php:64
+#: src/Modules.php:77
 msgid "Saved Templates"
 msgstr ""
 
-#: src/Modules.php:65
+#: src/Modules.php:78
 msgid ""
 "Template widget, template shortcode and the sidebar widget for saved "
 "templates."
@@ -1713,41 +1713,41 @@ msgstr ""
 "Widget de plantilla, shortcode de plantilla y widget de barra lateral para "
 "plantillas guardadas."
 
-#: src/Modules.php:71 src/Widgets/Woo/controls/woocommerce-my-account.php:793
+#: src/Modules.php:84 src/Widgets/Woo/controls/woocommerce-my-account.php:793
 msgid "Forms"
 msgstr "Formularios"
 
-#: src/Modules.php:72
+#: src/Modules.php:85
 msgid ""
 "Form and login widgets, global widgets, submissions and actions after submit."
 msgstr ""
 "Widgets de formulario e inicio de sesión, widgets globales, envíos y "
 "acciones tras el envío."
 
-#: src/Modules.php:79
+#: src/Modules.php:92
 msgid "Popup templates with triggers and display rules."
 msgstr ""
 "Plantillas de ventanas emergentes con activadores y reglas de visualización."
 
-#: src/Modules.php:85
+#: src/Modules.php:98
 msgid "Custom Fonts & Icons"
 msgstr "Fuentes & iconos personalizados"
 
-#: src/Modules.php:86
+#: src/Modules.php:99
 msgid "Custom fonts, Adobe Fonts, custom icon sets and Font Awesome Pro kits."
 msgstr ""
 "Fuentes personalizadas, Adobe Fonts, conjuntos de iconos personalizados y "
 "kits de Font Awesome Pro."
 
-#: src/Modules.php:93
+#: src/Modules.php:106
 msgid "Code snippets in the head or body, with display conditions."
 msgstr "Fragmentos de código en head o body, con condiciones de visualización."
 
-#: src/Modules.php:99
+#: src/Modules.php:112
 msgid "Effects & Display Conditions"
 msgstr "Efectos & condiciones de visualización"
 
-#: src/Modules.php:100
+#: src/Modules.php:113
 msgid ""
 "Motion effects, sticky elements, display conditions, scroll snap and page "
 "transitions. Edit them on the Advanced tab of any element."
@@ -1756,14 +1756,14 @@ msgstr ""
 "del desplazamiento y transiciones de página. Edítelos en la pestaña Avanzado "
 "de cualquier elemento."
 
-#: src/Modules.php:106 src/Widgets/Notes/Ui/Admin_Page.php:39
+#: src/Modules.php:119 src/Widgets/Notes/Ui/Admin_Page.php:39
 #: src/Widgets/Notes/Ui/Admin_Page.php:40 src/Widgets/Notes/Ui/Frontend.php:83
 #: src/Widgets/Notes/Ui/Frontend.php:139
 #: src/Widgets/Notes/User/Capabilities.php:125
 msgid "Notes"
 msgstr "Notas"
 
-#: src/Modules.php:107
+#: src/Modules.php:120
 msgid ""
 "Private and shared notes on pages and widgets, with replies, mentions and "
 "read state. Switching it off keeps every saved note."
@@ -1771,11 +1771,11 @@ msgstr ""
 "Notas privadas y compartidas en páginas y widgets, con respuestas, menciones "
 "y estado de lectura. Al desactivarlo se conservan todas las notas guardadas."
 
-#: src/Modules.php:113
+#: src/Modules.php:126
 msgid "Premium Add-on Hooks"
 msgstr "Ganchos del complemento prémium"
 
-#: src/Modules.php:114
+#: src/Modules.php:127
 msgid ""
 "Keeps custom code and add-ons running that were written for the premium add-"
 "on's form, theme condition and popup hooks."
@@ -1783,6 +1783,49 @@ msgstr ""
 "Mantiene en funcionamiento el código personalizado y los complementos "
 "escritos para los ganchos de formularios, condiciones de tema y ventanas "
 "emergentes del complemento prémium."
+
+#: src/Modules.php:133
+msgid "Lucide Icons"
+msgstr "Iconos Lucide"
+
+#: src/Modules.php:134
+msgid ""
+"The Lucide line icons in the icon picker. A page loads only the icons it "
+"uses, as inline SVG. Switched off, the set leaves the picker and icons "
+"already on your pages keep showing."
+msgstr ""
+"Los iconos de línea Lucide en el selector de iconos. Una página carga solo "
+"los iconos que usa, como SVG en línea. Desactivado, el conjunto sale del "
+"selector y los iconos que ya están en tus páginas se siguen viendo."
+
+#: src/Modules.php:140
+msgid "Tabler Icons"
+msgstr "Iconos Tabler"
+
+#: src/Modules.php:141
+msgid ""
+"The Tabler icons, outline and filled, in the icon picker. A page loads only "
+"the icons it uses, as inline SVG. Switched off, the set leaves the picker "
+"and icons already on your pages keep showing."
+msgstr ""
+"Los iconos Tabler, de contorno y rellenos, en el selector de iconos. Una "
+"página carga solo los iconos que usa, como SVG en línea. Desactivado, el "
+"conjunto sale del selector y los iconos que ya están en tus páginas se "
+"siguen viendo."
+
+#: src/Modules.php:147
+msgid "Phosphor Icons"
+msgstr "Iconos Phosphor"
+
+#: src/Modules.php:148
+msgid ""
+"The Phosphor icons, regular and fill, in the icon picker. A page loads only "
+"the icons it uses, as inline SVG. Switched off, the set leaves the picker "
+"and icons already on your pages keep showing."
+msgstr ""
+"Los iconos Phosphor, regular y relleno, en el selector de iconos. Una página "
+"carga solo los iconos que usa, como SVG en línea. Desactivado, el conjunto "
+"sale del selector y los iconos que ya están en tus páginas se siguen viendo."
 
 #: src/Plugin.php:134
 msgid ""
@@ -1795,10 +1838,12 @@ msgstr ""
 #. translators: %s: minimum Elementor version.
 #: src/Plugin.php:150
 #, php-format
-msgid "OpenBuilder needs Elementor %s or newer. Please update Elementor."
+msgid ""
+"OpenBuilder needs Elementor %s or newer and stays switched off until then. "
+"Your templates and settings are kept. Please update Elementor."
 msgstr ""
-"OpenBuilder necesita Elementor %s o una versión posterior. Actualice "
-"Elementor."
+"OpenBuilder necesita Elementor %s o superior y permanece desactivado hasta "
+"entonces. Tus plantillas y ajustes se conservan. Actualiza Elementor."
 
 #: src/Support/Categories.php:39
 #: src/Widgets/Effects/Conditions/Ob_Conditions.php:684
