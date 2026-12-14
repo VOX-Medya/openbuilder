@@ -14,9 +14,20 @@
 		if ( text !== undefined ) { result.textContent = text; }
 		return result;
 	}
-	function button( text, action ) {
-		var result = node( 'button', 'elementor-button', text );
+	function button( text, action, className ) {
+		var result = node( 'button', className || 'ob-dc-btn', text );
 		result.type = 'button'; result.addEventListener( 'click', action ); return result;
+	}
+	// Icon-only button; the text stays available to screen readers and as a tooltip.
+	function iconButton( text, icon, action, className ) {
+		var result = node( 'button', 'ob-dc-icon-btn' + ( className ? ' ' + className : '' ) ), glyph = node( 'i', icon );
+		glyph.setAttribute( 'aria-hidden', 'true' ); result.appendChild( glyph );
+		result.type = 'button'; result.title = text; result.setAttribute( 'aria-label', text ); result.addEventListener( 'click', action ); return result;
+	}
+	// A select with a visible label above it, so every control of a rule lines up.
+	function labelled( text, control ) {
+		var wrap = node( 'div', 'ob-dc-field' ), label = node( 'label', '', text );
+		control.id = 'ob-dc-field-' + ( ++serial ); label.htmlFor = control.id; wrap.append( label, control ); return wrap;
 	}
 	function read( value ) {
 		if ( ! Array.isArray( value ) || ! value.length || ! value[ 0 ] ) { return []; }
@@ -85,7 +96,7 @@
 				selected.appendChild( button( ( labels.get( String( item.id ) ) || String( item.id ) ) + ' ×', function () {
 					values = values.filter( function ( value ) { return String( value.id ) !== String( item.id ); } );
 					rule[ field.key ] = values; draw();
-				} ) );
+				}, 'ob-dc-chip' ) );
 			} );
 		}
 		search.type = 'search'; search.placeholder = __( 'Type to search', 'openbuilder' );
@@ -121,7 +132,7 @@
 							results.appendChild( button( item.text, function () {
 								if ( ! values.some( function ( value ) { return String( value.id ) === String( item.id ); } ) ) { values = values.concat( [ { id: item.id, text: item.text } ] ); }
 								rule[ field.key ] = values; draw(); search.value = ''; ++requestNumber; results.replaceChildren(); message.textContent = '';
-							} ) );
+							}, 'ob-dc-result' ) );
 						} );
 						message.textContent = results.childElementCount ? '' : __( 'No results', 'openbuilder' );
 					},
@@ -200,21 +211,24 @@
 		var groups, invalid = false;
 		try { groups = read( container.settings.get( setting ) ); } catch ( error ) { groups = []; invalid = true; }
 		modal = node( 'dialog', 'ob-display-conditions-modal' );
-		var dialog = modal, form = node( 'form' ), title = node( 'h2', '', __( 'Display Conditions', 'openbuilder' ) );
+		var dialog = modal, form = node( 'form' ), title = node( 'h2', '', __( 'Display Conditions', 'openbuilder' ) ), header = node( 'header', 'ob-dc-header' );
 		title.id = 'ob-display-conditions-title'; dialog.setAttribute( 'aria-labelledby', title.id );
 		var body = node( 'div', 'ob-dc-groups' ), errorMessage = node( 'p', 'ob-dc-error' ); errorMessage.setAttribute( 'role', 'alert' );
-		var footer = node( 'footer' ), save = node( 'button', 'elementor-button', __( 'Save', 'openbuilder' ) ); save.type = 'submit';
+		var footer = node( 'footer' ), save = node( 'button', 'ob-dc-btn ob-dc-btn--primary', __( 'Save', 'openbuilder' ) ); save.type = 'submit';
 		function close() { dialog.close(); }
 		dialog.addEventListener( 'close', function () { dialog.remove(); modal = null; if ( trigger.isConnected ) { trigger.focus(); } } );
 		function render( focusLast ) {
 			body.replaceChildren();
 			groups.forEach( function ( group, groupIndex ) {
-				if ( groupIndex ) { body.appendChild( node( 'div', 'ob-dc-join', __( 'OR', 'openbuilder' ) ) ); }
-				var section = node( 'section', 'ob-dc-group' );
+				if ( groupIndex ) { body.appendChild( node( 'div', 'ob-dc-join ob-dc-join--or', __( 'OR', 'openbuilder' ) ) ); }
+				var section = node( 'section', 'ob-dc-group' ), head = node( 'div', 'ob-dc-group__head' ), rules = node( 'div', 'ob-dc-group__rules' );
 				/* translators: %d: number of the group. */
-				section.setAttribute( 'aria-label', sprintf( __( 'Group %d', 'openbuilder' ), groupIndex + 1 ) ); body.appendChild( section );
+				var groupName = sprintf( __( 'Group %d', 'openbuilder' ), groupIndex + 1 );
+				section.setAttribute( 'aria-label', groupName ); body.appendChild( section );
+				head.append( node( 'span', 'ob-dc-group__title', groupName ), iconButton( __( 'Remove group', 'openbuilder' ), 'eicon-trash-o', function () { groups.splice( groupIndex, 1 ); render( true ); }, 'ob-dc-icon-btn--danger' ) );
+				section.append( head, rules );
 				group.forEach( function ( rule, rowIndex ) {
-					if ( rowIndex ) { section.appendChild( node( 'div', 'ob-dc-join', __( 'AND', 'openbuilder' ) ) ); }
+					if ( rowIndex ) { rules.appendChild( node( 'div', 'ob-dc-join ob-dc-join--and', __( 'AND', 'openbuilder' ) ) ); }
 					var row = node( 'div', 'ob-dc-row' ), condition = node( 'select' ), definition = definitions.get( rule.condition );
 					condition.setAttribute( 'aria-label', __( 'Condition', 'openbuilder' ) );
 					schema.groups.forEach( function ( category ) {
@@ -223,25 +237,28 @@
 					} );
 					if ( ! definition ) { var unknown = node( 'option', '', rule.condition ); unknown.value = rule.condition; condition.appendChild( unknown ); }
 					condition.value = rule.condition;
-					condition.addEventListener( 'change', function () { group[ rowIndex ] = defaultRule( condition.value ); render(); } ); row.appendChild( condition );
+					condition.addEventListener( 'change', function () { group[ rowIndex ] = defaultRule( condition.value ); render(); } ); row.appendChild( labelled( __( 'Condition', 'openbuilder' ), condition ) );
 					if ( definition ) {
 						// Rules registered by add-ons may have no comparator at all.
 						if ( definition.comparators.length ) {
 							var comparator = select( definition.comparators, rule.comparator ); comparator.setAttribute( 'aria-label', __( 'Comparator', 'openbuilder' ) );
-							comparator.addEventListener( 'change', function () { rule.comparator = comparator.value; render(); } ); row.appendChild( comparator );
+							comparator.addEventListener( 'change', function () { rule.comparator = comparator.value; render(); } ); row.appendChild( labelled( __( 'Comparator', 'openbuilder' ), comparator ) );
 						}
 						definition.fields.forEach( function ( field ) { renderField( row, field, rule ); } );
 						if ( definition.note ) { row.appendChild( node( 'p', 'ob-dc-note', definition.note ) ); }
 					} else { row.appendChild( node( 'p', '', __( 'Unknown condition. Its saved values will be preserved.', 'openbuilder' ) ) ); }
-					row.appendChild( button( __( 'Remove rule', 'openbuilder' ), function () { group.splice( rowIndex, 1 ); if ( ! group.length ) { groups.splice( groupIndex, 1 ); } render( true ); } ) ); section.appendChild( row );
+					row.appendChild( iconButton( __( 'Remove rule', 'openbuilder' ), 'eicon-close', function () { group.splice( rowIndex, 1 ); if ( ! group.length ) { groups.splice( groupIndex, 1 ); } render( true ); }, 'ob-dc-row__remove' ) ); rules.appendChild( row );
 				} );
-				section.append( button( __( 'Add rule', 'openbuilder' ), function () { group.push( defaultRule() ); render( true ); } ), button( __( 'Remove group', 'openbuilder' ), function () { groups.splice( groupIndex, 1 ); render( true ); } ) );
+				var addRule = button( '', function () { group.push( defaultRule() ); render( true ); }, 'ob-dc-link' ), plus = node( 'i', 'eicon-plus' );
+				plus.setAttribute( 'aria-hidden', 'true' ); addRule.append( plus, document.createTextNode( __( 'Add rule', 'openbuilder' ) ) ); section.appendChild( addRule );
 			} );
 			if ( focusLast ) { var controls = body.querySelectorAll( 'select' ); if ( controls.length ) { controls[ controls.length - 1 ].focus(); } else { addGroup.focus(); } }
 		}
-		var addGroup = button( __( 'Add OR group', 'openbuilder' ), function () { groups.push( [ defaultRule() ] ); render( true ); } );
+		var addGroup = button( '', function () { groups.push( [ defaultRule() ] ); render( true ); }, 'ob-dc-add-group' ), addIcon = node( 'i', 'eicon-plus' );
+		addIcon.setAttribute( 'aria-hidden', 'true' ); addGroup.append( addIcon, document.createTextNode( __( 'Add OR group', 'openbuilder' ) ) );
 		footer.append( button( __( 'Cancel', 'openbuilder' ), close ), save );
-		form.append( title, node( 'p', '', __( 'All rules in a group must match. Any matching group displays the element. Current date, day and time use UTC; the Date Range and Weekday & Time conditions use the site timezone.', 'openbuilder' ) ), body, addGroup, errorMessage, footer );
+		header.append( title, iconButton( __( 'Close', 'openbuilder' ), 'eicon-close', close ) );
+		form.append( header, node( 'p', 'ob-dc-intro', __( 'All rules in a group must match. Any matching group displays the element. Current date, day and time use UTC; the Date Range and Weekday & Time conditions use the site timezone.', 'openbuilder' ) ), body, addGroup, errorMessage, footer );
 		dialog.appendChild( form ); document.body.appendChild( dialog ); render();
 		if ( invalid ) { errorMessage.textContent = __( 'Saved rules could not be read. Cancel to preserve them.', 'openbuilder' ); save.disabled = true; addGroup.disabled = true; }
 		form.addEventListener( 'submit', async function ( event ) {

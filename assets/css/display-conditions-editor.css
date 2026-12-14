@@ -1,27 +1,105 @@
+/* Display Conditions: the panel control and its dialog. Colours come from Elementor's editor variables, so the
+   dialog follows the editor's light or dark theme. */
 .ob-display-conditions__control { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
 .ob-display-conditions__open { margin-inline-start: auto; }
 .ob-display-conditions__summary { flex-basis: 100%; font-size: 11px; opacity: .8; }
-.ob-display-conditions-modal { position: fixed; inset: 0; margin: auto; height: fit-content; overflow: auto; width: min(1000px, 94vw); max-height: 88vh; padding: 24px; border: 1px solid var(--e-a-border-color, #d5d8dc); border-radius: 8px; background: var(--e-a-bg-default, #fff); color: var(--e-a-color-txt, #333); overflow: auto; }
-.ob-display-conditions-modal::backdrop { background: #0009; }
-.ob-display-conditions-modal h2 { font-size: 20px; margin: 0 0 16px; }
-.ob-display-conditions-modal p { margin-block: 12px; line-height: 1.6; }
-.ob-dc-group { padding: 16px; border: 1px solid var(--e-a-border-color, #d5d8dc); border-radius: 4px; }
-.ob-dc-row { display: flex; align-items: flex-start; flex-wrap: wrap; gap: 12px; }
-.ob-dc-row > select { flex: 1 1 150px; width: auto; }
-.ob-dc-field { flex: 2 1 200px; min-width: 0; }
-.ob-dc-field > label { display: block; margin-bottom: 6px; }
-.ob-display-conditions-modal input:not([type=checkbox]), .ob-display-conditions-modal select { width: 100%; min-height: 34px; padding: 6px 8px; border: 1px solid var(--e-a-border-color, #aaa); border-radius: 3px; background: var(--e-a-bg-default, #fff); color: inherit; }
-.ob-display-conditions-modal button { padding: 8px 12px; margin: 4px; cursor: pointer; white-space: normal; }
+
+.ob-display-conditions-modal {
+	--ob-dc-bg: var(--e-a-bg-default, #fff);
+	--ob-dc-surface: var(--e-a-bg-hover, #f1f2f3);
+	--ob-dc-border: var(--e-a-border-color, #e6e8ea);
+	--ob-dc-border-bold: var(--e-a-border-color-bold, #d5d8dc);
+	--ob-dc-text: var(--e-a-color-txt, #3f444b);
+	--ob-dc-muted: var(--e-a-color-txt-muted, #69727d);
+	--ob-dc-accent: var(--e-a-btn-bg-primary, #f3bafd);
+	--ob-dc-accent-hover: var(--e-a-btn-bg-primary-hover, #eb8efb);
+	--ob-dc-accent-text: var(--e-a-btn-color, #0c0d0e);
+	--ob-dc-focus: var(--e-a-color-primary, #524cff);
+	position: fixed; inset: 0; margin: auto; height: fit-content;
+	width: min(960px, 94vw); max-height: 88vh; padding: 0; overflow: auto;
+	border: 1px solid var(--ob-dc-border); border-radius: 8px;
+	background: var(--ob-dc-bg); color: var(--ob-dc-text);
+	font-family: var(--e-a-font-family, Roboto, Arial, Helvetica, sans-serif); font-size: 13px; line-height: 1.4;
+	box-shadow: 0 24px 48px rgba(0, 0, 0, .35);
+}
+.ob-display-conditions-modal::backdrop { background: rgba(0, 0, 0, .6); }
+.ob-display-conditions-modal form { display: flex; flex-direction: column; }
+
+/* Header */
+.ob-dc-header { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 20px; border-bottom: 1px solid var(--ob-dc-border); background: var(--ob-dc-bg); }
+.ob-display-conditions-modal h2 { margin: 0; font-size: 16px; font-weight: 500; color: var(--e-a-color-txt-accent, inherit); }
+.ob-dc-intro { margin: 16px 20px 0; color: var(--ob-dc-muted); font-size: 12px; line-height: 1.6; }
+
+/* Groups */
+.ob-dc-groups { display: flex; flex-direction: column; padding: 16px 20px 0; }
+.ob-dc-group { border: 1px solid var(--ob-dc-border); border-radius: 6px; background: var(--ob-dc-surface); }
+.ob-dc-group__head { display: flex; align-items: center; justify-content: space-between; padding: 8px 8px 8px 14px; border-bottom: 1px solid var(--ob-dc-border); }
+.ob-dc-group__title { font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--ob-dc-muted); }
+.ob-dc-group__rules { display: flex; flex-direction: column; padding: 14px 14px 4px; }
+
+/* One rule: every control has a label above it, so the controls line up. */
+.ob-dc-row { display: flex; align-items: flex-end; flex-wrap: wrap; gap: 10px; padding: 12px; border: 1px solid var(--ob-dc-border); border-radius: 4px; background: var(--ob-dc-bg); }
+.ob-dc-field { flex: 1 1 170px; min-width: 0; }
+.ob-dc-field > label { display: block; margin-bottom: 6px; font-size: 11px; font-weight: 500; color: var(--ob-dc-muted); }
+.ob-dc-row__remove { align-self: flex-end; margin-bottom: 2px; }
+.ob-dc-note { flex-basis: 100%; margin: 0; font-size: 11px; color: var(--ob-dc-muted); }
+
+/* Controls */
+.ob-display-conditions-modal input:not([type=checkbox]),
+.ob-display-conditions-modal select {
+	box-sizing: border-box; width: 100%; height: 32px; margin: 0; padding: 0 10px;
+	border: 1px solid var(--ob-dc-border-bold); border-radius: 4px;
+	background-color: var(--ob-dc-bg); color: var(--ob-dc-text); font: inherit; font-size: 12px;
+	box-shadow: none; transition: border-color .15s;
+}
+.ob-display-conditions-modal select { padding-inline-end: 28px; }
+.ob-display-conditions-modal input:not([type=checkbox]):hover,
+.ob-display-conditions-modal select:hover { border-color: var(--e-a-border-color-focus, var(--ob-dc-muted)); }
+.ob-display-conditions-modal input:not([type=checkbox]):focus,
+.ob-display-conditions-modal select:focus { border-color: var(--ob-dc-focus); outline: none; box-shadow: 0 0 0 1px var(--ob-dc-focus); }
+.ob-display-conditions-modal input::placeholder { color: var(--ob-dc-muted); }
+.ob-display-conditions-modal :focus-visible { outline: 2px solid var(--ob-dc-focus); outline-offset: 2px; }
+.ob-display-conditions-modal input:focus-visible,
+.ob-display-conditions-modal select:focus-visible { outline: none; }
+.ob-display-conditions-modal button { font: inherit; cursor: pointer; }
 .ob-display-conditions-modal button:disabled { opacity: .5; cursor: default; }
-.ob-display-conditions-modal :focus-visible { outline: 2px solid var(--e-a-color-primary, #93003f); outline-offset: 2px; }
-.ob-dc-join { text-align: center; font-weight: 600; margin-block: 12px; }
-.ob-dc-group > button { margin-top: 16px; }
-.ob-dc-checkboxes { display: flex; flex-wrap: wrap; gap: 10px; padding-block: 8px; }
-.ob-dc-checkboxes label { display: flex; align-items: center; gap: 5px; }
-.ob-dc-selected, .ob-dc-results { display: flex; flex-wrap: wrap; }
-.ob-dc-results { max-height: 180px; overflow: auto; }
-.ob-dc-results button { width: 100%; text-align: start; }
-.ob-dc-message { display: block; margin-block: 6px; font-size: 12px; }
-.ob-dc-note { flex-basis: 100%; margin-block: 4px; font-size: 11px; opacity: .75; }
-.ob-dc-error { color: var(--e-a-color-danger, #b32d2e); }
-.ob-display-conditions-modal footer { display: flex; justify-content: flex-end; gap: 8px; padding-top: 16px; margin-top: 16px; border-top: 1px solid var(--e-a-border-color, #d5d8dc); }
+
+/* Buttons */
+.ob-dc-btn { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 16px; border: 1px solid var(--ob-dc-border-bold); border-radius: 4px; background: transparent; color: var(--ob-dc-text); font-size: 12px; font-weight: 500; }
+.ob-dc-btn:hover:not(:disabled) { background: var(--ob-dc-surface); }
+.ob-dc-btn--primary { border-color: var(--ob-dc-accent); background: var(--ob-dc-accent); color: var(--ob-dc-accent-text); }
+.ob-dc-btn--primary:hover:not(:disabled) { border-color: var(--ob-dc-accent-hover); background: var(--ob-dc-accent-hover); }
+.ob-dc-icon-btn { display: inline-flex; flex: none; align-items: center; justify-content: center; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 4px; background: transparent; color: var(--ob-dc-muted); font-size: 14px; }
+.ob-dc-icon-btn:hover:not(:disabled) { background: var(--e-a-bg-active, rgba(0, 0, 0, .08)); color: var(--ob-dc-text); }
+.ob-dc-icon-btn--danger:hover:not(:disabled), .ob-dc-row__remove:hover:not(:disabled) { color: var(--e-a-color-danger, #dc2626); }
+.ob-dc-link { display: inline-flex; align-items: center; gap: 6px; margin: 4px 14px 12px; padding: 6px 4px; border: 0; background: transparent; color: var(--ob-dc-text); font-size: 12px; font-weight: 500; }
+.ob-dc-link:hover:not(:disabled) { color: var(--e-a-color-primary-bold, var(--ob-dc-focus)); }
+.ob-dc-link i, .ob-dc-add-group i { font-size: 11px; }
+.ob-dc-add-group { display: flex; align-items: center; justify-content: center; gap: 6px; margin: 12px 20px 0; padding: 10px; border: 1px dashed var(--ob-dc-border-bold); border-radius: 6px; background: transparent; color: var(--ob-dc-muted); font-size: 12px; font-weight: 500; }
+.ob-dc-add-group:hover:not(:disabled) { border-color: var(--ob-dc-text); color: var(--ob-dc-text); }
+
+/* AND inside a group, OR between groups */
+.ob-dc-join { display: flex; align-items: center; gap: 10px; margin-block: 8px; font-size: 10px; font-weight: 700; letter-spacing: .08em; color: var(--ob-dc-muted); }
+.ob-dc-join::before, .ob-dc-join::after { content: ""; flex: 1; height: 1px; background: var(--ob-dc-border); }
+.ob-dc-join--and { margin-inline: 12px; }
+.ob-dc-join--or { margin-block: 12px; color: var(--e-a-color-primary-bold, var(--ob-dc-text)); }
+
+/* Multi-select checkboxes */
+.ob-dc-checkboxes { display: flex; flex-wrap: wrap; gap: 6px 14px; padding-block: 6px; }
+.ob-dc-checkboxes label { display: flex; align-items: center; gap: 6px; font-size: 12px; }
+
+/* Search fields: chosen values as chips, results as a list */
+.ob-dc-selected { display: flex; flex-wrap: wrap; gap: 4px; }
+.ob-dc-selected:not(:empty) { margin-bottom: 6px; }
+.ob-dc-chip { padding: 3px 8px; border: 0; border-radius: 10px; background: var(--e-a-bg-chip, var(--e-a-bg-active, #e6e8ea)); color: var(--ob-dc-text); font-size: 11px; }
+.ob-dc-chip:hover { color: var(--e-a-color-danger, #dc2626); }
+.ob-dc-results { display: flex; flex-direction: column; max-height: 180px; margin-top: 4px; overflow: auto; border-radius: 4px; }
+.ob-dc-results:not(:empty) { border: 1px solid var(--ob-dc-border); }
+.ob-dc-result { padding: 6px 10px; border: 0; background: var(--ob-dc-bg); color: var(--ob-dc-text); font-size: 12px; text-align: start; }
+.ob-dc-result:hover { background: var(--ob-dc-surface); }
+.ob-dc-message { display: block; margin-top: 4px; font-size: 11px; color: var(--ob-dc-muted); }
+
+/* Error and footer */
+.ob-dc-error { margin: 12px 20px 0; color: var(--e-a-color-danger, #b32d2e); font-size: 12px; }
+.ob-dc-error:empty { display: none; }
+.ob-display-conditions-modal footer { position: sticky; bottom: 0; display: flex; justify-content: flex-end; gap: 8px; margin-top: 20px; padding: 14px 20px; border-top: 1px solid var(--ob-dc-border); background: var(--ob-dc-bg); }
