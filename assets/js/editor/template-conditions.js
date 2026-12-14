@@ -5,6 +5,9 @@
  * the Publish menu (like Elementor Pro), and on the first publish of a template that has no conditions yet or is
  * still a draft: that save is held back, the dialog asks where the template shows and, once confirmed, the save
  * continues. Uses the rule picker of the Theme Builder screen (conditions-picker.js) and the same REST routes.
+ *
+ * Popups have more to ask (triggers and advanced rules), so every entry point first offers the document to the
+ * delegates registered through `openBuilderTemplateConditions.api.addDelegate()`; popup-publish.js is one.
  */
 ( function () {
 	'use strict';
@@ -49,6 +52,12 @@
 	let conditionsSaved = false;
 	// Per document: the conditions count the editor knows of, and whether the owner already confirmed the first publish.
 	const known = {};
+	// Other dialogs that take over the entry points for the documents they handle: { applies( id ), open( { id, publish } ) }.
+	const delegates = [];
+
+	function delegateFor( id ) {
+		return delegates.find( ( delegate ) => delegate.applies( id ) ) || null;
+	}
 
 	function toast( message ) {
 		const editor = window.elementor;
@@ -214,9 +223,15 @@
 	}
 
 	function open( options ) {
-		build();
 		const publish = !! ( options && options.publish );
-		currentId = ( options && options.id ) || documentId();
+		const id = ( options && options.id ) || documentId();
+		const delegate = id ? delegateFor( id ) : null;
+		if ( delegate ) {
+			delegate.open( { id, publish } );
+			return;
+		}
+		build();
+		currentId = id;
 		if ( ! currentId || dialog.open ) {
 			return;
 		}
@@ -343,4 +358,31 @@
 
 	// For tests and for other scripts that want to open the dialog.
 	window.openBuilderTemplateConditions.open = open;
+
+	// For dialogs that take over the entry points (popup-publish.js).
+	window.openBuilderTemplateConditions.api = {
+		el,
+		picker,
+		apiFetch,
+		toast,
+		errorMessage,
+		isDraft,
+		publishLabel,
+		documentInfo,
+		addDelegate: ( delegate ) => delegates.push( delegate ),
+		// The owner has chosen where the document shows: later saves go through without asking again.
+		confirm: ( id, count ) => {
+			const info = documentInfo( id );
+			if ( info ) {
+				info.state.confirmed = true;
+				info.state.count = count;
+			}
+		},
+		// Continues the save that was held back; `force` skips the interception, so it cannot loop.
+		continueSave: () => {
+			if ( window.$e && window.$e.run ) {
+				window.$e.run( 'document/save/default', { force: true } );
+			}
+		},
+	};
 }() );

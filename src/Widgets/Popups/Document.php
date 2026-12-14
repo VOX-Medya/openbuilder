@@ -154,11 +154,11 @@ class Document extends Theme_Section_Document {
 
 		$config['displaySettings'] = array(
 			'triggers' => array(
-				'controls' => $display['triggers']->get_controls(),
+				'controls' => self::in_section( $display['triggers']->get_controls(), 'triggers' ),
 				'settings' => $display['triggers']->get_settings(),
 			),
 			'timing'   => array(
-				'controls' => $display['timing']->get_controls(),
+				'controls' => self::in_section( $display['timing']->get_controls(), 'timing' ),
 				'settings' => $display['timing']->get_settings(),
 			),
 		);
@@ -166,6 +166,29 @@ class Document extends Theme_Section_Document {
 		$config['container'] = '.elementor-popup-modal .dialog-widget-content';
 
 		return $config;
+	}
+
+	/**
+	 * Puts a rule set's controls into one section, the way Pro's rule sets are built, so the editor's controls
+	 * view can show them in the publish dialog.
+	 *
+	 * @param array  $controls Controls of the rule set.
+	 * @param string $section  Section name.
+	 * @return array
+	 */
+	private static function in_section( array $controls, $section ) {
+		foreach ( $controls as $name => $control ) {
+			$controls[ $name ]['tab']     = Controls_Manager::TAB_CONTENT;
+			$controls[ $name ]['section'] = $section;
+		}
+
+		return array(
+			$section => array(
+				'name' => $section,
+				'type' => Controls_Manager::SECTION,
+				'tab'  => Controls_Manager::TAB_CONTENT,
+			),
+		) + $controls;
 	}
 
 	/**

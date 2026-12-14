@@ -76,6 +76,9 @@ class Module {
 		add_action( 'elementor/post/render', array( $this, 'on_post_render' ) );
 		add_filter( 'elementor/document/related_posts', array( $this, 'related_posts' ), 10, 2 );
 
+		// The editor's publish dialog for popups (Conditions, Triggers, Advanced Rules).
+		add_action( 'elementor/editor/after_enqueue_scripts', array( $this, 'enqueue_publish_dialog' ), 20 );
+
 		if ( is_admin() ) {
 			add_action( 'admin_menu', array( $this, 'register_admin_menu' ), 21 );
 			add_filter( 'get_post_metadata', array( $this, 'editor_page_settings' ), 10, 4 );
@@ -85,6 +88,17 @@ class Module {
 		add_action( 'elementor/editor-one/menu/register', array( $this, 'register_editor_one_menu' ), 20 );
 
 		add_filter( 'elementor/finder/categories', array( $this, 'finder_items' ) );
+	}
+
+	/**
+	 * Editor: the publish dialog of a popup. It builds on the display conditions dialog of the Theme Builder, which
+	 * hands popups over to it, and stays out of the way when Elementor Pro runs its own publish screen.
+	 */
+	public function enqueue_publish_dialog() {
+		if ( defined( 'ELEMENTOR_PRO_VERSION' ) || ! current_user_can( 'publish_posts' ) || ! wp_script_is( 'openbuilder-template-conditions', 'enqueued' ) ) {
+			return;
+		}
+		wp_enqueue_script( 'openbuilder-popup-publish', \OpenBuilder\Support\Assets::src( 'assets/js/editor/popup-publish.js' ), array( 'openbuilder-template-conditions', 'wp-i18n', 'elementor-editor' ), OPENBUILDER_VERSION, true );
 	}
 
 	/**
