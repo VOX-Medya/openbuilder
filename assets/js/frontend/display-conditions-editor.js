@@ -58,8 +58,9 @@
 	}
 	function defaultRule( name ) {
 		var definition = definitions.get( name || 'login_status' );
-		var rule = { condition: definition.name, comparator: definition.comparators[ 0 ].value };
+		var rule = { condition: definition.name, comparator: definition.comparators.length ? definition.comparators[ 0 ].value : '' };
 		definition.fields.forEach( function ( field ) {
+			if ( field.default !== undefined && field.default !== null ) { rule[ field.key ] = field.default; return; }
 			rule[ field.key ] = field.type === 'autocomplete' || field.type === 'multi-select' ? [] : field.type === 'select' ? field.options[ 0 ].value : field.type === 'number' ? 0 : '';
 		} );
 		return rule;
@@ -215,8 +216,11 @@
 					condition.value = rule.condition;
 					condition.addEventListener( 'change', function () { group[ rowIndex ] = defaultRule( condition.value ); render(); } ); row.appendChild( condition );
 					if ( definition ) {
-						var comparator = select( definition.comparators, rule.comparator ); comparator.setAttribute( 'aria-label', __( 'Comparator', 'openbuilder' ) );
-						comparator.addEventListener( 'change', function () { rule.comparator = comparator.value; render(); } ); row.appendChild( comparator );
+						// Rules registered by add-ons may have no comparator at all.
+						if ( definition.comparators.length ) {
+							var comparator = select( definition.comparators, rule.comparator ); comparator.setAttribute( 'aria-label', __( 'Comparator', 'openbuilder' ) );
+							comparator.addEventListener( 'change', function () { rule.comparator = comparator.value; render(); } ); row.appendChild( comparator );
+						}
 						definition.fields.forEach( function ( field ) { renderField( row, field, rule ); } );
 						if ( definition.note ) { row.appendChild( node( 'p', 'ob-dc-note', definition.note ) ); }
 					} else { row.appendChild( node( 'p', '', __( 'Unknown condition. Its saved values will be preserved.', 'openbuilder' ) ) ); }

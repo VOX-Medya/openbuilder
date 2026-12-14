@@ -117,7 +117,9 @@ class Display_Conditions_Checker {
 		} elseif ( 0 === strpos( $rule['condition'], 'ob_' ) ) {
 			$result = Conditions\Ob_Conditions::check( $rule['condition'], $rule );
 		} else {
-			$result = true;
+			// A rule an add-on registered runs there; any other unknown rule passes.
+			$custom = $this->check_registered( $rule );
+			$result = null === $custom ? true : $custom;
 		}
 
 		/**
@@ -128,6 +130,27 @@ class Display_Conditions_Checker {
 		 * @param array $rule   Rule options, `condition` holds its name.
 		 */
 		return (bool) apply_filters( 'openbuilder/display_conditions/check', $result, $rule );
+	}
+
+	/**
+	 * Whether a rule name belongs to OpenBuilder, so an add-on cannot take it over.
+	 *
+	 * @param string $name Rule name.
+	 * @return bool
+	 */
+	public static function is_builtin( $name ) {
+		return 0 === strpos( (string) $name, 'ob_' ) || array_key_exists( $name, ( new self() )->rules );
+	}
+
+	/**
+	 * Runs a rule registered on `elementor/display_conditions/register`.
+	 *
+	 * @param array $rule Saved rule.
+	 * @return bool|null Null when no add-on registered the rule.
+	 */
+	private function check_registered( array $rule ) {
+		$manager = \OpenBuilder\Compat\ProHooks::display_conditions();
+		return $manager ? $manager->check_rule( $rule ) : null;
 	}
 
 	/* Comparators. */

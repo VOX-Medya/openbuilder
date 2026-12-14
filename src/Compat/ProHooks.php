@@ -91,6 +91,10 @@ class ProHooks {
 		'ElementorPro\Modules\Forms\Fields\Field_Base'    => 'OpenBuilder\Compat\Pro\Field_Base',
 		'ElementorPro\Modules\ThemeBuilder\Conditions\Condition_Base' => 'OpenBuilder\ThemeBuilder\Conditions\Condition',
 		'ElementorPro\Modules\ThemeBuilder\Classes\Conditions_Manager' => 'OpenBuilder\ThemeBuilder\Conditions\ConditionsManager',
+		'ElementorPro\Modules\DisplayConditions\Conditions\Base\Condition_Base' => 'OpenBuilder\Compat\Pro\DisplayConditions\Condition_Base',
+		'ElementorPro\Modules\DisplayConditions\Classes\Conditions_Manager' => 'OpenBuilder\Compat\Pro\DisplayConditions\Conditions_Manager',
+		'ElementorPro\Modules\DisplayConditions\Classes\And_Condition' => 'OpenBuilder\Compat\Pro\DisplayConditions\And_Condition',
+		'ElementorPro\Modules\DisplayConditions\Classes\Or_Condition' => 'OpenBuilder\Compat\Pro\DisplayConditions\Or_Condition',
 		'ElementorPro\Modules\ThemeBuilder\Module'        => 'OpenBuilder\ThemeBuilder\Module',
 	);
 
@@ -107,6 +111,13 @@ class ProHooks {
 	 * @var Pro\Fields_Registrar|null
 	 */
 	private static $fields_registrar = null;
+
+	/**
+	 * Display conditions added through `elementor/display_conditions/register`.
+	 *
+	 * @var Pro\DisplayConditions\Conditions_Manager|null
+	 */
+	private static $display_conditions = null;
 
 	/**
 	 * Whether `elementor_pro/forms/fields/register` has fired.
@@ -262,6 +273,24 @@ class ProHooks {
 			self::$fields_registrar = new Pro\Fields_Registrar();
 		}
 		return self::$fields_registrar;
+	}
+
+	/**
+	 * Registry of display conditions that add-ons registered, created on
+	 * first use and filled once; null when the layer is not running.
+	 *
+	 * @return Pro\DisplayConditions\Conditions_Manager|null
+	 */
+	public static function display_conditions() {
+		if ( ! self::$active ) {
+			return null;
+		}
+		if ( null === self::$display_conditions ) {
+			self::alias_loaded_classes();
+			self::$display_conditions = new Pro\DisplayConditions\Conditions_Manager();
+			self::$display_conditions->register_conditions();
+		}
+		return self::$display_conditions;
 	}
 
 	/**

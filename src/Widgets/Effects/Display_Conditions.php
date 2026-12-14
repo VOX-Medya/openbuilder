@@ -356,6 +356,24 @@ class Display_Conditions {
 		foreach ( Ob_Conditions::groups() as $value => $label ) {
 			$group_labels[ $value ] = $label;
 		}
+		$known_groups = array_keys( $group_labels );
+		$registered   = \OpenBuilder\Compat\ProHooks::display_conditions();
+		if ( $registered ) {
+			// Rules and groups that add-ons registered; "other" stays where it is.
+			$extra      = $registered->get_editor_schema();
+			$conditions = array_merge( $conditions, $extra['conditions'] );
+			foreach ( $extra['groups'] as $group ) {
+				if ( ! in_array( $group['value'], $known_groups, true ) ) {
+					$group_labels[ $group['value'] ] = $group['label'];
+				}
+			}
+			// Pro lists "other" last.
+			if ( isset( $group_labels['other'] ) ) {
+				$other = $group_labels['other'];
+				unset( $group_labels['other'] );
+				$group_labels['other'] = $other;
+			}
+		}
 		return array(
 			'conditions' => $conditions,
 			'groups'     => $options( $group_labels ),
