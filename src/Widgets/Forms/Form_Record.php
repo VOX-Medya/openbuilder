@@ -158,7 +158,52 @@ class Form_Record {
 	public function validate( $handler ) {
 		$module = Module::instance();
 
+		/**
+		 * Skips the whole validation: the field checks, the captcha and spam
+		 * checks, and the required-field checks. Only a callback registered on
+		 * the server can return true; a request can never turn this on.
+		 *
+		 * @param bool         $skip    Whether to skip all validation.
+		 * @param Form_Record  $record  Record.
+		 * @param Ajax_Handler $handler Response.
+		 */
+		if ( apply_filters( 'openbuilder/forms/validation/skip_all', false, $this, $handler ) ) {
+			/**
+			 * Field types removed from the record when all validation is skipped:
+			 * their values (captcha tokens, honeypot markers) must not reach
+			 * the field processors, the emails or the stored submission.
+			 *
+			 * @param string[] $strip_types Field types.
+			 */
+			$strip_types = (array) apply_filters(
+				'openbuilder/forms/validation/skip_all_strip_types',
+				array( 'recaptcha', 'recaptcha_v3', 'honeypot', 'hcaptcha', 'turnstile' )
+			);
+
+			foreach ( $this->fields as $id => $field ) {
+				if ( in_array( $field['type'], $strip_types, true ) ) {
+					unset( $this->fields[ $id ] );
+				}
+			}
+
+			return true;
+		}
+
+		/**
+		 * Field types whose validation is skipped. Fields of these types are
+		 * also removed from the record, so they reach neither an email nor the
+		 * stored submission.
+		 *
+		 * @param string[] $skip_types Field types.
+		 */
+		$skip_types = (array) apply_filters( 'openbuilder/forms/validation/skip_types', array() );
+
 		foreach ( $this->fields as $id => $field ) {
+			if ( in_array( $field['type'], $skip_types, true ) ) {
+				unset( $this->fields[ $id ] );
+				continue;
+			}
+
 			if ( ! empty( $field['required'] ) && '' === $field['value'] && 'upload' !== $field['type'] ) {
 				$handler->add_error( $id, Ajax_Handler::get_default_message( Ajax_Handler::FIELD_REQUIRED, $this->form_settings ) );
 			}

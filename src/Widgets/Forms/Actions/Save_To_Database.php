@@ -8,6 +8,7 @@
 namespace OpenBuilder\Widgets\Forms\Actions;
 
 use Elementor\Controls_Manager;
+use OpenBuilder\Widgets\Forms\Module;
 use OpenBuilder\Widgets\Forms\Submissions\Query;
 use OpenBuilder\Widgets\Forms\Submissions\Snapshots;
 
@@ -131,8 +132,13 @@ class Save_To_Database extends Action_Base {
 			throw new \Exception( 'Could not save the submission.' . ( $wpdb->last_error ? ' ' . $wpdb->last_error : '' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped
 		}
 
+		// Lets the snapshot see what a visitor saw: add-ons adjust labels and options while the form renders.
+		$widget = $this->form_widget( $form );
 		$fields = array();
-		foreach ( (array) $record->get_form_settings( 'form_fields' ) as $field ) {
+		foreach ( array_values( (array) $record->get_form_settings( 'form_fields' ) ) as $index => $field ) {
+			if ( $widget ) {
+				$field = $this->apply_render_filters( $field, $index, $widget );
+			}
 			$mapped = array(
 				'id'    => $field['custom_id'],
 				'type'  => $field['field_type'],
@@ -154,6 +160,40 @@ class Save_To_Database extends Action_Base {
 				'fields' => $fields,
 			)
 		);
+	}
+
+	/**
+	 * The form widget the submission came from.
+	 *
+	 * @param array $form Form element data.
+	 * @return object|null
+	 */
+	private function form_widget( $form ) {
+		if ( ! class_exists( '\Elementor\Plugin' ) || empty( \Elementor\Plugin::$instance->elements_manager ) ) {
+			return null;
+		}
+		$widget = \Elementor\Plugin::$instance->elements_manager->create_element_instance( $form + array( 'elType' => 'widget' ) );
+		return $widget ? $widget : null;
+	}
+
+	/**
+	 * Runs the filters the form applies to a field when it renders.
+	 *
+	 * @param array  $field  Field settings.
+	 * @param int    $index  Field position.
+	 * @param object $widget Form widget.
+	 * @return array
+	 */
+	private function apply_render_filters( $field, $index, $widget ) {
+		$type = isset( $field['field_type'] ) ? $field['field_type'] : '';
+		foreach ( Module::instance()->fields() as $type_handler ) {
+			$field = $type_handler->filter_item( $field, $index, $widget );
+		}
+		$field = apply_filters( 'openbuilder/forms/render/item', $field, $index, $widget );
+		$field = apply_filters( "openbuilder/forms/render/item/{$type}", $field, $index, $widget );
+		$field = \OpenBuilder\Compat\ProHooks::filter( "elementor_pro/forms/render/item/{$type}", $field, $index, $widget );
+
+		return $field;
 	}
 
 	/**
