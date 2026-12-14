@@ -45,6 +45,10 @@ class Module {
 		if ( $experiments && $experiments->get_features( 'e_pro_collection_loop' ) && ! $experiments->is_feature_active( 'e_pro_collection_loop' ) ) {
 			return;
 		}
+		// Like Elementor Pro: the Loop element needs the Atomic Widgets experiment too.
+		if ( $experiments && ! $experiments->is_feature_active( 'e_atomic_elements' ) ) {
+			return;
+		}
 
 		if ( did_action( 'init' ) ) {
 			$this->init_types();

@@ -28,6 +28,7 @@ class Module {
 		return defined( 'ELEMENTOR_VERSION' )
 			&& version_compare( ELEMENTOR_VERSION, '4.0', '>=' )
 			&& \Elementor\Plugin::$instance->experiments->is_feature_active( 'e_atomic_elements' )
+			&& \OpenBuilder\Compat\Experiments::is_on( 'e_pro_atomic_form' )
 			&& class_exists( '\Elementor\Modules\AtomicWidgets\Elements\Base\Atomic_Widget_Base' );
 	}
 
