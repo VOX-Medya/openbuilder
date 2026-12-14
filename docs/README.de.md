@@ -123,7 +123,10 @@ Der Weg zurück ist jederzeit möglich, weil nichts umgewandelt wird.
   Elementor-Kompatibilität wurde bis 3.20 geprüft; Widgets, die neuere
   Elementor-Funktionen benötigen, werden bei fehlenden Voraussetzungen übersprungen.
 - Die MX-Icons-Bibliothek ist ausgeschaltet und nicht im Release-ZIP, bis ihre
-  Lizenz geklärt ist. Die Admin-Seiten nutzen WordPress-Dashicons. Siehe `THIRD-PARTY.md`.
+  Lizenz geklärt ist. Die Admin-Seiten nutzen Lucide-Icons. Siehe `THIRD-PARTY.md`.
+- Icon-Sets: Lucide (standardmäßig an), Tabler und Phosphor (standardmäßig aus)
+  sind in der Icon-Auswahl eingebaut, jedes mit eigenem Schalter unter Module. Eine
+  Seite erhält nur das Inline-SVG der Icons, die sie nutzt. Lizenzen: `THIRD-PARTY.md`.
 
 ## Lizenz
 

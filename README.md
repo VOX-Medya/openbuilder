@@ -115,7 +115,10 @@ You can switch back at any time, because nothing is converted.
   Elementor compatibility was checked down to 3.20; some widgets need newer
   Elementor features and are skipped when their requirements are missing.
 - The MX Icons library is switched off and left out of the release ZIP until its
-  licence is settled. Admin screens use WordPress Dashicons. See `THIRD-PARTY.md`.
+  licence is settled. Admin screens use Lucide icons. See `THIRD-PARTY.md`.
+- Icon sets: Lucide (on by default), Tabler and Phosphor (off by default) are
+  built into the icon picker, each with its own switch on the Modules screen. A
+  page gets only the inline SVG of the icons it uses. Licences: `THIRD-PARTY.md`.
 
 ## Development
 
@@ -132,8 +135,10 @@ You can switch back at any time, because nothing is converted.
     # Rebuild the minified scripts and styles (esbuild; run npm install once)
     npm run build
 
-    # Rebuild the icon sprite from the mx-icons npm package
-    node tools/build-icons.mjs <mx-icons components dir> tools/icons.txt assets/icons
+    # Rebuild the admin icon sprite (tools/admin-icons.txt) and the icon sets
+    # from the pinned lucide-static, @tabler/icons and @phosphor-icons/core packages
+    node tools/build-admin-icons.mjs
+    npm run build:icon-sets
 
 The parity check renders the same pages with the premium add-on and with
 OpenBuilder against one database and compares the HTML. See `tests/parity/`.

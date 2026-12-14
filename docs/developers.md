@@ -150,7 +150,7 @@ looks for the script's `.json` file.
 - Edit the source file, never the `.min` file.
 - Run `npm install` once (it installs esbuild), then `npm run build`.
 - Commit the changed `.min` files with the source.
-- The build leaves existing `*.min.*` files, `assets/lib`, `assets/mx-icons` and
+- The build leaves existing `*.min.*` files, `assets/lib`, `assets/mx-icons`, `assets/icon-sets` and
   `assets/css/widgets/templates` alone. The templates are read from disk by
   Elementor and never loaded by URL. When you register a new script or
   stylesheet, pass its path through `Assets::src()`.

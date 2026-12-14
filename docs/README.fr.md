@@ -123,7 +123,10 @@ Vous pouvez revenir en arrière à tout moment, puisque rien n'est converti.
   compatibilité Elementor a été vérifiée jusqu’à la version 3.20 ; les widgets
   qui nécessitent des fonctions plus récentes sont ignorés si leurs prérequis manquent.
 - La bibliothèque MX Icons est désactivée et absente du ZIP de publication tant
-  que sa licence n'est pas réglée. L'administration utilise les Dashicons de WordPress. Voir `THIRD-PARTY.md`.
+  que sa licence n'est pas réglée. L'administration utilise les icônes Lucide. Voir `THIRD-PARTY.md`.
+- Jeux d'icônes : Lucide (activé par défaut), Tabler et Phosphor (désactivés par
+  défaut) sont intégrés au sélecteur d'icônes, chacun avec son interrupteur dans
+  Modules. Une page ne reçoit que le SVG en ligne des icônes qu'elle utilise. Licences : `THIRD-PARTY.md`.
 
 ## Licence
 

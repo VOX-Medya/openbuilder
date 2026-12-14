@@ -116,7 +116,10 @@ Hiçbir şey dönüştürülmediği için istediğiniz zaman geri dönebilirsini
   uyumluluğu 3.20 sürümüne kadar denendi; daha yeni Elementor özellikleri
   gerektiren bileşenler, gereksinimleri eksikse atlanır.
 - MX Icons kütüphanesi, lisansı netleşene kadar kapalı ve yayın ZIP'ine konmuyor.
-  Yönetim ekranları WordPress Dashicons kullanıyor. Bkz. `THIRD-PARTY.md`.
+  Yönetim ekranları Lucide simgelerini kullanıyor. Bkz. `THIRD-PARTY.md`.
+- Simge setleri: Lucide (varsayılan açık), Tabler ve Phosphor (varsayılan kapalı)
+  simge seçicide yerleşik; her birinin Modüller ekranında kendi anahtarı var. Bir
+  sayfa yalnızca kullandığı simgelerin satır içi SVG'sini alır. Lisanslar: `THIRD-PARTY.md`.
 
 ## Geliştirme
 

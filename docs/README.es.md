@@ -122,7 +122,10 @@ Puedes volver atrás en cualquier momento, porque no se convierte nada.
   compatibilidad con Elementor se ha comprobado hasta 3.20; los widgets que
   necesitan funciones más recientes se omiten si faltan sus requisitos.
 - La biblioteca MX Icons está desactivada y no va en el ZIP de publicación hasta
-  aclarar su licencia. Las pantallas de administración usan Dashicons de WordPress. Consulta `THIRD-PARTY.md`.
+  aclarar su licencia. Las pantallas de administración usan iconos Lucide. Consulta `THIRD-PARTY.md`.
+- Conjuntos de iconos: Lucide (activado por defecto), Tabler y Phosphor (desactivados
+  por defecto) están en el selector de iconos, cada uno con su interruptor en Módulos.
+  Una página recibe solo el SVG en línea de los iconos que usa. Licencias: `THIRD-PARTY.md`.
 
 ## Licencia
 

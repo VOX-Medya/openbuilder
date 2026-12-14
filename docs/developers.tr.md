@@ -130,7 +130,7 @@ olarak eşler.
 - Kaynak dosyayı düzenleyin, `.min` dosyasını asla elle değiştirmeyin.
 - Bir kez `npm install` (esbuild'i kurar), ardından `npm run build` çalıştırın.
 - Değişen `.min` dosyalarını kaynakla birlikte işleyin.
-- Derleme, var olan `*.min.*` dosyalarına, `assets/lib`, `assets/mx-icons` ve
+- Derleme, var olan `*.min.*` dosyalarına, `assets/lib`, `assets/mx-icons`, `assets/icon-sets` ve
   `assets/css/widgets/templates` klasörlerine dokunmaz. Şablonları Elementor
   diskten okur, adresle yüklenmezler. Yeni bir betik ya da stil kaydederken yolunu
   `Assets::src()` içinden geçirin.

@@ -17,3 +17,9 @@
 /tools
 /docs/LOCAL-TEST-PROMPT.md
 *.ob-tmp
+/assets/mx-icons
+/assets/icons/mx-icons.svg
+/assets/css/mx-icons-editor.css
+/assets/css/mx-icons-editor.min.css
+/assets/js/frontend/mx-icons-renderer.js
+/assets/js/frontend/mx-icons-renderer.min.js

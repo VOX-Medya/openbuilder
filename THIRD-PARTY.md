@@ -1,11 +1,34 @@
 # Third-party material
 
+## Lucide 1.91.0 (lucide-static, ISC)
+
+Used for the admin icon sprite `assets/icons/admin-icons.svg` (48 icons, built by
+`tools/build-admin-icons.mjs`) and the built-in Lucide icon set in
+`assets/icon-sets/lucide/` (2,509 icons, built by `tools/build-icon-sets.mjs`).
+Source: https://lucide.dev, npm package `lucide-static` 1.91.0. Licence: ISC, with
+the MIT licence of Feather (Cole Bemis) for the icons derived from Feather. The full
+upstream text is shipped in `assets/icon-sets/lucide/LICENSE`.
+
+## Tabler Icons 3.58.0 (@tabler/icons, MIT)
+
+The built-in Tabler icon set in `assets/icon-sets/tabler/` (5,579 outline and
+1,373 filled icons). Source: https://tabler.io/icons, npm package `@tabler/icons`
+3.58.0. Copyright (c) 2020-2026 Paweł Kuna. Licence: MIT, full text in
+`assets/icon-sets/tabler/LICENSE`.
+
+## Phosphor Icons 2.1.1 (@phosphor-icons/core, MIT)
+
+The built-in Phosphor icon set in `assets/icon-sets/phosphor/` (1,512 regular and
+1,512 fill icons). Source: https://phosphoricons.com, npm package
+`@phosphor-icons/core` 2.1.1. Copyright (c) 2023 Phosphor Icons. Licence: MIT, full
+text in `assets/icon-sets/phosphor/LICENSE`.
+
 ## mx-icons 1.1.2
 
 **Not shipped.** The MX Icons library is switched off by default and the files
 below are left out of the release ZIP (`.gitattributes` `export-ignore`). They stay
 in the repository so the library can be switched back on once its licence is
-settled. OpenBuilder's admin screens use WordPress Dashicons instead.
+settled. OpenBuilder's admin screens use Lucide icons instead (see below).
 
 The full `mx-icons` 1.1.2 set from the npm package
 (https://www.npmjs.com/package/mx-icons), published under the MIT licence, is
