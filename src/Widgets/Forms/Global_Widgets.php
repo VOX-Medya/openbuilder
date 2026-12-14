@@ -42,7 +42,22 @@ class Global_Widgets {
 		add_filter( 'elementor/utils/is_post_support', array( $this, 'hide_from_library_screens' ), 10, 3 );
 		add_filter( 'elementor/template_library/is_template_supports_export', array( $this, 'no_export' ), 10, 2 );
 		add_filter( 'elementor/document/save/data', array( $this, 'mark_global_elements' ), 10, 2 );
+
+		// Pro's own module serves the editor side when it is active.
+		if ( ! defined( 'ELEMENTOR_PRO_VERSION' ) ) {
+			add_action( 'elementor/editor/init', array( $this, 'add_panel_templates' ) );
+			add_action( 'elementor/editor/before_enqueue_scripts', array( $this, 'prepare_catalog' ) );
+			add_action( 'elementor/editor/after_enqueue_scripts', array( $this, 'enqueue_editor_script' ) );
+			add_action( 'elementor/editor/after_enqueue_styles', array( $this, 'enqueue_editor_style' ) );
+		}
 	}
+
+	/**
+	 * Global widget catalog of the editor, built before the editor config is read.
+	 *
+	 * @var array|null
+	 */
+	private $catalog = null;
 
 	/**
 	 * Registers the `global-widget/templates` data controller the editor reads
@@ -140,15 +155,149 @@ class Global_Widgets {
 	}
 
 	/**
-	 * Stores the widget type of a new global widget.
+	 * Stores the widget type of a new global widget and cleans its title: the
+	 * title comes from the editor and is printed in the Global tab.
 	 *
 	 * @param int   $post_id Template.
 	 * @param array $data    Template data.
 	 */
 	public function save_widget_type( $post_id, $data ) {
-		if ( self::TEMPLATE_TYPE === $data['type'] && ! empty( $data['content'][0]['widgetType'] ) ) {
-			update_post_meta( $post_id, self::WIDGET_TYPE_META_KEY, $data['content'][0]['widgetType'] );
+		if ( self::TEMPLATE_TYPE !== $data['type'] ) {
+			return;
 		}
+		if ( ! empty( $data['content'][0]['widgetType'] ) && is_string( $data['content'][0]['widgetType'] ) ) {
+			update_post_meta( $post_id, self::WIDGET_TYPE_META_KEY, sanitize_key( $data['content'][0]['widgetType'] ) );
+		}
+
+		$post = get_post( $post_id );
+		if ( $post ) {
+			$title = self::clean_title( $post->post_title );
+			if ( $title !== $post->post_title ) {
+				wp_update_post(
+					array(
+						'ID'         => $post_id,
+						'post_title' => $title,
+					)
+				);
+			}
+		}
+	}
+
+	/**
+	 * Plain-text title of a global widget.
+	 *
+	 * @param string $title Raw title.
+	 * @return string
+	 */
+	public static function clean_title( $title ) {
+		return trim( sanitize_text_field( wp_strip_all_tags( (string) $title ) ) );
+	}
+
+	/**
+	 * Whether the current user may save a widget as a global widget (the same
+	 * rule Elementor applies to any new library template).
+	 *
+	 * @return bool
+	 */
+	public static function current_user_can_create() {
+		$type = get_post_type_object( Source_Local::CPT );
+		return $type && current_user_can( $type->cap->edit_posts );
+	}
+
+	/**
+	 * Global widgets the current user can insert from the editor: published
+	 * (or editable) `widget` templates of a registered widget type. The
+	 * controls of each used widget type are opened so the editor config holds
+	 * them (the editor cannot build a new instance without them).
+	 *
+	 * @return array Template ID => array( elType, title, widgetType ).
+	 */
+	public function get_catalog() {
+		$plugin  = \Elementor\Plugin::$instance;
+		$types   = $plugin->widgets_manager->get_widget_types();
+		$catalog = array();
+		$source  = $plugin->templates_manager->get_source( 'local' );
+		if ( ! $source ) {
+			return $catalog;
+		}
+
+		$statuses = array( 'publish', 'private', 'draft', 'pending', 'future' );
+		foreach ( $source->get_items(
+			array(
+				'type'        => self::TEMPLATE_TYPE,
+				'post_status' => $statuses,
+			)
+		) as $item ) {
+			$id          = absint( $item['template_id'] );
+			$widget_type = isset( $item['widgetType'] ) ? $item['widgetType'] : '';
+			if ( ! $id || '' === $widget_type || empty( $types[ $widget_type ] ) || ! self::can_read_in_editor( $id ) ) {
+				continue;
+			}
+			$types[ $widget_type ]->get_stack( false );
+			$catalog[ $id ] = array(
+				'elType'     => 'widget',
+				'title'      => esc_html( self::clean_title( $item['title'] ) ),
+				'widgetType' => $widget_type,
+			);
+		}
+
+		return $catalog;
+	}
+
+	/**
+	 * Builds the catalog before Elementor reads the widget config.
+	 */
+	public function prepare_catalog() {
+		$this->catalog = $this->get_catalog();
+	}
+
+	/**
+	 * Editor script of the Global tab and of "Save as a global".
+	 */
+	public function enqueue_editor_script() {
+		if ( null === $this->catalog ) {
+			$this->catalog = $this->get_catalog();
+		}
+		wp_enqueue_script( 'openbuilder-global-widgets', \OpenBuilder\Support\Assets::src( 'assets/js/editor/global-widgets.js' ), array( 'elementor-editor', 'wp-i18n' ), OPENBUILDER_VERSION, true );
+		wp_set_script_translations( 'openbuilder-global-widgets', 'openbuilder' );
+		wp_add_inline_script(
+			'openbuilder-global-widgets',
+			'window.openBuilderGlobalWidgets = ' . wp_json_encode(
+				array(
+					'widget_templates' => (object) $this->catalog,
+					'can_create'       => self::current_user_can_create(),
+				)
+			) . ';',
+			'before'
+		);
+	}
+
+	/**
+	 * Editor styles of the Global tab.
+	 */
+	public function enqueue_editor_style() {
+		wp_enqueue_style( 'openbuilder-global-widgets', \OpenBuilder\Support\Assets::src( 'assets/css/editor-global-widgets.css' ), array(), OPENBUILDER_VERSION );
+	}
+
+	/**
+	 * Panel template of the empty Global tab.
+	 *
+	 * @return string
+	 */
+	public function get_panel_templates_html() {
+		$html  = '<script type="text/template" id="tmpl-elementor-panel-global-widget-no-templates">';
+		$html .= '<img src="' . esc_url( ELEMENTOR_ASSETS_URL . 'images/information.svg' ) . '" alt="" loading="lazy" />';
+		$html .= '<div class="elementor-nerd-box-title elementor-panel-nerd-box-title">' . esc_html__( 'Save Your First Global Widget', 'openbuilder' ) . '</div>';
+		$html .= '<div class="elementor-nerd-box-message elementor-panel-nerd-box-message">' . esc_html__( 'Save a widget as global, then add it to multiple areas. All areas will be editable from one single place.', 'openbuilder' ) . '</div>';
+		$html .= '</script>';
+		return $html;
+	}
+
+	/**
+	 * Hands the empty-tab template to the editor.
+	 */
+	public function add_panel_templates() {
+		\Elementor\Plugin::$instance->common->add_template( $this->get_panel_templates_html(), 'text' );
 	}
 
 	/**

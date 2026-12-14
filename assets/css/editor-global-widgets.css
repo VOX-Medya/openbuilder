@@ -1,0 +1,18 @@
+/* Global tab of the elements panel: the empty state and the global widget instances in the preview. */
+#elementor-panel-global-widget-no-templates {
+	padding: 40px 20px;
+	text-align: center;
+}
+
+#elementor-panel-global-widget-no-templates img {
+	width: 56px;
+	margin: 0 auto 16px;
+}
+
+#elementor-panel-global-widget-no-templates .elementor-panel-nerd-box-title {
+	margin-bottom: 8px;
+}
+
+#elementor-global-templates {
+	min-height: 40px;
+}

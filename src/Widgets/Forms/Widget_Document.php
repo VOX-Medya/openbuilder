@@ -9,6 +9,7 @@ namespace OpenBuilder\Widgets\Forms;
 
 use Elementor\Core\Base\Document;
 use Elementor\Modules\Library\Documents\Library_Document;
+use Elementor\User;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -37,6 +38,16 @@ class Widget_Document extends Library_Document {
 	 */
 	public function get_name() {
 		return 'widget';
+	}
+
+	/**
+	 * Lets users who can edit this template save it, although the type is not
+	 * edited on its own (Pro does the same).
+	 *
+	 * @return bool
+	 */
+	public function is_editable_by_current_user() {
+		return User::is_current_user_can_edit( $this->get_main_id() );
 	}
 
 	/**
