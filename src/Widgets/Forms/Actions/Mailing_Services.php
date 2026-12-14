@@ -822,7 +822,26 @@ class Mailing_Services {
 	/* ---------------------------------------------------------------------- MailPoet */
 
 	/**
-	 * Adds a subscriber through MailPoet 2 on the same site.
+	 * The e-mail address of a mapped MailPoet subscriber, or a reason an editor can act on.
+	 *
+	 * @param array $map Mapped values.
+	 * @return string
+	 * @throws \Exception When the address is missing or not valid.
+	 */
+	private static function mailpoet_email( array $map ) {
+		if ( empty( $map['email'] ) || ! is_string( $map['email'] ) ) {
+			throw new \Exception( 'Integration requires an email field.' );
+		}
+		$email = trim( $map['email'] );
+		if ( ! is_email( $email ) ) {
+			throw new \Exception( 'The email address is not valid.' );
+		}
+		return $email;
+	}
+
+	/**
+	 * Adds a subscriber through MailPoet 2 on the same site (Pro's Mailpoet action: one
+	 * `addSubscriber()` call of the user helper with the mapped fields and the chosen lists).
 	 *
 	 * @param \OpenBuilder\Widgets\Forms\Form_Record $record   Submission.
 	 * @param array                                  $settings Form settings.
@@ -832,11 +851,9 @@ class Mailing_Services {
 		if ( ! class_exists( '\WYSIJA' ) ) {
 			throw new \Exception( 'MailPoet is not active.' );
 		}
-		$map = self::mapped( $record, 'mailpoet_fields_map' );
-		if ( empty( $map['email'] ) ) {
-			throw new \Exception( 'Integration requires an email field.' );
-		}
-		$subscriber = array(
+		$map          = self::mapped( $record, 'mailpoet_fields_map' );
+		$map['email'] = self::mailpoet_email( $map );
+		$subscriber   = array(
 			'user'      => $map,
 			'user_list' => array( 'list_ids' => isset( $settings['mailpoet_lists'] ) ? (array) $settings['mailpoet_lists'] : array() ),
 		);
@@ -844,7 +861,24 @@ class Mailing_Services {
 	}
 
 	/**
-	 * Adds a subscriber through MailPoet 3 on the same site, or puts an existing one on the lists.
+	 * Whether MailPoet 3 refused a subscriber because the address is already in its list. Pro compares the
+	 * message MailPoet translates in its own text domain; the English text is accepted too.
+	 *
+	 * @param \Exception $exception Thrown by `addSubscriber()`.
+	 * @return bool
+	 */
+	private static function mailpoet3_is_duplicate( \Exception $exception ) {
+		$message = $exception->getMessage();
+		return 'This subscriber already exists.' === $message
+			|| __( 'This subscriber already exists.', 'mailpoet' ) === $message; // phpcs:ignore WordPress.WP.I18n.TextDomainMismatch -- MailPoet's own message.
+	}
+
+	/**
+	 * Adds a subscriber through MailPoet 3 on the same site, or puts an existing one on the lists. Same
+	 * order as Pro's Mailpoet3 action: add first and, when MailPoet says the subscriber exists, subscribe
+	 * that one to the lists (no look-up first, so two submissions at once cannot both pass a check). Any
+	 * other MailPoet exception is passed on; the form shows editors its text and visitors only the
+	 * form's generic error message.
 	 *
 	 * @param \OpenBuilder\Widgets\Forms\Form_Record $record   Submission.
 	 * @param array                                  $settings Form settings.
@@ -854,24 +888,21 @@ class Mailing_Services {
 		if ( ! class_exists( '\MailPoet\API\API' ) ) {
 			throw new \Exception( 'MailPoet is not active.' );
 		}
-		$map = self::mapped( $record, 'mailpoet3_fields_map' );
-		if ( empty( $map['email'] ) ) {
-			throw new \Exception( 'Integration requires an email field.' );
-		}
-		$lists = isset( $settings['mailpoet3_lists'] ) ? array_values( array_filter( (array) $settings['mailpoet3_lists'] ) ) : array();
-		$api   = \MailPoet\API\API::MP( 'v1' );
+		$map          = self::mapped( $record, 'mailpoet3_fields_map' );
+		$map['email'] = self::mailpoet_email( $map );
+		$lists        = isset( $settings['mailpoet3_lists'] ) ? array_values( array_filter( array_map( 'absint', (array) $settings['mailpoet3_lists'] ) ) ) : array();
+		$api          = \MailPoet\API\API::MP( 'v1' );
 
 		try {
-			$api->getSubscriber( $map['email'] );
-			$exists = true;
-		} catch ( \Exception $e ) {
-			$exists = false;
-		}
-
-		if ( $exists ) {
-			$api->subscribeToLists( $map['email'], $lists );
-		} else {
 			$api->addSubscriber( $map, $lists );
+		} catch ( \Exception $exception ) {
+			if ( ! self::mailpoet3_is_duplicate( $exception ) ) {
+				throw $exception;
+			}
+			// MailPoet refuses an empty list for an existing subscriber; with no list chosen there is nothing to add.
+			if ( $lists ) {
+				$api->subscribeToLists( $map['email'], $lists );
+			}
 		}
 	}
 
@@ -972,12 +1003,13 @@ class Mailing_Services {
 			foreach ( (array) $api->getLists() as $list ) {
 				$out['lists'][ (string) $list['id'] ] = $list['name'];
 			}
-			$out['fields'] = array();
+			// Pro's order: first name, last name, e-mail, then the custom fields the plugin reports.
+			$out['fields'] = array( $text( 'first_name', __( 'First name', 'openbuilder' ) ), $text( 'last_name', __( 'Last name', 'openbuilder' ) ), $email );
 			foreach ( (array) $api->getSubscriberFields() as $field ) {
-				$row                    = $text( $field['id'], $field['name'] );
-				$row['remote_type']     = 'email' === $field['id'] ? 'email' : 'text';
-				$row['remote_required'] = 'email' === $field['id'];
-				$out['fields'][]        = $row;
+				if ( ! is_array( $field ) || ! isset( $field['id'], $field['name'] ) || in_array( $field['id'], array( 'first_name', 'last_name', 'email' ), true ) ) {
+					continue;
+				}
+				$out['fields'][] = $text( $field['id'], $field['name'] );
 			}
 			return $out;
 		}
