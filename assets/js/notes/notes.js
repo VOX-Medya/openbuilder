@@ -753,8 +753,27 @@
 		} );
 	}
 
+	// In the editor preview the editor's main menu holds the Notes entry and shows whether Notes is on.
+	function inEditorMenu() {
+		try {
+			return window.parent !== window && !! window.parent.openbuilderNotesInMenu;
+		} catch ( e ) {
+			return false;
+		}
+	}
+
+	function tellEditor() {
+		if ( ! inEditorMenu() ) {
+			return;
+		}
+		try {
+			window.parent.dispatchEvent( new window.parent.CustomEvent( 'openbuilder-notes:state', { detail: { active: state.active } } ) );
+		} catch ( e ) {}
+	}
+
 	function setActive( on, silent ) {
 		state.active = on;
+		tellEditor();
 		try {
 			window.sessionStorage.setItem( STORE_KEY, on ? '1' : '0' );
 		} catch ( e ) {}
@@ -867,9 +886,11 @@
 			root.setAttribute( 'dir', 'rtl' );
 		}
 
-		// The admin bar item when there is one, else a floating button (the editor preview has no admin bar).
+		// The admin bar item when there is one, the editor's main menu in the editor preview, else a floating button.
 		var adminNode = document.querySelector( '#wp-admin-bar-openbuilder_notes > a' );
-		if ( adminNode ) {
+		if ( inEditorMenu() ) {
+			toggleButton = null;
+		} else if ( adminNode ) {
 			adminNode.setAttribute( 'role', 'button' );
 			adminNode.setAttribute( 'aria-pressed', 'false' );
 			adminNode.addEventListener( 'click', function ( event ) {
@@ -908,6 +929,7 @@
 		} else if ( '1' === stored ) {
 			setActive( true, true );
 		}
+		tellEditor();
 	}
 
 	window.openbuilderNotesApp = { toggle: toggle, state: state, reload: loadThreads };

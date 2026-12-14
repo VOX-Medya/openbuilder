@@ -156,6 +156,22 @@ class NotesInterfaceTest extends TestCase {
 		$this->assertFalse( ( new Frontend() )->get_config()['canCreate'] );
 	}
 
+	public function test_the_editor_gets_the_notes_menu_entry_only_for_notes_users() {
+		$menu = static function () {
+			wp_dequeue_script( 'openbuilder-notes-menu' );
+			( new Frontend() )->enqueue_editor();
+			return wp_script_is( 'openbuilder-notes-menu', 'enqueued' );
+		};
+
+		wp_set_current_user( $this->user( 'editor', false ) );
+		$this->assertFalse( $menu() );
+
+		wp_set_current_user( $this->user( 'editor' ) );
+		$this->assertTrue( $menu() );
+		$this->assertContains( 'elementor-v2-editor-app-bar', wp_scripts()->registered['openbuilder-notes-menu']->deps );
+		wp_dequeue_script( 'openbuilder-notes-menu' );
+	}
+
 	public function test_the_load_filter_can_switch_the_interface_off() {
 		wp_set_current_user( $this->user( 'editor' ) );
 		$off = static function () {

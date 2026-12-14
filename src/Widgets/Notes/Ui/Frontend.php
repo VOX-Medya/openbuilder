@@ -31,6 +31,19 @@ class Frontend {
 	public function register() {
 		add_action( 'wp_enqueue_scripts', array( $this, 'enqueue' ) );
 		add_action( 'admin_bar_menu', array( $this, 'add_admin_bar_node' ), 200 );
+		add_action( 'elementor/editor/after_enqueue_scripts', array( $this, 'enqueue_editor' ) );
+	}
+
+	/**
+	 * Puts the Notes entry in the editor's main menu, so the preview needs no floating button.
+	 */
+	public function enqueue_editor() {
+		/** This filter is documented in src/Widgets/Notes/Ui/Frontend.php */
+		if ( ! is_user_logged_in() || ! current_user_can( Capabilities::READ_NOTES ) || ! apply_filters( 'openbuilder/notes/load_interface', true ) ) {
+			return;
+		}
+
+		wp_enqueue_script( 'openbuilder-notes-menu', Assets::src( 'assets/js/editor/notes-menu.js' ), array( 'elementor-v2-editor-app-bar', 'elementor-v2-icons', 'react', 'wp-i18n' ), OPENBUILDER_VERSION, true );
 	}
 
 	/**
