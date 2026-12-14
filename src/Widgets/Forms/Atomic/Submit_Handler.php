@@ -662,40 +662,7 @@ class Submit_Handler {
 		if ( ! is_string( $token ) || '' === $token || ! Recaptcha_Score::has_credentials() ) {
 			return true;
 		}
-		$project  = trim( (string) get_option( Recaptcha_Score::OPTION_PROJECT_ID, '' ) );
-		$response = wp_remote_post(
-			sprintf( 'https://recaptchaenterprise.googleapis.com/v1/projects/%s/assessments', rawurlencode( $project ) ),
-			array(
-				'timeout' => 10,
-				'headers' => array(
-					'Content-Type'   => 'application/json',
-					'X-goog-api-key' => trim( (string) get_option( Recaptcha_Score::OPTION_API_KEY, '' ) ),
-				),
-				'body'    => wp_json_encode(
-					array(
-						'event' => array(
-							'token'          => $token,
-							'siteKey'        => Recaptcha_Score::site_key(),
-							'expectedAction' => Recaptcha_Score::ACTION,
-							'userIpAddress'  => Forms_Module::client_ip(),
-							'userAgent'      => isset( $_SERVER['HTTP_USER_AGENT'] ) ? sanitize_text_field( wp_unslash( $_SERVER['HTTP_USER_AGENT'] ) ) : '',
-						),
-					)
-				),
-			)
-		);
-		if ( is_wp_error( $response ) || 200 !== (int) wp_remote_retrieve_response_code( $response ) ) {
-			return true;
-		}
-		$body  = json_decode( wp_remote_retrieve_body( $response ), true );
-		$props = isset( $body['tokenProperties'] ) ? $body['tokenProperties'] : array();
-		if ( empty( $props['valid'] ) || Recaptcha_Score::ACTION !== ( isset( $props['action'] ) ? $props['action'] : '' ) ) {
-			return true;
-		}
-		$score     = isset( $body['riskAnalysis']['score'] ) ? $body['riskAnalysis']['score'] : null;
-		$threshold = get_option( Recaptcha_Score::OPTION_THRESHOLD, 0.5 );
-		$threshold = is_numeric( $threshold ) && $threshold >= 0 && $threshold <= 1 ? (float) $threshold : 0.5;
-		return ! is_numeric( $score ) || (float) $score < $threshold;
+		return ! Recaptcha_Score::assessment_passed( Recaptcha_Score::create_assessment( $token ) );
 	}
 
 	/**

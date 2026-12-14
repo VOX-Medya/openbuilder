@@ -73,6 +73,7 @@ class Module {
 		( new Collection_Controls() )->register();
 		( new Popup_Controls() )->register();
 		( new Mailchimp_Controls() )->register();
+		( new Recaptcha_Admin() )->register();
 		// Elementor Pro runs the same fixes for its own atomic form fields.
 		if ( ! defined( 'ELEMENTOR_PRO_VERSION' ) ) {
 			add_filter( 'elementor/document/load/data', array( Legacy_Defaults::class, 'normalize' ) );
