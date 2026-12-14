@@ -38,6 +38,13 @@ class ExperimentParityTest extends TestCase {
 	 */
 	private $policy;
 
+	/**
+	 * Option filters added by the test, by option name.
+	 *
+	 * @var callable[]
+	 */
+	private $callbacks = array();
+
 	protected function setUp(): void {
 		if ( ! class_exists( Experiments::class ) || ! did_action( 'elementor/init' ) ) {
 			$this->markTestSkipped( 'Elementor is not loaded.' );
@@ -49,9 +56,10 @@ class ExperimentParityTest extends TestCase {
 
 	protected function tearDown(): void {
 		\Elementor\Plugin::$instance->experiments = $this->live;
-		foreach ( array_keys( $this->options ) as $name ) {
-			remove_filter( 'pre_option_' . $name, array( $this, 'simulated' ) );
+		foreach ( $this->callbacks as $name => $callback ) {
+			remove_filter( 'pre_option_' . $name, $callback );
 		}
+		$this->callbacks = array();
 		remove_all_filters( 'openbuilder/experiments/policy' );
 		null === $this->policy ? delete_option( Experiments::POLICY_OPTION ) : update_option( Experiments::POLICY_OPTION, $this->policy );
 		delete_option( 'openbuilder_oba_x01_footprint' );
@@ -64,9 +72,10 @@ class ExperimentParityTest extends TestCase {
 
 	private function simulate( $option, $value ) {
 		if ( ! array_key_exists( $option, $this->options ) ) {
-			add_filter( 'pre_option_' . $option, function ( $pre ) use ( $option ) {
+			$this->callbacks[ $option ] = function ( $pre ) use ( $option ) {
 				return $this->simulated( $pre, $option );
-			} );
+			};
+			add_filter( 'pre_option_' . $option, $this->callbacks[ $option ] );
 		}
 		$this->options[ $option ] = $value;
 	}
@@ -185,7 +194,10 @@ class ExperimentParityTest extends TestCase {
 	}
 
 	public function test_the_menu_widget_is_registered_only_while_its_experiment_is_on() {
-		$widget = new \OpenBuilder\Widgets\Loop\Mega_Menu();
+		// Built without their constructors: a real widget instance registers editor hooks that would
+		// stay for the rest of the suite.
+		$widget = ( new \ReflectionClass( \OpenBuilder\Widgets\Loop\Mega_Menu::class ) )->newInstanceWithoutConstructor();
+		$other  = ( new \ReflectionClass( \OpenBuilder\Widgets\Loop\Loop_Grid::class ) )->newInstanceWithoutConstructor();
 		$gate   = new Experiments();
 
 		\Elementor\Plugin::$instance->experiments = $this->manager( Experiments::LEGACY, null );
@@ -194,7 +206,7 @@ class ExperimentParityTest extends TestCase {
 		\Elementor\Plugin::$instance->experiments = $this->manager( Experiments::LEGACY, null, array( 'mega-menu' => Manager::STATE_INACTIVE ) );
 		$this->assertFalse( $gate->gate_menu_widget( true, $widget ) );
 		$this->assertFalse( $gate->gate_menu_widget( false, $widget ) );
-		$this->assertTrue( $gate->gate_menu_widget( true, new \OpenBuilder\Widgets\Loop\Loop_Grid() ), 'Other widgets are not affected.' );
+		$this->assertTrue( $gate->gate_menu_widget( true, $other ), 'Other widgets are not affected.' );
 	}
 
 	public function test_the_atomic_form_follows_its_experiment_and_the_atomic_widgets_experiment() {
