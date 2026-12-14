@@ -502,7 +502,7 @@
 
 	/* ---------- Keyboard focus ---------- */
 
-	var focusable = 'a[href], area[href], button, input:not([type="hidden"]), select, textarea, iframe, [tabindex]:not([tabindex="-1"]), [contenteditable="true"]';
+	var focusable = 'a[href], area[href], button, input:not([type="hidden"]), select, textarea, iframe, details > summary:first-of-type, [tabindex]:not([tabindex="-1"]), [contenteditable="true"]';
 
 	function findFocusable( $content, wrapper ) {
 		var $items;
@@ -771,7 +771,9 @@
 				try {
 					var period = this.timesPeriod();
 					// Pro always keeps the persisting counter, also next to a period counter.
-					this.setStorage( 'times', ( parseInt( this.getStorage( 'times' ), 10 ) || 0 ) + 1 );
+					try {
+						this.setStorage( 'times', ( parseInt( this.getStorage( 'times' ), 10 ) || 0 ) + 1 );
+					} catch ( e ) {}
 					if ( ! period ) {
 						return;
 					}
