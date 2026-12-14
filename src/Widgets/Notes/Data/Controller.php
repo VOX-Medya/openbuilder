@@ -706,6 +706,11 @@ class Controller extends Base_Controller {
 				return current_user_can( Capabilities::READ_NOTES, $id );
 
 			case 'POST':
+				// The item route answers POST too (WP_REST_Server::EDITABLE): that is an update.
+				if ( null !== $id ) {
+					return current_user_can( Capabilities::EDIT_NOTES, $id );
+				}
+
 				$parent_id = (int) $request->get_param( 'parent_id' );
 
 				if ( $parent_id ) {

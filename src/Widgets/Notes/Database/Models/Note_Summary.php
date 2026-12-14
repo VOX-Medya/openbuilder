@@ -48,12 +48,20 @@ class Note_Summary extends Model_Base {
 	public $notes_count = 0;
 
 	/**
+	 * Post the route belongs to (0 when unknown).
+	 *
+	 * @var int
+	 */
+	public $route_post_id = 0;
+
+	/**
 	 * Casts.
 	 *
 	 * @var array
 	 */
 	protected static $casts = array(
-		'notes_count' => self::TYPE_INTEGER,
+		'notes_count'   => self::TYPE_INTEGER,
+		'route_post_id' => self::TYPE_INTEGER,
 	);
 
 	/**
@@ -79,7 +87,7 @@ class Note_Summary extends Model_Base {
 		return ( new Note_Query_Builder( $connection ) )
 			->set_model( static::class )
 			->from( $table )
-			->select_raw( 'MAX(`' . $table . '`.`route_title`) AS `title`, `' . $table . '`.`route_url` AS `url`' )
+			->select_raw( 'MAX(`' . $table . '`.`route_title`) AS `title`, `' . $table . '`.`route_url` AS `url`, MAX(`' . $table . '`.`route_post_id`) AS `route_post_id`' )
 			->add_count_select( $table . '.id', 'notes_count' )
 			->group_by( 'route_url' );
 	}

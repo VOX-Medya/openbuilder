@@ -67,8 +67,20 @@ class Summary_Endpoint extends Endpoint {
 			}
 		}
 
+		// The SQL filter goes by post type; the route's own post decides like every other note read,
+		// so the title and URL of a draft or private page the user cannot read stay hidden.
+		$rows = array_values(
+			array_filter(
+				(array) $query->get(),
+				function ( $row ) use ( $user_id ) {
+					$post_id = isset( $row->route_post_id ) ? (int) $row->route_post_id : 0;
+					return ! $post_id || \OpenBuilder\Widgets\Notes\User\Capabilities::can_read_post( $user_id, $post_id );
+				}
+			)
+		);
+
 		return array(
-			'data' => $query->get(),
+			'data' => $rows,
 			'meta' => array(),
 		);
 	}

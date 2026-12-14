@@ -674,6 +674,56 @@ class NotesPermissionsTest extends TestCase {
 		$this->assertSame( 400, $status );
 	}
 
+	public function test_post_to_a_note_is_an_update_and_needs_the_edit_rights() {
+		$private = $this->note( $this->editor1, $this->page, array( 'is_public' => false ) );
+		$public  = $this->note( $this->editor1, $this->page );
+
+		// The item route answers POST as well as PUT and PATCH.
+		foreach ( array( $private, $public ) as $note ) {
+			foreach ( array( array( 'content' => 'N02T hijack' ), array( 'is_resolved' => true ), array( 'is_public' => true ) ) as $change ) {
+				list( $status, $data ) = $this->call( $this->editor2, 'POST', '/' . $note['id'], $change );
+				$this->assertSame( 403, $status, wp_json_encode( $change ) );
+				$this->assertStringNotContainsString( 'N02T note', wp_json_encode( $data ) );
+			}
+		}
+		$row = Note::query()->find( $private['id'] );
+		$this->assertSame( 'N02T note', $row->content );
+		$this->assertFalse( (bool) $row->is_public );
+		$this->assertFalse( (bool) Note::query()->find( $public['id'] )->is_resolved );
+
+		list( $status ) = $this->call( $this->editor1, 'POST', '/' . $public['id'], array( 'content' => 'N02T own edit' ) );
+		$this->assertSame( 200, $status );
+		$this->assertSame( 'N02T own edit', Note::query()->find( $public['id'] )->content );
+	}
+
+	public function test_the_summary_hides_routes_of_pages_the_user_cannot_read() {
+		$draft = $this->make_post( 'draft', $this->admin, 'post' );
+		$id    = Note::query()->insert(
+			array(
+				'post_id'          => $draft,
+				'route_post_id'    => $draft,
+				'element_id'       => 'abc1234',
+				'author_id'        => $this->admin,
+				'content'          => 'N02T on a draft',
+				'is_public'        => 1,
+				'route_url'        => '/?p=' . $draft,
+				'route_title'      => 'N02 secret draft title',
+				'position'         => '{"x":1,"y":1}',
+				'created_at'       => gmdate( 'Y-m-d H:i:s' ),
+				'updated_at'       => gmdate( 'Y-m-d H:i:s' ),
+				'last_activity_at' => gmdate( 'Y-m-d H:i:s' ),
+			)
+		);
+		$this->notes[] = $id;
+
+		list( $status, $data ) = $this->call( $this->contributor, 'GET', '/summary' );
+		$this->assertSame( 200, $status );
+		$this->assertStringNotContainsString( 'N02 secret draft title', wp_json_encode( $data ) );
+
+		list( , $data ) = $this->call( $this->admin, 'GET', '/summary' );
+		$this->assertStringContainsString( 'N02 secret draft title', wp_json_encode( $data ) );
+	}
+
 	public function test_resolution() {
 		$note = $this->note( $this->editor1, $this->page );
 
