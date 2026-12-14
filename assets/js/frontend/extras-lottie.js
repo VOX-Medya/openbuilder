@@ -148,7 +148,8 @@
 				var link = this.elements.$link;
 				var timeout;
 
-				if ( 'on_click' === s.trigger && link.length ) {
+				// The editor preview never leaves the page.
+				if ( 'on_click' === s.trigger && link.length && ! elementorFrontend.isEditMode() ) {
 					timeout = s.link_timeout && s.link_timeout.size ? Number( s.link_timeout.size ) : 0;
 					setTimeout( function () {
 						var href = link.attr( 'href' );

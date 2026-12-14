@@ -24,6 +24,7 @@ Added after the first wave:
 - Editor: the header, footer and other templates on the page show an edit handle on hover, as with the premium add-on; a click opens that template.
 - Display conditions: the Dynamic Tags rule lists the dynamic data and the site's custom fields (post meta keys and ACF or Secure Custom Fields field names) in groups, as with the premium add-on, instead of a free text key.
 - Display conditions: the conditions dialog follows the editor's look and light or dark theme, with labelled controls, rule and group cards, AND/OR separators and icon buttons.
+- Editor: links in the preview no longer leave the page when page transitions, a Lottie click link or a floating bar ticker is on the page.
 - Icon picker: the library list scrolls on its own, so with many icon libraries the icon grid is no longer cut off halfway.
 - Editor fixes found on real-site copies: no fatal on Elementor 4.1-4.3 with atomic elements on (Mailchimp and date/time pickers need classes those versions lack), no stuck loading screen when the preview shows a form from another template (a theme footer), and the Atomic Form panel category is added on Elementor 4.0.0 without Pro.
 - Built-in icon sets in the icon picker: Lucide 1.91.0 (ISC, on by default), Tabler 3.58.0 (MIT) and Phosphor 2.1.1 (MIT) (off by default), each with a Modules switch. Pages get only the inline SVG of the icons they use; a switched-off set leaves the picker and icons already placed keep rendering.

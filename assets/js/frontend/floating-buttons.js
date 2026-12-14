@@ -410,7 +410,11 @@
 				var target = event.currentTarget.getAttribute( 'target' );
 
 				event.preventDefault();
-				// The reference never sets an is-playing class; a tap follows the link.
+				// The reference never sets an is-playing class; a tap follows the link, except in the editor preview.
+				if ( elementorFrontend.isEditMode() ) {
+					this.playCarousel();
+					return;
+				}
 				if ( target ) {
 					window.open( href, target );
 				} else if ( href ) {

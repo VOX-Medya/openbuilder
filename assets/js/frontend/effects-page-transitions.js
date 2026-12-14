@@ -490,13 +490,17 @@
 		 * Whether a click on a link should play the exit animation. Follows Elementor Pro's filters: no
 		 * animation for links with a fragment (including a bare "#"), without an address, to another tab,
 		 * to another site, that open a popup or a lightbox, shop cart actions, ones that opt out, or
-		 * ones that match the exclude pattern.
+		 * ones that match the exclude pattern. Never in the editor preview: there Elementor keeps links from
+		 * leaving the page, and the transition would load the link after all.
 		 *
 		 * @param {MouseEvent}        event Click.
 		 * @param {HTMLAnchorElement} link  Link.
 		 * @return {boolean} Whether to animate.
 		 */
 		shouldAnimate( event, link ) {
+			if ( document.body.classList.contains( 'elementor-editor-active' ) || ( window.elementorFrontend && window.elementorFrontend.isEditMode && window.elementorFrontend.isEditMode() ) ) {
+				return false;
+			}
 			if ( event.defaultPrevented || 0 !== event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey ) {
 				return false;
 			}
