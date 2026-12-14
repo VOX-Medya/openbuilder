@@ -22,6 +22,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 class Widget_Document extends Library_Document {
 
 	/**
+	 * Export group of global widgets (Pro's name); the kit component of the same name carries them.
+	 */
+	const EXPORT_GROUP = 'global-widget';
+
+	/**
 	 * {@inheritdoc}
 	 */
 	public static function get_properties() {

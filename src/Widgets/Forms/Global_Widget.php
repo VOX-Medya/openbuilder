@@ -305,9 +305,21 @@ class Global_Widget extends Widget_Base {
 	/**
 	 * Export returns the template content.
 	 *
+	 * A kit that carries the global widgets too asks (the filter) for the link to be kept: the content is
+	 * still the plain widget, so a site without the link shows the same thing, with `globalWidgetRef` naming
+	 * the template the kit imports it as. The kit never carries a real `templateID`: on another site that
+	 * ID would point at an unrelated post.
+	 *
 	 * @return array
 	 */
 	public function on_export() {
-		return $this->template ? $this->template : $this->resolved;
+		$content = $this->template ? $this->template : $this->resolved;
+		$id      = (int) $this->get_data( 'templateID' );
+		if ( $id && is_array( $content ) && isset( $content['widgetType'] ) && 'global' !== $content['widgetType'] && apply_filters( 'openbuilder/global_widget/export_reference', false, $id ) ) {
+			$content['id']              = $this->get_id();
+			$content['globalWidgetRef'] = $id;
+			unset( $content['templateID'], $content['originalWidgetType'] );
+		}
+		return $content;
 	}
 }
