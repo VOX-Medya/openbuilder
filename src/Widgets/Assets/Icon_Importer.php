@@ -29,8 +29,23 @@ final class Icon_Importer {
 		if ( ! class_exists( '\ZipArchive' ) || ! isset( $file['error'], $file['tmp_name'], $file['name'], $file['size'] ) || UPLOAD_ERR_OK !== $file['error'] || ! is_uploaded_file( $file['tmp_name'] ) || $file['size'] > 20 * MB_IN_BYTES || 'zip' !== strtolower( pathinfo( $file['name'], PATHINFO_EXTENSION ) ) ) {
 			return new \WP_Error( 'invalid_archive' );
 		}
+		return $this->import_path( $file['tmp_name'], $post_id );
+	}
+
+	/**
+	 * Imports an archive that is already on disk (a kit import rebuilds it from the kit's own data). Every
+	 * check of an upload applies except the one that the file came through an HTTP upload.
+	 *
+	 * @param string $path    Absolute path of the zip file.
+	 * @param mixed  $post_id Post ID.
+	 * @return mixed Icon set config, or WP_Error.
+	 */
+	public function import_path( $path, $post_id ) {
+		if ( ! class_exists( '\ZipArchive' ) || ! is_string( $path ) || ! is_file( $path ) || filesize( $path ) > 20 * MB_IN_BYTES ) {
+			return new \WP_Error( 'invalid_archive' );
+		}
 		$zip = new \ZipArchive();
-		if ( true !== $zip->open( $file['tmp_name'] ) ) {
+		if ( true !== $zip->open( $path ) ) {
 			return new \WP_Error( 'invalid_archive' );
 		}
 		try {
