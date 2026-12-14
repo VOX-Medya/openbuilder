@@ -504,27 +504,88 @@
 
 	var focusable = 'a[href], area[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), iframe, [tabindex]:not([tabindex="-1"]), [contenteditable="true"]';
 
-	function trapFocus( $widget ) {
-		var onKey = function ( event ) {
-			if ( 'Tab' !== event.key ) {
+	/*
+	 * Same behaviour as Elementor Pro's modal keyboard handler: the first and
+	 * last focusable element of the widget content are cached when the popup
+	 * opens, Tab wraps between them, focus moves to the first one after 250 ms
+	 * (after the entrance animation ends, if there is one) and returns to the
+	 * element that was active before the popup opened when it closes.
+	 */
+	var focusDelay = 250;
+
+	function setFocusTo( element ) {
+		setTimeout( function () {
+			if ( element && element.focus ) {
+				element.focus();
+			}
+		}, focusDelay );
+	}
+
+	function keyboardHandler( config ) {
+		var first = null;
+		var last = null;
+		var trigger = null;
+		var ns = '.obPopupFocus' + config.id;
+		var $win = $( window );
+
+		function collect() {
+			var $items = config.$content.find( focusable ).filter( ':visible' );
+			if ( $items.length ) {
+				first = $items[ 0 ];
+				last = $items[ $items.length - 1 ];
+			}
+		}
+
+		function changeFocus() {
+			if ( first ) {
+				setFocusTo( first );
+			} else {
+				config.$wrapper.attr( 'tabindex', '0' );
+				setFocusTo( config.$wrapper[ 0 ] );
+			}
+		}
+
+		function onKeyDown( event ) {
+			if ( 'Tab' !== event.key && 9 !== event.keyCode ) {
 				return;
 			}
-			var $items = $widget.find( focusable ).filter( ':visible' );
-			if ( ! $items.length ) {
+			if ( '0' === config.$wrapper.attr( 'tabindex' ) ) {
 				event.preventDefault();
 				return;
 			}
-			var first = $items[ 0 ];
-			var last = $items[ $items.length - 1 ];
-			if ( event.shiftKey && document.activeElement === first ) {
+			var active = document.activeElement;
+			if ( event.shiftKey ) {
+				if ( active === first ) {
+					setFocusTo( last );
+					event.preventDefault();
+				}
+			} else if ( active === last ) {
+				setFocusTo( first );
 				event.preventDefault();
-				last.focus();
-			} else if ( ! event.shiftKey && document.activeElement === last ) {
-				event.preventDefault();
-				first.focus();
 			}
+		}
+
+		return {
+			open: function ( previous ) {
+				first = null;
+				last = null;
+				collect();
+				trigger = previous || null;
+				if ( config.afterAnimation ) {
+					config.$content.off( 'animationend' + ns + ' animationcancel' + ns ).on( 'animationend' + ns + ' animationcancel' + ns, changeFocus );
+				} else {
+					changeFocus();
+				}
+				$win.off( 'keydown' + ns ).on( 'keydown' + ns, onKeyDown );
+			},
+			close: function () {
+				$win.off( 'keydown' + ns );
+				config.$content.off( 'animationend' + ns + ' animationcancel' + ns );
+				if ( trigger ) {
+					setFocusTo( trigger );
+				}
+			},
 		};
-		$widget.on( 'keydown.obPopupFocus', onKey );
 	}
 
 	/* ---------- Popup document ---------- */
@@ -679,6 +740,10 @@
 					},
 					onHide: function () {
 						notify( 'hide' );
+						if ( self.keyboard ) {
+							self.keyboard.close();
+							self.keyboard = null;
+						}
 					},
 					effects: {
 						hide: function () {
@@ -704,7 +769,6 @@
 				} );
 
 				modal.getElements( 'widgetContent' ).addClass( 'animated' );
-				modal.getElements( 'widget' ).attr( { role: 'dialog', 'aria-modal': 'true' } );
 
 				this.modal = modal;
 				this.placeCloseButton();
@@ -715,7 +779,7 @@
 			placeCloseButton() {
 				var modal = this.getModal();
 				var outside = 'outside' === this.getDocumentSettings( 'close_button_position' );
-				modal.getElements( 'closeButton' ).appendTo( modal.getElements( outside ? 'widget' : 'widgetContent' ) );
+				modal.getElements( 'closeButton' ).prependTo( modal.getElements( outside ? 'widget' : 'widgetContent' ) );
 			}
 
 			showModal( event, automatic ) {
@@ -766,11 +830,18 @@
 					this.handlersAllowed = false;
 
 					if ( 'yes' === settings.a11y_navigation ) {
-						var $widget = modal.getElements( 'widget' );
-						$widget.off( 'keydown.obPopupFocus' );
-						trapFocus( $widget );
-						var $first = $widget.find( '.dialog-message' ).find( focusable ).filter( ':visible' ).first();
-						( $first.length ? $first : $close ).trigger( 'focus' );
+						var entrance = fe.getCurrentDeviceSetting( settings, 'entrance_animation' );
+						var entranceDuration = settings.entrance_animation_duration ? Number( settings.entrance_animation_duration.size ) : 0;
+						if ( this.keyboard ) {
+							this.keyboard.close();
+						}
+						this.keyboard = keyboardHandler( {
+							id: this.getSettings( 'id' ),
+							$content: modal.getElements( 'widgetContent' ),
+							$wrapper: this.$element,
+							afterAnimation: !! entrance && 'none' !== entrance && !! entranceDuration,
+						} );
+						this.keyboard.open( this.lastFocus );
 					}
 				}
 
@@ -820,12 +891,7 @@
 					}
 					if ( ! self.isEdit ) {
 						self.$element.remove();
-						modal.getElements( 'widget' ).hide().off( 'keydown.obPopupFocus' );
-						if ( self.lastFocus && self.lastFocus.focus ) {
-							try {
-								self.lastFocus.focus();
-							} catch ( e ) {}
-						}
+						modal.getElements( 'widget' ).hide();
 					}
 				}, duration * 1000 );
 
