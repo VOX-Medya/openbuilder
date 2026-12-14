@@ -13,5 +13,5 @@ return array(
 	'widgets' => array(),
 	'styles'  => array(),
 	'scripts' => array(),
-	'boot'    => array( \OpenBuilder\Widgets\Roles\Module::class ),
+	'boot'    => array( \OpenBuilder\Widgets\Roles\Module::class, \OpenBuilder\Widgets\Roles\Element_Permissions::class ),
 );
