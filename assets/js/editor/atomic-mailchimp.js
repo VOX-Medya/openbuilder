@@ -31,7 +31,6 @@
 
 	const el = React.createElement;
 	const __ = i18n && i18n.__ ? i18n.__ : ( text ) => text;
-	const TEXT_DOMAIN = 'openbuilder';
 
 	const CONTROL_TYPE = {
 		NOTICE: 'mailchimp-api-key-notice',
@@ -59,7 +58,7 @@
 		return new Promise( ( resolve, reject ) => {
 			const ajax = window.elementorCommon && window.elementorCommon.ajax;
 			if ( ! ajax || ! ajax.addRequest ) {
-				reject( new Error( __( 'Mailchimp data is unavailable.', TEXT_DOMAIN ) ) );
+				reject( new Error( __( 'Mailchimp data is unavailable.', 'openbuilder' ) ) );
 				return;
 			}
 			ajax.addRequest(
@@ -67,7 +66,7 @@
 				{
 					data,
 					success: ( response ) => resolve( response ),
-					error: ( error ) => reject( new Error( 'string' === typeof error && error ? error : __( 'Could not load Mailchimp data.', TEXT_DOMAIN ) ) ),
+					error: ( error ) => reject( new Error( 'string' === typeof error && error ? error : __( 'Could not load Mailchimp data.', 'openbuilder' ) ) ),
 				},
 				true
 			);
@@ -168,7 +167,7 @@
 		},
 		{
 			title: ( args ) => elements.getElementLabel( args.elementId ),
-			subtitle: __( '%s edited', TEXT_DOMAIN ).replace( '%s', __( 'Audience', TEXT_DOMAIN ) ),
+			subtitle: __( '%s edited', 'openbuilder' ).replace( '%s', __( 'Audience', 'openbuilder' ) ),
 		}
 	);
 
@@ -177,13 +176,13 @@
 			return null;
 		}
 		if ( ! state.isKeyAvailable ) {
-			return { severity: 'error', message: __( '`api_key` is required.', TEXT_DOMAIN ) };
+			return { severity: 'error', message: __( '`api_key` is required.', 'openbuilder' ) };
 		}
 		if ( state.error ) {
 			return { severity: 'error', message: state.error.message };
 		}
 		if ( state.isAudienceNotFound ) {
-			return { severity: 'warning', message: __( 'Audience not found for this key.', TEXT_DOMAIN ) };
+			return { severity: 'warning', message: __( 'Audience not found for this key.', 'openbuilder' ) };
 		}
 		return null;
 	}
@@ -224,10 +223,10 @@
 				displayEmpty: true,
 				size: 'tiny',
 				MenuProps: MENU_PROPS,
-				'aria-label': __( 'Audience', TEXT_DOMAIN ),
+				'aria-label': __( 'Audience', 'openbuilder' ),
 				error: !! isError,
 				SelectDisplayProps: { 'aria-describedby': helper ? helperId : undefined, 'aria-invalid': isError || undefined },
-				renderValue: () => ( isLoading ? el( ui.CircularProgress, { size: 12, 'aria-label': __( 'Loading audiences', TEXT_DOMAIN ) } ) : ( selected ? selected.label : value ) || '' ),
+				renderValue: () => ( isLoading ? el( ui.CircularProgress, { size: 12, 'aria-label': __( 'Loading audiences', 'openbuilder' ) } ) : ( selected ? selected.label : value ) || '' ),
 				value: value || '',
 				onChange: ( event ) => {
 					const audience = event.target.value || null;
@@ -415,7 +414,7 @@
 		const formFields = useFormFields( element.id );
 
 		if ( result.isLoading ) {
-			return el( ui.Box, { role: 'status' }, el( ui.CircularProgress, { size: 12, 'aria-label': __( 'Loading fields', TEXT_DOMAIN ) } ) );
+			return el( ui.Box, { role: 'status' }, el( ui.CircularProgress, { size: 12, 'aria-label': __( 'Loading fields', 'openbuilder' ) } ) );
 		}
 		if ( result.error ) {
 			return el( ui.FormHelperText, { error: true, role: 'alert' }, result.error.message );
@@ -424,7 +423,7 @@
 			return null;
 		}
 		if ( ! result.data.length ) {
-			return el( ui.FormHelperText, { role: 'status' }, __( 'This audience has no fields to map.', TEXT_DOMAIN ) );
+			return el( ui.FormHelperText, { role: 'status' }, __( 'This audience has no fields to map.', 'openbuilder' ) );
 		}
 
 		const saved = {};
@@ -465,7 +464,7 @@
 								value: selectedField( options, saved[ remote.remote_id ] ),
 								onChange: ( event ) => update( remote.remote_id, event.target.value ),
 							},
-							el( ui.MenuItem, { value: '' }, __( 'None', TEXT_DOMAIN ) ),
+							el( ui.MenuItem, { value: '' }, __( 'None', 'openbuilder' ) ),
 							options.map( ( option ) => el( ui.MenuItem, { key: option.id, value: option.id }, option.label ) )
 						)
 					)
