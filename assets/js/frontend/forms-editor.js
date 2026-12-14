@@ -283,9 +283,9 @@
 				if ( ! label ) {
 					$label.remove();
 				} else if ( $label.length ) {
-					$label.html( label );
+					$label.text( label );
 				} else {
-					$( '<label class="elementor-field-label"></label>' ).html( label ).prependTo( $group );
+					$( '<label class="elementor-field-label"></label>' ).text( label ).prependTo( $group );
 				}
 			}
 
