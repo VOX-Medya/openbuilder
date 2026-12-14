@@ -75,6 +75,8 @@ class Mailing_Services {
 	public static function register() {
 		add_action( 'elementor/admin/after_create_settings/elementor', array( __CLASS__, 'register_settings' ), 999 );
 		add_action( 'wp_ajax_' . self::AJAX_ACTION, array( __CLASS__, 'ajax_data' ) );
+		add_action( 'admin_enqueue_scripts', array( __CLASS__, 'enqueue_validation_script' ) );
+		Credential_Validator::register();
 	}
 
 	/**
@@ -104,12 +106,50 @@ class Mailing_Services {
 				},
 				'fields'   => array(
 					self::OPTIONS['mailchimp']['key']      => $field( esc_html__( 'Mailchimp API key', 'openbuilder' ) ),
+					'ob_mailchimp_validate'                => Credential_Validator::button_field( 'mailchimp' ),
 					self::OPTIONS['drip']['key']           => $field( esc_html__( 'Drip API token', 'openbuilder' ) ),
+					'ob_drip_validate'                     => Credential_Validator::button_field( 'drip' ),
 					self::OPTIONS['activecampaign']['key'] => $field( esc_html__( 'ActiveCampaign API key', 'openbuilder' ) ),
 					self::OPTIONS['activecampaign']['url'] => $field( esc_html__( 'ActiveCampaign API URL', 'openbuilder' ) ),
+					'ob_activecampaign_validate'           => Credential_Validator::button_field( 'activecampaign' ),
 					self::OPTIONS['getresponse']['key']    => $field( esc_html__( 'GetResponse API key', 'openbuilder' ) ),
+					'ob_getresponse_validate'              => Credential_Validator::button_field( 'getresponse' ),
 					self::OPTIONS['convertkit']['key']     => $field( esc_html__( 'ConvertKit (Kit) API key', 'openbuilder' ) ),
+					'ob_convertkit_validate'               => Credential_Validator::button_field( 'convertkit' ),
 					self::OPTIONS['mailerlite']['key']     => $field( esc_html__( 'MailerLite API key', 'openbuilder' ) ),
+					'ob_mailerlite_validate'               => Credential_Validator::button_field( 'mailerlite' ),
+				),
+			)
+		);
+	}
+
+	/**
+	 * Loads the "Validate API key" button script on Elementor > Settings.
+	 *
+	 * @param string $hook Screen hook.
+	 */
+	public static function enqueue_validation_script( $hook ) {
+		// Elementor > Settings (admin.php?page=elementor-settings).
+		if ( 'elementor_page_elementor-settings' !== (string) $hook || ! current_user_can( 'manage_options' ) ) {
+			return;
+		}
+
+		wp_enqueue_script(
+			'openbuilder-mailing-validation',
+			\OpenBuilder\Support\Assets::src( 'assets/js/admin/mailing-validation.js' ),
+			array(),
+			OPENBUILDER_VERSION,
+			true
+		);
+		wp_localize_script(
+			'openbuilder-mailing-validation',
+			'obMailingValidation',
+			array(
+				'ajaxUrl' => admin_url( 'admin-ajax.php' ),
+				'i18n'    => array(
+					'checking' => __( 'Checking…', 'openbuilder' ),
+					'valid'    => __( 'The service accepted the key.', 'openbuilder' ),
+					'invalid'  => __( 'The key could not be verified.', 'openbuilder' ),
 				),
 			)
 		);
@@ -183,6 +223,74 @@ class Mailing_Services {
 	}
 
 	/**
+	 * Checks a key with the read the editor's lookups start with (Pro's validation does the same): the
+	 * lists, campaigns, forms, groups or accounts of the service. Nothing is created or changed, and
+	 * the answer must be a well-formed JSON one (an HTML page or an empty body is not a verified key).
+	 * Used by the settings page before a key is saved.
+	 *
+	 * @param string $service Service name.
+	 * @param string $key     API key.
+	 * @param string $url     Account address, for ActiveCampaign.
+	 * @return bool True when the service accepted the key.
+	 * @throws \Exception With a fixed short reason (HTTP status at most) that never holds the key.
+	 */
+	public static function validate_key( $service, $key, $url = '' ) {
+		if ( ! isset( self::OPTIONS[ $service ] ) ) {
+			throw new \Exception( 'Unknown service.' );
+		}
+		$key = trim( (string) $key );
+		if ( '' === $key ) {
+			throw new \Exception( 'Invalid API key.' );
+		}
+
+		switch ( $service ) {
+			case 'mailchimp':
+				$result = self::request( 'GET', self::mailchimp_base( $key ) . 'lists?count=1&fields=lists.id', self::mailchimp_headers( $key ), null, array( 200 ) );
+				break;
+			case 'drip':
+				$result = self::request( 'GET', 'https://api.getdrip.com/v2/accounts', self::drip_headers( $key ), null, array( 200 ) );
+				break;
+			case 'activecampaign':
+				$result = self::request(
+					'GET',
+					self::activecampaign_url(
+						array(
+							'key' => $key,
+							'url' => trim( (string) $url ),
+						),
+						'list_list',
+						array( 'ids' => 'all' )
+					),
+					array(),
+					null,
+					array( 200 )
+				);
+				// ActiveCampaign answers a bad key with HTTP 200 and result_code 0.
+				if ( ! isset( $result['body']['result_code'] ) || 1 !== (int) $result['body']['result_code'] ) {
+					throw new \Exception( 'The service refused the key.' );
+				}
+				return true;
+			case 'getresponse':
+				$result = self::request( 'GET', 'https://api.getresponse.com/v3/campaigns?perPage=1', self::getresponse_headers( $key ), null, array( 200 ) );
+				break;
+			case 'convertkit':
+				$result = self::request( 'GET', 'https://api.convertkit.com/v3/forms?api_key=' . rawurlencode( $key ), array(), null, array( 200 ) );
+				break;
+			default: // MailerLite: Classic keys and current-platform tokens.
+				if ( self::mailerlite_is_new( $key ) ) {
+					$result = self::request( 'GET', 'https://connect.mailerlite.com/api/groups?limit=1', self::mailerlite_headers( $key ), null, array( 200 ) );
+				} else {
+					$result = self::request( 'GET', 'https://api.mailerlite.com/api/v2/groups', self::mailerlite_headers( $key ), null, array( 200 ) );
+				}
+		}
+
+		if ( empty( $result['json'] ) ) {
+			throw new \Exception( 'The service answered in an unexpected way.' );
+		}
+		return true;
+	}
+
+	/**
 	 * Values of the mapped fields, keyed by the service's field ID. Blank values are left out; zero is kept.
 	 *
 	 * @param \OpenBuilder\Widgets\Forms\Form_Record $record  Submission.
@@ -248,7 +356,8 @@ class Mailing_Services {
 
 		$code = (int) wp_remote_retrieve_response_code( $response );
 		$data = json_decode( wp_remote_retrieve_body( $response ), true );
-		$data = is_array( $data ) ? $data : array();
+		$json = is_array( $data );
+		$data = $json ? $data : array();
 
 		if ( ! in_array( $code, $ok, true ) ) {
 			$detail = '';
@@ -271,6 +380,7 @@ class Mailing_Services {
 		return array(
 			'code' => $code,
 			'body' => $data,
+			'json' => $json,
 		);
 	}
 
