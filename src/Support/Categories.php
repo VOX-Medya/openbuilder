@@ -38,6 +38,10 @@ class Categories {
 		if ( class_exists( 'WooCommerce' ) ) {
 			$categories['woocommerce-elements'] = __( 'WooCommerce', 'openbuilder' );
 		}
+		// Elementor 4.0.0 registers the atomic form category only when Pro is installed; the form fields need it.
+		if ( \OpenBuilder\Widgets\Forms\Atomic\Module::is_active() ) {
+			$categories['atomic-form'] = __( 'Atomic Form', 'openbuilder' );
+		}
 		$existing = $elements_manager->get_categories();
 		foreach ( $categories as $name => $title ) {
 			if ( isset( $existing[ $name ] ) ) {
