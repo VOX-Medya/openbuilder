@@ -10,9 +10,13 @@ namespace OpenBuilder\Widgets\Notes;
 
 use OpenBuilder\Widgets\Notes\Data\Controller;
 use OpenBuilder\Widgets\Notes\Database\Notes_Database_Updater;
+use OpenBuilder\Widgets\Notes\Notifications\Listener;
 use OpenBuilder\Widgets\Notes\Ui\Admin_Page;
 use OpenBuilder\Widgets\Notes\Ui\Frontend;
 use OpenBuilder\Widgets\Notes\User\Capabilities;
+use OpenBuilder\Widgets\Notes\User\Delete_User;
+use OpenBuilder\Widgets\Notes\User\Personal_Data;
+use OpenBuilder\Widgets\Notes\User\Preferences;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -93,6 +97,11 @@ class Module {
 		( new Capabilities() )->register();
 		( new Frontend() )->register();
 		( new Admin_Page() )->register();
+		( new Preferences() )->register();
+		( new Personal_Data() )->register();
+		( new Delete_User() )->register();
+		( new Document_Events() )->register();
+		( new Listener() )->register();
 
 		// The REST controller must exist before `rest_api_init`.
 		if ( did_action( 'elementor/init' ) ) {
