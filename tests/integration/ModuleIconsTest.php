@@ -11,7 +11,7 @@ use OpenBuilder\Widgets\Icons\Mx_Icons;
 use PHPUnit\Framework\TestCase;
 
 /**
- * Every module card has a Dashicon, and MX Icons stays off unless it is switched on.
+ * Every module card has a Lucide icon, and MX Icons stays off unless it is switched on.
  */
 class ModuleIconsTest extends TestCase {
 
@@ -21,33 +21,37 @@ class ModuleIconsTest extends TestCase {
 		parent::tearDown();
 	}
 
-	public function test_module_icons_are_dashicons() {
+	public function test_module_icons_exist_in_the_lucide_sprite() {
+		$sprite = (string) file_get_contents( OPENBUILDER_PATH . 'assets/icons/admin-icons.svg' );
+		$this->assertStringContainsString( 'Lucide', $sprite );
 		$modules = new \OpenBuilder\Modules();
 		foreach ( $modules->definitions() as $slug => $definition ) {
 			$this->assertNotEmpty( $definition['icon'], $slug . ' has no icon.' );
-			$this->assertArrayHasKey( $definition['icon'], Icons::DASHICONS, $slug . ' uses an icon that has no Dashicon.' );
+			$this->assertStringContainsString( 'id="ob-icon-' . $definition['icon'] . '"', $sprite, $slug . ' uses an icon that is not in the sprite.' );
 		}
 	}
 
-	public function test_every_alias_of_the_old_sprite_has_a_dashicon() {
+	public function test_the_sprite_has_every_alias_and_nothing_from_mx_icons() {
+		$sprite  = (string) file_get_contents( OPENBUILDER_PATH . 'assets/icons/admin-icons.svg' );
 		$aliases = array();
-		foreach ( file( OPENBUILDER_PATH . 'tools/icons.txt', FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES ) as $line ) {
+		foreach ( file( OPENBUILDER_PATH . 'tools/admin-icons.txt', FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES ) as $line ) {
 			if ( '#' !== $line[0] ) {
 				$aliases[] = strtok( $line, " \t" );
 			}
 		}
 		$this->assertCount( 48, $aliases );
-		$this->assertSame( array(), array_values( array_diff( $aliases, array_keys( Icons::DASHICONS ) ) ) );
+		$this->assertSame( 48, substr_count( $sprite, '<symbol ' ) );
+		foreach ( $aliases as $alias ) {
+			$this->assertStringContainsString( 'id="ob-icon-' . $alias . '"', $sprite );
+		}
+		$this->assertStringNotContainsStringIgnoringCase( 'mx-icons', $sprite );
 	}
 
-	public function test_icons_print_dashicons_and_no_sprite_by_default() {
-		$this->assertFalse( Mx_Icons::enabled() );
-
+	public function test_icons_use_the_lucide_sprite() {
 		$this->assertSame(
-			'<span class="ob-icon dashicons dashicons-yes-alt extra" style="width:18px;height:18px;font-size:18px" aria-hidden="true"></span>',
+			'<svg class="ob-icon extra" width="18" height="18" aria-hidden="true" focusable="false"><use href="#ob-icon-check"></use></svg>',
 			Icons::get( 'check', 'extra', 18 )
 		);
-		$this->assertStringContainsString( 'dashicons-marker', Icons::get( 'no-such-icon' ) );
 		$this->assertStringNotContainsString( '"><script', Icons::get( 'x', '"><script>' ) );
 
 		$printed = ( new ReflectionClass( Icons::class ) )->getProperty( 'sprite_printed' );
@@ -55,8 +59,10 @@ class ModuleIconsTest extends TestCase {
 		$printed->setValue( null, false );
 		ob_start();
 		Icons::print_sprite();
-		$this->assertSame( '', ob_get_clean() );
+		$html = ob_get_clean();
 		$printed->setValue( null, false );
+		$this->assertStringContainsString( 'id="ob-icon-logo"', $html );
+		$this->assertStringContainsString( 'Lucide', $html );
 	}
 
 	public function test_mx_icons_registers_nothing_by_default() {
@@ -76,7 +82,6 @@ class ModuleIconsTest extends TestCase {
 		$this->assertTrue( Mx_Icons::enabled() );
 		( new Mx_Icons() )->register();
 		$this->assertNotFalse( has_filter( 'elementor/icons_manager/additional_tabs', array( Mx_Icon_Library::class, 'additional_tabs' ) ) );
-		$this->assertStringContainsString( '<use href="#ob-icon-check">', Icons::get( 'check' ) );
 	}
 
 	public function test_a_saved_mx_icon_renders_without_errors_while_switched_off() {
