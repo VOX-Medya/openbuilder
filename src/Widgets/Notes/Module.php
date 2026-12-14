@@ -10,6 +10,8 @@ namespace OpenBuilder\Widgets\Notes;
 
 use OpenBuilder\Widgets\Notes\Data\Controller;
 use OpenBuilder\Widgets\Notes\Database\Notes_Database_Updater;
+use OpenBuilder\Widgets\Notes\Ui\Admin_Page;
+use OpenBuilder\Widgets\Notes\Ui\Frontend;
 use OpenBuilder\Widgets\Notes\User\Capabilities;
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -89,6 +91,8 @@ class Module {
 
 		( new Notes_Database_Updater() )->register();
 		( new Capabilities() )->register();
+		( new Frontend() )->register();
+		( new Admin_Page() )->register();
 
 		// The REST controller must exist before `rest_api_init`.
 		if ( did_action( 'elementor/init' ) ) {
