@@ -106,10 +106,6 @@ Vous pouvez revenir en arrière à tout moment, puisque rien n'est converti.
 
 ## Limites connues
 
-- La fenêtre de conditions d'un modèle s'ouvre dans l'éditeur depuis les
-  réglages du modèle. Elle n'est pas dans le menu Publier et n'est pas proposée
-  après la première publication.
-- Pas de Notes ni de parcours de modification des widgets globaux.
 - Les routes REST de l'extension payante pour les envois de formulaires ne sont
   pas reproduites. Celles d'OpenBuilder sont sous `openbuilder/v1/submissions`.
 - Les actions d'e-mail marketing sont couvertes par des tests avec des réponses

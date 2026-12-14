@@ -106,10 +106,6 @@ Puedes volver atrás en cualquier momento, porque no se convierte nada.
 
 ## Carencias conocidas
 
-- El diálogo de condiciones de una plantilla se abre en el editor desde los
-  ajustes de la plantilla. No está en el menú Publicar ni se ofrece tras la
-  primera publicación.
-- No hay Notas ni flujo de edición de widgets globales.
 - No se reproducen las rutas REST del complemento de pago para los envíos de
   formularios. Las rutas de OpenBuilder están en `openbuilder/v1/submissions`.
 - Las acciones de email marketing están cubiertas por pruebas con respuestas

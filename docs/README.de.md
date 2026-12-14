@@ -106,10 +106,6 @@ Der Weg zurück ist jederzeit möglich, weil nichts umgewandelt wird.
 
 ## Bekannte Lücken
 
-- Der Bedingungsdialog einer Vorlage öffnet sich im Editor über die
-  Einstellungen der Vorlage. Er steht nicht im Veröffentlichen-Menü und wird
-  nach dem ersten Veröffentlichen nicht automatisch angeboten.
-- Keine Notizen und kein Ablauf zum Bearbeiten globaler Widgets.
 - Die REST-Pfade der kostenpflichtigen Erweiterung für Einsendungen werden
   nicht nachgebildet. Die Routen von OpenBuilder liegen unter
   `openbuilder/v1/submissions`.

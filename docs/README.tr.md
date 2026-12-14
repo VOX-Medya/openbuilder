@@ -101,9 +101,6 @@ Hiçbir şey dönüştürülmediği için istediğiniz zaman geri dönebilirsini
 
 ## Bilinen eksikler
 
-- Bir şablonun koşul penceresi editörde şablonun ayarlarından açılır. Yayımla
-  menüsünde yer almaz ve ilk yayımlamadan sonra kendiliğinden sunulmaz.
-- Notlar ve genel bileşen düzenleme akışı yok.
 - Ücretli eklentinin form kayıtları için kendi REST yolları sunulmuyor.
   OpenBuilder'ın uçları `openbuilder/v1/submissions` altındadır.
 - E-posta pazarlama eylemleri, servis yanıtlarının taklit edildiği testlerle

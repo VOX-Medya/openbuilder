@@ -99,10 +99,6 @@ You can switch back at any time, because nothing is converted.
 
 ## Known gaps
 
-- The conditions dialog of a template opens from the template's settings in
-  the editor. It is not in the Publish menu and is not offered after the first
-  publish.
-- No Notes and no global widget editing flow.
 - The premium add-on's own REST paths for form submissions are not mirrored.
   OpenBuilder's routes are under `openbuilder/v1/submissions`.
 - The email marketing actions are covered by tests with simulated service
