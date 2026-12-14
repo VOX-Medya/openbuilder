@@ -113,7 +113,7 @@ function popups() {
 
 function editor() {
 	const toasts = [];
-	let initHandler = null;
+	const initHandlers = [];
 	let activated = null;
 	const answer = { value: null };
 	const settings = { get: () => '', on: () => {}, set: () => {} };
@@ -121,7 +121,7 @@ function editor() {
 	const jquery = ( target ) => ( {
 		on: ( type, handler ) => {
 			if ( 'elementor:init' === type ) {
-				initHandler = handler;
+				initHandlers.push( handler );
 			}
 		},
 	} );
@@ -147,7 +147,7 @@ function editor() {
 	};
 	sandbox.jQuery = jquery;
 	load( 'forms-editor.js', sandbox );
-	initHandler();
+	initHandlers.forEach( ( handler ) => handler() );
 
 	const open = ( value ) => {
 		answer.value = value;

@@ -306,6 +306,9 @@
 	}
 
 	$( window ).on( 'elementor:init', function () {
+		if ( ! window.elementor || 'function' !== typeof window.elementor.on ) {
+			return;
+		}
 		window.elementor.on( 'preview:loaded', function () {
 			var frame = window.elementor.$preview && window.elementor.$preview[ 0 ] ? window.elementor.$preview[ 0 ].contentWindow : null;
 			if ( ! frame || ! frame.elementorFrontend ) {
