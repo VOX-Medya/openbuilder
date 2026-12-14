@@ -29,8 +29,10 @@
 	}
 
 	// Overlay animations: "out" uncovers the page, "in" covers it.
+	// White like the premium add-on's overlay when no background colour is printed for it (the kit's
+	// background type may be saved empty); the kit's ".elementor-kit-N e-page-transition" rule wins otherwise.
 	var OVERLAY_CSS = [
-		NAME + '{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;pointer-events:none}',
+		NAME + '{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;pointer-events:none;background:#fff}',
 		NAME + '.' + CLASS_ENTERING + '{pointer-events:auto}',
 		// Longhands, never the shorthand: with an unset variable `none 1500ms forwards`
 		// makes Chrome read `forwards` as the animation name and the overlay never ends.
