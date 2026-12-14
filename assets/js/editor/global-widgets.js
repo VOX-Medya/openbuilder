@@ -2,7 +2,9 @@
  * Global widgets in the editor: "Save as a global" in a widget's context menu, the Global tab of the
  * elements panel and inserting a saved global widget. Same behaviour, command names and data command as
  * Elementor Pro's global-widget module ($e namespace `document/global`, endpoint `global-widget/templates`).
- * Editing a global widget in one place and unlinking an instance are not part of this file yet.
+ * Editing a global widget in one place (every change to an instance updates the other instances at once, and
+ * the shared template is saved with the page), the locked panel page of an instance and unlinking one instance
+ * mirror Pro's `document/global` commands: `unlink`, the internal `save-templates` and the settings hooks.
  */
 ( function () {
 	'use strict';
@@ -26,6 +28,26 @@
 
 		cacheKey( id ) {
 			return CACHE_ROOT + id;
+		},
+
+		/**
+		 * The real widget type of a global widget template (an instance saved on the server reads `global`).
+		 *
+		 * @param {number|string} id    Template ID.
+		 * @param {string}        [own] Widget type the instance reports.
+		 * @return {string|undefined} Widget type.
+		 */
+		templateWidgetType( id, own ) {
+			const listed = settings.widget_templates && settings.widget_templates[ id ];
+			if ( listed && listed.widgetType ) {
+				return listed.widgetType;
+			}
+			const component = window.$e.components.get( 'document/global' );
+			const cached = component ? window.$e.data.getCache( component, this.cacheKey( id ) ) : null;
+			if ( cached && cached.widgetType && 'global' !== cached.widgetType ) {
+				return cached.widgetType;
+			}
+			return 'global' !== own ? own : undefined;
 		},
 
 		addGlobalWidget( templateId, templateData ) {
@@ -69,6 +91,14 @@
 
 					addInlineEditingAttributes() {}
 
+					unlink() {
+						window.$e.run( 'document/global/unlink', { container: this.getContainer() } );
+					}
+
+					onEditRequest() {
+						window.$e.route( 'panel/editor/global', { view: this } );
+					}
+
 					getContextMenuGroups() {
 						return super.getContextMenuGroups().filter( ( group ) => 'save' !== group.name );
 					}
@@ -103,6 +133,18 @@
 			if ( ! this.Model ) {
 				const ElementModel = window.elementor.modules.elements.models.Element;
 				this.Model = class extends ElementModel {
+					initialize( ...args ) {
+						// A saved instance reports `global`: the editor works with the real widget type (its controls),
+						// like an instance linked in this session. The server turns it back into `global` on save.
+						if ( 'global' === this.get( 'widgetType' ) ) {
+							const type = globalWidgets.templateWidgetType( this.get( 'templateID' ) ) || this.get( 'originalWidgetType' );
+							if ( type && 'global' !== type ) {
+								this.set( 'widgetType', type, { silent: true } );
+							}
+						}
+						super.initialize( ...args );
+					}
+
 					initSettings() {
 						if ( window.$e.commands.is( 'document/elements/create' ) ) {
 							this.initSettingsFromTemplate();
@@ -127,6 +169,85 @@
 				};
 			}
 			return this.Model;
+		},
+
+		/**
+		 * Whether the current user may change the shared definition of a template.
+		 *
+		 * @param {number|string} id Template ID.
+		 * @return {boolean} True if the user may.
+		 */
+		canEditTemplate( id ) {
+			const ids = settings.editable_ids;
+			return ! Array.isArray( ids ) || ids.map( Number ).includes( parseInt( id ) );
+		},
+
+		/**
+		 * The locked panel page of an instance: Edit (selects it for real editing) and Unlink.
+		 */
+		addPanelPage() {
+			const Marionette = window.Marionette;
+			const PanelPage = Marionette.ItemView.extend( {
+				id: 'elementor-panel-global-widget',
+				template: '#tmpl-elementor-panel-global-widget',
+				ui: {
+					editButton: '#elementor-global-widget-locked-edit .elementor-button',
+					unlinkButton: '#elementor-global-widget-locked-unlink .elementor-button',
+					loading: '#elementor-global-widget-loading',
+				},
+				events: {
+					'click @ui.editButton': 'onEditButtonClick',
+					'click @ui.unlinkButton': 'onUnlinkButtonClick',
+				},
+				initialize() {
+					let dialog;
+					this.getUnlinkDialog = () => {
+						if ( ! dialog ) {
+							dialog = this.buildUnlinkDialog();
+						}
+						return dialog;
+					};
+				},
+				onRender() {
+					const view = this.getOption( 'editedView' );
+					if ( view && ! globalWidgets.canEditTemplate( view.model.get( 'templateID' ) ) ) {
+						this.$el.find( '#elementor-global-widget-locked-edit' ).remove();
+					}
+				},
+				buildUnlinkDialog() {
+					const self = this;
+					return window.elementorCommon.dialogsManager.createWidget( 'confirm', {
+						id: 'elementor-global-widget-unlink-dialog',
+						headerMessage: __( 'Unlink Widget', 'openbuilder' ),
+						message: __( "This will make the widget stop being global. It'll be reverted into being just a regular widget.", 'openbuilder' ),
+						position: { my: 'center center', at: 'center center' },
+						strings: {
+							confirm: __( 'Unlink', 'openbuilder' ),
+							cancel: __( 'Cancel', 'openbuilder' ),
+						},
+						onConfirm() {
+							self.getOption( 'editedView' ).unlink();
+						},
+					} );
+				},
+				onEditButtonClick() {
+					window.$e.run( 'document/elements/select', { container: this.getOption( 'editedView' ).getContainer() } );
+				},
+				onUnlinkButtonClick() {
+					this.getUnlinkDialog().show();
+				},
+			} );
+			window.elementor.getPanelView().addPage( 'globalWidget', { view: PanelPage } );
+		},
+
+		onPreviewLoaded( isFirst ) {
+			if ( ! isFirst ) {
+				return;
+			}
+			this.addPanelPage();
+			window.$e.routes.register( 'panel/editor', 'global', ( args ) => {
+				window.elementor.getPanelView().setPage( 'globalWidget', __( 'Global Editing', 'openbuilder' ), { editedView: args.view } );
+			} );
 		},
 
 		registerTemplateType() {
@@ -215,7 +336,7 @@
 				this.requireArgumentConstructor( 'data', Object, args );
 				const { containers = [ args.container ] } = args;
 				containers.forEach( ( container ) => {
-					if ( 'global' === container.model.get( 'widgetType' ) ) {
+					if ( 'global' === container.model.get( 'widgetType' ) || container.model.get( 'templateID' ) ) {
 						throw Error( `Invalid container, id: '${ container.id }' is already global.` );
 					}
 				} );
@@ -257,6 +378,130 @@
 		}
 
 		/**
+		 * Turns an instance back into a regular widget that keeps its current settings. Undoable.
+		 */
+		class Unlink extends $e.modules.editor.document.CommandHistoryBase {
+			validateArgs( args ) {
+				this.requireContainer( args );
+			}
+
+			getHistory( args ) {
+				const { containers = [ args.container ] } = args;
+				return {
+					title: window.elementor.helpers.getModelLabel( containers[ 0 ].model ),
+					type: __( 'Unlink Widget', 'openbuilder' ),
+				};
+			}
+
+			apply( args ) {
+				const { containers = [ args.container ] } = args;
+				// The instance already holds the settings it shows (including edits not saved yet).
+				containers.forEach( ( container ) => {
+					const model = container.model;
+					const id = model.get( 'templateID' );
+					const cached = $e.data.getCache( this.component, globalWidgets.cacheKey( id ) ) || {};
+					const original = model.get( 'originalWidgetType' );
+					const widgetType = globalWidgets.templateWidgetType( id, model.get( 'widgetType' ) ) || original || cached.widgetType;
+					const helpers = window.elementorCommon.helpers;
+
+					$e.run( 'document/elements/create', {
+						container: container.parent,
+						model: {
+							id: helpers.getUniqueId(),
+							elType: 'widget',
+							widgetType,
+							settings: helpers.cloneObject( model.get( 'settings' ).attributes ),
+							defaultEditSettings: helpers.cloneObject( model.get( 'editSettings' ).attributes ),
+						},
+						options: { at: model.collection.indexOf( model ), edit: true },
+					} );
+					$e.run( 'document/elements/delete', { container } );
+					this.keepPendingChangeOfTemplate( id, container );
+				} );
+			}
+
+			/**
+			 * An unsaved shared edit made on the unlinked instance must still be saved from another instance
+			 * of the same template (the unlinked container is gone); without one there is nothing left to save.
+			 *
+			 * @param {number|string}                  id      Template ID.
+			 * @param {elementorModules.editor.Container} removed The unlinked container.
+			 */
+			keepPendingChangeOfTemplate( id, removed ) {
+				const changed = this.component.changedContainersId;
+				if ( changed[ id ] !== removed.id ) {
+					return;
+				}
+				let other = null;
+				window.elementor.getPreviewContainer().forEachChildrenRecursive( ( container ) => {
+					if ( ! other && container !== removed && parseInt( container.model.get( 'templateID' ) ) === parseInt( id ) ) {
+						other = container;
+					}
+				} );
+				if ( other ) {
+					changed[ id ] = other.id;
+				} else {
+					delete changed[ id ];
+				}
+			}
+		}
+
+		/**
+		 * Internal command `document/global/save-templates`: saves the shared definition of every global widget
+		 * changed since the last save (the template element is rebuilt from the instance that was edited).
+		 */
+		class SaveTemplates extends $e.modules.CommandInternalBase {
+			apply() {
+				const models = this.getCurrentTemplatesModels( this.component.changedContainersId );
+				if ( ! models.length ) {
+					// Nothing the user may save (for instance a template of another author).
+					this.component.changedContainersId = {};
+					return undefined;
+				}
+				return new Promise( ( resolve, reject ) => {
+					window.elementorCommon.ajax.addRequest( 'update_templates', {
+						data: {
+							templates: models.map( ( model ) => ( {
+								id: model.get( 'id' ),
+								content: JSON.stringify( [ model.toJSON() ] ),
+								source: 'local',
+								type: 'widget',
+							} ) ),
+						},
+						error: reject,
+						success: () => {
+							// The cache must hold what was saved, or the next instance would start from older data.
+							this.component.changedContainersId = {};
+							models.forEach( ( model ) => {
+								$e.data.setCache( this.component, globalWidgets.cacheKey( model.id ), {}, { settings: model.get( 'settings' ) } );
+							} );
+							resolve( models );
+						},
+					} );
+				} );
+			}
+
+			getCurrentTemplatesModels( changedContainersId ) {
+				const models = [];
+				Object.entries( changedContainersId ).forEach( ( [ templateID, containerId ] ) => {
+					const container = window.elementor.getContainer( containerId );
+					if ( ! container || ! globalWidgets.canEditTemplate( templateID ) ) {
+						return;
+					}
+					const cached = $e.data.getCache( this.component, globalWidgets.cacheKey( templateID ) ) || {};
+					models.push( new window.Backbone.Model( {
+						id: templateID,
+						elType: 'widget',
+						widgetType: globalWidgets.templateWidgetType( templateID, container.model.get( 'widgetType' ) ) || cached.widgetType || container.model.get( 'originalWidgetType' ),
+						settings: container.settings.toJSON( { remove: 'default' } ),
+						templateID,
+					} ) );
+				} );
+				return models;
+			}
+		}
+
+		/**
 		 * Data command `document/global/templates`: the template elements from `global-widget/templates`.
 		 */
 		class Templates extends $e.modules.CommandData {
@@ -268,6 +513,138 @@
 				$e.data.deleteCache( this.component, 'document/global/global-widget/templates', args.query );
 				Object.entries( result.data ).forEach( ( [ templateID, data ] ) => {
 					$e.data.setCache( this.component, globalWidgets.cacheKey( templateID ), {}, data );
+				} );
+			}
+		}
+
+		/**
+		 * Remembers which global widget instance changed last, so the template can be saved from it and
+		 * the other instances follow.
+		 */
+		class PrepareUpdate extends $e.modules.hookData.After {
+			getConditions( args ) {
+				const { containers = [ args.container ] } = args;
+				return containers.some( ( container ) => container.renderer && container.renderer.model.get( 'templateID' ) );
+			}
+
+			apply( args ) {
+				const { containers = [ args.container ] } = args;
+				const component = $e.components.get( 'document/global' );
+				const changed = containers.filter( ( container ) => container.renderer && container.renderer.model.get( 'templateID' ) );
+				component.lastChangedContainers = changed.map( ( container ) => container.renderer );
+				changed.forEach( ( container ) => {
+					component.changedContainersId[ container.renderer.model.get( 'templateID' ) ] = container.renderer.id;
+				} );
+			}
+		}
+
+		class PrepareUpdateElementSetSettings extends PrepareUpdate {
+			getCommand() {
+				return 'document/elements/set-settings';
+			}
+
+			getId() {
+				return 'openbuilder-global-widget-prepare-update-element-set-settings';
+			}
+		}
+
+		class PrepareUpdateRepeaterInsert extends PrepareUpdate {
+			getCommand() {
+				return 'document/repeater/insert';
+			}
+
+			getId() {
+				return 'openbuilder-global-widget-prepare-update-repeater-insert';
+			}
+		}
+
+		class PrepareUpdateRepeaterRemove extends PrepareUpdate {
+			getCommand() {
+				return 'document/repeater/remove';
+			}
+
+			getId() {
+				return 'openbuilder-global-widget-prepare-update-repeater-remove';
+			}
+		}
+
+		/**
+		 * After the history item of a change is closed: the other instances of the template follow it.
+		 */
+		class DoUpdate extends $e.modules.hookData.After {
+			getCommand() {
+				return 'document/history/end-log';
+			}
+
+			getId() {
+				return 'openbuilder-global-widget-do-update';
+			}
+
+			getConditions() {
+				return $e.components.get( 'document/global' ).lastChangedContainers;
+			}
+
+			apply() {
+				const component = $e.components.get( 'document/global' );
+				component.lastChangedContainers.forEach( ( container ) => component.updateGlobalsRecursive( container ) );
+				component.lastChangedContainers = null;
+			}
+		}
+
+		/**
+		 * Undo and redo run `set-settings` with history off: the other instances follow those too.
+		 */
+		class HistoryUpdate extends $e.modules.hookUI.After {
+			getCommand() {
+				return 'document/elements/set-settings';
+			}
+
+			getId() {
+				return 'openbuilder-global-widget-history-update';
+			}
+
+			getContainerType() {
+				return 'widget';
+			}
+
+			getConditions( args ) {
+				const { containers = [ args.container ] } = args;
+				return ! window.elementor.documents.getCurrent().history.getActive() && containers.some( ( container ) => container.model.get( 'templateID' ) );
+			}
+
+			apply( args ) {
+				const { containers = [ args.container ] } = args;
+				containers.forEach( ( container ) => $e.components.get( 'document/global' ).updateGlobalsRecursive( container ) );
+			}
+		}
+
+		/**
+		 * After a page is saved as published or private: saves the changed shared definitions. Drafts leave the
+		 * shared template alone. A failed template save keeps the changes pending, so the next save tries again.
+		 */
+		class SaveTemplatesAfterSave extends $e.modules.hookData.After {
+			getCommand() {
+				return 'document/save/save';
+			}
+
+			getId() {
+				return 'openbuilder-global-widget-save-templates';
+			}
+
+			getConditions( args ) {
+				if ( ! Object.keys( $e.components.get( 'document/global' ).changedContainersId ).length ) {
+					return false;
+				}
+				const { document = window.elementor.documents.getCurrent() } = args;
+				return document.config.panel.has_elements && args.status && -1 !== [ 'private', 'publish' ].indexOf( args.status );
+			}
+
+			apply() {
+				return Promise.resolve( $e.internal( 'document/global/save-templates' ) ).catch( ( error ) => {
+					const message = error && error.message ? error.message : __( 'The global widget could not be saved.', 'openbuilder' );
+					window.elementor.notifications.showToast( { message } );
+					// The page itself is saved, the shared template is not: keep Update enabled so the next save retries.
+					$e.internal( 'document/save/set-is-modified', { status: true } );
 				} );
 			}
 		}
@@ -312,7 +689,7 @@
 				$e.data.setCache( this.component, globalWidgets.cacheKey( id ), {}, {
 					id: container.model.get( 'templateID' ),
 					elType: 'widget',
-					widgetType: container.model.get( 'widgetType' ),
+					widgetType: globalWidgets.templateWidgetType( id, container.model.get( 'widgetType' ) ) || container.model.get( 'widgetType' ),
 					settings: container.settings.toJSON( { remove: 'default' } ),
 					templateID: container.model.get( 'templateID' ),
 				} );
@@ -325,6 +702,10 @@
 				super( ...args );
 				// Templates the page does not use: loaded when the Global tab opens.
 				this.notLoadedTemplatesIds = [];
+				// Instances changed last (for the other instances to follow) and, per template ID, the container
+				// to save the template from on the next page save.
+				this.lastChangedContainers = null;
+				this.changedContainersId = {};
 			}
 
 			registerAPI() {
@@ -341,7 +722,11 @@
 			}
 
 			defaultCommands() {
-				return this.importCommands( { Link } );
+				return this.importCommands( { Link, Unlink } );
+			}
+
+			defaultCommandsInternal() {
+				return this.importCommands( { SaveTemplates } );
 			}
 
 			defaultData() {
@@ -349,7 +734,41 @@
 			}
 
 			defaultHooks() {
-				return this.importHooks( { LoadTemplates } );
+				return this.importHooks( {
+					LoadTemplates,
+					PrepareUpdateElementSetSettings,
+					PrepareUpdateRepeaterInsert,
+					PrepareUpdateRepeaterRemove,
+					DoUpdate,
+					HistoryUpdate,
+					SaveTemplates: SaveTemplatesAfterSave,
+				} );
+			}
+
+			/**
+			 * Makes every other instance of the edited template take the settings of the edited one. Each
+			 * Backbone model is updated (not only the settings), so a change that only lives in an unsaved
+			 * draft is not lost on the other instances.
+			 *
+			 * @param {Object} targetContainer The container that changed.
+			 */
+			updateGlobalsRecursive( targetContainer ) {
+				const modelsToUpdate = [ 'dynamic', 'globals', 'settings' ];
+				window.elementor.getPreviewContainer().forEachChildrenRecursive( ( container ) => {
+					if ( targetContainer === container || parseInt( container.model.get( 'templateID' ) ) !== parseInt( targetContainer.model.get( 'templateID' ) ) ) {
+						return;
+					}
+					modelsToUpdate.forEach( ( modelName ) => {
+						const model = targetContainer[ modelName ];
+						if ( model instanceof window.Backbone.Model ) {
+							const accordingTo = 'settings' === modelName ? targetContainer.settings.attributes : model.changed;
+							Object.entries( accordingTo ).forEach( ( [ key, setting ] ) => {
+								container[ modelName ].set( key, setting );
+							} );
+						}
+					} );
+					container.render();
+				} );
 			}
 
 			onRoutePanelElementsGlobal() {
@@ -369,6 +788,7 @@
 		window.elementor.on( 'panel:init', () => {
 			window.elementor.hooks.addFilter( 'panel/elements/regionViews', globalWidgets.filterRegionViews.bind( globalWidgets ) );
 		} );
+		window.elementor.on( 'preview:loaded', globalWidgets.onPreviewLoaded.bind( globalWidgets ) );
 		globalWidgets.registerTemplateType();
 		globalWidgets.setWidgetContextMenuSaveAction();
 		globalWidgets.setWidgetType();

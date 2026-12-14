@@ -16,3 +16,79 @@
 #elementor-global-templates {
 	min-height: 40px;
 }
+
+#elementor-global-templates .elementor-element {
+	position: relative;
+}
+
+#elementor-global-templates .elementor-element::before {
+	position: absolute;
+	inset-block-start: 5px;
+	inset-inline-start: 5px;
+	font-family: eicons;
+	font-size: 10px;
+	content: "\e91f";
+}
+
+#elementor-global-templates .elementor-element:hover::before {
+	color: var(--e-a-color-global);
+}
+
+/* Locked panel page of a global widget instance: Edit and Unlink. */
+#elementor-panel-global-widget {
+	height: 100%;
+}
+
+#elementor-panel-global-widget > * {
+	background-color: var(--e-a-bg-default);
+}
+
+#elementor-global-widget-locked-header {
+	border-block-end: var(--e-a-border);
+}
+
+#elementor-global-widget-locked-header.elementor-nerd-box {
+	padding: 40px 25px;
+}
+
+#elementor-global-widget-locked-header.elementor-nerd-box .elementor-nerd-box-icon {
+	margin-block-start: 20px;
+}
+
+#elementor-global-widget-locked-tools {
+	margin-block-start: 15px;
+	padding: 0 20px;
+}
+
+.elementor-global-widget-locked-tool {
+	display: flex;
+	align-items: center;
+	padding: 20px 0;
+}
+
+.elementor-global-widget-locked-tool .elementor-button {
+	min-width: 70px;
+}
+
+.elementor-global-widget-locked-tool-description {
+	flex-grow: 1;
+}
+
+#elementor-global-widget-locked-unlink {
+	border-block-start: var(--e-a-border);
+}
+
+#elementor-global-widget-loading {
+	position: absolute;
+	inset: 0;
+	align-items: center;
+	justify-content: center;
+}
+
+#elementor-global-widget-loading:not(.elementor-hidden) {
+	display: flex;
+}
+
+#elementor-global-widget-loading i {
+	font-size: 50px;
+}

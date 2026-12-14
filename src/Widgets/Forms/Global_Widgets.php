@@ -42,6 +42,7 @@ class Global_Widgets {
 		add_filter( 'elementor/utils/is_post_support', array( $this, 'hide_from_library_screens' ), 10, 3 );
 		add_filter( 'elementor/template_library/is_template_supports_export', array( $this, 'no_export' ), 10, 2 );
 		add_filter( 'elementor/document/save/data', array( $this, 'mark_global_elements' ), 10, 2 );
+		add_filter( 'elementor/document/save/data', array( $this, 'clean_widget_template_data' ), 5, 2 );
 
 		// Pro's own module serves the editor side when it is active.
 		if ( ! defined( 'ELEMENTOR_PRO_VERSION' ) ) {
@@ -120,11 +121,42 @@ class Global_Widgets {
 		if ( ! self::is_widget_template( $post->ID ) ) {
 			return false;
 		}
-		if ( current_user_can( 'edit_post', $post->ID ) ) {
+		if ( self::current_user_can_edit( $post->ID ) ) {
 			return true;
 		}
 
 		return 'publish' === $post->post_status && ! post_password_required( $post );
+	}
+
+	/**
+	 * Whether the current user may edit a global widget template.
+	 *
+	 * Elementor strips `edit_post` of non-editable documents on `post.php` (the
+	 * editor page itself) because they have no screen of their own, and a
+	 * global widget is one of them; the plain WordPress meta capability is
+	 * asked here instead, so the answer is the same on the editor page, in
+	 * REST and in AJAX.
+	 *
+	 * @param int|string $template_id Template post ID.
+	 * @return bool
+	 */
+	public static function current_user_can_edit( $template_id ) {
+		$template_id = absint( $template_id );
+		if ( ! $template_id ) {
+			return false;
+		}
+
+		$documents = \Elementor\Plugin::$instance->documents;
+		$priority  = has_filter( 'user_has_cap', array( $documents, 'remove_user_edit_cap' ) );
+		if ( false !== $priority ) {
+			remove_filter( 'user_has_cap', array( $documents, 'remove_user_edit_cap' ), $priority );
+		}
+		$can = current_user_can( 'edit_post', $template_id );
+		if ( false !== $priority ) {
+			add_filter( 'user_has_cap', array( $documents, 'remove_user_edit_cap' ), $priority, 3 );
+		}
+
+		return $can;
 	}
 
 	/**
@@ -265,11 +297,30 @@ class Global_Widgets {
 			'window.openBuilderGlobalWidgets = ' . wp_json_encode(
 				array(
 					'widget_templates' => (object) $this->catalog,
+					'editable_ids'     => $this->get_editable_ids( array_keys( $this->catalog ) ),
 					'can_create'       => self::current_user_can_create(),
 				)
 			) . ';',
 			'before'
 		);
+	}
+
+	/**
+	 * Which of the given global widget templates the current user may change
+	 * (the editor offers "Edit" on a global widget instance only for these;
+	 * the server checks `edit_post` again when the template is saved).
+	 *
+	 * @param int[] $ids Template IDs.
+	 * @return int[]
+	 */
+	public function get_editable_ids( array $ids ) {
+		$editable = array();
+		foreach ( $ids as $id ) {
+			if ( self::current_user_can_edit( $id ) ) {
+				$editable[] = absint( $id );
+			}
+		}
+		return $editable;
 	}
 
 	/**
@@ -285,7 +336,25 @@ class Global_Widgets {
 	 * @return string
 	 */
 	public function get_panel_templates_html() {
-		$html  = '<script type="text/template" id="tmpl-elementor-panel-global-widget-no-templates">';
+		$html  = '<script type="text/template" id="tmpl-elementor-panel-global-widget">';
+		$html .= '<div id="elementor-global-widget-locked-header" class="elementor-nerd-box elementor-panel-nerd-box">';
+		$html .= '<img class="elementor-nerd-box-icon" src="' . esc_url( ELEMENTOR_ASSETS_URL . 'images/information.svg' ) . '" alt="" loading="lazy" />';
+		$html .= '<div class="elementor-nerd-box-title elementor-panel-nerd-box-title">' . esc_html__( 'Your Global Widget is locked', 'openbuilder' ) . '</div>';
+		$html .= '<div class="elementor-nerd-box-message elementor-panel-nerd-box-message">' . esc_html__( 'Edit this global widget to simultaneously update every place you used it, or unlink it so it gets back to being regular widget.', 'openbuilder' ) . '</div>';
+		$html .= '</div>';
+		$html .= '<div id="elementor-global-widget-locked-tools">';
+		$html .= '<div id="elementor-global-widget-locked-edit" class="elementor-global-widget-locked-tool">';
+		$html .= '<div class="elementor-global-widget-locked-tool-description">' . esc_html__( 'Edit global widget', 'openbuilder' ) . '</div>';
+		$html .= '<button type="button" class="elementor-button">' . esc_html__( 'Edit', 'openbuilder' ) . '</button>';
+		$html .= '</div>';
+		$html .= '<div id="elementor-global-widget-locked-unlink" class="elementor-global-widget-locked-tool">';
+		$html .= '<div class="elementor-global-widget-locked-tool-description">' . esc_html__( 'Unlink from global', 'openbuilder' ) . '</div>';
+		$html .= '<button type="button" class="elementor-button elementor-button-danger">' . esc_html__( 'Unlink', 'openbuilder' ) . '</button>';
+		$html .= '</div>';
+		$html .= '</div>';
+		$html .= '<div id="elementor-global-widget-loading" class="elementor-hidden"><i class="eicon-loading eicon-animation-spin" aria-hidden="true"></i><span class="elementor-screen-only">' . esc_html__( 'Loading', 'openbuilder' ) . '</span></div>';
+		$html .= '</script>';
+		$html .= '<script type="text/template" id="tmpl-elementor-panel-global-widget-no-templates">';
 		$html .= '<img src="' . esc_url( ELEMENTOR_ASSETS_URL . 'images/information.svg' ) . '" alt="" loading="lazy" />';
 		$html .= '<div class="elementor-nerd-box-title elementor-panel-nerd-box-title">' . esc_html__( 'Save Your First Global Widget', 'openbuilder' ) . '</div>';
 		$html .= '<div class="elementor-nerd-box-message elementor-panel-nerd-box-message">' . esc_html__( 'Save a widget as global, then add it to multiple areas. All areas will be editable from one single place.', 'openbuilder' ) . '</div>';
@@ -301,19 +370,67 @@ class Global_Widgets {
 	}
 
 	/**
-	 * Clears the CSS of pages that use an updated global widget.
+	 * Clears the CSS and the rendered-element cache of the pages that use an
+	 * updated global widget, so they show the new shared definition at once.
+	 *
+	 * The `type` of the request is not trusted: the template itself must be a
+	 * global widget, otherwise a request could clear the cache of any page.
 	 *
 	 * @param int   $template_id Template.
 	 * @param array $data        Template data.
 	 */
 	public function on_template_update( $template_id, $data ) {
-		if ( self::TEMPLATE_TYPE !== $data['type'] ) {
+		unset( $data );
+		$template_id = absint( $template_id );
+		if ( ! $template_id || ! self::is_widget_template( $template_id ) ) {
 			return;
 		}
 		$posts = get_post_meta( $template_id, self::INCLUDED_POSTS_META_KEY, true );
 		foreach ( array_keys( (array) $posts ) as $post_id ) {
+			$post_id = absint( $post_id );
+			if ( ! $post_id ) {
+				continue;
+			}
 			delete_post_meta( $post_id, '_elementor_css' );
+			delete_post_meta( $post_id, \Elementor\Core\Base\Document::CACHE_META_KEY );
 		}
+	}
+
+	/**
+	 * Keeps the shared definition of a global widget valid when it is saved
+	 * (the editor saves it from every page that edits one of its instances).
+	 *
+	 * The document must hold exactly one widget element of the widget type the
+	 * template was created for, without nested elements or a `templateID` of
+	 * its own: otherwise the update is dropped and the stored definition stays
+	 * as it was, so one bad request cannot break every page that uses it.
+	 *
+	 * @param array                         $data     Document data.
+	 * @param \Elementor\Core\Base\Document $document Document.
+	 * @return array
+	 */
+	public function clean_widget_template_data( $data, $document ) {
+		if ( ! $document instanceof Widget_Document || ! is_array( $data ) || ! isset( $data['elements'] ) ) {
+			return $data;
+		}
+
+		$element = is_array( $data['elements'] ) && isset( $data['elements'][0] ) && is_array( $data['elements'][0] ) ? $data['elements'][0] : null;
+		$type    = (string) get_post_meta( $document->get_main_id(), self::WIDGET_TYPE_META_KEY, true );
+
+		$valid = $element
+			&& isset( $element['elType'] ) && 'widget' === $element['elType']
+			&& ! empty( $element['widgetType'] ) && is_string( $element['widgetType'] )
+			&& ( '' === $type || $type === $element['widgetType'] );
+		if ( ! $valid ) {
+			unset( $data['elements'] );
+			return $data;
+		}
+
+		unset( $element['templateID'], $element['originalWidgetType'] );
+		$element['elements'] = array();
+		$element['settings'] = isset( $element['settings'] ) && is_array( $element['settings'] ) ? $element['settings'] : array();
+		$data['elements']    = array( $element );
+		return $data;
 	}
 
 	/**
