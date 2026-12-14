@@ -5,8 +5,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OpenBuilder 0.9.0\n"
 "Report-Msgid-Bugs-To: https://github.com/VOX-Medya/openbuilder/issues\n"
-"POT-Creation-Date: 2026-12-14T20:06:53+00:00\n"
-"PO-Revision-Date: 2026-12-14T20:10:19+00:00\n"
+"POT-Creation-Date: 2026-12-14T20:21:40+00:00\n"
+"PO-Revision-Date: 2026-12-14T20:21:45+00:00\n"
 "Last-Translator: Machine-assisted translation\n"
 "Language-Team: German\n"
 "Language: de_DE\n"
@@ -940,8 +940,8 @@ msgstr "HTML entfernen"
 msgid "Letter case"
 msgstr "Groß-/Kleinschreibung"
 
-#: src/DynamicTags/Advanced_Output.php:45 src/ThemeBuilder/Module.php:293
-#: src/ThemeBuilder/Module.php:305 src/ThemeBuilder/Widgets/Site_Logo.php:91
+#: src/DynamicTags/Advanced_Output.php:45 src/ThemeBuilder/Module.php:294
+#: src/ThemeBuilder/Module.php:306 src/ThemeBuilder/Widgets/Site_Logo.php:91
 #: src/ThemeBuilder/Widgets/Site_Logo.php:105
 #: src/Widgets/Atomic/Carousel/Carousel.php:154
 #: src/Widgets/Atomic/Carousel/Carousel.php:175
@@ -1642,7 +1642,7 @@ msgid "Title"
 msgstr ""
 
 #: src/Library/Sidebar_Widget.php:107 src/Library/Widgets/Template.php:35
-#: src/Library/Widgets/Template.php:72
+#: src/Library/Widgets/Template.php:72 assets/js/editor/document-handles.js:73
 msgid "Template"
 msgstr ""
 
@@ -2248,12 +2248,12 @@ msgstr ""
 "Seiten, Container und andere gespeicherte Templates aus der Template-"
 "Bibliothek, mit Ausnahme von Theme-Templates."
 
-#: src/ThemeBuilder/Module.php:278
+#: src/ThemeBuilder/Module.php:279
 msgid "Instances"
 msgstr ""
 
 #. translators: %s: condition label, such as "Page: Sample".
-#: src/ThemeBuilder/Module.php:298
+#: src/ThemeBuilder/Module.php:299
 #: src/Widgets/Effects/Custom_Code_Admin.php:271
 #, php-format
 msgid "Exclude: %s"
@@ -21843,6 +21843,11 @@ msgstr "Felder werden geladen"
 #: assets/js/editor/atomic-mailchimp.js:426
 msgid "This audience has no fields to map."
 msgstr "Diese Zielgruppe hat keine Felder zum Zuordnen."
+
+#. translators: %s: Template name, for example "Section".
+#: assets/js/editor/document-handles.js:38
+msgid "Edit %s"
+msgstr "%s bearbeiten"
 
 #: assets/js/editor/global-widgets.js:111
 msgid "global"

@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-14T20:10:16+00:00\n"
+"POT-Creation-Date: 2026-12-14T20:21:40+00:00\n"
 "Project-Id-Version: OpenBuilder 0.9.0\n"
 "Report-Msgid-Bugs-To: https://github.com/VOX-Medya/openbuilder/issues\n"
 "X-Domain: openbuilder\n"
@@ -914,8 +914,8 @@ msgid "Letter case"
 msgstr ""
 
 #: src/DynamicTags/Advanced_Output.php:45
-#: src/ThemeBuilder/Module.php:293
-#: src/ThemeBuilder/Module.php:305
+#: src/ThemeBuilder/Module.php:294
+#: src/ThemeBuilder/Module.php:306
 #: src/ThemeBuilder/Widgets/Site_Logo.php:91
 #: src/ThemeBuilder/Widgets/Site_Logo.php:105
 #: src/Widgets/Atomic/Carousel/Carousel.php:154
@@ -1668,6 +1668,7 @@ msgstr ""
 #: src/Library/Sidebar_Widget.php:107
 #: src/Library/Widgets/Template.php:35
 #: src/Library/Widgets/Template.php:72
+#: assets/js/editor/document-handles.js:73
 msgid "Template"
 msgstr ""
 
@@ -2195,12 +2196,12 @@ msgstr ""
 msgid "Pages, containers and other saved templates from the template library, apart from theme templates."
 msgstr ""
 
-#: src/ThemeBuilder/Module.php:278
+#: src/ThemeBuilder/Module.php:279
 msgid "Instances"
 msgstr ""
 
 #. translators: %s: condition label, such as "Page: Sample".
-#: src/ThemeBuilder/Module.php:298
+#: src/ThemeBuilder/Module.php:299
 #: src/Widgets/Effects/Custom_Code_Admin.php:271
 #, php-format
 msgid "Exclude: %s"
@@ -21751,6 +21752,12 @@ msgstr ""
 
 #: assets/js/editor/atomic-mailchimp.js:426
 msgid "This audience has no fields to map."
+msgstr ""
+
+#. translators: %s: Template name, for example "Section".
+#: assets/js/editor/document-handles.js:38
+#, js-format
+msgid "Edit %s"
 msgstr ""
 
 #: assets/js/editor/global-widgets.js:111

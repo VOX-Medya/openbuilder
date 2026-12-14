@@ -120,6 +120,7 @@ class Module {
 		$this->theme_support = new ThemeSupport( $this );
 
 		( new Kit\Module() )->register();
+		( new Document_Handles() )->register();
 
 		add_action( 'elementor/documents/register', array( $this, 'register_documents' ) );
 		add_action( 'elementor/widgets/register', array( $this, 'register_widgets' ) );
