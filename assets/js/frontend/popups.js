@@ -502,41 +502,61 @@
 
 	/* ---------- Keyboard focus ---------- */
 
-	var focusable = 'a[href], area[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), iframe, [tabindex]:not([tabindex="-1"]), [contenteditable="true"]';
+	var focusable = 'a[href], area[href], button, input:not([type="hidden"]), select, textarea, iframe, [tabindex]:not([tabindex="-1"]), [contenteditable="true"]';
+
+	function findFocusable( $content ) {
+		// Like Pro, prefer jQuery UI's :focusable when it is loaded.
+		if ( $.expr && $.expr.pseudos && $.expr.pseudos.focusable ) {
+			return $content.find( ':focusable' );
+		}
+		return $content.find( focusable ).not( '[disabled]' ).filter( ':visible' );
+	}
 
 	/*
-	 * Same behaviour as Elementor Pro's modal keyboard handler: the first and
-	 * last focusable element of the widget content are cached when the popup
-	 * opens, Tab wraps between them, focus moves to the first one after 250 ms
-	 * (after the entrance animation ends, if there is one) and returns to the
-	 * element that was active before the popup opened when it closes.
+	 * Same behaviour as Elementor Pro's modal keyboard handler: Tab wraps between
+	 * the first and last focusable element of the widget content, focus moves to
+	 * the first one after 250 ms (after the entrance animation ends, if there is
+	 * one) and returns to the element that was active before the popup opened
+	 * when it closes. Only the most recently opened popup reacts to Tab.
 	 */
 	var focusDelay = 250;
-
-	function setFocusTo( element ) {
-		setTimeout( function () {
-			if ( element && element.focus ) {
-				element.focus();
-			}
-		}, focusDelay );
-	}
+	var keyboardStack = [];
 
 	function keyboardHandler( config ) {
 		var first = null;
 		var last = null;
 		var trigger = null;
+		var timers = [];
+		var animationDone = false;
 		var ns = '.obPopupFocus' + config.id;
 		var $win = $( window );
+		var self;
+
+		function later( callback, delay ) {
+			timers.push( setTimeout( callback, delay ) );
+		}
+
+		function clearTimers() {
+			timers.forEach( clearTimeout );
+			timers = [];
+		}
+
+		function setFocusTo( element ) {
+			later( function () {
+				if ( element && element.focus ) {
+					element.focus();
+				}
+			}, focusDelay );
+		}
 
 		function collect() {
-			var $items = config.$content.find( focusable ).filter( ':visible' );
-			if ( $items.length ) {
-				first = $items[ 0 ];
-				last = $items[ $items.length - 1 ];
-			}
+			var $items = findFocusable( config.$content );
+			first = $items.length ? $items[ 0 ] : null;
+			last = $items.length ? $items[ $items.length - 1 ] : null;
 		}
 
 		function changeFocus() {
+			collect();
 			if ( first ) {
 				setFocusTo( first );
 			} else {
@@ -545,11 +565,31 @@
 			}
 		}
 
+		function onAnimation( event ) {
+			if ( event && event.target !== config.$content[ 0 ] ) {
+				return;
+			}
+			if ( animationDone ) {
+				return;
+			}
+			animationDone = true;
+			config.$content.off( 'animationend' + ns + ' animationcancel' + ns );
+			changeFocus();
+		}
+
 		function onKeyDown( event ) {
 			if ( 'Tab' !== event.key && 9 !== event.keyCode ) {
 				return;
 			}
-			if ( '0' === config.$wrapper.attr( 'tabindex' ) ) {
+			if ( keyboardStack[ keyboardStack.length - 1 ] !== self ) {
+				return;
+			}
+			// Elements can appear later (close button delay), so look again.
+			collect();
+			if ( first && '0' === config.$wrapper.attr( 'tabindex' ) ) {
+				config.$wrapper.removeAttr( 'tabindex' );
+			}
+			if ( ! first ) {
 				event.preventDefault();
 				return;
 			}
@@ -565,27 +605,42 @@
 			}
 		}
 
-		return {
+		self = {
 			open: function ( previous ) {
-				first = null;
-				last = null;
-				collect();
+				clearTimers();
 				trigger = previous || null;
+				animationDone = false;
+				collect();
 				if ( config.afterAnimation ) {
-					config.$content.off( 'animationend' + ns + ' animationcancel' + ns ).on( 'animationend' + ns + ' animationcancel' + ns, changeFocus );
+					config.$content.off( 'animationend' + ns + ' animationcancel' + ns ).on( 'animationend' + ns + ' animationcancel' + ns, onAnimation );
+					// No animation event arrives when animations are disabled.
+					later( onAnimation, config.duration * 1000 + 100 );
 				} else {
 					changeFocus();
 				}
+				keyboardStack = keyboardStack.filter( function ( item ) {
+					return item !== self;
+				} );
+				keyboardStack.push( self );
 				$win.off( 'keydown' + ns ).on( 'keydown' + ns, onKeyDown );
 			},
 			close: function () {
+				clearTimers();
 				$win.off( 'keydown' + ns );
 				config.$content.off( 'animationend' + ns + ' animationcancel' + ns );
-				if ( trigger ) {
-					setFocusTo( trigger );
+				keyboardStack = keyboardStack.filter( function ( item ) {
+					return item !== self;
+				} );
+				if ( trigger && trigger.focus ) {
+					// Not tracked: this one has to run after the handler is gone.
+					setTimeout( function () {
+						trigger.focus();
+					}, focusDelay );
 				}
 			},
 		};
+
+		return self;
 	}
 
 	/* ---------- Popup document ---------- */
@@ -679,35 +734,39 @@
 			}
 
 			getTimesCount() {
-				var period = this.timesPeriod();
-				if ( ! period ) {
-					return this.getStorage( 'times' );
-				}
-				if ( 'session' === period ) {
-					try {
-						return parseInt( window.sessionStorage.getItem( this.timesKey() ), 10 ) || 0;
-					} catch ( e ) {
-						return 0;
+				try {
+					var period = this.timesPeriod();
+					if ( ! period ) {
+						return this.getStorage( 'times' );
 					}
+					if ( 'session' === period ) {
+						return parseInt( window.sessionStorage.getItem( this.timesKey() ), 10 ) || 0;
+					}
+					return parseInt( store.get( this.timesKey() ), 10 ) || 0;
+				} catch ( e ) {
+					return 0;
 				}
-				return parseInt( store.get( this.timesKey() ), 10 ) || 0;
 			}
 
 			countTimes() {
-				var period = this.timesPeriod();
-				var count = this.getTimesCount() || 0;
-				if ( ! period ) {
-					this.setStorage( 'times', count + 1 );
-				} else if ( 'session' === period ) {
-					try {
+				// Never let a storage problem stop the popup from opening or closing.
+				try {
+					var period = this.timesPeriod();
+					var count = this.getTimesCount() || 0;
+					if ( ! period ) {
+						this.setStorage( 'times', count + 1 );
+					} else if ( this.isEdit || frontend().isWPPreviewMode() ) {
+						// Preview must not use up the visitor's period counters, as in Pro.
+						return;
+					} else if ( 'session' === period ) {
 						window.sessionStorage.setItem( this.timesKey(), count + 1 );
-					} catch ( e ) {}
-				} else if ( count || ! periods[ period ] ) {
-					// Keep the period that started with the first impression.
-					store.set( this.timesKey(), count + 1 );
-				} else {
-					store.set( this.timesKey(), count + 1, { lifetimeInSeconds: periods[ period ] } );
-				}
+					} else if ( count || ! periods[ period ] ) {
+						// Keep the period that started with the first impression.
+						store.set( this.timesKey(), count + 1 );
+					} else {
+						store.set( this.timesKey(), count + 1, { lifetimeInSeconds: periods[ period ] } );
+					}
+				} catch ( e ) {}
 			}
 
 			disable() {
@@ -832,6 +891,15 @@
 				var modal = this.getModal();
 				var $close = modal.getElements( 'closeButton' );
 
+				if ( this.exitTimer ) {
+					// Reopened while the exit animation was still running.
+					clearTimeout( this.exitTimer );
+					this.exitTimer = null;
+					if ( this.exitClass ) {
+						modal.getElements( 'widgetContent' ).removeClass( this.exitClass + ' reverse' );
+					}
+				}
+
 				this.lastFocus = document.activeElement;
 				modal.setMessage( this.$element ).show();
 
@@ -859,6 +927,7 @@
 							$content: modal.getElements( 'widgetContent' ),
 							$wrapper: this.$element,
 							afterAnimation: !! entrance && 'none' !== entrance && !! entranceDuration,
+							duration: entranceDuration,
 						} );
 						this.keyboard.open( this.lastFocus );
 					}
@@ -904,7 +973,10 @@
 				var animation = frontend().getCurrentDeviceSetting( settings, 'exit_animation' );
 				var duration = animation && settings.entrance_animation_duration ? settings.entrance_animation_duration.size : 0;
 
-				setTimeout( function () {
+				clearTimeout( this.exitTimer );
+				this.exitClass = animation;
+				this.exitTimer = setTimeout( function () {
+					self.exitTimer = null;
 					if ( animation ) {
 						$content.removeClass( animation + ' reverse' );
 					}
