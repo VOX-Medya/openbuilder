@@ -4,6 +4,7 @@
  * - Shows the "fields_map" control of mailing list actions as a repeater.
  * - Gives new form fields a unique ID (custom_id), so their inputs get a name.
  * - Loads lists, groups, tags and fields of a mailing service when its section is opened.
+ * - Gives the preview Pro's two JavaScript extension points for form fields (see applyPreviewHooks()).
  */
 ( function ( $, window ) {
 	'use strict';
@@ -227,6 +228,95 @@
 				if ( ! item.get( 'custom_id' ) ) {
 					item.set( 'custom_id', uniqueId( fields ) );
 				}
+			} );
+		} );
+	} );
+	// Field types Pro's own preview template draws itself. Any other type goes to the "field/{type}" filter there.
+	var PRO_PREVIEW_TYPES = [ 'step', 'html', 'textarea', 'select', 'radio', 'checkbox', 'text', 'email', 'url', 'password', 'number', 'search' ];
+
+	// Types that print no label.
+	var NO_LABEL_TYPES = [ 'hidden', 'html', 'step' ];
+
+	/**
+	 * Pro draws the form preview from a JavaScript template and lets add-ons change it through two filters:
+	 * `elementor_pro/forms/content_template/item` (item, index, settings) for every field, and
+	 * `elementor_pro/forms/content_template/field/{type}` ('', item, index, settings) for a type its template does
+	 * not know, which returns the field markup. OpenBuilder draws the preview on the server, so the same
+	 * filters are applied to the server's markup once it is on screen: a changed label is written into the
+	 * field's label, and markup a type filter returns replaces the field's control. Fields are matched to the
+	 * form's fields by position. The copy the filters get is not the saved item: they cannot change the form.
+	 *
+	 * @param {jQuery} $scope The form widget in the preview.
+	 */
+	function applyPreviewHooks( $scope ) {
+		var elementor = window.elementor;
+		if ( ! elementor || ! elementor.hooks || ! elementor.getContainer || ! $scope || ! $scope.length ) {
+			return;
+		}
+		var container = elementor.getContainer( $scope.attr( 'data-id' ) );
+		if ( ! container || ! container.settings ) {
+			return;
+		}
+		var settings = container.settings.toJSON();
+		var fields = Array.isArray( settings.form_fields ) ? settings.form_fields : [];
+		var copies = fields.map( function ( item ) {
+			return $.extend( {}, item );
+		} );
+		settings.form_fields = copies;
+
+		var $groups = $scope.find( '.elementor-form-fields-wrapper > .elementor-field-group' ).not( '.elementor-field-type-submit' );
+
+		copies.forEach( function ( copy, i ) {
+			var $group = $groups.eq( i );
+			if ( ! $group.length ) {
+				return;
+			}
+			var item = elementor.hooks.applyFilters( 'elementor_pro/forms/content_template/item', copy, String( i ), settings );
+			if ( ! item || 'object' !== typeof item ) {
+				return;
+			}
+
+			// The label.
+			var label = text( item.field_label );
+			if ( label !== text( fields[ i ].field_label ) && NO_LABEL_TYPES.indexOf( text( item.field_type ) ) < 0 ) {
+				var $label = $group.children( 'label.elementor-field-label' ).first();
+				if ( ! label ) {
+					$label.remove();
+				} else if ( $label.length ) {
+					$label.html( label );
+				} else {
+					$( '<label class="elementor-field-label"></label>' ).html( label ).prependTo( $group );
+				}
+			}
+
+			// The control of a type Pro's template does not draw.
+			var type = _.escape( text( item.field_type ) );
+			if ( PRO_PREVIEW_TYPES.indexOf( type ) >= 0 ) {
+				return;
+			}
+			item.field_type = type;
+			item.field_value = _.escape( text( item.field_value ) );
+			item.placeholder = _.escape( text( item.placeholder ) );
+			var markup = elementor.hooks.applyFilters( 'elementor_pro/forms/content_template/field/' + type, '', item, String( i ), settings );
+			if ( markup && 'string' === typeof markup ) {
+				$group.children().not( 'label.elementor-field-label' ).remove();
+				$group.append( markup );
+			}
+		} );
+	}
+
+	$( window ).on( 'elementor:init', function () {
+		window.elementor.on( 'preview:loaded', function () {
+			var frame = window.elementor.$preview && window.elementor.$preview[ 0 ] ? window.elementor.$preview[ 0 ].contentWindow : null;
+			if ( ! frame || ! frame.elementorFrontend ) {
+				return;
+			}
+			frame.elementorFrontend.hooks.addAction( 'frontend/element_ready/form.default', function ( $scope ) {
+				applyPreviewHooks( $scope );
+			} );
+			// Forms that finished loading before this handler existed.
+			$( frame.document ).find( '.elementor-widget-form' ).each( function () {
+				applyPreviewHooks( $( this ) );
 			} );
 		} );
 	} );
