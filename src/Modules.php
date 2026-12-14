@@ -102,6 +102,13 @@ final class Modules {
 				'tone'        => 'sky',
 				'status'      => 'stable',
 			),
+			'notes'             => array(
+				'title'       => __( 'Notes', 'openbuilder' ),
+				'description' => __( 'Private and shared notes on pages and widgets, with replies, mentions and read state. Switching it off keeps every saved note.', 'openbuilder' ),
+				'icon'        => 'user',
+				'tone'        => 'lemon',
+				'status'      => 'stable',
+			),
 			'pro-hooks'         => array(
 				'title'       => __( 'Premium Add-on Hooks', 'openbuilder' ),
 				'description' => __( 'Keeps custom code and add-ons running that were written for the premium add-on\'s form, theme condition and popup hooks.', 'openbuilder' ),
@@ -144,6 +151,7 @@ final class Modules {
 			'custom-code'       => 'stable',
 			'custom-assets'     => 'stable',
 			'effects'           => 'stable',
+			'notes'             => 'stable',
 			'pro-hooks'         => 'stable',
 		);
 
