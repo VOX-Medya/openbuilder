@@ -15,8 +15,8 @@ OpenBuilder bağımsız bir projedir ve Elementor Ltd. ile bir bağı yoktur.
 
 ## Durum
 
-Sürüm 0.1.0, geliştirme aşamasında, henüz yayımlanmadı. WordPress 7.2, PHP 8.3
-ve Elementor 4.4.3 üzerinde, 292 entegrasyon testiyle denendi.
+Sürüm 0.9.0, beta, henüz yayımlanmadı. WordPress 7.2, PHP 8.3
+ve Elementor 4.4.3 üzerinde, 738 entegrasyon testiyle denendi.
 
 ## Neler var
 

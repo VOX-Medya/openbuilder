@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.0 (in development)
+## 0.9.0 (beta, 14 December 2026, not released)
 
 - Plugin skeleton, environment detection (coexist, migration and clean modes).
 - Theme Builder: header, footer, single, single post, single page, archive, search results, error 404 and section templates.

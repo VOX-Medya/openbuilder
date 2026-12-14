@@ -15,8 +15,8 @@ OpenBuilder is an independent project and is not affiliated with Elementor Ltd.
 
 ## Status
 
-Version 0.1.0, in development, not released. Checked on WordPress 7.2, PHP 8.3
-and Elementor 4.4.3, with 292 integration tests.
+Version 0.9.0, beta, not released. Checked on WordPress 7.2, PHP 8.3
+and Elementor 4.4.3, with 738 integration tests.
 
 ## What you get
 

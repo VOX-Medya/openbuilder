@@ -4,7 +4,7 @@ Tags: page builder, theme builder, header footer, templates, dynamic content
 Requires at least: 6.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.1.0
+Stable tag: 0.9.0
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -38,8 +38,8 @@ Elementor 3.30.0 or newer (`OPENBUILDER_MIN_ELEMENTOR`), tested up to 4.4.3. 3.3
 
 == Changelog ==
 
-= 0.1.0 =
-* First development release: theme builder with display conditions, widgets, forms, popups, loop templates, dynamic tags, custom code, custom fonts and icons, admin screens and migration check.
+= 0.9.0 =
+* Beta, not released yet: theme builder with display conditions, widgets, forms, popups, loop templates, dynamic tags, custom code, custom fonts and icons, admin screens and migration check.
 * Email marketing form actions (Mailchimp, ActiveCampaign, GetResponse, ConvertKit, MailerLite, Drip, MailPoet), filters, bulk actions and CSV export of form submissions, display conditions inside the editor.
 * Kit export, import and revert of theme templates with display conditions, including legacy import screens and location conflict choices.
 * Full-width admin screens with one slim header, shared empty states and readable condition chips.
