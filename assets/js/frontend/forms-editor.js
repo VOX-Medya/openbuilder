@@ -253,7 +253,14 @@
 		if ( ! elementor || ! elementor.hooks || ! elementor.getContainer || ! $scope || ! $scope.length ) {
 			return;
 		}
-		var container = elementor.getContainer( $scope.attr( 'data-id' ) );
+		// A form outside the edited document (a footer template, say) has no container here, and
+		// getContainer() throws for it instead of returning nothing.
+		var container;
+		try {
+			container = elementor.getContainer( $scope.attr( 'data-id' ) );
+		} catch ( e ) {
+			return;
+		}
 		if ( ! container || ! container.settings ) {
 			return;
 		}
@@ -305,6 +312,21 @@
 		} );
 	}
 
+	/**
+	 * Runs applyPreviewHooks() without letting an error stop Elementor's own preview start-up.
+	 *
+	 * @param {jQuery} $scope The form widget in the preview.
+	 */
+	function safeApplyPreviewHooks( $scope ) {
+		try {
+			applyPreviewHooks( $scope );
+		} catch ( e ) {
+			if ( window.console && window.console.warn ) {
+				window.console.warn( 'OpenBuilder forms preview:', e );
+			}
+		}
+	}
+
 	$( window ).on( 'elementor:init', function () {
 		if ( ! window.elementor || 'function' !== typeof window.elementor.on ) {
 			return;
@@ -315,11 +337,11 @@
 				return;
 			}
 			frame.elementorFrontend.hooks.addAction( 'frontend/element_ready/form.default', function ( $scope ) {
-				applyPreviewHooks( $scope );
+				safeApplyPreviewHooks( $scope );
 			} );
 			// Forms that finished loading before this handler existed.
 			$( frame.document ).find( '.elementor-widget-form' ).each( function () {
-				applyPreviewHooks( $( this ) );
+				safeApplyPreviewHooks( $( this ) );
 			} );
 		} );
 	} );
