@@ -39,7 +39,29 @@
 		view.render();
 	}
 
-	// Adds a row for each field of the service that has none yet; the email row points at the form's email field.
+	// Drops saved choices the service no longer offers (another key or audience was chosen).
+	function dropStale( settings, name, options, multiple ) {
+		if ( ! name || ! options || Array.isArray( options ) ) {
+			return;
+		}
+		var saved = settings.get( name );
+		if ( multiple ) {
+			if ( Array.isArray( saved ) ) {
+				var kept = saved.filter( function ( id ) {
+					return Object.prototype.hasOwnProperty.call( options, id );
+				} );
+				if ( kept.length !== saved.length ) {
+					settings.set( name, kept );
+				}
+			}
+		} else if ( saved && ! Object.prototype.hasOwnProperty.call( options, saved ) ) {
+			settings.set( name, '' );
+		}
+	}
+
+	// Brings the mapping rows in line with the service's fields: rows the service still has keep the
+	// form field they point at (and get the service's current label and type), rows it no longer has are
+	// removed, fields without a row get one; the email row points at the form's email field.
 	function fillMap( settings, name, fields ) {
 		var rows = name ? settings.get( name ) : null;
 		if ( ! rows || 'function' !== typeof rows.add || ! Array.isArray( fields ) ) {
@@ -54,18 +76,35 @@
 				}
 			} );
 		}
+		var known = {};
 		fields.forEach( function ( field ) {
 			var id = text( field.remote_id );
-			if ( ! id || rows.findWhere( { remote_id: id } ) ) {
+			if ( id ) {
+				known[ id ] = field;
+			}
+		} );
+		// Only rows that came from the service (they carry its label) are checked; a row typed by hand stays.
+		rows.models.slice().forEach( function ( row ) {
+			if ( row.get( 'remote_label' ) && ! known[ text( row.get( 'remote_id' ) ) ] ) {
+				rows.remove( row );
+			}
+		} );
+		fields.forEach( function ( field ) {
+			var id = text( field.remote_id );
+			if ( ! id ) {
 				return;
 			}
-			rows.add( {
-				remote_id: id,
+			var row = rows.findWhere( { remote_id: id } );
+			var info = {
 				remote_label: text( field.remote_label ),
 				remote_type: text( field.remote_type ),
-				remote_required: !! field.remote_required,
-				local_id: 'email' === id ? emailField : ''
-			} );
+				remote_required: !! field.remote_required
+			};
+			if ( row ) {
+				row.set( info );
+				return;
+			}
+			rows.add( $.extend( { remote_id: id, local_id: 'email' === id ? emailField : '' }, info ) );
 		} );
 	}
 
@@ -79,37 +118,86 @@
 		}
 	}
 
+	// The ID of the document being edited, so the server checks that this very document may be edited.
+	function documentId() {
+		var elementor = window.elementor || {};
+		if ( elementor.documents && 'function' === typeof elementor.documents.getCurrentId ) {
+			return elementor.documents.getCurrentId();
+		}
+		return elementor.config && elementor.config.document ? elementor.config.document.id : '';
+	}
+
+	// Whether the panel still shows this element: an answer for another element or a closed panel is dropped.
+	function isShown( editor, model ) {
+		try {
+			return ! editor.isDestroyed && editor.getOption( 'editedElementView' ).getEditModel() === model;
+		} catch ( e ) {
+			return false;
+		}
+	}
+
 	function loadService( service, editor, model ) {
 		var keys = config.services[ service ];
 		var settings = model.get( 'settings' );
-		var list = keys.multiple ? '' : text( settings.get( keys.list ) );
+		var state = settings.obLoads = settings.obLoads || {};
+		var entry = state[ service ] = state[ service ] || { token: 0, xhr: null, timer: null, editor: null };
+		var token = ++entry.token;
+		entry.editor = editor;
 
-		$.post( config.ajaxUrl, {
+		// A newer choice replaces the request still on its way: only the latest answer is used.
+		if ( entry.xhr && 'function' === typeof entry.xhr.abort ) {
+			entry.xhr.abort();
+		}
+		var list = keys.multiple ? '' : text( settings.get( keys.list ) );
+		var current = function () {
+			return token === entry.token && isShown( entry.editor, model );
+		};
+
+		entry.xhr = $.post( config.ajaxUrl, {
 			action: config.action,
 			nonce: config.nonce,
+			post_id: documentId(),
 			service: service,
 			source: keys.source ? text( settings.get( keys.source ) ) : 'default',
 			key: keys.key ? text( settings.get( keys.key ) ) : '',
 			url: keys.url ? text( settings.get( keys.url ) ) : '',
 			list: list
 		} ).done( function ( response ) {
+			if ( ! current() ) {
+				return;
+			}
 			if ( ! response || ! response.success || ! response.data ) {
 				showError( response );
 				return;
 			}
-			setOptions( editor, keys.list, response.data.lists, !! keys.multiple );
-			setOptions( editor, keys.groups, response.data.groups, true );
-			setOptions( editor, keys.tags, response.data.tags, true );
-			fillMap( settings, keys.map, response.data.fields );
-		} ).fail( function ( xhr ) {
-			showError( xhr && xhr.responseJSON );
+			var data = response.data;
+			setOptions( editor, keys.list, data.lists, !! keys.multiple );
+			setOptions( editor, keys.groups, data.groups, true );
+			setOptions( editor, keys.tags, data.tags, true );
+			dropStale( settings, keys.list, data.lists, !! keys.multiple );
+			dropStale( settings, keys.groups, data.groups, true );
+			dropStale( settings, keys.tags, data.tags, true );
+			fillMap( settings, keys.map, data.fields );
+		} ).fail( function ( xhr, status ) {
+			if ( 'abort' !== status && current() ) {
+				showError( xhr && xhr.responseJSON );
+			}
 		} );
 
-		// A Mailchimp audience has its own fields and groups: read them again when another one is picked.
-		if ( keys.groups && ! settings.obListWatched ) {
-			settings.obListWatched = true;
-			settings.on( 'change:' + keys.list, function () {
-				loadService( service, editor, model );
+		// Another key source, key, address or (Mailchimp) audience: read the service again, once the typing pauses.
+		if ( ! entry.watched ) {
+			entry.watched = true;
+			var events = [ keys.source, keys.key, keys.url, keys.groups ? keys.list : '' ].filter( Boolean ).map( function ( name ) {
+				return 'change:' + name;
+			} ).join( ' ' );
+			settings.on( events, function () {
+				entry.token++; // What is on its way was asked for the old values.
+				clearTimeout( entry.timer );
+				entry.timer = setTimeout( function () {
+					if ( isShown( entry.editor, model ) ) {
+						loadService( service, entry.editor, model );
+					}
+				}, 400 );
 			} );
 		}
 	}

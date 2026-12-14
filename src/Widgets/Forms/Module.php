@@ -91,6 +91,9 @@ class Module {
 		add_action( 'elementor/frontend/before_register_scripts', array( $this, 'register_recaptcha_scripts' ) );
 		add_action( 'elementor/editor/after_enqueue_scripts', array( $this, 'enqueue_editor_script' ) );
 		Actions\Mailing_Services::register();
+		if ( ! defined( 'ELEMENTOR_PRO_VERSION' ) ) {
+			add_action( 'elementor/ajax/register_actions', array( $this, 'register_ajax_actions' ) );
+		}
 
 		if ( $this->submissions_enabled() ) {
 			add_action( 'admin_init', array( Submissions\Migration::class, 'install' ) );
@@ -315,6 +318,27 @@ class Module {
 				wp_register_script( $handle, 'https://www.google.com/recaptcha/api.js?render=explicit', array(), null, true ); // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion -- external API.
 			}
 		}
+	}
+
+	/**
+	 * Registers Pro's editor request for the lists, groups, tags and fields of a mailing service, so
+	 * code written against Pro's "pro_forms_panel_action_data" contract keeps working.
+	 *
+	 * @param \Elementor\Core\Common\Modules\Ajax\Module $ajax Elementor's AJAX manager.
+	 */
+	public function register_ajax_actions( $ajax ) {
+		$ajax->register_ajax_action( 'pro_forms_panel_action_data', array( $this, 'forms_panel_action_data' ) );
+	}
+
+	/**
+	 * Answers "pro_forms_panel_action_data": the document must exist and be editable by the current user.
+	 *
+	 * @param array $data Request values.
+	 * @return array|null
+	 * @throws \Exception When the request is refused or the service fails.
+	 */
+	public function forms_panel_action_data( array $data ) {
+		return Actions\Mailing_Services::panel_request( $data );
 	}
 
 	/**

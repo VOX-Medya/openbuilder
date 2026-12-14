@@ -878,6 +878,63 @@ class Mailing_Services {
 	/* ---------------------------------------------------------------------- Editor */
 
 	/**
+	 * Field type the editor shows for a service's own type, by Pro's tables (the Mailchimp, ActiveCampaign,
+	 * GetResponse and MailerLite handlers' normalize_type()). A type Pro has no entry for is plain text
+	 * (Pro would stop with an undefined index there).
+	 *
+	 * @param mixed $type Type the service reported.
+	 * @return string
+	 */
+	public static function normalize_type( $type ) {
+		static $types = array(
+			'text'          => 'text',
+			'number'        => 'number',
+			'address'       => 'text',
+			'phone'         => 'text',
+			'date'          => 'text',
+			'url'           => 'url',
+			'imageurl'      => 'url',
+			'radio'         => 'radio',
+			'dropdown'      => 'select',
+			'single_select' => 'select',
+			'textarea'      => 'text',
+			'birthday'      => 'text',
+			'zip'           => 'text',
+			'country'       => 'text',
+			'gender'        => 'text',
+			'email'         => 'email',
+			'boolean'       => 'text',
+		);
+
+		$type = is_string( $type ) ? strtolower( $type ) : '';
+		return isset( $types[ $type ] ) ? $types[ $type ] : 'text';
+	}
+
+	/**
+	 * ActiveCampaign answers a bad key, a wrong account or a refused call with HTTP 200 and result_code 0
+	 * (an account with nothing to list answers the same way, with a "nothing returned" message). Anything
+	 * else that is not a well-formed result_code 1 answer is refused too.
+	 *
+	 * @param array $result      Answer of request().
+	 * @param bool  $allow_empty Whether "nothing returned" is a valid, empty answer.
+	 * @throws \Exception With a fixed reason that never holds the key.
+	 */
+	private static function activecampaign_check( array $result, $allow_empty ) {
+		if ( empty( $result['json'] ) ) {
+			throw new \Exception( 'The service answered in an unexpected way.' );
+		}
+		$body = $result['body'];
+		if ( isset( $body['result_code'] ) && 1 === (int) $body['result_code'] ) {
+			return;
+		}
+		$message = isset( $body['result_message'] ) && is_string( $body['result_message'] ) ? $body['result_message'] : '';
+		if ( $allow_empty && isset( $body['result_code'] ) && 0 === (int) $body['result_code'] && preg_match( '/nothing is returned|no result/i', $message ) ) {
+			return;
+		}
+		throw new \Exception( 'The service refused the key.' );
+	}
+
+	/**
 	 * Lists (and, where the service has them, fields, groups and tags) for the form editor.
 	 *
 	 * @param string $service  Service name.
@@ -955,6 +1012,7 @@ class Mailing_Services {
 					$result = self::request( 'GET', $base . 'lists/' . $list . '/merge-fields?count=999', $headers, null, array( 200 ) );
 					foreach ( isset( $result['body']['merge_fields'] ) ? (array) $result['body']['merge_fields'] : array() as $field ) {
 						$row                    = $text( $field['tag'], $field['name'] );
+						$row['remote_type']     = self::normalize_type( isset( $field['type'] ) ? $field['type'] : '' );
 						$row['remote_required'] = ! empty( $field['required'] );
 						$out['fields'][]        = $row;
 					}
@@ -977,6 +1035,7 @@ class Mailing_Services {
 
 			case 'activecampaign':
 				$result = self::request( 'GET', self::activecampaign_url( $credentials, 'list_list', array( 'ids' => 'all' ) ), array(), null, array( 200 ) );
+				self::activecampaign_check( $result, true );
 				foreach ( $result['body'] as $item ) {
 					if ( is_array( $item ) && isset( $item['id'], $item['name'] ) ) {
 						$out['lists'][ (string) $item['id'] ] = $item['name'];
@@ -984,9 +1043,11 @@ class Mailing_Services {
 				}
 				$out['fields'] = array( $email, $text( 'first_name', __( 'First name', 'openbuilder' ) ), $text( 'last_name', __( 'Last name', 'openbuilder' ) ), $text( 'phone', __( 'Phone', 'openbuilder' ) ), $text( 'orgname', __( 'Organization', 'openbuilder' ) ) );
 				$result        = self::request( 'GET', self::activecampaign_url( $credentials, 'list_field_view', array( 'ids' => 'all' ) ), array(), null, array( 200 ) );
+				self::activecampaign_check( $result, true );
 				foreach ( $result['body'] as $field ) {
 					if ( is_array( $field ) && isset( $field['id'], $field['title'] ) ) {
 						$row                    = $text( 'field[' . $field['id'] . ',0]', $field['title'] );
+						$row['remote_type']     = self::normalize_type( isset( $field['type'] ) ? $field['type'] : '' );
 						$row['remote_required'] = ! empty( $field['isrequired'] );
 						$out['fields'][]        = $row;
 					}
@@ -1005,7 +1066,9 @@ class Mailing_Services {
 				$result          = self::request( 'GET', 'https://api.getresponse.com/v3/custom-fields?perPage=1000', $headers, null, array( 200 ) );
 				foreach ( $result['body'] as $field ) {
 					if ( is_array( $field ) && isset( $field['customFieldId'], $field['name'] ) ) {
-						$out['fields'][] = $text( $field['customFieldId'], $field['name'] );
+						$row                = $text( $field['customFieldId'], $field['name'] );
+						$row['remote_type'] = self::normalize_type( isset( $field['type'] ) ? $field['type'] : '' );
+						$out['fields'][]    = $row;
 					}
 				}
 				break;
@@ -1046,7 +1109,9 @@ class Mailing_Services {
 					if ( ! is_array( $field ) || empty( $field['key'] ) || in_array( $field['key'], array( 'email', 'name' ), true ) ) {
 						continue;
 					}
-					$out['fields'][] = $text( $field['key'], isset( $field['title'] ) ? $field['title'] : ( isset( $field['name'] ) ? $field['name'] : $field['key'] ) );
+					$row                = $text( $field['key'], isset( $field['title'] ) ? $field['title'] : ( isset( $field['name'] ) ? $field['name'] : $field['key'] ) );
+					$row['remote_type'] = self::normalize_type( isset( $field['type'] ) ? $field['type'] : '' );
+					$out['fields'][]    = $row;
 				}
 				break;
 		}
@@ -1055,15 +1120,171 @@ class Mailing_Services {
 	}
 
 	/**
+	 * The document an editor request is about, when the current user may edit it (Pro's
+	 * Utils::_unstable_get_document_for_edit()).
+	 *
+	 * @param mixed $post_id Post ID the editor sent.
+	 * @return \Elementor\Core\Base\Document
+	 * @throws \Exception When the document does not exist or may not be edited by this user.
+	 */
+	public static function document_for_edit( $post_id ) {
+		$post_id   = is_scalar( $post_id ) ? absint( $post_id ) : 0;
+		$documents = class_exists( '\Elementor\Plugin' ) && isset( \Elementor\Plugin::$instance->documents ) ? \Elementor\Plugin::$instance->documents : null;
+		$document  = $post_id && $documents ? $documents->get( $post_id ) : false;
+
+		if ( ! $document ) {
+			throw new \Exception( 'Not found.', 404 );
+		}
+		if ( ! $document->is_editable_by_current_user() ) {
+			throw new \Exception( 'Access denied.', 403 );
+		}
+		return $document;
+	}
+
+	/**
+	 * Names of Pro's panel request values, per service: the key-source value, the typed key, the typed
+	 * address (ActiveCampaign) and the value that selects what to read.
+	 */
+	const PANEL = array(
+		'mailchimp'      => array(
+			'source' => 'use_global_api_key',
+			'key'    => 'api_key',
+		),
+		'drip'           => array(
+			'source' => 'api_token',
+			'key'    => 'custom_api_token',
+		),
+		'activecampaign' => array(
+			'source' => 'api_cred',
+			'key'    => 'api_key',
+			'url'    => 'api_url',
+		),
+		'getresponse'    => array(
+			'source' => 'api_key',
+			'key'    => 'custom_api_key',
+		),
+		'convertkit'     => array(
+			'source' => 'api_key',
+			'key'    => 'custom_api_key',
+		),
+		'mailerlite'     => array(
+			'source' => 'api_key',
+			'key'    => 'custom_api_key',
+		),
+	);
+
+	/**
+	 * Answers Pro's "pro_forms_panel_action_data" editor request (PM/forms/module.php:123-141 and the
+	 * handle_panel_request() of each action): same request values, same answer shapes, nothing else
+	 * in the answer than the lists, groups, tags and fields (never the key).
+	 *
+	 * @param array $data Request values, with "editor_post_id" and "service".
+	 * @return array|null
+	 * @throws \Exception On a missing value, an inaccessible document or a service failure.
+	 */
+	public static function panel_request( array $data ) {
+		self::document_for_edit( isset( $data['editor_post_id'] ) ? $data['editor_post_id'] : 0 );
+
+		$service = isset( $data['service'] ) && is_string( $data['service'] ) ? sanitize_key( $data['service'] ) : '';
+		if ( '' === $service ) {
+			throw new \Exception( 'Service required.' );
+		}
+		if ( 'mailpoet' === $service || 'mailpoet3' === $service ) {
+			return null; // Pro's MailPoet actions have no panel request.
+		}
+		if ( ! isset( self::PANEL[ $service ] ) ) {
+			throw new \Exception( 'Action not found.' );
+		}
+
+		$names    = self::PANEL[ $service ];
+		$value    = function ( $name ) use ( $data ) {
+			return isset( $data[ $name ] ) && is_string( $data[ $name ] ) ? trim( $data[ $name ] ) : '';
+		};
+		$ids      = self::SETTINGS[ $service ];
+		$global   = 'default' === $value( $names['source'] );
+		$settings = array( $ids['source'] => $global ? 'default' : 'custom' );
+		if ( ! $global ) {
+			$settings[ $ids['key'] ] = $value( $names['key'] );
+			if ( '' === $settings[ $ids['key'] ] ) {
+				throw new \Exception( '`api_key` is required.', 400 );
+			}
+			if ( isset( $ids['url'] ) ) {
+				$settings[ $ids['url'] ] = esc_url_raw( $value( $names['url'] ) );
+				if ( '' === $settings[ $ids['url'] ] ) {
+					throw new \Exception( '`api_url` is required.', 400 );
+				}
+			}
+		}
+
+		$select = array( '' => __( 'Select...', 'openbuilder' ) );
+		$list   = 'mailchimp' === $service ? $value( 'mailchimp_list' ) : '';
+		$action = $value( $service . '_action' );
+
+		// Mailchimp's groups and fields belong to one audience.
+		if ( 'mailchimp' === $service && 'lists' !== $action && ! preg_match( '/^[A-Za-z0-9]+$/', $list ) ) {
+			throw new \Exception( '`mailchimp_list` is required.', 400 );
+		}
+		$settings['list'] = $list;
+		$out              = self::editor_data( $service, $settings );
+
+		switch ( $service ) {
+			case 'mailchimp':
+				if ( 'lists' === $action ) {
+					return array( 'lists' => $select + $out['lists'] );
+				}
+				if ( 'fields' === $action ) {
+					return array( 'fields' => $out['fields'] );
+				}
+				if ( 'groups' === $action ) {
+					return array( 'groups' => $out['groups'] );
+				}
+				return array(
+					'list_details' => array(
+						'groups' => $out['groups'],
+						'fields' => $out['fields'],
+					),
+				);
+			case 'drip':
+				return array( 'accounts' => $select + $out['lists'] );
+			case 'activecampaign':
+				return array(
+					'lists'  => $select + $out['lists'],
+					'fields' => $out['fields'],
+				);
+			case 'getresponse':
+				return 'lists' === $action ? array( 'lists' => $select + $out['lists'] ) : array( 'fields' => $out['fields'] );
+			case 'convertkit':
+				return array(
+					'data' => array(
+						'forms' => $select + $out['lists'],
+						'tags'  => $select + $out['tags'],
+					),
+				);
+			default: // MailerLite.
+				return array(
+					'groups' => $select + $out['lists'],
+					'fields' => $out['fields'],
+				);
+		}
+	}
+
+	/**
 	 * Answers the form editor's request for lists and fields.
 	 */
 	public static function ajax_data() {
 		check_ajax_referer( self::AJAX_ACTION, 'nonce' );
-		if ( ! current_user_can( 'edit_posts' ) && ! current_user_can( 'edit_pages' ) ) {
+		// phpcs:disable WordPress.Security.NonceVerification.Missing -- Checked above.
+		if ( isset( $_POST['post_id'] ) && '' !== $_POST['post_id'] ) {
+			// The editor names its document: the user must be able to edit that very document.
+			try {
+				self::document_for_edit( sanitize_text_field( wp_unslash( $_POST['post_id'] ) ) );
+			} catch ( \Exception $e ) {
+				wp_send_json_error( array( 'message' => __( 'You are not allowed to do this.', 'openbuilder' ) ), 403 );
+			}
+		} elseif ( ! current_user_can( 'edit_posts' ) && ! current_user_can( 'edit_pages' ) ) {
 			wp_send_json_error( array( 'message' => __( 'You are not allowed to do this.', 'openbuilder' ) ), 403 );
 		}
 
-		// phpcs:disable WordPress.Security.NonceVerification.Missing -- Checked above.
 		$service  = isset( $_POST['service'] ) ? sanitize_key( wp_unslash( $_POST['service'] ) ) : '';
 		$settings = array( 'list' => isset( $_POST['list'] ) ? sanitize_text_field( wp_unslash( $_POST['list'] ) ) : '' );
 		if ( isset( self::SETTINGS[ $service ] ) ) {
