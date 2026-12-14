@@ -27,6 +27,11 @@ class Global_Widgets {
 	 * Hooks into Elementor.
 	 */
 	public function register() {
+		if ( did_action( 'elementor/init' ) ) {
+			$this->register_data_controller();
+		} else {
+			add_action( 'elementor/init', array( $this, 'register_data_controller' ) );
+		}
 		add_action( 'elementor/documents/register', array( $this, 'register_document' ) );
 		add_action( 'elementor/widgets/register', array( $this, 'register_widget' ) );
 		add_action( 'elementor/template-library/after_save_template', array( $this, 'save_widget_type' ), 10, 2 );
@@ -37,6 +42,18 @@ class Global_Widgets {
 		add_filter( 'elementor/utils/is_post_support', array( $this, 'hide_from_library_screens' ), 10, 3 );
 		add_filter( 'elementor/template_library/is_template_supports_export', array( $this, 'no_export' ), 10, 2 );
 		add_filter( 'elementor/document/save/data', array( $this, 'mark_global_elements' ), 10, 2 );
+	}
+
+	/**
+	 * Registers the `global-widget/templates` data controller the editor reads
+	 * template elements from. Runs once, before `rest_api_init`.
+	 */
+	public function register_data_controller() {
+		$manager = \Elementor\Data\Manager::instance();
+		if ( isset( $manager->get_controllers()['global-widget/templates'] ) ) {
+			return;
+		}
+		$manager->register_controller_instance( new Global_Widget_Controller() );
 	}
 
 	/**
@@ -65,6 +82,61 @@ class Global_Widgets {
 	 */
 	public static function is_widget_template( $template_id ) {
 		return self::TEMPLATE_TYPE === Source_Local::get_template_type( $template_id );
+	}
+
+	/**
+	 * Whether the current user may load a global widget template in the editor.
+	 *
+	 * Only a published (or otherwise live) `widget` library template qualifies:
+	 * trashed, missing, non-library and non-widget posts never do. Then the user
+	 * needs `edit_post` on the template, or it must be published and not locked
+	 * by a password (published widgets render on the public site anyway).
+	 *
+	 * @param int|string $template_id Template post ID.
+	 * @return bool
+	 */
+	public static function can_read_in_editor( $template_id ) {
+		$template_id = absint( $template_id );
+		$post        = $template_id ? get_post( $template_id ) : null;
+
+		if ( ! $post || Source_Local::CPT !== $post->post_type || 'trash' === $post->post_status ) {
+			return false;
+		}
+		if ( ! self::is_widget_template( $post->ID ) ) {
+			return false;
+		}
+		if ( current_user_can( 'edit_post', $post->ID ) ) {
+			return true;
+		}
+
+		return 'publish' === $post->post_status && ! post_password_required( $post );
+	}
+
+	/**
+	 * Element data (first element of the document) of a global widget template
+	 * the current user may read in the editor.
+	 *
+	 * @param int|string $template_id Template post ID.
+	 * @return array|null Null when it is missing, empty or not readable.
+	 */
+	public static function get_template_element( $template_id ) {
+		if ( ! self::can_read_in_editor( $template_id ) ) {
+			return null;
+		}
+
+		$data = \Elementor\Plugin::$instance->templates_manager->get_template_data(
+			array(
+				'source'            => 'local',
+				'template_id'       => absint( $template_id ),
+				'check_permissions' => false, // Checked above, with the stricter rule.
+			)
+		);
+
+		if ( is_wp_error( $data ) || empty( $data['content'][0] ) || ! is_array( $data['content'][0] ) ) {
+			return null;
+		}
+
+		return $data['content'][0];
 	}
 
 	/**
