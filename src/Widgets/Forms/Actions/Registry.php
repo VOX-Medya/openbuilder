@@ -7,26 +7,25 @@
 
 namespace OpenBuilder\Widgets\Forms\Actions;
 
+use OpenBuilder\Compat\Pro\Registrar;
+use OpenBuilder\Compat\ProHooks;
+
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
 /**
- * Holds the actions in the order they run.
+ * Holds the actions in the order they run. Answers the premium
+ * `Form_Actions_Registrar`: `register( $instance, $id )` and `get( $id )`.
  */
-class Registry {
-
-	/**
-	 * Actions by name.
-	 *
-	 * @var Action_Base[]
-	 */
-	private $actions = array();
+class Registry extends Registrar {
 
 	/**
 	 * Registers the built-in actions.
 	 */
 	public function __construct() {
+		ProHooks::register_legacy_form_actions( $this );
+
 		if ( \OpenBuilder\Widgets\Forms\Module::instance()->submissions_enabled() ) {
 			$this->register( new Save_To_Database() );
 		}
@@ -58,30 +57,11 @@ class Registry {
 	}
 
 	/**
-	 * Adds an action.
-	 *
-	 * @param Action_Base $action Action.
-	 */
-	public function register( $action ) {
-		$this->actions[ $action->get_name() ] = $action;
-	}
-
-	/**
 	 * All actions.
 	 *
 	 * @return Action_Base[]
 	 */
 	public function all() {
-		return $this->actions;
-	}
-
-	/**
-	 * One action.
-	 *
-	 * @param string $name Name.
-	 * @return Action_Base|null
-	 */
-	public function get( $name ) {
-		return isset( $this->actions[ $name ] ) ? $this->actions[ $name ] : null;
+		return $this->get();
 	}
 }

@@ -7,7 +7,9 @@
 
 namespace OpenBuilder\Compat;
 
+use OpenBuilder\Environment;
 use OpenBuilder\Support\Frontend;
+use OpenBuilder\Widgets\Forms\Actions\Registry;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -41,6 +43,7 @@ class ProHooks {
 		'openbuilder/forms/process'             => array( 'elementor_pro/forms/process', 2 ),
 		'openbuilder/forms/actions/after_run'   => array( 'elementor_pro/forms/actions/after_run', 2 ),
 		'openbuilder/forms/actions/register'    => array( 'elementor_pro/forms/actions/register', 1 ),
+		'openbuilder/forms/form_submitted'      => array( 'elementor_pro/forms/form_submitted', 1 ),
 		'openbuilder/forms/mail_sent'           => array( 'elementor_pro/forms/mail_sent', 2 ),
 		'openbuilder/forms/webhooks/response'   => array( 'elementor_pro/forms/webhooks/response', 2 ),
 		'openbuilder/forms/pre_render'          => array( 'elementor-pro/forms/pre_render', 2 ),
@@ -55,6 +58,7 @@ class ProHooks {
 	const FILTERS = array(
 		'openbuilder/forms/record/actions_before'     => array( 'elementor_pro/forms/record/actions_before', 2 ),
 		'openbuilder/forms/submit_actions'            => array( 'elementor_pro/forms/submit_actions', 3 ),
+		'openbuilder/forms/default_submit_actions'    => array( 'elementor_pro/forms/default_submit_actions', 1 ),
 		'openbuilder/forms/wp_mail_fields'            => array( 'elementor_pro/forms/wp_mail_fields', 2 ),
 		'openbuilder/forms/wp_mail_headers'           => array( 'elementor_pro/forms/wp_mail_headers', 1 ),
 		'openbuilder/forms/wp_mail_message'           => array( 'elementor_pro/forms/wp_mail_message', 1 ),
@@ -77,6 +81,10 @@ class ProHooks {
 		'ElementorPro\Modules\Forms\Classes\Form_Record'  => 'OpenBuilder\Widgets\Forms\Form_Record',
 		'ElementorPro\Modules\Forms\Classes\Ajax_Handler' => 'OpenBuilder\Widgets\Forms\Ajax_Handler',
 		'ElementorPro\Modules\Forms\Classes\Action_Base'  => 'OpenBuilder\Widgets\Forms\Actions\Action_Base',
+		'ElementorPro\Core\Utils\Registrar'               => 'OpenBuilder\Compat\Pro\Registrar',
+		'ElementorPro\Modules\Forms\Registrars\Form_Actions_Registrar' => 'OpenBuilder\Widgets\Forms\Actions\Registry',
+		'ElementorPro\Modules\Forms\Registrars\Form_Fields_Registrar' => 'OpenBuilder\Compat\Pro\Fields_Registrar',
+		'ElementorPro\Modules\Forms\Module'               => 'OpenBuilder\Widgets\Forms\Module',
 		'ElementorPro\Modules\Forms\Fields\Field_Base'    => 'OpenBuilder\Compat\Pro\Field_Base',
 		'ElementorPro\Modules\ThemeBuilder\Conditions\Condition_Base' => 'OpenBuilder\Compat\Pro\Condition_Base',
 	);
@@ -93,13 +101,20 @@ class ProHooks {
 	 *
 	 * @var Pro\Fields_Registrar|null
 	 */
-	private $fields_registrar = null;
+	private static $fields_registrar = null;
+
+	/**
+	 * Whether `elementor_pro/forms/fields/register` has fired.
+	 *
+	 * @var bool
+	 */
+	private static $fields_registered = false;
 
 	/**
 	 * Hooks into WordPress.
 	 */
 	public function register() {
-		if ( self::$active ) {
+		if ( self::$active || Environment::is_premium_active() ) {
 			return;
 		}
 		self::$active = true;
@@ -204,14 +219,55 @@ class ProHooks {
 	}
 
 	/**
-	 * Lets field add-ons register their field types.
+	 * Lets older add-ons register actions before the current registration hook,
+	 * as `Form_Actions_Registrar::init()` does.
+	 *
+	 * @param Registry $registrar Form actions registrar.
 	 */
-	public function register_fields() {
-		if ( null !== $this->fields_registrar || ! has_action( 'elementor_pro/forms/fields/register' ) ) {
+	public static function register_legacy_form_actions( $registrar ) {
+		if ( ! self::$active || ! has_action( 'elementor_pro/forms/register_action' ) ) {
 			return;
 		}
-		$this->fields_registrar = new Pro\Fields_Registrar();
-		do_action( 'elementor_pro/forms/fields/register', $this->fields_registrar );
+
+		self::alias_loaded_classes();
+		$modules     = isset( \Elementor\Plugin::$instance->modules_manager ) ? \Elementor\Plugin::$instance->modules_manager : null;
+		$dev_tools   = $modules ? $modules->get_modules( 'dev-tools' ) : null;
+		$deprecation = $dev_tools && isset( $dev_tools->deprecation ) ? $dev_tools->deprecation : null;
+		if ( $deprecation ) {
+			$deprecation->do_deprecated_action(
+				'elementor_pro/forms/register_action',
+				array( $registrar ),
+				'3.5.0',
+				'elementor_pro/forms/actions/register'
+			);
+			return;
+		}
+
+		_deprecated_hook( 'elementor_pro/forms/register_action', '3.5.0', 'elementor_pro/forms/actions/register' );
+		do_action( 'elementor_pro/forms/register_action', $registrar ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Premium hook kept for older add-ons.
+	}
+
+	/**
+	 * Registrar of custom field types, the premium `Form_Fields_Registrar`.
+	 *
+	 * @return Pro\Fields_Registrar
+	 */
+	public static function fields_registrar() {
+		if ( null === self::$fields_registrar ) {
+			self::$fields_registrar = new Pro\Fields_Registrar();
+		}
+		return self::$fields_registrar;
+	}
+
+	/**
+	 * Lets field add-ons register their field types, once.
+	 */
+	public function register_fields() {
+		if ( ! self::$active || self::$fields_registered ) {
+			return;
+		}
+		self::$fields_registered = true;
+		self::fire( 'elementor_pro/forms/fields/register', self::fields_registrar() );
 	}
 
 	/**

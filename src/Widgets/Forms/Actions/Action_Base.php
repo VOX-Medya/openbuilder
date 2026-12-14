@@ -31,6 +31,15 @@ abstract class Action_Base {
 	abstract public function get_name();
 
 	/**
+	 * Registrar ID, which defaults to the saved action name.
+	 *
+	 * @return string
+	 */
+	public function get_id() {
+		return $this->get_name();
+	}
+
+	/**
 	 * Label.
 	 *
 	 * @return string

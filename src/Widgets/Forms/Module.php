@@ -52,6 +52,13 @@ class Module {
 	private $actions = null;
 
 	/**
+	 * AJAX handler for a submission request.
+	 *
+	 * @var Ajax_Handler|null
+	 */
+	private $ajax_handler = null;
+
+	/**
 	 * Returns the instance.
 	 *
 	 * @return Module
@@ -67,10 +74,17 @@ class Module {
 	 * Hooks into WordPress.
 	 */
 	public function register() {
-		if ( Ajax_Handler::is_form_submitted() ) {
-			$handler = new Ajax_Handler();
-			add_action( 'wp_ajax_' . Ajax_Handler::ACTION, array( $handler, 'ajax_send_form' ) );
-			add_action( 'wp_ajax_nopriv_' . Ajax_Handler::ACTION, array( $handler, 'ajax_send_form' ) );
+		if ( null === $this->ajax_handler && Ajax_Handler::is_form_submitted() ) {
+			$this->ajax_handler = new Ajax_Handler();
+			add_action( 'wp_ajax_' . Ajax_Handler::ACTION, array( $this->ajax_handler, 'ajax_send_form' ) );
+			add_action( 'wp_ajax_nopriv_' . Ajax_Handler::ACTION, array( $this->ajax_handler, 'ajax_send_form' ) );
+
+			/**
+			 * Fires when the module initializes the handler for a form submission.
+			 *
+			 * @param Module $module Form module.
+			 */
+			do_action( 'openbuilder/forms/form_submitted', $this );
 		}
 
 		add_action( 'elementor/controls/register', array( $this, 'register_controls' ) );
@@ -159,6 +173,62 @@ class Module {
 	}
 
 	/**
+	 * Premium name for the registrars: `$module->actions_registrar` and
+	 * `$module->fields_registrar`.
+	 *
+	 * @param string $name Property name.
+	 * @return object|null
+	 */
+	public function __get( $name ) {
+		if ( 'actions_registrar' === $name ) {
+			return $this->actions();
+		}
+		if ( 'fields_registrar' === $name ) {
+			return \OpenBuilder\Compat\ProHooks::fields_registrar();
+		}
+		return null;
+	}
+
+	/**
+	 * Registers a field type.
+	 *
+	 * @deprecated 3.5.0 Use `fields_registrar->register()` instead.
+	 *
+	 * @param string $type     Field type.
+	 * @param object $instance Field.
+	 */
+	public function add_form_field_type( $type, $instance ) {
+		_deprecated_function( __METHOD__, '3.5.0', 'fields_registrar->register()' );
+		\OpenBuilder\Compat\ProHooks::fields_registrar()->register( $instance, $type );
+	}
+
+	/**
+	 * Registers an action.
+	 *
+	 * @deprecated 3.5.0 Use `actions_registrar->register()` instead.
+	 *
+	 * @param string              $id       Action id.
+	 * @param Actions\Action_Base $instance Action.
+	 */
+	public function add_form_action( $id, $instance ) {
+		_deprecated_function( __METHOD__, '3.5.0', 'actions_registrar->register()' );
+		$this->actions()->register( $instance, $id );
+	}
+
+	/**
+	 * One action, or all of them.
+	 *
+	 * @deprecated 3.5.0 Use `actions_registrar->get()` instead.
+	 *
+	 * @param string|null $id Action id.
+	 * @return Actions\Action_Base|Actions\Action_Base[]|null
+	 */
+	public function get_form_actions( $id = null ) {
+		_deprecated_function( __METHOD__, '3.5.0', 'actions_registrar->get()' );
+		return $this->actions()->get( $id );
+	}
+
+	/**
 	 * Actions a new form starts with.
 	 *
 	 * @return string[]
@@ -168,7 +238,12 @@ class Module {
 		if ( $this->submissions_enabled() ) {
 			$actions[] = 'save-to-database';
 		}
-		return $actions;
+		/**
+		 * Filters the initial actions for a new form.
+		 *
+		 * @param string[] $actions Default submit actions.
+		 */
+		return apply_filters( 'openbuilder/forms/default_submit_actions', $actions );
 	}
 
 	/**
