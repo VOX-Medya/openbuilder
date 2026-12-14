@@ -123,8 +123,6 @@ Vous pouvez revenir en arrière à tout moment, puisque rien n'est converti.
   3.30 est la version la plus basse sur laquelle le site, l'administration et
   l'éditeur ont été vérifiés sans erreur avec tous les widgets (2026-12-14). En
   dessous, OpenBuilder affiche un avis et reste désactivé.
-- La bibliothèque MX Icons est désactivée et absente du ZIP de publication tant
-  que sa licence n'est pas réglée. L'administration utilise les icônes Lucide. Voir `THIRD-PARTY.md`.
 - Jeux d'icônes : Lucide (activé par défaut), Tabler et Phosphor (désactivés par
   défaut) sont intégrés au sélecteur d'icônes, chacun avec son interrupteur dans
   Modules. Une page ne reçoit que le SVG en ligne des icônes qu'elle utilise. Licences : `THIRD-PARTY.md`.

@@ -123,8 +123,6 @@ Der Weg zurück ist jederzeit möglich, weil nichts umgewandelt wird.
   3.30 ist die niedrigste Version, auf der Frontend, Admin und Editor mit allen
   Widgets fehlerfrei geprüft wurden (2026-12-14). Darunter zeigt OpenBuilder einen
   Hinweis und bleibt ausgeschaltet.
-- Die MX-Icons-Bibliothek ist ausgeschaltet und nicht im Release-ZIP, bis ihre
-  Lizenz geklärt ist. Die Admin-Seiten nutzen Lucide-Icons. Siehe `THIRD-PARTY.md`.
 - Icon-Sets: Lucide (standardmäßig an), Tabler und Phosphor (standardmäßig aus)
   sind in der Icon-Auswahl eingebaut, jedes mit eigenem Schalter unter Module. Eine
   Seite erhält nur das Inline-SVG der Icons, die sie nutzt. Lizenzen: `THIRD-PARTY.md`.

@@ -1,11 +1,2 @@
-# Left out of `git archive` (the release ZIP). The MX Icons library is switched off,
-# see OpenBuilder\Widgets\Icons\Mx_Icons::enabled(); its files stay in the repository.
-/assets/mx-icons export-ignore
-/assets/icons/mx-icons.svg export-ignore
-/assets/css/mx-icons-editor.css export-ignore
-/assets/css/mx-icons-editor.min.css export-ignore
-/assets/js/frontend/mx-icons-renderer.js export-ignore
-/assets/js/frontend/mx-icons-renderer.min.js export-ignore
-
 # Upstream licence text copied verbatim (CRLF line endings).
 /assets/icon-sets/phosphor/LICENSE -whitespace

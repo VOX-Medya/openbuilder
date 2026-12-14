@@ -8,7 +8,7 @@
  *
  * What is built:   assets/js/**.js, assets/css/*.css, assets/css/widgets/*.css
  * What is left:    existing *.min.* files (shipped minified copies), assets/lib (vendored libraries
- *                  with their own .min files), assets/mx-icons (icon data), and
+ *                  with their own .min files), and
  *                  assets/css/widgets/templates (read from disk by Elementor, never loaded by URL).
  * The output is deterministic: the same sources always give the same bytes.
  */

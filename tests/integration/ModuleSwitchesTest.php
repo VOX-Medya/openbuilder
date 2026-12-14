@@ -69,7 +69,7 @@ class ModuleSwitchesTest extends TestCase {
 		foreach ( array( 'Forms', 'Popups', 'Assets', 'CustomCode', 'Effects', 'Roles', 'Cli', 'Tags' ) as $kept ) {
 			$this->assertContains( $kept, $families, $kept . ' has its own switch and must stay on.' );
 		}
-		foreach ( array( 'Creative', 'Extras', 'Loop', 'Site', 'Woo', 'Atomic', 'Floating', 'Icons' ) as $closed ) {
+		foreach ( array( 'Creative', 'Extras', 'Loop', 'Site', 'Woo', 'Atomic', 'Floating' ) as $closed ) {
 			$this->assertNotContains( $closed, $families, $closed . ' is a widget family and must follow the switch.' );
 		}
 	}

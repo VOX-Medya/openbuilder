@@ -122,8 +122,6 @@ Puedes volver atrás en cualquier momento, porque no se convierte nada.
   3.30 es la versión más baja en la que la parte pública, la administración y el
   editor se comprobaron sin errores con todos los widgets (2026-12-14). Por debajo,
   OpenBuilder muestra un aviso y queda desactivado.
-- La biblioteca MX Icons está desactivada y no va en el ZIP de publicación hasta
-  aclarar su licencia. Las pantallas de administración usan iconos Lucide. Consulta `THIRD-PARTY.md`.
 - Conjuntos de iconos: Lucide (activado por defecto), Tabler y Phosphor (desactivados
   por defecto) están en el selector de iconos, cada uno con su interruptor en Módulos.
   Una página recibe solo el SVG en línea de los iconos que usa. Licencias: `THIRD-PARTY.md`.

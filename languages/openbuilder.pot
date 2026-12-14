@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-14T20:37:43+00:00\n"
+"POT-Creation-Date: 2026-12-14T21:13:49+00:00\n"
 "Project-Id-Version: OpenBuilder 0.9.0\n"
 "Report-Msgid-Bugs-To: https://github.com/VOX-Medya/openbuilder/issues\n"
 "X-Domain: openbuilder\n"
@@ -2039,7 +2039,7 @@ msgstr ""
 #: src/ThemeBuilder/Documents/Theme_Document.php:396
 #: src/Widgets/Effects/Display_Conditions.php:99
 #: assets/js/editor/template-conditions.js:283
-#: assets/js/frontend/display-conditions-editor.js:214
+#: assets/js/frontend/display-conditions-editor.js:230
 msgid "Display Conditions"
 msgstr ""
 
@@ -2074,7 +2074,7 @@ msgstr ""
 #: src/ThemeBuilder/Documents/Theme_Section_Document.php:33
 #: src/Widgets/Forms/Actions/Mailing_Services.php:1251
 #: src/Widgets/Tags/Post_Custom_Field.php:70
-#: assets/js/frontend/forms-editor.js:39
+#: assets/js/frontend/forms-editor.js:55
 msgid "Select..."
 msgstr ""
 
@@ -8499,7 +8499,7 @@ msgid "Edit"
 msgstr ""
 
 #: src/Widgets/Effects/Display_Conditions.php:99
-#: assets/js/frontend/display-conditions-editor.js:46
+#: assets/js/frontend/display-conditions-editor.js:62
 msgid "No rules"
 msgstr ""
 
@@ -13202,7 +13202,7 @@ msgid "Unlink from global"
 msgstr ""
 
 #: src/Widgets/Forms/Global_Widgets.php:352
-#: assets/js/editor/global-widgets.js:225
+#: assets/js/editor/global-widgets.js:241
 msgid "Unlink"
 msgstr ""
 
@@ -13555,12 +13555,6 @@ msgstr ""
 
 #: src/Widgets/Forms/Widget_Document.php:62
 msgid "Global widget"
-msgstr ""
-
-#. translators: %s: MX Icons variant name.
-#: src/Widgets/Icons/Mx_Icon_Library.php:73
-#, php-format
-msgid "MX Icons - %s"
 msgstr ""
 
 #: src/Widgets/Library/Source.php:79
@@ -15200,7 +15194,7 @@ msgstr ""
 #: assets/js/editor/popup-publish.js:390
 #: assets/js/editor/template-conditions.js:114
 #: assets/js/editor/template-conditions.js:182
-#: assets/js/frontend/display-conditions-editor.js:217
+#: assets/js/frontend/display-conditions-editor.js:233
 msgid "Save"
 msgstr ""
 
@@ -15274,7 +15268,7 @@ msgstr ""
 #: src/Widgets/Notes/Ui/Frontend.php:157
 #: src/Widgets/Popups/Module.php:195
 #: views/admin/theme-builder.php:113
-#: assets/js/frontend/display-conditions-editor.js:260
+#: assets/js/frontend/display-conditions-editor.js:276
 msgid "Close"
 msgstr ""
 
@@ -15618,10 +15612,10 @@ msgstr ""
 
 #: src/Widgets/Notes/Ui/Frontend.php:169
 #: views/admin/theme-builder.php:121
-#: assets/js/editor/global-widgets.js:226
+#: assets/js/editor/global-widgets.js:242
 #: assets/js/editor/popup-publish.js:302
 #: assets/js/editor/template-conditions.js:185
-#: assets/js/frontend/display-conditions-editor.js:259
+#: assets/js/frontend/display-conditions-editor.js:275
 msgid "Cancel"
 msgstr ""
 
@@ -21766,36 +21760,36 @@ msgstr ""
 msgid "Edit %s"
 msgstr ""
 
-#: assets/js/editor/global-widgets.js:111
+#: assets/js/editor/global-widgets.js:127
 msgid "global"
 msgstr ""
 
-#: assets/js/editor/global-widgets.js:221
-#: assets/js/editor/global-widgets.js:392
+#: assets/js/editor/global-widgets.js:237
+#: assets/js/editor/global-widgets.js:408
 msgid "Unlink Widget"
 msgstr ""
 
-#: assets/js/editor/global-widgets.js:222
+#: assets/js/editor/global-widgets.js:238
 msgid "This will make the widget stop being global. It'll be reverted into being just a regular widget."
 msgstr ""
 
-#: assets/js/editor/global-widgets.js:249
+#: assets/js/editor/global-widgets.js:265
 msgid "Global Editing"
 msgstr ""
 
-#: assets/js/editor/global-widgets.js:257
+#: assets/js/editor/global-widgets.js:273
 msgid "Save your widget as a global widget"
 msgstr ""
 
-#: assets/js/editor/global-widgets.js:258
+#: assets/js/editor/global-widgets.js:274
 msgid "You'll be able to add this global widget to multiple areas on your site, and edit it from one single place."
 msgstr ""
 
-#: assets/js/editor/global-widgets.js:350
+#: assets/js/editor/global-widgets.js:366
 msgid "Linked to Global"
 msgstr ""
 
-#: assets/js/editor/global-widgets.js:644
+#: assets/js/editor/global-widgets.js:660
 msgid "The global widget could not be saved."
 msgstr ""
 
@@ -21875,101 +21869,101 @@ msgstr ""
 msgid "Conditions saved."
 msgstr ""
 
-#: assets/js/frontend/display-conditions-editor.js:46
+#: assets/js/frontend/display-conditions-editor.js:62
 #, js-format
 msgid "%d rule"
 msgid_plural "%d rules"
 msgstr[0] ""
 msgstr[1] ""
 
-#: assets/js/frontend/display-conditions-editor.js:47
+#: assets/js/frontend/display-conditions-editor.js:63
 msgid "Invalid saved rules"
 msgstr ""
 
-#: assets/js/frontend/display-conditions-editor.js:102
+#: assets/js/frontend/display-conditions-editor.js:118
 msgid "Type to search"
 msgstr ""
 
-#: assets/js/frontend/display-conditions-editor.js:115
+#: assets/js/frontend/display-conditions-editor.js:131
 msgid "Could not load saved titles. IDs are preserved."
 msgstr ""
 
-#: assets/js/frontend/display-conditions-editor.js:124
+#: assets/js/frontend/display-conditions-editor.js:140
 msgid "Searching…"
 msgstr ""
 
-#: assets/js/frontend/display-conditions-editor.js:137
+#: assets/js/frontend/display-conditions-editor.js:153
 msgid "No results"
 msgstr ""
 
-#: assets/js/frontend/display-conditions-editor.js:139
+#: assets/js/frontend/display-conditions-editor.js:155
 msgid "Search failed. Please try again."
 msgstr ""
 
-#: assets/js/frontend/display-conditions-editor.js:200
+#: assets/js/frontend/display-conditions-editor.js:216
 msgid "Enter a valid date in MM-DD-YYYY format."
 msgstr ""
 
-#: assets/js/frontend/display-conditions-editor.js:223
+#: assets/js/frontend/display-conditions-editor.js:239
 msgid "OR"
 msgstr ""
 
 #. translators: %d: number of the group.
-#: assets/js/frontend/display-conditions-editor.js:226
+#: assets/js/frontend/display-conditions-editor.js:242
 #, js-format
 msgid "Group %d"
 msgstr ""
 
-#: assets/js/frontend/display-conditions-editor.js:228
+#: assets/js/frontend/display-conditions-editor.js:244
 msgid "Remove group"
 msgstr ""
 
-#: assets/js/frontend/display-conditions-editor.js:231
+#: assets/js/frontend/display-conditions-editor.js:247
 msgid "AND"
 msgstr ""
 
-#: assets/js/frontend/display-conditions-editor.js:233
-#: assets/js/frontend/display-conditions-editor.js:240
+#: assets/js/frontend/display-conditions-editor.js:249
+#: assets/js/frontend/display-conditions-editor.js:256
 msgid "Condition"
 msgstr ""
 
-#: assets/js/frontend/display-conditions-editor.js:244
-#: assets/js/frontend/display-conditions-editor.js:245
+#: assets/js/frontend/display-conditions-editor.js:260
+#: assets/js/frontend/display-conditions-editor.js:261
 msgid "Comparator"
 msgstr ""
 
-#: assets/js/frontend/display-conditions-editor.js:249
+#: assets/js/frontend/display-conditions-editor.js:265
 msgid "Unknown condition. Its saved values will be preserved."
 msgstr ""
 
-#: assets/js/frontend/display-conditions-editor.js:250
+#: assets/js/frontend/display-conditions-editor.js:266
 msgid "Remove rule"
 msgstr ""
 
-#: assets/js/frontend/display-conditions-editor.js:253
+#: assets/js/frontend/display-conditions-editor.js:269
 msgid "Add rule"
 msgstr ""
 
-#: assets/js/frontend/display-conditions-editor.js:258
+#: assets/js/frontend/display-conditions-editor.js:274
 msgid "Add OR group"
 msgstr ""
 
-#: assets/js/frontend/display-conditions-editor.js:261
+#: assets/js/frontend/display-conditions-editor.js:277
 msgid "All rules in a group must match. Any matching group displays the element. Current date, day and time use UTC; the Date Range and Weekday & Time conditions use the site timezone."
 msgstr ""
 
-#: assets/js/frontend/display-conditions-editor.js:263
+#: assets/js/frontend/display-conditions-editor.js:279
 msgid "Saved rules could not be read. Cancel to preserve them."
 msgstr ""
 
-#: assets/js/frontend/display-conditions-editor.js:267
+#: assets/js/frontend/display-conditions-editor.js:283
 msgid "Complete every rule: select at least one value and enter valid dates and times."
 msgstr ""
 
-#: assets/js/frontend/display-conditions-editor.js:274
+#: assets/js/frontend/display-conditions-editor.js:290
 msgid "Could not save conditions. Please try again."
 msgstr ""
 
-#: assets/js/frontend/forms-editor.js:115
+#: assets/js/frontend/forms-editor.js:131
 msgid "The list could not be loaded."
 msgstr ""

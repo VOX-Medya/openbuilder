@@ -115,8 +115,6 @@ You can switch back at any time, because nothing is converted.
   The minimum Elementor 3.30 is the lowest version on which the front end, the
   admin and the editor were checked clean with every widget (2026-12-14). Below
   it OpenBuilder shows a notice and stays switched off.
-- The MX Icons library is switched off and left out of the release ZIP until its
-  licence is settled. Admin screens use Lucide icons. See `THIRD-PARTY.md`.
 - Icon sets: Lucide (on by default), Tabler and Phosphor (off by default) are
   built into the icon picker, each with its own switch on the Modules screen. A
   page gets only the inline SVG of the icons it uses. Licences: `THIRD-PARTY.md`.
@@ -130,7 +128,7 @@ You can switch back at any time, because nothing is converted.
     composer install && composer lint
 
     # Translation template and language files
-    wp i18n make-pot . languages/openbuilder.pot --exclude=vendor,tests,node_modules,assets/mx-icons,tools
+    wp i18n make-pot . languages/openbuilder.pot --exclude=vendor,tests,node_modules,tools
     wp i18n make-mo languages && wp i18n make-php languages && wp i18n make-json languages
 
     # Rebuild the minified scripts and styles (esbuild; run npm install once)

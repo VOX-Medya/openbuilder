@@ -311,7 +311,7 @@ class IconSetsTest extends TestCase {
 			array( 'ob-../lucide', 'ob-lucide obi-heart' ),
 			array( 'ob-tabler', 'ob-tabler obi-heart' ),
 			array( 'ob-phosphor-bold', 'ob-phosphor-bold obi-heart' ),
-			array( 'mx-icons-bold', 'mx-icons-bold obi-heart' ),
+			array( 'fa-solid', 'fa-solid obi-heart' ),
 			array( 'ob-lucide', array( 'obi-heart' ) ),
 			array( 'ob-lucide', '' ),
 			array( '', 'ob-lucide obi-heart' ),

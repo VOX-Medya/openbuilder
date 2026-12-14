@@ -115,8 +115,6 @@ Hiçbir şey dönüştürülmediği için istediğiniz zaman geri dönebilirsini
   durağan taramayla denetlendi, çalıştırılmadı. En düşük
   Elementor sürümü 3.30: ön yüz, yönetim ve editör bu sürümde tüm bileşenlerle
   temiz çalıştı (2026-12-14). Daha eskisinde OpenBuilder uyarı gösterip kapalı kalır.
-- MX Icons kütüphanesi, lisansı netleşene kadar kapalı ve yayın ZIP'ine konmuyor.
-  Yönetim ekranları Lucide simgelerini kullanıyor. Bkz. `THIRD-PARTY.md`.
 - Simge setleri: Lucide (varsayılan açık), Tabler ve Phosphor (varsayılan kapalı)
   simge seçicide yerleşik; her birinin Modüller ekranında kendi anahtarı var. Bir
   sayfa yalnızca kullandığı simgelerin satır içi SVG'sini alır. Lisanslar: `THIRD-PARTY.md`.
@@ -130,7 +128,7 @@ Hiçbir şey dönüştürülmediği için istediğiniz zaman geri dönebilirsini
     composer install && composer lint
 
     # Çeviri şablonu ve dil dosyaları
-    wp i18n make-pot . languages/openbuilder.pot --exclude=vendor,tests,node_modules,assets/mx-icons,tools
+    wp i18n make-pot . languages/openbuilder.pot --exclude=vendor,tests,node_modules,tools
     wp i18n make-mo languages && wp i18n make-php languages && wp i18n make-json languages
 
 ## Lisans

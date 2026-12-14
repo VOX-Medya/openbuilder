@@ -1,25 +1,17 @@
 <?php
 /**
- * Admin icons and the switched-off MX Icons library.
+ * Admin icons.
  *
  * @package OpenBuilder
  */
 
 use OpenBuilder\Support\Icons;
-use OpenBuilder\Widgets\Icons\Mx_Icon_Library;
-use OpenBuilder\Widgets\Icons\Mx_Icons;
 use PHPUnit\Framework\TestCase;
 
 /**
- * Every module card has a Lucide icon, and MX Icons stays off unless it is switched on.
+ * Every module card has a Lucide icon from the admin sprite.
  */
 class ModuleIconsTest extends TestCase {
-
-	protected function tearDown(): void {
-		remove_all_filters( 'openbuilder/mx_icons/enabled' );
-		remove_filter( 'elementor/icons_manager/additional_tabs', array( Mx_Icon_Library::class, 'additional_tabs' ) );
-		parent::tearDown();
-	}
 
 	public function test_module_icons_exist_in_the_lucide_sprite() {
 		$sprite = (string) file_get_contents( OPENBUILDER_PATH . 'assets/icons/admin-icons.svg' );
@@ -31,7 +23,7 @@ class ModuleIconsTest extends TestCase {
 		}
 	}
 
-	public function test_the_sprite_has_every_alias_and_nothing_from_mx_icons() {
+	public function test_the_sprite_has_every_alias() {
 		$sprite  = (string) file_get_contents( OPENBUILDER_PATH . 'assets/icons/admin-icons.svg' );
 		$aliases = array();
 		foreach ( file( OPENBUILDER_PATH . 'tools/admin-icons.txt', FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES ) as $line ) {
@@ -44,7 +36,7 @@ class ModuleIconsTest extends TestCase {
 		foreach ( $aliases as $alias ) {
 			$this->assertStringContainsString( 'id="ob-icon-' . $alias . '"', $sprite );
 		}
-		$this->assertStringNotContainsStringIgnoringCase( 'mx-icons', $sprite );
+		$this->assertStringContainsString( 'Lucide', $sprite );
 	}
 
 	public function test_icons_use_the_lucide_sprite() {
@@ -63,49 +55,5 @@ class ModuleIconsTest extends TestCase {
 		$printed->setValue( null, false );
 		$this->assertStringContainsString( 'id="ob-icon-logo"', $html );
 		$this->assertStringContainsString( 'Lucide', $html );
-	}
-
-	public function test_mx_icons_registers_nothing_by_default() {
-		( new Mx_Icons() )->register();
-
-		$this->assertFalse( has_filter( 'elementor/icons_manager/additional_tabs', array( Mx_Icon_Library::class, 'additional_tabs' ) ) );
-		$tabs = apply_filters( 'elementor/icons_manager/additional_tabs', array() );
-		$this->assertSame( array(), preg_grep( '/^mx-icons-/', array_keys( (array) $tabs ) ) );
-	}
-
-	public function test_the_switch_brings_mx_icons_back_where_the_files_are() {
-		if ( ! is_readable( OPENBUILDER_PATH . 'assets/mx-icons/libraries.php' ) ) {
-			$this->markTestSkipped( 'The MX Icons files are not in this copy.' );
-		}
-		add_filter( 'openbuilder/mx_icons/enabled', '__return_true' );
-
-		$this->assertTrue( Mx_Icons::enabled() );
-		( new Mx_Icons() )->register();
-		$this->assertNotFalse( has_filter( 'elementor/icons_manager/additional_tabs', array( Mx_Icon_Library::class, 'additional_tabs' ) ) );
-	}
-
-	public function test_a_saved_mx_icon_renders_without_errors_while_switched_off() {
-		$warnings = array();
-		set_error_handler(
-			function ( $errno, $errstr ) use ( &$warnings ) {
-				$warnings[] = $errstr;
-				return true;
-			}
-		);
-		ob_start();
-		$result = \Elementor\Icons_Manager::render_icon(
-			array(
-				'library' => 'mx-icons-bold',
-				'value'   => 'mx-icon-heart',
-			),
-			array( 'aria-hidden' => 'true' )
-		);
-		$html = ob_get_clean();
-		restore_error_handler();
-
-		$this->assertSame( array(), $warnings );
-		$this->assertNotFalse( $result );
-		$this->assertStringNotContainsString( '<svg', $html );
-		$this->assertSame( 1, preg_match( '#^<i [^>]*class="mx-icon-heart"[^>]*></i>$#', trim( $html ) ), $html );
 	}
 }
