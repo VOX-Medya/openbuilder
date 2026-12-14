@@ -52,7 +52,7 @@ and Elementor 4.4.3, with 292 integration tests.
 ## Requirements
 
 - WordPress 6.8 or newer and PHP 7.4 or newer
-- The free Elementor plugin, 3.20 or newer
+- The free Elementor plugin, 3.30 or newer (tested up to 4.4.3)
 
 ## Installation
 
@@ -112,8 +112,9 @@ You can switch back at any time, because nothing is converted.
   files.
 - WordPress 6.8 was tested with Elementor 4.1 to 4.4.3. PHP 7.4 was only checked
   with a static scan, not run.
-  Elementor compatibility was checked down to 3.20; some widgets need newer
-  Elementor features and are skipped when their requirements are missing.
+  The minimum Elementor 3.30 is the lowest version on which the front end, the
+  admin and the editor were checked clean with every widget (2026-12-14). Below
+  it OpenBuilder shows a notice and stays switched off.
 - The MX Icons library is switched off and left out of the release ZIP until its
   licence is settled. Admin screens use Lucide icons. See `THIRD-PARTY.md`.
 - Icon sets: Lucide (on by default), Tabler and Phosphor (off by default) are

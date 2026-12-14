@@ -6,6 +6,8 @@
  * Requires at least: 6.8
  * Requires PHP:      7.4
  * Requires Plugins:  elementor
+ * Elementor requires at least: 3.30.0
+ * Elementor tested up to: 4.4.3
  * Author:            OpenBuilder contributors
  * License:           GPL-3.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-3.0.html
@@ -26,7 +28,8 @@ define( 'OPENBUILDER_VERSION', '0.1.0' );
 define( 'OPENBUILDER_FILE', __FILE__ );
 define( 'OPENBUILDER_PATH', plugin_dir_path( __FILE__ ) );
 define( 'OPENBUILDER_URL', plugin_dir_url( __FILE__ ) );
-define( 'OPENBUILDER_MIN_ELEMENTOR', '3.20.0' );
+// Lowest Elementor on which the front end, admin and editor were checked clean with every widget (2026-12-14).
+define( 'OPENBUILDER_MIN_ELEMENTOR', '3.30.0' );
 
 require_once OPENBUILDER_PATH . 'src/Autoloader.php';
 \OpenBuilder\Autoloader::register();

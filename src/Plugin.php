@@ -147,7 +147,7 @@ final class Plugin {
 			esc_html(
 				sprintf(
 					/* translators: %s: minimum Elementor version. */
-					__( 'OpenBuilder needs Elementor %s or newer. Please update Elementor.', 'openbuilder' ),
+					__( 'OpenBuilder needs Elementor %s or newer and stays switched off until then. Your templates and settings are kept. Please update Elementor.', 'openbuilder' ),
 					OPENBUILDER_MIN_ELEMENTOR
 				)
 			)

@@ -57,7 +57,7 @@ PHP 8.3 y Elementor 4.4.3, con 292 pruebas de integración.
 ## Requisitos
 
 - WordPress 6.8 o superior y PHP 7.4 o superior
-- El plugin gratuito Elementor, 3.20 o superior
+- El plugin gratuito Elementor, 3.30 o superior (probado hasta 4.4.3)
 
 ## Instalación
 
@@ -118,9 +118,10 @@ Puedes volver atrás en cualquier momento, porque no se convierte nada.
   `SCRIPT_DEBUG` activado se cargan los archivos fuente legibles. `npm run build`
   vuelve a generar los archivos minificados.
 - WordPress 6.8 se probó con Elementor 4.1 a 4.4.3. PHP 7.4 solo se revisó con
-  un análisis estático, sin ejecutarlo. La
-  compatibilidad con Elementor se ha comprobado hasta 3.20; los widgets que
-  necesitan funciones más recientes se omiten si faltan sus requisitos.
+  un análisis estático, sin ejecutarlo. Elementor
+  3.30 es la versión más baja en la que la parte pública, la administración y el
+  editor se comprobaron sin errores con todos los widgets (2026-12-14). Por debajo,
+  OpenBuilder muestra un aviso y queda desactivado.
 - La biblioteca MX Icons está desactivada y no va en el ZIP de publicación hasta
   aclarar su licencia. Las pantallas de administración usan iconos Lucide. Consulta `THIRD-PARTY.md`.
 - Conjuntos de iconos: Lucide (activado por defecto), Tabler y Phosphor (desactivados

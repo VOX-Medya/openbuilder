@@ -34,7 +34,7 @@ Uninstall removes OpenBuilder's module switches, migration report, pending cache
 
 = Which Elementor version is required? =
 
-The declared minimum is Elementor 3.20.0 (`OPENBUILDER_MIN_ELEMENTOR`). Some widgets need features from newer Elementor versions. Widgets whose required classes or controls are missing are skipped.
+Elementor 3.30.0 or newer (`OPENBUILDER_MIN_ELEMENTOR`), tested up to 4.4.3. 3.30.0 is the lowest version on which the front end, the admin and the editor were checked clean with every widget. With an older Elementor, OpenBuilder shows a notice and stays switched off; templates and settings are kept.
 
 == Changelog ==
 

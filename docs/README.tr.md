@@ -54,7 +54,7 @@ ve Elementor 4.4.3 üzerinde, 292 entegrasyon testiyle denendi.
 ## Gereksinimler
 
 - WordPress 6.8 veya üstü, PHP 7.4 veya üstü
-- Ücretsiz Elementor eklentisi, 3.20 veya üstü
+- Ücretsiz Elementor eklentisi, 3.30 veya üstü (4.4.3'e kadar denendi)
 
 ## Kurulum
 
@@ -112,9 +112,9 @@ Hiçbir şey dönüştürülmediği için istediğiniz zaman geri dönebilirsini
   `SCRIPT_DEBUG` açıkken okunabilir kaynak dosyalar yüklenir. Küçültülmüş
   dosyaları `npm run build` yeniden üretir.
 - WordPress 6.8, Elementor 4.1 ile 4.4.3 arasıyla denendi. PHP 7.4 yalnızca
-  durağan taramayla denetlendi, çalıştırılmadı. Elementor
-  uyumluluğu 3.20 sürümüne kadar denendi; daha yeni Elementor özellikleri
-  gerektiren bileşenler, gereksinimleri eksikse atlanır.
+  durağan taramayla denetlendi, çalıştırılmadı. En düşük
+  Elementor sürümü 3.30: ön yüz, yönetim ve editör bu sürümde tüm bileşenlerle
+  temiz çalıştı (2026-12-14). Daha eskisinde OpenBuilder uyarı gösterip kapalı kalır.
 - MX Icons kütüphanesi, lisansı netleşene kadar kapalı ve yayın ZIP'ine konmuyor.
   Yönetim ekranları Lucide simgelerini kullanıyor. Bkz. `THIRD-PARTY.md`.
 - Simge setleri: Lucide (varsayılan açık), Tabler ve Phosphor (varsayılan kapalı)
