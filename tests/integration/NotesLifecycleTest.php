@@ -513,7 +513,7 @@ class NotesLifecycleTest extends TestCase {
 		$this->assertContains( (int) $reply['id'], $this->listed_ids( $this->editor3 ) );
 	}
 
-	public function test_removing_an_element_deletes_its_notes_and_replies() {
+	public function test_removing_an_element_trashes_its_notes_and_replies() {
 		$this->set_elements( $this->page, array( 'abc1234', 'zzz9999' ) );
 		$keep   = $this->note( $this->editor1, $this->page, array( 'element_id' => 'abc1234' ) );
 		$gone   = $this->note( $this->editor1, $this->page, array( 'element_id' => 'zzz9999' ) );
@@ -523,10 +523,21 @@ class NotesLifecycleTest extends TestCase {
 
 		$this->set_elements( $this->page, array( 'abc1234' ) );
 
-		$this->assertNotNull( $this->note_row( $keep['id'] ) );
-		$this->assertNull( $this->note_row( $gone['id'] ) );
-		$this->assertNull( $this->note_row( $answer['id'] ) );
-		$this->assertNotNull( $this->note_row( $other_note['id'] ), 'Other pages are untouched.' );
+		$this->assertSame( Note::STATUS_PUBLISH, $this->note_row( $keep['id'] )->status );
+		$this->assertSame( Note::STATUS_TRASH, $this->note_row( $gone['id'] )->status );
+		$this->assertSame( Note::STATUS_TRASH, $this->note_row( $answer['id'] )->status );
+		$this->assertSame( Note::STATUS_PUBLISH, $this->note_row( $other_note['id'] )->status, 'Other pages are untouched.' );
+	}
+
+	public function test_empty_or_deleted_page_data_keeps_every_note() {
+		$this->set_elements( $this->page, array( 'abc1234' ) );
+		$note = $this->note( $this->editor1, $this->page, array( 'element_id' => 'abc1234' ) );
+
+		update_post_meta( $this->page, '_elementor_data', '[]' );
+		$this->assertSame( Note::STATUS_PUBLISH, $this->note_row( $note['id'] )->status );
+
+		delete_post_meta( $this->page, '_elementor_data' );
+		$this->assertSame( Note::STATUS_PUBLISH, $this->note_row( $note['id'] )->status );
 	}
 
 	public function test_a_revision_or_an_unrelated_meta_never_deletes_notes() {

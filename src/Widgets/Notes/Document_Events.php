@@ -58,12 +58,19 @@ class Document_Events {
 
 		$ids = $this->get_elements_ids( $document->get_elements_data() );
 
-		// Only notes attached to an element, never a note of the page itself.
+		// Empty or unreadable data (a wiped or deleted meta value) is not a page whose elements
+		// were all removed on purpose: keep the notes.
+		if ( empty( $ids ) ) {
+			return;
+		}
+
+		// Only notes attached to an element, never a note of the page itself. They go to the
+		// trash rather than away for good, so restoring an older revision loses nothing for ever.
 		Note::query()
 			->where( 'post_id', '=', (int) $document->get_id() )
 			->where( 'element_id', '!=', '' )
 			->where_not_in( 'element_id', $ids )
-			->delete( true );
+			->trash();
 	}
 
 	/**
