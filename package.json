@@ -4,7 +4,10 @@
   "description": "Build tools for OpenBuilder (minified scripts and styles).",
   "license": "GPL-3.0-or-later",
   "devDependencies": {
-    "esbuild": "0.28.2"
+    "@phosphor-icons/core": "2.1.1",
+    "@tabler/icons": "3.58.0",
+    "esbuild": "0.28.2",
+    "lucide-static": "1.91.0"
   },
   "scripts": {
     "build": "node tools/build-assets.mjs"
