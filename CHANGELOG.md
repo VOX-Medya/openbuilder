@@ -27,6 +27,7 @@ Added after the first wave:
 - Editor: links in the preview no longer leave the page when page transitions, a Lottie click link or a floating bar ticker is on the page.
 - Page transitions: the overlay is white by default, as with the premium add-on, so a kit whose background type was saved empty no longer shows a transparent overlay.
 - Notes: in the editor the Notes switch is an entry in the top-left main menu, as with the premium add-on, instead of a floating button over the preview.
+- Editor: the display conditions button, form, loop, query and global widget helpers and content-only editing also start when Elementor announced the editor before their script ran (a template opened from the page, a fast server); before, the Edit button of Display Conditions did nothing there.
 - Icon picker: the library list scrolls on its own, so with many icon libraries the icon grid is no longer cut off halfway.
 - Editor fixes found on real-site copies: no fatal on Elementor 4.1-4.3 with atomic elements on (Mailchimp and date/time pickers need classes those versions lack), no stuck loading screen when the preview shows a form from another template (a theme footer), and the Atomic Form panel category is added on Elementor 4.0.0 without Pro.
 - Built-in icon sets in the icon picker: Lucide 1.91.0 (ISC, on by default), Tabler 3.58.0 (MIT) and Phosphor 2.1.1 (MIT) (off by default), each with a Modules switch. Pages get only the inline SVG of the icons they use; a switched-off set leaves the picker and icons already placed keep rendering.

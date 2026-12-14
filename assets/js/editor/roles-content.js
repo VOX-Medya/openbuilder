@@ -1,7 +1,23 @@
 /* Content-only editor controls. Server validation remains authoritative. */
 (function ($) {
 	'use strict';
-	$(window).on('elementor:init', function () {
+	// Elementor may announce elementor:init before this script runs (a preloaded document opens at once),
+	// so run as well when the editor already has its document, once.
+	function onEditorInit( callback ) {
+		var done = false;
+		function run() {
+			if ( ! done ) {
+				done = true;
+				callback();
+			}
+		}
+		window.jQuery( window ).on( 'elementor:init', run );
+		if ( window.elementor && window.elementor.documents && window.elementor.documents.getCurrent && window.elementor.documents.getCurrent() ) {
+			run();
+		}
+	}
+
+	onEditorInit(function () {
 		if (elementor.userCan('design')) {
 			return;
 		}

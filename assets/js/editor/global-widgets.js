@@ -8,6 +8,22 @@
  */
 ( function () {
 	'use strict';
+	// Elementor may announce elementor:init before this script runs (a preloaded document opens at once),
+	// so run as well when the editor already has its document, once.
+	function onEditorInit( callback ) {
+		var done = false;
+		function run() {
+			if ( ! done ) {
+				done = true;
+				callback();
+			}
+		}
+		window.jQuery( window ).on( 'elementor:init', run );
+		if ( window.elementor && window.elementor.documents && window.elementor.documents.getCurrent && window.elementor.documents.getCurrent() ) {
+			run();
+		}
+	}
+
 
 	// With Elementor Pro in the editor, Pro handles global widgets itself.
 	if ( window.elementorPro ) {
@@ -803,6 +819,6 @@
 		}
 	}
 
-	window.jQuery( window ).on( 'elementor:init', init );
+	onEditorInit( init );
 	window.jQuery( window ).on( 'elementor:init-components', initComponents );
 }() );

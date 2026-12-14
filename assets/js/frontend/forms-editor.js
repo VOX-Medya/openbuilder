@@ -8,6 +8,22 @@
  */
 ( function ( $, window ) {
 	'use strict';
+	// Elementor may announce elementor:init before this script runs (a preloaded document opens at once),
+	// so run as well when the editor already has its document, once.
+	function onEditorInit( callback ) {
+		var done = false;
+		function run() {
+			if ( ! done ) {
+				done = true;
+				callback();
+			}
+		}
+		window.jQuery( window ).on( 'elementor:init', run );
+		if ( window.elementor && window.elementor.documents && window.elementor.documents.getCurrent && window.elementor.documents.getCurrent() ) {
+			run();
+		}
+	}
+
 
 	function uniqueId( items ) {
 		var used = {};
@@ -203,7 +219,7 @@
 		}
 	}
 
-	$( window ).on( 'elementor:init', function () {
+	onEditorInit( function () {
 		var elementor = window.elementor;
 
 		if ( elementor.modules && elementor.modules.controls && elementor.modules.controls.Repeater ) {
@@ -327,7 +343,7 @@
 		}
 	}
 
-	$( window ).on( 'elementor:init', function () {
+	onEditorInit( function () {
 		if ( ! window.elementor || 'function' !== typeof window.elementor.on ) {
 			return;
 		}
