@@ -524,13 +524,13 @@
 		class PrepareUpdate extends $e.modules.hookData.After {
 			getConditions( args ) {
 				const { containers = [ args.container ] } = args;
-				return containers.some( ( container ) => container.renderer && container.renderer.model.get( 'templateID' ) );
+				return containers.some( ( container ) => container.renderer && container.renderer.model && container.renderer.model.get( 'templateID' ) );
 			}
 
 			apply( args ) {
 				const { containers = [ args.container ] } = args;
 				const component = $e.components.get( 'document/global' );
-				const changed = containers.filter( ( container ) => container.renderer && container.renderer.model.get( 'templateID' ) );
+				const changed = containers.filter( ( container ) => container.renderer && container.renderer.model && container.renderer.model.get( 'templateID' ) );
 				component.lastChangedContainers = changed.map( ( container ) => container.renderer );
 				changed.forEach( ( container ) => {
 					component.changedContainersId[ container.renderer.model.get( 'templateID' ) ] = container.renderer.id;

@@ -91,7 +91,11 @@ class Global_Widget extends Widget_Base {
 			if ( empty( $data['originalWidgetType'] ) ) {
 				$data['widgetType'] = $this->template['widgetType'];
 			}
-			$data['settings'] = isset( $this->template['settings'] ) ? $this->template['settings'] : array();
+			// A draft or autosave save keeps the settings the page shows (its snapshot), like Pro: the
+			// shared template only changes with a published or private save.
+			if ( ! self::is_draft_or_autosave_process() ) {
+				$data['settings'] = isset( $this->template['settings'] ) ? $this->template['settings'] : array();
+			}
 		}
 		$this->original_type = $type;
 		$this->resolved      = $data;
@@ -181,11 +185,36 @@ class Global_Widget extends Widget_Base {
 	}
 
 	/**
+	 * Whether the editor is saving the page as a draft or an autosave.
+	 *
+	 * @return bool
+	 */
+	public static function is_draft_or_autosave_process() {
+		$common = \Elementor\Plugin::$instance->common;
+		if ( ! $common ) {
+			return false;
+		}
+		$ajax = $common->get_component( 'ajax' );
+		$call = $ajax ? $ajax->get_current_action_data() : null;
+		if ( ! $call || ! isset( $call['action'] ) || 'save_builder' !== $call['action'] ) {
+			return false;
+		}
+		$status = isset( $call['data']['status'] ) ? $call['data']['status'] : '';
+		return in_array( $status, array( \Elementor\Core\Base\Document::STATUS_DRAFT, \Elementor\Core\Base\Document::STATUS_AUTOSAVE ), true );
+	}
+
+	/**
 	 * {@inheritdoc}
 	 */
 	public function get_raw_data( $with_html_content = false ) {
 		$raw               = parent::get_raw_data( $with_html_content );
 		$raw['templateID'] = $this->get_data( 'templateID' );
+
+		if ( self::is_draft_or_autosave_process() ) {
+			// Keep the current snapshot, just mark it as a draft.
+			$raw['draft'] = true;
+			return $raw;
+		}
 
 		if ( $this->get_data( 'draft' ) ) {
 			$raw['widgetType'] = $this->template ? $this->template['widgetType'] : ( isset( $this->resolved['originalWidgetType'] ) ? $this->resolved['originalWidgetType'] : $this->get_name() );
