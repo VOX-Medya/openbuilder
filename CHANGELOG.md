@@ -8,7 +8,7 @@
 - Theme widgets: post title, page title, archive title, site title, site logo, featured image, post excerpt, post content.
 - 17 dynamic tags for post, archive, site, author and media data.
 - Admin: dashboard, Theme Builder overview with a conditions editor, migration check, module switches.
-- Pastel design system with 48 mx-icons icons.
+- Pastel design system. Admin icons are WordPress Dashicons.
 
 Added after the first wave:
 
@@ -18,6 +18,7 @@ Added after the first wave:
 - Custom code, custom fonts and icons, custom CSS, custom attributes, role manager (content-only editing) and WP-CLI commands.
 - ACF and SCF dynamic tags, 12 additional `ob-*` tags, advanced output options, extra loop sources and 13 additional display conditions.
 - OpenBuilder tab in the template library, removal of upgrade promotions.
+- The MX Icons library is switched off by default (`OPENBUILDER_MX_ICONS` or the `openbuilder/mx_icons/enabled` filter switches it on in a copy that has the files) and its files are left out of the release ZIP. Saved MX icons render as empty `<i>` tags without errors.
 - Elementor Kit export, import and revert of theme templates (header, footer, single, archive, popup, loop item and the rest) with their display conditions, without the premium add-on. Conditions that point at one page, term or author follow it by slug; occupied locations are kept unless the import is told to override.
 
 Fixed after the cross-review of 13 December 2026:

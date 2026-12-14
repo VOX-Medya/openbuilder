@@ -115,8 +115,8 @@ Hiçbir şey dönüştürülmediği için istediğiniz zaman geri dönebilirsini
   durağan taramayla denetlendi, çalıştırılmadı. Elementor
   uyumluluğu 3.20 sürümüne kadar denendi; daha yeni Elementor özellikleri
   gerektiren bileşenler, gereksinimleri eksikse atlanır.
-- Eklentiyle gelen MX Icons setinin (53 MB) lisansı, herkese açık bir yayından
-  önce doğrulanmalı. Bkz. `THIRD-PARTY.md`.
+- MX Icons kütüphanesi, lisansı netleşene kadar kapalı ve yayın ZIP'ine konmuyor.
+  Yönetim ekranları WordPress Dashicons kullanıyor. Bkz. `THIRD-PARTY.md`.
 
 ## Geliştirme
 

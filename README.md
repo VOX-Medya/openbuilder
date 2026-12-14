@@ -114,8 +114,8 @@ You can switch back at any time, because nothing is converted.
   with a static scan, not run.
   Elementor compatibility was checked down to 3.20; some widgets need newer
   Elementor features and are skipped when their requirements are missing.
-- The bundled MX Icons set (53 MB) needs its licence confirmed before a public
-  release. See `THIRD-PARTY.md`.
+- The MX Icons library is switched off and left out of the release ZIP until its
+  licence is settled. Admin screens use WordPress Dashicons. See `THIRD-PARTY.md`.
 
 ## Development
 

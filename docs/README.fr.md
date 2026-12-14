@@ -122,8 +122,8 @@ Vous pouvez revenir en arrière à tout moment, puisque rien n'est converti.
   que par une analyse statique, sans exécution. La
   compatibilité Elementor a été vérifiée jusqu’à la version 3.20 ; les widgets
   qui nécessitent des fonctions plus récentes sont ignorés si leurs prérequis manquent.
-- La licence du jeu MX Icons fourni (53 Mo) doit être confirmée avant une
-  publication ouverte. Voir `THIRD-PARTY.md`.
+- La bibliothèque MX Icons est désactivée et absente du ZIP de publication tant
+  que sa licence n'est pas réglée. L'administration utilise les Dashicons de WordPress. Voir `THIRD-PARTY.md`.
 
 ## Licence
 

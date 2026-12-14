@@ -121,8 +121,8 @@ Puedes volver atrás en cualquier momento, porque no se convierte nada.
   un análisis estático, sin ejecutarlo. La
   compatibilidad con Elementor se ha comprobado hasta 3.20; los widgets que
   necesitan funciones más recientes se omiten si faltan sus requisitos.
-- La licencia del conjunto MX Icons incluido (53 MB) debe confirmarse antes de
-  una publicación abierta. Consulta `THIRD-PARTY.md`.
+- La biblioteca MX Icons está desactivada y no va en el ZIP de publicación hasta
+  aclarar su licencia. Las pantallas de administración usan Dashicons de WordPress. Consulta `THIRD-PARTY.md`.
 
 ## Licencia
 

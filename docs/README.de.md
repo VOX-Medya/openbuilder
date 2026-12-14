@@ -122,8 +122,8 @@ Der Weg zurück ist jederzeit möglich, weil nichts umgewandelt wird.
   statisch geprüft, nicht ausgeführt. Die
   Elementor-Kompatibilität wurde bis 3.20 geprüft; Widgets, die neuere
   Elementor-Funktionen benötigen, werden bei fehlenden Voraussetzungen übersprungen.
-- Die Lizenz des mitgelieferten MX-Icons-Sets (53 MB) muss vor einer
-  öffentlichen Veröffentlichung bestätigt werden. Siehe `THIRD-PARTY.md`.
+- Die MX-Icons-Bibliothek ist ausgeschaltet und nicht im Release-ZIP, bis ihre
+  Lizenz geklärt ist. Die Admin-Seiten nutzen WordPress-Dashicons. Siehe `THIRD-PARTY.md`.
 
 ## Lizenz
 
