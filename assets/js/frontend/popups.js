@@ -504,12 +504,18 @@
 
 	var focusable = 'a[href], area[href], button, input:not([type="hidden"]), select, textarea, iframe, [tabindex]:not([tabindex="-1"]), [contenteditable="true"]';
 
-	function findFocusable( $content ) {
+	function findFocusable( $content, wrapper ) {
+		var $items;
 		// Like Pro, prefer jQuery UI's :focusable when it is loaded.
 		if ( $.expr && $.expr.pseudos && $.expr.pseudos.focusable ) {
-			return $content.find( ':focusable' );
+			$items = $content.find( ':focusable' );
+		} else {
+			$items = $content.find( focusable ).not( '[disabled]' ).filter( ':visible' );
 		}
-		return $content.find( focusable ).not( '[disabled]' ).filter( ':visible' );
+		// Tab skips negative tabindex, and the fallback wrapper is never a boundary.
+		return $items.not( '[tabindex^="-"]' ).filter( function () {
+			return this !== wrapper;
+		} );
 	}
 
 	/*
@@ -525,6 +531,7 @@
 	function keyboardHandler( config ) {
 		var first = null;
 		var last = null;
+		var items = [];
 		var trigger = null;
 		var timers = [];
 		var animationDone = false;
@@ -543,6 +550,10 @@
 
 		function setFocusTo( element ) {
 			later( function () {
+				// A popup opened since then owns the focus.
+				if ( keyboardStack[ keyboardStack.length - 1 ] !== self ) {
+					return;
+				}
 				if ( element && element.focus ) {
 					element.focus();
 				}
@@ -550,7 +561,8 @@
 		}
 
 		function collect() {
-			var $items = findFocusable( config.$content );
+			var $items = findFocusable( config.$content, config.$wrapper[ 0 ] );
+			items = $items.toArray();
 			first = $items.length ? $items[ 0 ] : null;
 			last = $items.length ? $items[ $items.length - 1 ] : null;
 		}
@@ -594,6 +606,12 @@
 				return;
 			}
 			var active = document.activeElement;
+			if ( -1 === items.indexOf( active ) && $.contains( config.$content[ 0 ], active ) ) {
+				// Focus sits on something Tab cannot reach again (the fallback wrapper).
+				setFocusTo( event.shiftKey ? last : first );
+				event.preventDefault();
+				return;
+			}
 			if ( event.shiftKey ) {
 				if ( active === first ) {
 					setFocusTo( last );
@@ -973,7 +991,12 @@
 				var animation = frontend().getCurrentDeviceSetting( settings, 'exit_animation' );
 				var duration = animation && settings.entrance_animation_duration ? settings.entrance_animation_duration.size : 0;
 
-				clearTimeout( this.exitTimer );
+				if ( this.exitTimer ) {
+					clearTimeout( this.exitTimer );
+					if ( this.exitClass ) {
+						$content.removeClass( this.exitClass + ' reverse' );
+					}
+				}
 				this.exitClass = animation;
 				this.exitTimer = setTimeout( function () {
 					self.exitTimer = null;
