@@ -17,12 +17,37 @@ if ( ! defined( 'ABSPATH' ) ) {
 final class Mx_Icons {
 
 	/**
-	 * Register Elementor hooks unless the standalone MX Icons plugin is active.
+	 * Whether the MX Icons library is switched on.
+	 *
+	 * It is off by default and its files are left out of the release ZIP. Define
+	 * OPENBUILDER_MX_ICONS as true, or return true from the
+	 * "openbuilder/mx_icons/enabled" filter, to switch it back on in a copy that
+	 * still has the assets/mx-icons folder. Saved MX icons are kept in the page
+	 * data either way, and show again once the library is back.
+	 *
+	 * @return bool
+	 */
+	public static function enabled() {
+		$enabled = defined( 'OPENBUILDER_MX_ICONS' ) && OPENBUILDER_MX_ICONS;
+
+		/**
+		 * Filters whether the MX Icons library is switched on.
+		 *
+		 * @param bool $enabled Default false.
+		 */
+		$enabled = (bool) apply_filters( 'openbuilder/mx_icons/enabled', $enabled );
+
+		return $enabled && is_readable( OPENBUILDER_PATH . 'assets/mx-icons/libraries.php' );
+	}
+
+	/**
+	 * Register Elementor hooks while the library is switched on and the standalone
+	 * MX Icons plugin is not active.
 	 *
 	 * @return void
 	 */
 	public function register() {
-		if ( defined( 'MX_ICONS_FOR_ELEMENTOR_VERSION' ) ) {
+		if ( defined( 'MX_ICONS_FOR_ELEMENTOR_VERSION' ) || ! self::enabled() ) {
 			return;
 		}
 
