@@ -17,6 +17,8 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 class Module {
 
+	const FORM_HANDLERS_HANDLE = 'elementor-v2-form-handlers';
+
 	/**
 	 * Whether atomic forms are available on this site.
 	 *
@@ -75,6 +77,7 @@ class Module {
 		if ( ! defined( 'ELEMENTOR_PRO_VERSION' ) ) {
 			add_filter( 'elementor/document/load/data', array( Legacy_Defaults::class, 'normalize' ) );
 			add_action( 'elementor/editor/before_enqueue_scripts', array( $this, 'enqueue_editor_script' ) );
+			add_action( 'elementor/atomic-widgets/frontend/loader/scripts/register', array( $this, 'require_frontend_config' ) );
 		}
 		add_action( 'elementor/frontend/after_enqueue_styles', array( $this, 'add_inline_styles' ) );
 		add_action( 'elementor/widgets/register', array( $this, 'register_widgets' ) );
@@ -82,6 +85,20 @@ class Module {
 		add_filter( 'elementor/atomic/form/email_action_count', array( $this, 'email_action_count' ) );
 		if ( Submit_Handler::is_form_submitted() ) {
 			( new Submit_Handler() )->register();
+		}
+	}
+
+	/**
+	 * Makes the form handler load Elementor's frontend script.
+	 *
+	 * The handler posts to the AJAX URL and nonce in `elementorFrontendConfig`, which that script prints. Elementor
+	 * loads it for the form only when something else on the page needs it (Pro does), so on a page with just
+	 * atomic widgets, such as the Canvas template, the form silently did nothing.
+	 */
+	public function require_frontend_config() {
+		$scripts = wp_scripts();
+		if ( isset( $scripts->registered[ self::FORM_HANDLERS_HANDLE ] ) && ! in_array( 'elementor-frontend', $scripts->registered[ self::FORM_HANDLERS_HANDLE ]->deps, true ) ) {
+			$scripts->registered[ self::FORM_HANDLERS_HANDLE ]->deps[] = 'elementor-frontend';
 		}
 	}
 
