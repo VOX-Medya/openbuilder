@@ -16,7 +16,20 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 final class Modules {
 
+	/**
+	 * Modules the user switched off (all modules that are on by default).
+	 */
 	const OPTION = 'openbuilder_disabled_modules';
+
+	/**
+	 * Modules the user switched on (only modules that are off by default).
+	 */
+	const ENABLED_OPTION = 'openbuilder_enabled_modules';
+
+	/**
+	 * Modules that are off on a fresh install until the user switches them on.
+	 */
+	const DEFAULT_OFF = array( 'icons-tabler', 'icons-phosphor' );
 
 	/**
 	 * Module definitions.
@@ -116,6 +129,27 @@ final class Modules {
 				'tone'        => 'sky',
 				'status'      => 'stable',
 			),
+			'icons-lucide'      => array(
+				'title'       => __( 'Lucide Icons', 'openbuilder' ),
+				'description' => __( 'The Lucide line icons in the icon picker. A page loads only the icons it uses, as inline SVG. Switched off, the set leaves the picker and icons already on your pages keep showing.', 'openbuilder' ),
+				'icon'        => 'sparkle',
+				'tone'        => 'mint',
+				'status'      => 'stable',
+			),
+			'icons-tabler'      => array(
+				'title'       => __( 'Tabler Icons', 'openbuilder' ),
+				'description' => __( 'The Tabler icons, outline and filled, in the icon picker. A page loads only the icons it uses, as inline SVG. Switched off, the set leaves the picker and icons already on your pages keep showing.', 'openbuilder' ),
+				'icon'        => 'star',
+				'tone'        => 'sky',
+				'status'      => 'stable',
+			),
+			'icons-phosphor'    => array(
+				'title'       => __( 'Phosphor Icons', 'openbuilder' ),
+				'description' => __( 'The Phosphor icons, regular and fill, in the icon picker. A page loads only the icons it uses, as inline SVG. Switched off, the set leaves the picker and icons already on your pages keep showing.', 'openbuilder' ),
+				'icon'        => 'heart',
+				'tone'        => 'lavender',
+				'status'      => 'stable',
+			),
 		);
 
 		foreach ( $this->statuses() as $slug => $status ) {
@@ -153,6 +187,9 @@ final class Modules {
 			'effects'           => 'stable',
 			'notes'             => 'stable',
 			'pro-hooks'         => 'stable',
+			'icons-lucide'      => 'stable',
+			'icons-tabler'      => 'stable',
+			'icons-phosphor'    => 'stable',
 		);
 
 		/**
@@ -166,6 +203,9 @@ final class Modules {
 	/**
 	 * Whether a module is on. Planned modules are never on.
 	 *
+	 * Most modules are on until the user switches them off (OPTION). Modules listed by
+	 * default_off() are off until the user switches them on (ENABLED_OPTION).
+	 *
 	 * @param string $slug Module slug.
 	 * @return bool
 	 */
@@ -174,17 +214,55 @@ final class Modules {
 		if ( ! isset( $statuses[ $slug ] ) || 'planned' === $statuses[ $slug ] ) {
 			return false;
 		}
+		if ( $this->is_default_off( $slug ) ) {
+			return in_array( $slug, $this->enabled(), true );
+		}
 		return ! in_array( $slug, $this->disabled(), true );
 	}
 
 	/**
-	 * Slugs of modules the user switched off.
+	 * Slugs of modules the user switched off. Modules that are off by default and
+	 * were never switched on are not listed: see is_active().
 	 *
 	 * @return string[]
 	 */
 	public function disabled() {
-		$disabled = get_option( self::OPTION, array() );
-		return is_array( $disabled ) ? array_values( array_filter( $disabled, 'is_string' ) ) : array();
+		return self::slugs_option( self::OPTION );
+	}
+
+	/**
+	 * Slugs of off-by-default modules the user switched on.
+	 *
+	 * @return string[]
+	 */
+	public function enabled() {
+		return self::slugs_option( self::ENABLED_OPTION );
+	}
+
+	/**
+	 * Modules that are off until the user switches them on. Holds no translated
+	 * strings, so it is safe to call before `init`.
+	 *
+	 * @return string[]
+	 */
+	public function default_off() {
+		/**
+		 * Filters the modules that are off on a fresh install.
+		 *
+		 * @param string[] $slugs Module slugs.
+		 */
+		$slugs = apply_filters( 'openbuilder/modules/default_off', self::DEFAULT_OFF );
+		return is_array( $slugs ) ? array_values( array_filter( $slugs, 'is_string' ) ) : array();
+	}
+
+	/**
+	 * Whether a module is off until the user switches it on.
+	 *
+	 * @param string $slug Module slug.
+	 * @return bool
+	 */
+	public function is_default_off( $slug ) {
+		return in_array( $slug, $this->default_off(), true );
 	}
 
 	/**
@@ -200,6 +278,20 @@ final class Modules {
 			return false;
 		}
 
+		if ( $this->is_default_off( $slug ) ) {
+			$enabled = array_diff( $this->enabled(), array( $slug ) );
+			if ( $active ) {
+				$enabled[] = $slug;
+			}
+			update_option( self::ENABLED_OPTION, array_values( $enabled ), false );
+
+			// The other list has no say over this module; keep it clean.
+			if ( in_array( $slug, $this->disabled(), true ) ) {
+				update_option( self::OPTION, array_values( array_diff( $this->disabled(), array( $slug ) ) ), false );
+			}
+			return true;
+		}
+
 		$disabled = array_diff( $this->disabled(), array( $slug ) );
 		if ( ! $active ) {
 			$disabled[] = $slug;
@@ -207,5 +299,16 @@ final class Modules {
 
 		update_option( self::OPTION, array_values( $disabled ), false );
 		return true;
+	}
+
+	/**
+	 * Module slugs stored in an option.
+	 *
+	 * @param string $option Option name.
+	 * @return string[]
+	 */
+	private static function slugs_option( $option ) {
+		$slugs = get_option( $option, array() );
+		return is_array( $slugs ) ? array_values( array_filter( $slugs, 'is_string' ) ) : array();
 	}
 }
