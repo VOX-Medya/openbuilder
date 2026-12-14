@@ -5,8 +5,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OpenBuilder 0.9.0\n"
 "Report-Msgid-Bugs-To: https://github.com/VOX-Medya/openbuilder/issues\n"
-"POT-Creation-Date: 2026-12-14T20:21:40+00:00\n"
-"PO-Revision-Date: 2026-12-14T20:21:45+00:00\n"
+"POT-Creation-Date: 2026-12-14T20:37:43+00:00\n"
+"PO-Revision-Date: 2026-12-14T20:37:59+00:00\n"
 "Last-Translator: Machine-assisted translation\n"
 "Language-Team: Spanish\n"
 "Language: es_ES\n"
@@ -366,7 +366,8 @@ msgstr ""
 #: src/ThemeBuilder/Documents/Archive.php:97
 #: src/ThemeBuilder/Documents/Search_Results.php:67
 #: src/ThemeBuilder/LocationsManager.php:209
-#: src/Widgets/Effects/Display_Conditions.php:351
+#: src/Widgets/Effects/Display_Conditions.php:134
+#: src/Widgets/Effects/Display_Conditions.php:414
 #: src/Widgets/Loop/Loop_Document.php:298 src/Widgets/Tags/Module.php:98
 #: src/Widgets/TagsPlus/Module.php:56
 #: src/Widgets/Woo/Documents/Product_Archive.php:129
@@ -459,7 +460,7 @@ msgstr ""
 
 #: src/Compat/Pro/DisplayConditions/Conditions_Manager.php:107
 #: src/ThemeBuilder/Widgets/Post_Content.php:220
-#: src/Widgets/Effects/Display_Conditions.php:349
+#: src/Widgets/Effects/Display_Conditions.php:412
 #: src/Widgets/Extras/controls/lottie.php:224
 #: src/Widgets/Forms/Submissions/Admin_Page.php:476
 #: src/Widgets/Forms/Submissions/Admin_Page.php:585
@@ -470,14 +471,14 @@ msgid "Page"
 msgstr ""
 
 #: src/Compat/Pro/DisplayConditions/Conditions_Manager.php:108
-#: src/DynamicTags/Module.php:89 src/Widgets/Effects/Display_Conditions.php:350
+#: src/DynamicTags/Module.php:89 src/Widgets/Effects/Display_Conditions.php:413
 #: src/Widgets/Extras/controls/facebook-embed.php:28
 #: src/Widgets/Tags/Module.php:97 src/Widgets/TagsPlus/Module.php:55
 msgid "Post"
 msgstr ""
 
 #: src/Compat/Pro/DisplayConditions/Conditions_Manager.php:109
-#: src/Widgets/Effects/Display_Conditions.php:352
+#: src/Widgets/Effects/Display_Conditions.php:415
 #: src/Widgets/Forms/Submissions/Admin_Page.php:586
 msgid "User"
 msgstr "Usuario"
@@ -487,7 +488,7 @@ msgid "Date and Time"
 msgstr "Fecha y hora"
 
 #: src/Compat/Pro/DisplayConditions/Conditions_Manager.php:121
-#: src/Widgets/Effects/Display_Conditions.php:354
+#: src/Widgets/Effects/Display_Conditions.php:417
 msgid "Other"
 msgstr ""
 
@@ -1103,8 +1104,8 @@ msgstr "Medios"
 msgid "Actions"
 msgstr ""
 
-#: src/DynamicTags/Module.php:94 src/Widgets/Loop/Search.php:177
-#: src/Widgets/Site/Author_Box.php:520
+#: src/DynamicTags/Module.php:94 src/Widgets/Effects/Display_Conditions.php:146
+#: src/Widgets/Loop/Search.php:177 src/Widgets/Site/Author_Box.php:520
 #: src/Widgets/Site/Posts/Skins/Skin_Base.php:414
 #: src/Widgets/Site/Post_Info.php:178
 #: src/Widgets/Site/Query/Group_Control_Query.php:144
@@ -1283,7 +1284,7 @@ msgid "Author URL"
 msgstr "URL del autor"
 
 #: src/DynamicTags/Tags/Author_URL.php:65
-#: src/Widgets/Effects/Display_Conditions.php:322
+#: src/Widgets/Effects/Display_Conditions.php:395
 #: src/Widgets/Extras/controls/facebook-button.php:128
 #: src/Widgets/Extras/controls/facebook-comments.php:76
 #: src/Widgets/Extras/controls/facebook-page.php:24
@@ -1305,7 +1306,7 @@ msgstr "Web del autor"
 
 #: src/DynamicTags/Tags/Page_Title.php:36
 #: src/ThemeBuilder/Widgets/Page_Title.php:30
-#: src/Widgets/Effects/Display_Conditions.php:212
+#: src/Widgets/Effects/Display_Conditions.php:285
 #: src/Widgets/Forms/Form_Record.php:361
 msgid "Page Title"
 msgstr "Título de la página"
@@ -1489,7 +1490,8 @@ msgstr "Aplicar al contenido de la entrada"
 
 #: src/DynamicTags/Tags/Post_Featured_Image.php:34
 #: src/ThemeBuilder/Widgets/Post_Featured_Image.php:34
-#: src/Widgets/Effects/Display_Conditions.php:274
+#: src/Widgets/Effects/Display_Conditions.php:138
+#: src/Widgets/Effects/Display_Conditions.php:347
 msgid "Featured Image"
 msgstr ""
 
@@ -1514,7 +1516,7 @@ msgstr "Hora de la entrada"
 
 #: src/DynamicTags/Tags/Post_Title.php:36
 #: src/ThemeBuilder/Widgets/Post_Title.php:30
-#: src/Widgets/Effects/Display_Conditions.php:229
+#: src/Widgets/Effects/Display_Conditions.php:302
 #: src/Widgets/Site/Post_Navigation.php:206
 #: src/Widgets/Site/Post_Navigation.php:256
 msgid "Post Title"
@@ -1664,7 +1666,7 @@ msgstr "Editar plantilla"
 msgid "Choose Template"
 msgstr ""
 
-#: src/Modules.php:49 src/Widgets/Effects/Display_Conditions.php:336
+#: src/Modules.php:49 src/Widgets/Effects/Display_Conditions.php:399
 msgid "Dynamic Tags"
 msgstr ""
 
@@ -1757,9 +1759,10 @@ msgstr ""
 "de cualquier elemento."
 
 #: src/Modules.php:119 src/Widgets/Notes/Ui/Admin_Page.php:39
-#: src/Widgets/Notes/Ui/Admin_Page.php:40 src/Widgets/Notes/Ui/Frontend.php:83
-#: src/Widgets/Notes/Ui/Frontend.php:139
+#: src/Widgets/Notes/Ui/Admin_Page.php:40 src/Widgets/Notes/Ui/Frontend.php:96
+#: src/Widgets/Notes/Ui/Frontend.php:152
 #: src/Widgets/Notes/User/Capabilities.php:125
+#: assets/js/editor/notes-menu.js:64
 msgid "Notes"
 msgstr "Notas"
 
@@ -2063,7 +2066,7 @@ msgstr "Aplicar & previsualizar"
 #: src/ThemeBuilder/Documents/Theme_Document.php:396
 #: src/Widgets/Effects/Display_Conditions.php:99
 #: assets/js/editor/template-conditions.js:283
-#: assets/js/frontend/display-conditions-editor.js:194
+#: assets/js/frontend/display-conditions-editor.js:214
 msgid "Display Conditions"
 msgstr ""
 
@@ -3354,7 +3357,7 @@ msgid "Previous"
 msgstr ""
 
 #: src/Widgets/Atomic/Loop/Post_Type.php:50
-#: src/Widgets/Effects/Display_Conditions.php:235
+#: src/Widgets/Effects/Display_Conditions.php:308
 #: src/Widgets/Loop/Loop_Document.php:387 src/Widgets/Loop/Search.php:148
 #: src/Widgets/Loop/Skins/Skin_Loop_Post.php:30
 #: src/Widgets/Site/Posts/Posts.php:34
@@ -8001,7 +8004,7 @@ msgstr "Carrusel de testimonios"
 #: src/Widgets/Effects/Conditions/Ob_Woo_Conditions.php:286
 #: src/Widgets/Effects/Conditions/Ob_Woo_Conditions.php:319
 #: src/Widgets/Effects/Conditions/Ob_Woo_Conditions.php:352
-#: src/Widgets/Effects/Display_Conditions.php:142
+#: src/Widgets/Effects/Display_Conditions.php:215
 msgid "Is"
 msgstr "Es"
 
@@ -8012,19 +8015,19 @@ msgstr "Es"
 #: src/Widgets/Effects/Conditions/Ob_Woo_Conditions.php:290
 #: src/Widgets/Effects/Conditions/Ob_Woo_Conditions.php:323
 #: src/Widgets/Effects/Conditions/Ob_Woo_Conditions.php:356
-#: src/Widgets/Effects/Display_Conditions.php:143
+#: src/Widgets/Effects/Display_Conditions.php:216
 msgid "Is not"
 msgstr "No es"
 
 #: src/Widgets/Effects/Conditions/Ob_Conditions.php:512
 #: src/Widgets/Effects/Conditions/Ob_Conditions.php:661
-#: src/Widgets/Effects/Display_Conditions.php:146
+#: src/Widgets/Effects/Display_Conditions.php:219
 msgid "Contains"
 msgstr "Contiene"
 
 #: src/Widgets/Effects/Conditions/Ob_Conditions.php:513
 #: src/Widgets/Effects/Conditions/Ob_Conditions.php:662
-#: src/Widgets/Effects/Display_Conditions.php:147
+#: src/Widgets/Effects/Display_Conditions.php:220
 msgid "Does not contain"
 msgstr "No contiene"
 
@@ -8037,12 +8040,12 @@ msgid "Less than"
 msgstr "Menor que"
 
 #: src/Widgets/Effects/Conditions/Ob_Conditions.php:516
-#: src/Widgets/Effects/Display_Conditions.php:154
+#: src/Widgets/Effects/Display_Conditions.php:227
 msgid "Is empty"
 msgstr "Está vacío"
 
 #: src/Widgets/Effects/Conditions/Ob_Conditions.php:517
-#: src/Widgets/Effects/Display_Conditions.php:155
+#: src/Widgets/Effects/Display_Conditions.php:228
 msgid "Is not empty"
 msgstr "No está vacío"
 
@@ -8055,41 +8058,42 @@ msgid "Is after date"
 msgstr "Es posterior a la fecha"
 
 #: src/Widgets/Effects/Conditions/Ob_Conditions.php:529
-#: src/Widgets/Effects/Display_Conditions.php:191
+#: src/Widgets/Effects/Display_Conditions.php:264
 msgid "Monday"
 msgstr "Lunes"
 
 #: src/Widgets/Effects/Conditions/Ob_Conditions.php:530
-#: src/Widgets/Effects/Display_Conditions.php:192
+#: src/Widgets/Effects/Display_Conditions.php:265
 msgid "Tuesday"
 msgstr "Martes"
 
 #: src/Widgets/Effects/Conditions/Ob_Conditions.php:531
-#: src/Widgets/Effects/Display_Conditions.php:193
+#: src/Widgets/Effects/Display_Conditions.php:266
 msgid "Wednesday"
 msgstr "Miércoles"
 
 #: src/Widgets/Effects/Conditions/Ob_Conditions.php:532
-#: src/Widgets/Effects/Display_Conditions.php:194
+#: src/Widgets/Effects/Display_Conditions.php:267
 msgid "Thursday"
 msgstr "Jueves"
 
 #: src/Widgets/Effects/Conditions/Ob_Conditions.php:533
-#: src/Widgets/Effects/Display_Conditions.php:195
+#: src/Widgets/Effects/Display_Conditions.php:268
 msgid "Friday"
 msgstr "Viernes"
 
 #: src/Widgets/Effects/Conditions/Ob_Conditions.php:534
-#: src/Widgets/Effects/Display_Conditions.php:196
+#: src/Widgets/Effects/Display_Conditions.php:269
 msgid "Saturday"
 msgstr "Sábado"
 
 #: src/Widgets/Effects/Conditions/Ob_Conditions.php:535
-#: src/Widgets/Effects/Display_Conditions.php:197
+#: src/Widgets/Effects/Display_Conditions.php:270
 msgid "Sunday"
 msgstr "Domingo"
 
 #: src/Widgets/Effects/Conditions/Ob_Conditions.php:553
+#: src/Widgets/Effects/Display_Conditions.php:156
 #: src/Widgets/TagsPlus/Post_Field.php:92
 #: src/Widgets/TagsPlus/Post_Field_URL.php:73
 msgid "Custom Field"
@@ -8102,7 +8106,7 @@ msgstr "Clave del campo"
 #: src/Widgets/Effects/Conditions/Ob_Conditions.php:558
 #: src/Widgets/Effects/Conditions/Ob_Conditions.php:580
 #: src/Widgets/Effects/Conditions/Ob_Conditions.php:652
-#: src/Widgets/Effects/Display_Conditions.php:341
+#: src/Widgets/Effects/Display_Conditions.php:404
 #: src/Widgets/Forms/Atomic/Input.php:117
 #: src/Widgets/Forms/Atomic/Select.php:124
 #: src/Widgets/Forms/Atomic/Textarea.php:124
@@ -8211,7 +8215,7 @@ msgid "Does not match"
 msgstr "No coincide"
 
 #: src/Widgets/Effects/Conditions/Ob_Conditions.php:633
-#: src/Widgets/Effects/Display_Conditions.php:316
+#: src/Widgets/Effects/Display_Conditions.php:389
 #: src/Widgets/Extras/controls/paypal-button.php:167
 #: src/Widgets/Extras/controls/stripe-button.php:133
 msgid "Days"
@@ -8290,12 +8294,12 @@ msgid "Cart Total"
 msgstr "Total del carrito"
 
 #: src/Widgets/Effects/Conditions/Ob_Woo_Conditions.php:262
-#: src/Widgets/Effects/Display_Conditions.php:153
+#: src/Widgets/Effects/Display_Conditions.php:226
 msgid "Greater than or equal"
 msgstr "Mayor o igual que"
 
 #: src/Widgets/Effects/Conditions/Ob_Woo_Conditions.php:266
-#: src/Widgets/Effects/Display_Conditions.php:152
+#: src/Widgets/Effects/Display_Conditions.php:225
 msgid "Less than or equal"
 msgstr "Menor o igual que"
 
@@ -8314,8 +8318,8 @@ msgstr "Producto con existencias"
 
 #: src/Widgets/Effects/Conditions/Ob_Woo_Conditions.php:296
 #: src/Widgets/Effects/Conditions/Ob_Woo_Conditions.php:329
-#: src/Widgets/Effects/Display_Conditions.php:280
-#: src/Widgets/Effects/Display_Conditions.php:301
+#: src/Widgets/Effects/Display_Conditions.php:353
+#: src/Widgets/Effects/Display_Conditions.php:374
 #: src/Widgets/Notes/User/Personal_Data.php:125
 #: src/Widgets/TagsPlus/Post_Field.php:88 views/admin/dashboard.php:31
 #: views/admin/migration.php:59
@@ -8456,67 +8460,95 @@ msgid "Edit"
 msgstr ""
 
 #: src/Widgets/Effects/Display_Conditions.php:99
-#: assets/js/frontend/display-conditions-editor.js:35
+#: assets/js/frontend/display-conditions-editor.js:46
 msgid "No rules"
 msgstr "Sin reglas"
 
-#: src/Widgets/Effects/Display_Conditions.php:144
+#: src/Widgets/Effects/Display_Conditions.php:135
+msgid "Archive title"
+msgstr "Título del archivo"
+
+#: src/Widgets/Effects/Display_Conditions.php:140
+msgid "Featured image title"
+msgstr "Título de la imagen destacada"
+
+#: src/Widgets/Effects/Display_Conditions.php:141
+msgid "Featured image alt text"
+msgstr "Texto alternativo de la imagen destacada"
+
+#: src/Widgets/Effects/Display_Conditions.php:142
+msgid "Featured image caption"
+msgstr "Leyenda de la imagen destacada"
+
+#: src/Widgets/Effects/Display_Conditions.php:148
+msgid "Author biography"
+msgstr "Biografía del autor"
+
+#: src/Widgets/Effects/Display_Conditions.php:149
+msgid "Author email"
+msgstr "Correo electrónico del autor"
+
+#: src/Widgets/Effects/Display_Conditions.php:150
+msgid "Author website"
+msgstr "Web del autor"
+
+#: src/Widgets/Effects/Display_Conditions.php:217
 msgid "Is one of"
 msgstr "Es uno de"
 
-#: src/Widgets/Effects/Display_Conditions.php:145
+#: src/Widgets/Effects/Display_Conditions.php:218
 msgid "Is none of"
 msgstr "No es ninguno de"
 
-#: src/Widgets/Effects/Display_Conditions.php:148
+#: src/Widgets/Effects/Display_Conditions.php:221
 msgid "Is before"
 msgstr "Es anterior a"
 
-#: src/Widgets/Effects/Display_Conditions.php:149
+#: src/Widgets/Effects/Display_Conditions.php:222
 msgid "Is after"
 msgstr "Es posterior a"
 
-#: src/Widgets/Effects/Display_Conditions.php:150
+#: src/Widgets/Effects/Display_Conditions.php:223
 msgid "Is on or before"
 msgstr "Es igual o anterior a"
 
-#: src/Widgets/Effects/Display_Conditions.php:151
+#: src/Widgets/Effects/Display_Conditions.php:224
 msgid "Is on or after"
 msgstr "Es igual o posterior a"
 
-#: src/Widgets/Effects/Display_Conditions.php:218
-#: src/Widgets/Effects/Display_Conditions.php:252
+#: src/Widgets/Effects/Display_Conditions.php:291
+#: src/Widgets/Effects/Display_Conditions.php:325
 #: src/Widgets/Forms/Submissions/Admin_Page.php:507
 #: src/Widgets/Loop/Search.php:149 src/Widgets/Site/Sitemap.php:253
 #: views/admin/migration.php:59
 msgid "Pages"
 msgstr ""
 
-#: src/Widgets/Effects/Display_Conditions.php:246
+#: src/Widgets/Effects/Display_Conditions.php:319
 msgid "Page Parent"
 msgstr "Página superior"
 
-#: src/Widgets/Effects/Display_Conditions.php:261
+#: src/Widgets/Effects/Display_Conditions.php:334
 msgid "Authors"
 msgstr "Autores"
 
-#: src/Widgets/Effects/Display_Conditions.php:262
+#: src/Widgets/Effects/Display_Conditions.php:335
 msgid "Page Author"
 msgstr "Autor de la página"
 
-#: src/Widgets/Effects/Display_Conditions.php:263
+#: src/Widgets/Effects/Display_Conditions.php:336
 #: src/Widgets/TagsPlus/User_Field.php:85
 msgid "Post Author"
 msgstr "Autor de la entrada"
 
-#: src/Widgets/Effects/Display_Conditions.php:264
+#: src/Widgets/Effects/Display_Conditions.php:337
 #: src/Widgets/Site/Sitemap.php:258
 #: src/Widgets/Woo/controls/wc-categories.php:88
 #: src/Widgets/Woo/Product_Meta.php:108
 msgid "Categories"
 msgstr ""
 
-#: src/Widgets/Effects/Display_Conditions.php:265
+#: src/Widgets/Effects/Display_Conditions.php:338
 #: src/Widgets/Forms/Actions/Integration.php:189
 #: src/Widgets/Forms/Actions/Integration.php:216
 #: src/Widgets/Forms/Actions/Integration.php:266
@@ -8526,128 +8558,100 @@ msgstr ""
 msgid "Tags"
 msgstr "Etiquetas"
 
-#: src/Widgets/Effects/Display_Conditions.php:266
+#: src/Widgets/Effects/Display_Conditions.php:339
 msgid "In Categories"
 msgstr "En las categorías"
 
-#: src/Widgets/Effects/Display_Conditions.php:267
+#: src/Widgets/Effects/Display_Conditions.php:340
 msgid "In Tags"
 msgstr "En las etiquetas"
 
-#: src/Widgets/Effects/Display_Conditions.php:268
+#: src/Widgets/Effects/Display_Conditions.php:341
 msgid "Date (MM-DD-YYYY)"
 msgstr "Fecha (MM-DD-YYYY)"
 
-#: src/Widgets/Effects/Display_Conditions.php:269
+#: src/Widgets/Effects/Display_Conditions.php:342
 #: src/Widgets/Site/Posts/Skins/Skin_Base.php:418
 msgid "Date Modified"
 msgstr "Fecha de modificación"
 
-#: src/Widgets/Effects/Display_Conditions.php:270
+#: src/Widgets/Effects/Display_Conditions.php:343
 msgid "Date of Publish"
 msgstr "Fecha de publicación"
 
-#: src/Widgets/Effects/Display_Conditions.php:271
+#: src/Widgets/Effects/Display_Conditions.php:344
 msgid "Number of Comments"
 msgstr "Número de comentarios"
 
-#: src/Widgets/Effects/Display_Conditions.php:285
+#: src/Widgets/Effects/Display_Conditions.php:358
 msgid "Set"
 msgstr "Establecido"
 
-#: src/Widgets/Effects/Display_Conditions.php:286
+#: src/Widgets/Effects/Display_Conditions.php:359
 msgid "Not set"
 msgstr "Sin establecer"
 
-#: src/Widgets/Effects/Display_Conditions.php:295
+#: src/Widgets/Effects/Display_Conditions.php:368
 msgid "Login Status"
 msgstr "Estado de la sesión"
 
-#: src/Widgets/Effects/Display_Conditions.php:306
+#: src/Widgets/Effects/Display_Conditions.php:379
 msgid "Logged in"
 msgstr "Sesión iniciada"
 
-#: src/Widgets/Effects/Display_Conditions.php:307
+#: src/Widgets/Effects/Display_Conditions.php:380
 msgid "Logged out"
 msgstr "Sesión cerrada"
 
-#: src/Widgets/Effects/Display_Conditions.php:314
+#: src/Widgets/Effects/Display_Conditions.php:387
 msgid "Role"
 msgstr "Perfil"
 
-#: src/Widgets/Effects/Display_Conditions.php:314
+#: src/Widgets/Effects/Display_Conditions.php:387
 msgid "Roles"
 msgstr ""
 
-#: src/Widgets/Effects/Display_Conditions.php:315
+#: src/Widgets/Effects/Display_Conditions.php:388
 msgid "Registration Date"
 msgstr "Fecha de registro"
 
-#: src/Widgets/Effects/Display_Conditions.php:316
+#: src/Widgets/Effects/Display_Conditions.php:389
 msgid "Day of the week"
 msgstr "Día de la semana"
 
-#: src/Widgets/Effects/Display_Conditions.php:317
+#: src/Widgets/Effects/Display_Conditions.php:390
 msgid "Time of the day"
 msgstr "Hora del día"
 
-#: src/Widgets/Effects/Display_Conditions.php:317
+#: src/Widgets/Effects/Display_Conditions.php:390
 msgid "Time (UTC)"
 msgstr "Hora (UTC)"
 
-#: src/Widgets/Effects/Display_Conditions.php:318
+#: src/Widgets/Effects/Display_Conditions.php:391
 msgid "Current Date (UTC)"
 msgstr "Fecha actual (UTC)"
 
-#: src/Widgets/Effects/Display_Conditions.php:319
+#: src/Widgets/Effects/Display_Conditions.php:392
 msgid "Of Categories"
 msgstr "De las categorías"
 
-#: src/Widgets/Effects/Display_Conditions.php:320
+#: src/Widgets/Effects/Display_Conditions.php:393
 msgid "Of Tags"
 msgstr "De las etiquetas"
 
-#: src/Widgets/Effects/Display_Conditions.php:321
+#: src/Widgets/Effects/Display_Conditions.php:394
 msgid "Of Authors"
 msgstr "De los autores"
 
-#: src/Widgets/Effects/Display_Conditions.php:322
+#: src/Widgets/Effects/Display_Conditions.php:395
 msgid "From URL"
 msgstr "Desde la URL"
 
-#: src/Widgets/Effects/Display_Conditions.php:325
-msgid "Archive title"
-msgstr "Título del archivo"
+#: src/Widgets/Effects/Display_Conditions.php:403
+msgid "Dynamic tag or custom field"
+msgstr "Etiqueta dinámica o campo personalizado"
 
-#: src/Widgets/Effects/Display_Conditions.php:326
-msgid "Featured image title"
-msgstr "Título de la imagen destacada"
-
-#: src/Widgets/Effects/Display_Conditions.php:327
-msgid "Featured image alt text"
-msgstr "Texto alternativo de la imagen destacada"
-
-#: src/Widgets/Effects/Display_Conditions.php:328
-msgid "Featured image caption"
-msgstr "Leyenda de la imagen destacada"
-
-#: src/Widgets/Effects/Display_Conditions.php:329
-msgid "Author biography"
-msgstr "Biografía del autor"
-
-#: src/Widgets/Effects/Display_Conditions.php:330
-msgid "Author email"
-msgstr "Correo electrónico del autor"
-
-#: src/Widgets/Effects/Display_Conditions.php:331
-msgid "Author website"
-msgstr "Web del autor"
-
-#: src/Widgets/Effects/Display_Conditions.php:340
-msgid "Dynamic tag or custom field key"
-msgstr "Etiqueta dinámica o clave del campo personalizado"
-
-#: src/Widgets/Effects/Display_Conditions.php:353
+#: src/Widgets/Effects/Display_Conditions.php:416
 #: src/Widgets/Forms/Actions/Email.php:138
 #: src/Widgets/Forms/Atomic/Submit_Handler.php:1258
 #: src/Widgets/Forms/Form.php:159 src/Widgets/Forms/Form_Record.php:343
@@ -15166,12 +15170,12 @@ msgstr ""
 msgid "Would you like to save the changes you've made?"
 msgstr "¿Desea guardar los cambios que ha realizado?"
 
-#: src/Widgets/Loop/Loop_Builder.php:133 src/Widgets/Notes/Ui/Frontend.php:155
+#: src/Widgets/Loop/Loop_Builder.php:133 src/Widgets/Notes/Ui/Frontend.php:168
 #: views/admin/theme-builder.php:122 assets/js/editor/popup-publish.js:299
 #: assets/js/editor/popup-publish.js:390
 #: assets/js/editor/template-conditions.js:114
 #: assets/js/editor/template-conditions.js:182
-#: assets/js/frontend/display-conditions-editor.js:197
+#: assets/js/frontend/display-conditions-editor.js:217
 msgid "Save"
 msgstr ""
 
@@ -15243,8 +15247,9 @@ msgid "Menu Toggle"
 msgstr "Botón del menú"
 
 #: src/Widgets/Loop/Mega_Menu.php:596 src/Widgets/Loop/Off_Canvas_Tag.php:79
-#: src/Widgets/Notes/Ui/Frontend.php:144 src/Widgets/Popups/Module.php:195
+#: src/Widgets/Notes/Ui/Frontend.php:157 src/Widgets/Popups/Module.php:195
 #: views/admin/theme-builder.php:113
+#: assets/js/frontend/display-conditions-editor.js:260
 msgid "Close"
 msgstr ""
 
@@ -15532,147 +15537,147 @@ msgstr ""
 "No tiene permiso para ver esta nota. Póngase en contacto con el "
 "administrador del sitio."
 
-#: src/Widgets/Notes/Ui/Frontend.php:126
+#: src/Widgets/Notes/Ui/Frontend.php:139
 msgid "Home page"
 msgstr "Página de inicio"
 
-#: src/Widgets/Notes/Ui/Frontend.php:140
+#: src/Widgets/Notes/Ui/Frontend.php:153
 msgid "Notes toolbar"
 msgstr "Barra de herramientas de notas"
 
-#: src/Widgets/Notes/Ui/Frontend.php:141
+#: src/Widgets/Notes/Ui/Frontend.php:154
 msgid "Add a note"
 msgstr "Añadir una nota"
 
-#: src/Widgets/Notes/Ui/Frontend.php:142
+#: src/Widgets/Notes/Ui/Frontend.php:155
 msgid "Show resolved"
 msgstr "Mostrar resueltas"
 
-#: src/Widgets/Notes/Ui/Frontend.php:143
+#: src/Widgets/Notes/Ui/Frontend.php:156
 msgid "All notes"
 msgstr "Todas las notas"
 
-#: src/Widgets/Notes/Ui/Frontend.php:145
+#: src/Widgets/Notes/Ui/Frontend.php:158
 msgid "Turn off notes"
 msgstr "Desactivar notas"
 
-#: src/Widgets/Notes/Ui/Frontend.php:146
+#: src/Widgets/Notes/Ui/Frontend.php:159
 msgid "This page"
 msgstr "Esta página"
 
-#: src/Widgets/Notes/Ui/Frontend.php:147
+#: src/Widgets/Notes/Ui/Frontend.php:160
 msgid "Other pages"
 msgstr "Otras páginas"
 
-#: src/Widgets/Notes/Ui/Frontend.php:148
+#: src/Widgets/Notes/Ui/Frontend.php:161
 msgid "No notes on this page yet."
 msgstr "Aún no hay notas en esta página."
 
-#: src/Widgets/Notes/Ui/Frontend.php:149
+#: src/Widgets/Notes/Ui/Frontend.php:162
 msgid "No notes on other pages."
 msgstr "No hay notas en otras páginas."
 
-#: src/Widgets/Notes/Ui/Frontend.php:150
+#: src/Widgets/Notes/Ui/Frontend.php:163
 msgid "New note"
 msgstr "Nueva nota"
 
-#: src/Widgets/Notes/Ui/Frontend.php:151
+#: src/Widgets/Notes/Ui/Frontend.php:164
 msgid "Note"
 msgstr "Nota"
 
-#: src/Widgets/Notes/Ui/Frontend.php:152
+#: src/Widgets/Notes/Ui/Frontend.php:165
 msgid "Write a note. Use @name to mention someone."
 msgstr "Escriba una nota. Use @nombre para mencionar a alguien."
 
-#: src/Widgets/Notes/Ui/Frontend.php:153
+#: src/Widgets/Notes/Ui/Frontend.php:166
 msgid "Write a reply"
 msgstr "Escriba una respuesta"
 
-#: src/Widgets/Notes/Ui/Frontend.php:154
+#: src/Widgets/Notes/Ui/Frontend.php:167
 msgid "Only visible to me"
 msgstr "Visible solo para mí"
 
-#: src/Widgets/Notes/Ui/Frontend.php:156 views/admin/theme-builder.php:121
+#: src/Widgets/Notes/Ui/Frontend.php:169 views/admin/theme-builder.php:121
 #: assets/js/editor/global-widgets.js:226 assets/js/editor/popup-publish.js:302
 #: assets/js/editor/template-conditions.js:185
-#: assets/js/frontend/display-conditions-editor.js:234
+#: assets/js/frontend/display-conditions-editor.js:259
 msgid "Cancel"
 msgstr ""
 
-#: src/Widgets/Notes/Ui/Frontend.php:157
+#: src/Widgets/Notes/Ui/Frontend.php:170
 msgid "Reply"
 msgstr "Responder"
 
-#: src/Widgets/Notes/Ui/Frontend.php:158
+#: src/Widgets/Notes/Ui/Frontend.php:171
 msgid "Resolve"
 msgstr "Resolver"
 
-#: src/Widgets/Notes/Ui/Frontend.php:159
+#: src/Widgets/Notes/Ui/Frontend.php:172
 msgid "Reopen"
 msgstr "Reabrir"
 
-#: src/Widgets/Notes/Ui/Frontend.php:160
+#: src/Widgets/Notes/Ui/Frontend.php:173
 msgid "Resolved"
 msgstr "Resuelta"
 
-#: src/Widgets/Notes/Ui/Frontend.php:161
+#: src/Widgets/Notes/Ui/Frontend.php:174
 msgid "Private"
 msgstr "Privada"
 
-#: src/Widgets/Notes/Ui/Frontend.php:162
+#: src/Widgets/Notes/Ui/Frontend.php:175
 msgid "Delete"
 msgstr "Eliminar"
 
-#: src/Widgets/Notes/Ui/Frontend.php:163
+#: src/Widgets/Notes/Ui/Frontend.php:176
 msgid "Confirm delete"
 msgstr "Confirmar eliminación"
 
-#: src/Widgets/Notes/Ui/Frontend.php:164
+#: src/Widgets/Notes/Ui/Frontend.php:177
 msgid "unread"
 msgstr "sin leer"
 
-#: src/Widgets/Notes/Ui/Frontend.php:165
+#: src/Widgets/Notes/Ui/Frontend.php:178
 msgid "replies"
 msgstr "respuestas"
 
-#: src/Widgets/Notes/Ui/Frontend.php:166
+#: src/Widgets/Notes/Ui/Frontend.php:179
 msgid "The notes could not be loaded."
 msgstr "No se han podido cargar las notas."
 
-#: src/Widgets/Notes/Ui/Frontend.php:167
+#: src/Widgets/Notes/Ui/Frontend.php:180
 msgid "The change could not be saved."
 msgstr "No se ha podido guardar el cambio."
 
-#: src/Widgets/Notes/Ui/Frontend.php:168
+#: src/Widgets/Notes/Ui/Frontend.php:181
 msgid "Notes can only be placed on Elementor content."
 msgstr "Las notas solo se pueden colocar en contenido de Elementor."
 
-#: src/Widgets/Notes/Ui/Frontend.php:169
+#: src/Widgets/Notes/Ui/Frontend.php:182
 msgid "Note saved."
 msgstr "Nota guardada."
 
-#: src/Widgets/Notes/Ui/Frontend.php:170
+#: src/Widgets/Notes/Ui/Frontend.php:183
 msgid "Note deleted."
 msgstr "Nota eliminada."
 
-#: src/Widgets/Notes/Ui/Frontend.php:171
+#: src/Widgets/Notes/Ui/Frontend.php:184
 msgid "The element of this note is not on the page."
 msgstr "El elemento de esta nota no está en la página."
 
-#: src/Widgets/Notes/Ui/Frontend.php:172
+#: src/Widgets/Notes/Ui/Frontend.php:185
 msgid "Notes are on. Click the page to add a note."
 msgstr ""
 "Las notas están activadas. Haga clic en la página para añadir una nota."
 
-#: src/Widgets/Notes/Ui/Frontend.php:173
+#: src/Widgets/Notes/Ui/Frontend.php:186
 msgid "Notes are off."
 msgstr "Las notas están desactivadas."
 
-#: src/Widgets/Notes/Ui/Frontend.php:174
+#: src/Widgets/Notes/Ui/Frontend.php:187
 msgid "Open page"
 msgstr "Abrir página"
 
-#: src/Widgets/Notes/Ui/Frontend.php:175
+#: src/Widgets/Notes/Ui/Frontend.php:188
 msgid "notes"
 msgstr "notas"
 
@@ -21979,82 +21984,84 @@ msgstr "Seleccione de nuevo el botón para continuar."
 msgid "Conditions saved."
 msgstr "Condiciones guardadas."
 
-#: assets/js/frontend/display-conditions-editor.js:35
+#: assets/js/frontend/display-conditions-editor.js:46
 msgid "%d rule"
 msgid_plural "%d rules"
 msgstr[0] "%d regla"
 msgstr[1] "%d reglas"
 
-#: assets/js/frontend/display-conditions-editor.js:36
+#: assets/js/frontend/display-conditions-editor.js:47
 msgid "Invalid saved rules"
 msgstr "Reglas guardadas no válidas"
 
-#: assets/js/frontend/display-conditions-editor.js:82
+#: assets/js/frontend/display-conditions-editor.js:102
 msgid "Type to search"
 msgstr "Escriba para buscar"
 
-#: assets/js/frontend/display-conditions-editor.js:95
+#: assets/js/frontend/display-conditions-editor.js:115
 msgid "Could not load saved titles. IDs are preserved."
 msgstr "No se pudieron cargar los títulos guardados. Se conservan los ID."
 
-#: assets/js/frontend/display-conditions-editor.js:104
+#: assets/js/frontend/display-conditions-editor.js:124
 msgid "Searching…"
 msgstr "Buscando…"
 
-#: assets/js/frontend/display-conditions-editor.js:117
+#: assets/js/frontend/display-conditions-editor.js:137
 msgid "No results"
 msgstr "Sin resultados"
 
-#: assets/js/frontend/display-conditions-editor.js:119
+#: assets/js/frontend/display-conditions-editor.js:139
 msgid "Search failed. Please try again."
 msgstr "La búsqueda ha fallado. Inténtelo de nuevo."
 
-#: assets/js/frontend/display-conditions-editor.js:180
+#: assets/js/frontend/display-conditions-editor.js:200
 msgid "Enter a valid date in MM-DD-YYYY format."
 msgstr "Introduzca una fecha válida en formato MM-DD-YYYY."
 
-#: assets/js/frontend/display-conditions-editor.js:203
+#: assets/js/frontend/display-conditions-editor.js:223
 msgid "OR"
 msgstr "O"
 
 #. translators: %d: number of the group.
-#: assets/js/frontend/display-conditions-editor.js:206
+#: assets/js/frontend/display-conditions-editor.js:226
 msgid "Group %d"
 msgstr "Grupo %d"
 
-#: assets/js/frontend/display-conditions-editor.js:208
-msgid "AND"
-msgstr "Y"
-
-#: assets/js/frontend/display-conditions-editor.js:210
-msgid "Condition"
-msgstr "Condición"
-
-#: assets/js/frontend/display-conditions-editor.js:221
-msgid "Comparator"
-msgstr "Comparador"
-
-#: assets/js/frontend/display-conditions-editor.js:226
-msgid "Unknown condition. Its saved values will be preserved."
-msgstr "Condición desconocida. Se conservarán sus valores guardados."
-
-#: assets/js/frontend/display-conditions-editor.js:227
-msgid "Remove rule"
-msgstr "Eliminar regla"
-
-#: assets/js/frontend/display-conditions-editor.js:229
-msgid "Add rule"
-msgstr "Añadir regla"
-
-#: assets/js/frontend/display-conditions-editor.js:229
+#: assets/js/frontend/display-conditions-editor.js:228
 msgid "Remove group"
 msgstr "Eliminar grupo"
 
+#: assets/js/frontend/display-conditions-editor.js:231
+msgid "AND"
+msgstr "Y"
+
 #: assets/js/frontend/display-conditions-editor.js:233
+#: assets/js/frontend/display-conditions-editor.js:240
+msgid "Condition"
+msgstr "Condición"
+
+#: assets/js/frontend/display-conditions-editor.js:244
+#: assets/js/frontend/display-conditions-editor.js:245
+msgid "Comparator"
+msgstr "Comparador"
+
+#: assets/js/frontend/display-conditions-editor.js:249
+msgid "Unknown condition. Its saved values will be preserved."
+msgstr "Condición desconocida. Se conservarán sus valores guardados."
+
+#: assets/js/frontend/display-conditions-editor.js:250
+msgid "Remove rule"
+msgstr "Eliminar regla"
+
+#: assets/js/frontend/display-conditions-editor.js:253
+msgid "Add rule"
+msgstr "Añadir regla"
+
+#: assets/js/frontend/display-conditions-editor.js:258
 msgid "Add OR group"
 msgstr "Añadir grupo O"
 
-#: assets/js/frontend/display-conditions-editor.js:235
+#: assets/js/frontend/display-conditions-editor.js:261
 msgid ""
 "All rules in a group must match. Any matching group displays the element. "
 "Current date, day and time use UTC; the Date Range and Weekday & Time "
@@ -22065,11 +22072,11 @@ msgstr ""
 "condiciones de Intervalo de fechas y Día de la semana & Hora utilizan la "
 "zona horaria del sitio."
 
-#: assets/js/frontend/display-conditions-editor.js:237
+#: assets/js/frontend/display-conditions-editor.js:263
 msgid "Saved rules could not be read. Cancel to preserve them."
 msgstr "No se pudieron leer las reglas guardadas. Cancele para conservarlas."
 
-#: assets/js/frontend/display-conditions-editor.js:241
+#: assets/js/frontend/display-conditions-editor.js:267
 msgid ""
 "Complete every rule: select at least one value and enter valid dates and "
 "times."
@@ -22077,7 +22084,7 @@ msgstr ""
 "Complete cada regla: seleccione al menos un valor e introduzca fechas y "
 "horas válidas."
 
-#: assets/js/frontend/display-conditions-editor.js:248
+#: assets/js/frontend/display-conditions-editor.js:274
 msgid "Could not save conditions. Please try again."
 msgstr "No se pudieron guardar las condiciones. Inténtelo de nuevo."
 
