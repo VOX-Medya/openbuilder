@@ -260,10 +260,23 @@ final class Fonts {
 		}
 		$rows = array_map( array( __CLASS__, 'clean_row' ), array_slice( wp_unslash( $_POST['font_face'] ), 0, 100 ) ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Every row is rebuilt field by field by clean_row().
 		// phpcs:enable WordPress.Security.NonceVerification.Missing
+		self::store( $id, $rows );
+	}
+
+	/**
+	 * Stores the variations of a font post, rebuilds its @font-face CSS and the catalog.
+	 *
+	 * Shared by the font screen and the kit import, so both leave the same data behind.
+	 *
+	 * @param int   $id   Font post ID.
+	 * @param array $rows Variations (cleaned here).
+	 */
+	public static function store( $id, array $rows ) {
+		$rows = array_map( array( __CLASS__, 'clean_row' ), array_slice( array_values( $rows ), 0, 100 ) );
 		update_post_meta( $id, self::FILES, $rows );
 		update_post_meta( $id, self::FACE, wp_slash( self::face( get_the_title( $id ), $rows ) ) );
 		wp_set_object_terms( $id, 'custom', 'elementor_font_type' );
-		$this->catalog( true );
+		( new self() )->catalog( true );
 		// Invalidate Elementor's generated page CSS when an existing font changes.
 		if ( isset( \Elementor\Plugin::$instance->files_manager ) ) {
 			\Elementor\Plugin::$instance->files_manager->clear_cache();
