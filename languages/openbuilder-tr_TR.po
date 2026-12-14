@@ -4,8 +4,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OpenBuilder 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/VOX-Medya/openbuilder/issues\n"
-"POT-Creation-Date: 2026-12-14T12:58:21+00:00\n"
-"PO-Revision-Date: 2026-12-14T12:58:24+00:00\n"
+"POT-Creation-Date: 2026-12-14T20:06:53+00:00\n"
+"PO-Revision-Date: 2026-12-14T20:06:56+00:00\n"
 "Last-Translator: OpenBuilder contributors\n"
 "Language-Team: Turkish\n"
 "Language: tr_TR\n"
@@ -422,7 +422,7 @@ msgstr ""
 "Dinamik içeriği tekrarlamak için döngü öğesi. Not: Bu özellik için \"Atomic "
 "Widgets\" deneyinin etkin olması gerekir."
 
-#: src/Compat/Experiments.php:135
+#: src/Compat/Experiments.php:135 src/Support/Categories.php:43
 msgid "Atomic Form"
 msgstr "Atomic Form"
 
@@ -12090,11 +12090,11 @@ msgstr "Gönderiminiz bir sunucu hatası nedeniyle başarısız oldu."
 msgid "Subscriber already exists."
 msgstr "Bu abone zaten kayıtlı."
 
-#: src/Widgets/Forms/Ajax_Handler.php:115
+#: src/Widgets/Forms/Ajax_Handler.php:114
 msgid "Unknown error."
 msgstr "Bilinmeyen hata."
 
-#: src/Widgets/Forms/Ajax_Handler.php:410
+#: src/Widgets/Forms/Ajax_Handler.php:409
 msgid "Only editors see this message."
 msgstr "Bu iletiyi yalnızca editörler görür."
 
@@ -15475,13 +15475,13 @@ msgstr "%1$s, %3$s sitesinde %2$s sayfasındaki bir nota yanıt verdi"
 #: src/Widgets/Notes/Notifications/User_Resolved_Notification.php:24
 #, php-format
 msgid "Note #%1$s resolved on %2$s - %3$s"
-msgstr "%2$s sitesinde Not #%1$s çözümlendi - %3$s"
+msgstr "%2$s sitesinde Not #%1$s çözüldü - %3$s"
 
 #. translators: 1: User display name, 2: Page name, 3: Site name.
 #: src/Widgets/Notes/Notifications/User_Resolved_Notification.php:32
 #, php-format
 msgid "%1$s resolved a note on %2$s at %3$s"
-msgstr "%1$s, %3$s sitesinde %2$s sayfasındaki bir notu çözümledi"
+msgstr "%1$s, %3$s sitesinde %2$s sayfasındaki bir notu çözdü"
 
 #: src/Widgets/Notes/Ui/Admin_Page.php:78
 msgid "The note you are looking for was not found."
@@ -15506,7 +15506,7 @@ msgstr "Not ekle"
 
 #: src/Widgets/Notes/Ui/Frontend.php:142
 msgid "Show resolved"
-msgstr "Çözümlenenleri göster"
+msgstr "Çözülenleri göster"
 
 #: src/Widgets/Notes/Ui/Frontend.php:143
 msgid "All notes"
@@ -15565,7 +15565,7 @@ msgstr "Yanıtla"
 
 #: src/Widgets/Notes/Ui/Frontend.php:158
 msgid "Resolve"
-msgstr "Çözümle"
+msgstr "Çöz"
 
 #: src/Widgets/Notes/Ui/Frontend.php:159
 msgid "Reopen"
@@ -15573,7 +15573,7 @@ msgstr "Yeniden aç"
 
 #: src/Widgets/Notes/Ui/Frontend.php:160
 msgid "Resolved"
-msgstr "Çözümlendi"
+msgstr "Çözüldü"
 
 #: src/Widgets/Notes/Ui/Frontend.php:161
 msgid "Private"

@@ -5,8 +5,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OpenBuilder 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/VOX-Medya/openbuilder/issues\n"
-"POT-Creation-Date: 2026-12-14T12:58:21+00:00\n"
-"PO-Revision-Date: 2026-12-14T12:58:24+00:00\n"
+"POT-Creation-Date: 2026-12-14T20:06:53+00:00\n"
+"PO-Revision-Date: 2026-12-14T20:06:56+00:00\n"
 "Last-Translator: Machine-assisted translation\n"
 "Language-Team: German\n"
 "Language: de_DE\n"
@@ -427,7 +427,7 @@ msgstr ""
 "Loop-Element zum Wiederholen dynamischer Inhalte. Hinweis: Für diese "
 "Funktion muss das Experiment „Atomic Widgets“ aktiviert sein."
 
-#: src/Compat/Experiments.php:135
+#: src/Compat/Experiments.php:135 src/Support/Categories.php:43
 msgid "Atomic Form"
 msgstr "Atomic-Formular"
 
@@ -12109,11 +12109,11 @@ msgstr "Ihre Einsendung ist aufgrund eines Serverfehlers fehlgeschlagen."
 msgid "Subscriber already exists."
 msgstr "Abonnent existiert bereits."
 
-#: src/Widgets/Forms/Ajax_Handler.php:115
+#: src/Widgets/Forms/Ajax_Handler.php:114
 msgid "Unknown error."
 msgstr "Unbekannter Fehler."
 
-#: src/Widgets/Forms/Ajax_Handler.php:410
+#: src/Widgets/Forms/Ajax_Handler.php:409
 msgid "Only editors see this message."
 msgstr "Nur Redakteure sehen diese Nachricht."
 
