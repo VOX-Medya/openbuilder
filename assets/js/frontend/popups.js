@@ -669,26 +669,45 @@
 				store.set( 'popup_' + this.getSettings( 'id' ) + '_' + key, value, options );
 			}
 
-			timesOptions() {
-				var period = ( this.getDocumentSettings( 'timing' ) || {} ).times_period;
-				if ( 'session' === period ) {
-					return { session: true };
-				}
-				return periods[ period ] ? { lifetimeInSeconds: periods[ period ] } : {};
+			// Same keys and locations as Elementor Pro, so visitor counts carry over.
+			timesPeriod() {
+				return ( this.getDocumentSettings( 'timing' ) || {} ).times_period || '';
+			}
+
+			timesKey() {
+				return 'popup-' + this.getSettings( 'id' ) + '-impressions-count';
 			}
 
 			getTimesCount() {
-				return this.getStorage( 'times', this.timesOptions() );
+				var period = this.timesPeriod();
+				if ( ! period ) {
+					return this.getStorage( 'times' );
+				}
+				if ( 'session' === period ) {
+					try {
+						return parseInt( window.sessionStorage.getItem( this.timesKey() ), 10 ) || 0;
+					} catch ( e ) {
+						return 0;
+					}
+				}
+				return parseInt( store.get( this.timesKey() ), 10 ) || 0;
 			}
 
 			countTimes() {
-				var options = this.timesOptions();
-				var count = this.getStorage( 'times', options ) || 0;
-				if ( count && options.lifetimeInSeconds ) {
+				var period = this.timesPeriod();
+				var count = this.getTimesCount() || 0;
+				if ( ! period ) {
+					this.setStorage( 'times', count + 1 );
+				} else if ( 'session' === period ) {
+					try {
+						window.sessionStorage.setItem( this.timesKey(), count + 1 );
+					} catch ( e ) {}
+				} else if ( count || ! periods[ period ] ) {
 					// Keep the period that started with the first impression.
-					delete options.lifetimeInSeconds;
+					store.set( this.timesKey(), count + 1 );
+				} else {
+					store.set( this.timesKey(), count + 1, { lifetimeInSeconds: periods[ period ] } );
 				}
-				this.setStorage( 'times', count + 1, options );
 			}
 
 			disable() {
