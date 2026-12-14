@@ -54,6 +54,7 @@ class Module {
 			Attributes::class,
 			Transitions::class,
 			Interactions::class,
+			Icons\Module::class,
 			Carousel\Module::class,
 			Loop\Module::class,
 		);

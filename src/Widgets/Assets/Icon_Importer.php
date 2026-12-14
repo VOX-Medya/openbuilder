@@ -7,6 +7,9 @@
 
 namespace OpenBuilder\Widgets\Assets;
 
+use OpenBuilder\Widgets\Atomic\Icons\Icomoon_Converter;
+use OpenBuilder\Widgets\Atomic\Icons\Svg_Guard;
+
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
@@ -111,6 +114,8 @@ final class Icon_Importer {
 			return isset( $entries[ $root . $name ] ) ? $zip->getFromIndex( $entries[ $root . $name ] ) : '';
 		};
 		$glyphs  = array();
+		$shapes  = array();
+		$data    = array();
 		$display = '';
 		if ( $get( 'config.json' ) ) {
 			$data   = json_decode( $get( 'config.json' ), true );
@@ -118,7 +123,9 @@ final class Icon_Importer {
 			$name   = isset( $data['name'] ) && is_string( $data['name'] ) && '' !== trim( $data['name'] ) ? $data['name'] : 'fontello';
 			$prefix = $data['css_prefix_text'] ?? null;
 			foreach ( (array) ( $data['glyphs'] ?? array() ) as $glyph ) {
-				$glyphs[ $this->token( $glyph['css'] ?? null ) ] = $glyph['code'] ?? null;
+				$css            = $this->token( $glyph['css'] ?? null );
+				$glyphs[ $css ] = $glyph['code'] ?? null;
+				$shapes[ $css ] = $glyph['svg'] ?? null;
 			}
 		} elseif ( $get( 'selection.json' ) ) {
 			$data    = json_decode( $get( 'selection.json' ), true );
@@ -127,7 +134,9 @@ final class Icon_Importer {
 			$prefix  = $data['preferences']['fontPref']['prefix'] ?? null;
 			$display = str_replace( '.', '', $data['preferences']['fontPref']['classSelector'] ?? '' );
 			foreach ( (array) ( $data['icons'] ?? array() ) as $glyph ) {
-				$glyphs[ $this->token( $glyph['properties']['name'] ?? null ) ] = $glyph['properties']['code'] ?? null;
+				$icon_name            = $this->token( $glyph['properties']['name'] ?? null );
+				$glyphs[ $icon_name ] = $glyph['properties']['code'] ?? null;
+				$shapes[ $icon_name ] = isset( $glyph['icon'] ) && is_array( $glyph['icon'] ) ? $glyph['icon'] : null;
 			}
 		} elseif ( $get( 'icons-reference.html' ) && $get( 'styles.css' ) ) {
 			$type = 'Fontastic';
@@ -158,7 +167,8 @@ final class Icon_Importer {
 				$this->fail();
 			}
 		}
-		$upload = wp_upload_dir();
+		$metadata = $this->metadata( $type, $data, (string) $prefix, $glyphs, $shapes );
+		$upload   = wp_upload_dir();
 		if ( ! empty( $upload['error'] ) ) {
 			$this->fail();
 		}
@@ -188,16 +198,25 @@ final class Icon_Importer {
 				if ( isset( $written[ $target ] ) ) {
 					$this->fail();
 				}
-				$bytes = $zip->getFromIndex( $index );
+				$bytes   = $zip->getFromIndex( $index );
+				$is_font = false;
 				if ( 'svg' !== $ext && ! Fonts::valid_binary( (string) $bytes, $ext ) ) {
 					$this->fail();
+				}
+				if ( 'svg' === $ext && false !== $bytes ) {
+					// Elementor's sanitizer drops <font> and <glyph>, so an SVG font is rebuilt from validated values instead.
+					$normalized = $this->normalize_svg_font( $bytes );
+					if ( null !== $normalized ) {
+						$bytes   = $normalized;
+						$is_font = true;
+					}
 				}
 				$written[ $target ] = true;
 				if ( false === $bytes || false === file_put_contents( $target, $bytes ) ) {
 					$this->fail();
 				}
 				$written[ $target ] = true;
-				if ( 'svg' === $ext ) {
+				if ( 'svg' === $ext && ! $is_font ) {
 					$handler = \Elementor\Plugin::$instance->assets_manager->get_asset( 'svg-handler' );
 					if ( ! $handler || ! $handler->sanitize_svg( $target ) ) {
 						$this->fail();
@@ -234,6 +253,12 @@ final class Icon_Importer {
 			if ( false === file_put_contents( $directory . 'style.css', $css ) ) {
 				$this->fail();
 			}
+			// Validated glyph data (config.json or selection.json, as the vendors name them) lets atomic elements render the icons as SVG.
+			$metadata['data']['name']                  = $unique;
+			$written[ $directory . $metadata['file'] ] = true;
+			if ( false === file_put_contents( $directory . $metadata['file'], wp_json_encode( $metadata['data'] ) ) ) { // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents -- Same as the other pack files.
+				$this->fail();
+			}
 			$url    = trailingslashit( $upload['baseurl'] ) . 'elementor/custom-icons/' . rawurlencode( $unique );
 			$config = array(
 				'name'             => $unique,
@@ -265,5 +290,146 @@ final class Icon_Importer {
 			rmdir( $directory );
 			throw $error;
 		}
+	}
+
+	/**
+	 * Glyph data in the shape the vendor writes it, rebuilt from validated values only: names and codes already
+	 * passed token and range checks, and an outline is kept only when it is plain SVG path data. Nothing else from
+	 * the archive's JSON is kept.
+	 *
+	 * @param string $type   Fontello, Icomoon or Fontastic.
+	 * @param mixed  $data   Decoded archive JSON (empty for Fontastic).
+	 * @param string $prefix Class prefix.
+	 * @param array  $glyphs Code point by icon name.
+	 * @param array  $shapes Outline data by icon name.
+	 * @return array{file: string, data: array}
+	 */
+	private function metadata( $type, $data, $prefix, $glyphs, $shapes ) {
+		if ( 'Icomoon' === $type ) {
+			$icons = array();
+			foreach ( $glyphs as $icon_name => $code ) {
+				$icon  = array();
+				$shape = $shapes[ $icon_name ] ?? null;
+				if ( is_array( $shape ) && isset( $shape['paths'] ) && is_array( $shape['paths'] ) && count( $shape['paths'] ) <= Icomoon_Converter::MAX_PATHS && array() === array_filter( $shape['paths'], static fn( $path ) => ! Svg_Guard::is_path( $path ) ) ) {
+					// An icon whose outline is not plain path data keeps its font glyph but gets no SVG geometry.
+					$icon['paths'] = array_values( $shape['paths'] );
+					$width         = Svg_Guard::side( $shape['width'] ?? null, 0 );
+					if ( $width > 0 ) {
+						$icon['width'] = $width;
+					}
+				}
+				$entry = array(
+					'properties' => array(
+						'name' => $icon_name,
+						'code' => (int) $code,
+					),
+				);
+				if ( $icon ) {
+					$entry['icon'] = $icon;
+				}
+				$icons[] = $entry;
+			}
+			$font_pref = array( 'prefix' => $prefix );
+			$em_size   = Svg_Guard::side( $data['preferences']['fontPref']['metrics']['emSize'] ?? null, 0 );
+			if ( $em_size > 0 ) {
+				$font_pref['metrics'] = array( 'emSize' => $em_size );
+			}
+			return array(
+				'file' => 'selection.json',
+				'data' => array(
+					'icons'       => $icons,
+					'preferences' => array( 'fontPref' => $font_pref ),
+				),
+			);
+		}
+		$list = array();
+		foreach ( $glyphs as $icon_name => $code ) {
+			$entry = array(
+				'css'  => $icon_name,
+				'code' => (int) $code,
+			);
+			$shape = $shapes[ $icon_name ] ?? null;
+			$path  = is_array( $shape ) ? ( $shape['path'] ?? null ) : $shape;
+			if ( Svg_Guard::is_path( $path ) ) {
+				$entry['svg'] = array(
+					'path'  => $path,
+					'width' => Svg_Guard::side( is_array( $shape ) ? ( $shape['width'] ?? null ) : null, 1000 ),
+				);
+			}
+			$list[] = $entry;
+		}
+		return array(
+			'file' => 'config.json',
+			'data' => array(
+				'css_prefix_text' => $prefix,
+				'glyphs'          => $list,
+			),
+		);
+	}
+
+	/**
+	 * Rebuilds an SVG font from its validated glyph data. External entities, DTDs and network access are never
+	 * used; a glyph whose outline is not plain path data is left out, a DTD with entities aborts the import.
+	 *
+	 * @param string $bytes SVG file contents.
+	 * @return string|null The rebuilt font, or null when the file is not an SVG font.
+	 */
+	private function normalize_svg_font( $bytes ) {
+		if ( false === stripos( $bytes, '<font' ) && false === stripos( $bytes, '<glyph' ) ) {
+			return null;
+		}
+		if ( false !== stripos( $bytes, '<!ENTITY' ) ) {
+			$this->fail();
+		}
+		$document = new \DOMDocument();
+		$previous = libxml_use_internal_errors( true );
+		$loaded   = $document->loadXML( (string) preg_replace( '/<!DOCTYPE[^>]*>/si', '', $bytes ), LIBXML_NONET | LIBXML_NOERROR | LIBXML_NOWARNING );
+		libxml_clear_errors();
+		libxml_use_internal_errors( $previous );
+		if ( ! $loaded ) {
+			$this->fail();
+		}
+		$xpath = new \DOMXPath( $document );
+		$font  = $xpath->query( '//*[local-name()="font"]' )->item( 0 );
+		if ( ! $font instanceof \DOMElement ) {
+			return null;
+		}
+		$face    = $xpath->query( '//*[local-name()="font-face"]' )->item( 0 );
+		$advance = Svg_Guard::side( $font->getAttribute( 'horiz-adv-x' ), 1000 );
+		$units   = $face instanceof \DOMElement ? Svg_Guard::side( $face->getAttribute( 'units-per-em' ), $advance ) : $advance;
+		$ascent  = $face instanceof \DOMElement ? Svg_Guard::side( $face->getAttribute( 'ascent' ), 0 ) : 0;
+		$descent = $face instanceof \DOMElement && is_numeric( $face->getAttribute( 'descent' ) ) ? max( -Svg_Guard::MAX_SIDE, min( Svg_Guard::MAX_SIDE, (int) $face->getAttribute( 'descent' ) ) ) : null;
+		$out     = '<?xml version="1.0" standalone="no"?>' . "\n" . '<svg xmlns="http://www.w3.org/2000/svg"><defs><font horiz-adv-x="' . $advance . '"><font-face units-per-em="' . $units . '"'
+			. ( $ascent > 0 ? ' ascent="' . $ascent . '"' : '' ) . ( null !== $descent ? ' descent="' . $descent . '"' : '' ) . '></font-face>';
+		$count   = 0;
+		foreach ( $xpath->query( '//*[local-name()="glyph"]' ) as $node ) {
+			if ( ++$count > 20000 ) {
+				$this->fail();
+			}
+			$d = $node->getAttribute( 'd' );
+			if ( '' === $d ) {
+				continue;
+			}
+			if ( ! Svg_Guard::is_path( $d ) ) {
+				continue;
+			}
+			$glyph = '<glyph d="' . htmlspecialchars( $d, ENT_QUOTES | ENT_XML1, 'UTF-8' ) . '"';
+			$name  = $node->getAttribute( 'glyph-name' );
+			if ( preg_match( '/^[A-Za-z0-9_.:-]{1,100}$/D', $name ) ) {
+				$glyph .= ' glyph-name="' . $name . '"';
+			}
+			$unicode = $node->getAttribute( 'unicode' );
+			if ( '' !== $unicode && 1 === mb_strlen( $unicode, 'UTF-8' ) ) {
+				$code = mb_ord( $unicode, 'UTF-8' );
+				if ( false !== $code && $code >= 0x20 && ( $code < 0xd800 || $code > 0xdfff ) && $code < 0xfffe ) {
+					$glyph .= ' unicode="&#x' . dechex( $code ) . ';"';
+				}
+			}
+			if ( $node->hasAttribute( 'horiz-adv-x' ) ) {
+				$glyph .= ' horiz-adv-x="' . Svg_Guard::side( $node->getAttribute( 'horiz-adv-x' ), $advance ) . '"';
+			}
+			$out .= $glyph . '></glyph>';
+		}
+		return $out . '</font></defs></svg>';
 	}
 }
