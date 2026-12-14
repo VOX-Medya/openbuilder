@@ -676,7 +676,8 @@ class Submit_Handler {
 	 */
 	private function contains_type( array $elements, $type ) {
 		foreach ( $elements as $element ) {
-			if ( is_array( $element ) && $type === ( isset( $element['widgetType'] ) ? $element['widgetType'] : '' ) ) {
+			$widget = is_array( $element ) && isset( $element['widgetType'] ) ? $element['widgetType'] : '';
+			if ( $type === $widget ) {
 				return true;
 			}
 			if ( ! empty( $element['elements'] ) && is_array( $element['elements'] ) && $this->contains_type( $element['elements'], $type ) ) {
@@ -1267,7 +1268,10 @@ class Submit_Handler {
 	 * @return array
 	 */
 	private function action_collect( array $data, array $settings, array $context ) {
-		$keys   = isset( $settings['submissions_metadata'] ) && is_array( $settings['submissions_metadata'] ) ? array_values( array_intersect( $settings['submissions_metadata'], array( 'remote_ip', 'user_agent' ) ) ) : array();
+		if ( ! Collection_Controls::submissions_enabled() ) {
+			return self::failure( __( 'Form submissions are turned off on this site', 'openbuilder' ) );
+		}
+		$keys   = isset( $settings['submissions_metadata'] ) && is_array( $settings['submissions_metadata'] ) ? array_values( array_intersect( $settings['submissions_metadata'], Collection_Controls::metadata_keys() ) ) : array();
 		$fields = array();
 		foreach ( $data as $key => $value ) {
 			$meta     = isset( $context['field_metadata'][ $key ] ) ? $context['field_metadata'][ $key ] : array();
@@ -1505,9 +1509,8 @@ class Submit_Handler {
 	private function action_popup( array $settings ) {
 		$mode = isset( $settings['popup-action'] ) ? $settings['popup-action'] : 'none';
 		if ( 'open' === $mode ) {
-			$raw = isset( $settings['popup-id'] ) ? $settings['popup-id'] : 0;
-			$id  = absint( is_array( $raw ) ? ( isset( $raw['id'] ) ? $raw['id'] : 0 ) : $raw );
-			if ( ! $id || 'publish' !== get_post_status( $id ) || 'popup' !== get_post_meta( $id, '_elementor_template_type', true ) ) {
+			$id = Popup_Controls::get_popup_id( isset( $settings['popup-id'] ) ? $settings['popup-id'] : 0 );
+			if ( ! $id ) {
 				return self::success( __( 'Selected popup is not available', 'openbuilder' ) );
 			}
 			return self::success(
