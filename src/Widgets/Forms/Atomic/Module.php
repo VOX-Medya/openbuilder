@@ -86,6 +86,12 @@ class Module {
 		add_filter( 'elementor/atomic/form/email_action_count', array( $this, 'email_action_count' ) );
 		if ( Submit_Handler::is_form_submitted() ) {
 			( new Submit_Handler() )->register();
+			/**
+			 * Fires when an atomic form post arrives.
+			 *
+			 * @param Module $module The atomic forms module.
+			 */
+			do_action( 'openbuilder/forms/atomic/form_submitted', $this );
 		}
 	}
 

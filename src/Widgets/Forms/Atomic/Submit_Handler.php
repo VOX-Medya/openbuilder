@@ -897,6 +897,16 @@ class Submit_Handler {
 						$result = $this->action_mailchimp( $data, $settings, $context );
 						break;
 					default:
+						$custom = \OpenBuilder\Compat\ProHooks::atomic_action( $type );
+						if ( $custom ) {
+							// An action written for the premium add-on's registry.
+							try {
+								$result = $custom->execute( $data, $settings, array_merge( $context, array( 'action_type' => $type ) ) );
+							} catch ( \Error $e ) {
+								$result = self::failure( __( 'The action could not run', 'openbuilder' ), array( 'log' => $e->getMessage() ) );
+							}
+							break;
+						}
 						/**
 						 * Runs an action type this plugin does not know.
 						 *
@@ -961,7 +971,16 @@ class Submit_Handler {
 			'mailchimp' => __( 'Mailchimp', 'openbuilder' ),
 		);
 		$label  = isset( $labels[ $type ] ) ? $labels[ $type ] : ucwords( str_replace( array( '-', '_' ), ' ', $type ) );
-		$entry  = new class( $type, $label ) {
+		if ( ! isset( $labels[ $type ] ) ) {
+			/**
+			 * Filters the label an action gets in the submissions action log.
+			 *
+			 * @param string $label Label.
+			 * @param string $type  Action type.
+			 */
+			$label = (string) apply_filters( 'openbuilder/forms/atomic/action_log_label', $label, $type );
+		}
+		$entry = new class( $type, $label ) {
 			/**
 			 * Name.
 			 *

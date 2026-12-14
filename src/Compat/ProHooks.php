@@ -38,16 +38,17 @@ class ProHooks {
 	 * @var array<string, array{0: string, 1: int}>
 	 */
 	const ACTIONS = array(
-		'openbuilder/forms/new_record'          => array( 'elementor_pro/forms/new_record', 2 ),
-		'openbuilder/forms/validation'          => array( 'elementor_pro/forms/validation', 2 ),
-		'openbuilder/forms/process'             => array( 'elementor_pro/forms/process', 2 ),
-		'openbuilder/forms/actions/after_run'   => array( 'elementor_pro/forms/actions/after_run', 2 ),
-		'openbuilder/forms/actions/register'    => array( 'elementor_pro/forms/actions/register', 1 ),
-		'openbuilder/forms/form_submitted'      => array( 'elementor_pro/forms/form_submitted', 1 ),
-		'openbuilder/forms/mail_sent'           => array( 'elementor_pro/forms/mail_sent', 2 ),
-		'openbuilder/forms/webhooks/response'   => array( 'elementor_pro/forms/webhooks/response', 2 ),
-		'openbuilder/forms/pre_render'          => array( 'elementor-pro/forms/pre_render', 2 ),
-		'openbuilder/theme/register_conditions' => array( 'elementor/theme/register_conditions', 1 ),
+		'openbuilder/forms/new_record'            => array( 'elementor_pro/forms/new_record', 2 ),
+		'openbuilder/forms/validation'            => array( 'elementor_pro/forms/validation', 2 ),
+		'openbuilder/forms/process'               => array( 'elementor_pro/forms/process', 2 ),
+		'openbuilder/forms/actions/after_run'     => array( 'elementor_pro/forms/actions/after_run', 2 ),
+		'openbuilder/forms/actions/register'      => array( 'elementor_pro/forms/actions/register', 1 ),
+		'openbuilder/forms/form_submitted'        => array( 'elementor_pro/forms/form_submitted', 1 ),
+		'openbuilder/forms/mail_sent'             => array( 'elementor_pro/forms/mail_sent', 2 ),
+		'openbuilder/forms/webhooks/response'     => array( 'elementor_pro/forms/webhooks/response', 2 ),
+		'openbuilder/forms/pre_render'            => array( 'elementor-pro/forms/pre_render', 2 ),
+		'openbuilder/theme/register_conditions'   => array( 'elementor/theme/register_conditions', 1 ),
+		'openbuilder/forms/atomic/form_submitted' => array( 'elementor_pro/atomic_forms/form_submitted', 1 ),
 	);
 
 	/**
@@ -72,6 +73,11 @@ class ProHooks {
 		'openbuilder/forms/upload_path'               => array( 'elementor_pro/forms/upload_path', 1 ),
 		'openbuilder/forms/upload_url'                => array( 'elementor_pro/forms/upload_url', 2 ),
 		'openbuilder/forms/render/item'               => array( 'elementor_pro/forms/render/item', 3 ),
+		'openbuilder/forms/atomic/spam_check'         => array( 'elementor_pro/atomic_forms/spam_check', 5 ),
+		'openbuilder/forms/atomic/email_headers'      => array( 'elementor_pro/atomic_forms/email_headers', 3 ),
+		'openbuilder/forms/atomic/email_message'      => array( 'elementor_pro/atomic_forms/email_message', 3 ),
+		'openbuilder/forms/atomic/webhook_args'       => array( 'elementor_pro/atomic_forms/webhooks/request_args', 4 ),
+		'openbuilder/forms/atomic/action_log_label'   => array( 'elementor_pro/atomic_forms/action_log_label', 2 ),
 	);
 
 	/**
@@ -96,6 +102,10 @@ class ProHooks {
 		'ElementorPro\Modules\DisplayConditions\Classes\And_Condition' => 'OpenBuilder\Compat\Pro\DisplayConditions\And_Condition',
 		'ElementorPro\Modules\DisplayConditions\Classes\Or_Condition' => 'OpenBuilder\Compat\Pro\DisplayConditions\Or_Condition',
 		'ElementorPro\Modules\ThemeBuilder\Module'        => 'OpenBuilder\ThemeBuilder\Module',
+		'ElementorPro\Modules\AtomicForm\Actions\Action_Base' => 'OpenBuilder\Compat\Pro\AtomicForms\Action_Base',
+		'ElementorPro\Modules\AtomicForm\Actions\Action_Runner' => 'OpenBuilder\Compat\Pro\AtomicForms\Action_Runner',
+		'ElementorPro\Modules\AtomicForm\Actions\Action_Log_Presenter' => 'OpenBuilder\Compat\Pro\AtomicForms\Action_Log_Presenter',
+		'ElementorPro\Modules\AtomicForm\Actions\Action_Type' => 'OpenBuilder\Compat\Pro\AtomicForms\Action_Type',
 	);
 
 	/**
@@ -273,6 +283,23 @@ class ProHooks {
 			self::$fields_registrar = new Pro\Fields_Registrar();
 		}
 		return self::$fields_registrar;
+	}
+
+	/**
+	 * The custom atomic form action of a type that an add-on registered on
+	 * `elementor_pro/atomic_forms/actions/register`; null when the layer is not
+	 * running or no add-on registered that type.
+	 *
+	 * @param string $type Action type.
+	 * @return Pro\AtomicForms\Action_Base|null
+	 */
+	public static function atomic_action( $type ) {
+		if ( ! self::$active ) {
+			return null;
+		}
+		self::alias_loaded_classes();
+		Pro\AtomicForms\Action_Runner::init();
+		return Pro\AtomicForms\Action_Runner::create_action( (string) $type );
 	}
 
 	/**
