@@ -89,7 +89,9 @@ class ProHooks {
 		'ElementorPro\Modules\Forms\Registrars\Form_Fields_Registrar' => 'OpenBuilder\Compat\Pro\Fields_Registrar',
 		'ElementorPro\Modules\Forms\Module'               => 'OpenBuilder\Widgets\Forms\Module',
 		'ElementorPro\Modules\Forms\Fields\Field_Base'    => 'OpenBuilder\Compat\Pro\Field_Base',
-		'ElementorPro\Modules\ThemeBuilder\Conditions\Condition_Base' => 'OpenBuilder\Compat\Pro\Condition_Base',
+		'ElementorPro\Modules\ThemeBuilder\Conditions\Condition_Base' => 'OpenBuilder\ThemeBuilder\Conditions\Condition',
+		'ElementorPro\Modules\ThemeBuilder\Classes\Conditions_Manager' => 'OpenBuilder\ThemeBuilder\Conditions\ConditionsManager',
+		'ElementorPro\Modules\ThemeBuilder\Module'        => 'OpenBuilder\ThemeBuilder\Module',
 	);
 
 	/**

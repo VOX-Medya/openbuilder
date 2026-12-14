@@ -14,37 +14,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Answers `ElementorPro\Modules\ThemeBuilder\Conditions\Condition_Base`.
- * A condition built on it is added with
+ * Kept for code that names this class. The premium name
+ * `ElementorPro\Modules\ThemeBuilder\Conditions\Condition_Base` is answered by
+ * OpenBuilder's own `Condition` (see `ProHooks::CLASS_MAP`), so a type hint
+ * on it accepts the built-in conditions as well. A condition built on it is
+ * added with `$manager->register_condition_instance( new My_Condition() )` or
  * `$manager->get_condition( 'general' )->register_sub_condition( new My_Condition() )`
  * on `elementor/theme/register_conditions`.
  */
 abstract class Condition_Base extends Condition {
-
-	/**
-	 * Constructor.
-	 *
-	 * @param array $data Unused, kept for the premium signature.
-	 */
-	public function __construct( array $data = array() ) {
-		unset( $data );
-	}
-
-	/**
-	 * Condition group.
-	 *
-	 * @return string
-	 */
-	public static function get_type() {
-		return 'general';
-	}
-
-	/**
-	 * Name with the type, as the premium add-on builds it.
-	 *
-	 * @return string
-	 */
-	public function get_unique_name() {
-		return 'condition_' . $this->get_name();
-	}
 }

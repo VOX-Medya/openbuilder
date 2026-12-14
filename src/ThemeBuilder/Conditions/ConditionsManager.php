@@ -183,6 +183,20 @@ class ConditionsManager {
 	}
 
 	/**
+	 * Registers a condition instance under its name, replacing an earlier one
+	 * of the same name, as the premium add-on's registry does.
+	 *
+	 * @param Condition $instance Condition.
+	 */
+	public function register_condition_instance( $instance ) {
+		if ( ! $instance instanceof Condition ) {
+			return;
+		}
+		unset( $this->conditions[ $instance->get_name() ] );
+		$this->register_instance( $instance );
+	}
+
+	/**
 	 * A condition by name.
 	 *
 	 * @param string $name Condition name.
@@ -401,6 +415,21 @@ class ConditionsManager {
 	}
 
 	/**
+	 * Templates that already use a condition, in the location of a template.
+	 *
+	 * @param int    $post_id   Template ID.
+	 * @param string $condition Condition string.
+	 * @return array[]
+	 */
+	public function get_conditions_conflicts( $post_id, $condition ) {
+		$document = $this->module->get_document( $post_id );
+		if ( ! $document ) {
+			return array();
+		}
+		return $this->get_conditions_conflicts_by_location( $condition, $document->get_location(), $post_id );
+	}
+
+	/**
 	 * Lower number means more specific. Mirrors the established ranking so the
 	 * same template wins as before.
 	 *
@@ -585,6 +614,13 @@ class ConditionsManager {
 		if ( $conditions ) {
 			$this->cache->add( $document, (array) $conditions )->save();
 		}
+	}
+
+	/**
+	 * Empties the in-memory index.
+	 */
+	public function clear_cache() {
+		$this->cache->clear();
 	}
 
 	/**

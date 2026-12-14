@@ -7,6 +7,8 @@
 
 namespace OpenBuilder\ThemeBuilder\Conditions;
 
+use OpenBuilder\ThemeBuilder\Module;
+
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
@@ -36,6 +38,16 @@ abstract class Condition {
 	protected $manager = null;
 
 	/**
+	 * Constructor. Add-ons written for the premium add-on call
+	 * `parent::__construct( $data )`.
+	 *
+	 * @param array $data Unused, kept for the premium signature.
+	 */
+	public function __construct( array $data = array() ) {
+		unset( $data );
+	}
+
+	/**
 	 * Lower numbers win when several templates match.
 	 *
 	 * @return int
@@ -45,11 +57,15 @@ abstract class Condition {
 	}
 
 	/**
-	 * Group of the condition: general, archive or singular.
+	 * Group of the condition: general, archive or singular. Conditions
+	 * written for the premium add-on that leave it out join "general"; its
+	 * own base throws, so no add-on relies on that.
 	 *
 	 * @return string
 	 */
-	abstract public static function get_type();
+	public static function get_type() {
+		return 'general';
+	}
 
 	/**
 	 * Machine name stored in the condition string.
@@ -72,6 +88,15 @@ abstract class Condition {
 	 */
 	public function get_all_label() {
 		return $this->get_label();
+	}
+
+	/**
+	 * Name with the prefix the premium add-on gives it.
+	 *
+	 * @return string
+	 */
+	public function get_unique_name() {
+		return 'condition_' . $this->get_name();
 	}
 
 	/**
@@ -134,18 +159,32 @@ abstract class Condition {
 	 */
 	protected function add_sub_condition( Condition $condition ) {
 		$this->manager->register_instance( $condition );
-		$this->sub_conditions[] = $condition->get_name();
+		if ( ! in_array( $condition->get_name(), $this->sub_conditions, true ) ) {
+			$this->sub_conditions[] = $condition->get_name();
+		}
 	}
 
 	/**
 	 * Adds a sub condition from outside, as add-ons written for the premium
-	 * add-on do on `elementor/theme/register_conditions`.
+	 * add-on do on `elementor/theme/register_conditions`. Works before the
+	 * condition is attached too, through the theme builder registry.
 	 *
 	 * @param Condition $condition Condition.
 	 */
 	public function register_sub_condition( $condition ) {
-		if ( $condition instanceof Condition && null !== $this->manager ) {
-			$this->add_sub_condition( $condition );
+		if ( ! $condition instanceof Condition ) {
+			return;
+		}
+		$manager = $this->manager;
+		if ( null === $manager && class_exists( Module::class ) ) {
+			$manager = Module::instance()->get_conditions_manager();
+		}
+		if ( null === $manager ) {
+			return;
+		}
+		$manager->register_instance( $condition );
+		if ( ! in_array( $condition->get_name(), $this->sub_conditions, true ) ) {
+			$this->sub_conditions[] = $condition->get_name();
 		}
 	}
 
