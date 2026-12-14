@@ -10,6 +10,8 @@ namespace OpenBuilder\ThemeBuilder\Kit;
 use Elementor\Plugin;
 use Elementor\TemplateLibrary\Source_Local;
 use OpenBuilder\ThemeBuilder\Documents\Theme_Document;
+use OpenBuilder\ThemeBuilder\Kit\Components\Admin as Components_Admin;
+use OpenBuilder\ThemeBuilder\Kit\Components\Manager as Components_Manager;
 use OpenBuilder\ThemeBuilder\Module as ThemeBuilder;
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -18,6 +20,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 /**
  * Registers runners with Elementor's kit export, import and revert.
+ *
+ * The theme templates have the runners in this folder. Everything else that can travel in a kit (ordinary
+ * templates, global widgets, custom code, fonts, icon packs) is a component (see Components\Component_Interface)
+ * carried by one more set of runners, Components\Manager.
  *
  * Elementor's own templates runners work only with the premium add-on, so
  * without it a kit carries no theme templates. These runners fill that gap:
@@ -77,6 +83,9 @@ class Module {
 		}
 
 		add_filter( 'elementor/import/get_default_settings_conflicts', array( $this, 'add_location_conflicts' ), 10, 2 );
+
+		// Selection screen of the other kit components (ordinary templates, global widgets, custom code, fonts, icons).
+		Components_Admin::register();
 		return true;
 	}
 
@@ -95,6 +104,9 @@ class Module {
 		if ( $runner->find_template_ids() ) {
 			$this->add_templates_to_include( $export, 'export' );
 		}
+
+		// The other kit components share one runner; it does nothing while none is registered.
+		Components_Manager::register_export_runner( $export );
 	}
 
 	/**
@@ -116,6 +128,8 @@ class Module {
 		if ( ! empty( $manifest['templates'] ) && is_array( $manifest['templates'] ) && array_intersect( array_column( $manifest['templates'], 'doc_type' ), self::document_types() ) ) {
 			$this->add_templates_to_include( $import, 'import' );
 		}
+
+		Components_Manager::register_import_runner( $import );
 	}
 
 	/**
@@ -126,6 +140,7 @@ class Module {
 	public function register_revert_runner( $revert ) {
 		$legacy = $revert instanceof \Elementor\App\Modules\ImportExport\Processes\Revert;
 		$revert->register( $legacy ? new Legacy_Revert_Runner() : new Revert_Runner() );
+		Components_Manager::register_revert_runner( $revert );
 	}
 
 	/**
