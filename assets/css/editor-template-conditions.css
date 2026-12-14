@@ -1,5 +1,5 @@
 /* Display conditions dialog inside the editor. Colours follow the editor's light and dark modes. */
-.ob-editor-conditions { border: 1px solid var(--e-a-border-color, #d5d8dc); padding: 0; border-radius: 8px; width: min(680px, calc(100vw - 32px)); background: var(--e-a-bg-default, #fff); color: var(--e-a-color-txt, #515962); box-shadow: 0 16px 48px rgba(0, 0, 0, 0.3); font-family: var(--e-a-font-family, Roboto, Arial, sans-serif); font-size: 13px; }
+.ob-editor-conditions { margin: auto; border: 1px solid var(--e-a-border-color, #d5d8dc); padding: 0; border-radius: 8px; width: min(680px, calc(100vw - 32px)); background: var(--e-a-bg-default, #fff); color: var(--e-a-color-txt, #515962); box-shadow: 0 16px 48px rgba(0, 0, 0, 0.3); font-family: var(--e-a-font-family, Roboto, Arial, sans-serif); font-size: 13px; }
 .ob-editor-conditions::backdrop { background: rgba(0, 0, 0, 0.5); }
 .ob-editor-conditions__head { padding: 16px 20px; border-bottom: 1px solid var(--e-a-border-color, #d5d8dc); }
 .ob-editor-conditions__head h2 { margin: 0; font-size: 15px; font-weight: 500; color: var(--e-a-color-txt-accent, #0c0d0e); }
@@ -18,7 +18,7 @@
 .ob-editor-conditions .ob-icon-button:hover { color: #d5001c; background: var(--e-a-bg-active, #e6e8ea); }
 .ob-editor-conditions__button { height: 32px; padding: 0 14px; border: 1px solid var(--e-a-border-color-bold, #9da5ae); border-radius: 3px; background: transparent; color: var(--e-a-color-txt, #515962); font-size: 12px; font-weight: 500; cursor: pointer; }
 .ob-editor-conditions__button:hover { background: var(--e-a-bg-hover, #f1f2f3); }
-.ob-editor-conditions__button--primary { border-color: transparent; background: var(--e-a-btn-bg-primary, #f0abfc); color: var(--e-a-btn-color-invert, #0c0d0e); }
+.ob-editor-conditions__button--primary { border-color: transparent; background: var(--e-a-btn-bg-primary, #f0abfc); color: #0c0d0e; }
 .ob-editor-conditions__button--primary:hover { background: var(--e-a-btn-bg-primary-hover, #eb8efb); }
 .ob-editor-conditions__button:disabled { opacity: 0.6; cursor: default; }
 .ob-editor-conditions__notice { width: 100%; box-sizing: border-box; padding: 10px 12px; border-radius: 4px; background: var(--e-a-bg-hover, #f1f2f3); border-inline-start: 3px solid #f0a500; }

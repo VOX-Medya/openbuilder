@@ -60,4 +60,34 @@ class EditorConditionsTest extends TestCase {
 			$this->assertFileExists( OPENBUILDER_PATH . $file );
 		}
 	}
+
+	// The Publish menu entry and the first-publish prompt read this: where the template prints and how many conditions it has.
+	public function test_editor_config_carries_location_and_condition_count() {
+		$ids = get_option( 'ob_parity_ids' );
+		if ( ! $ids || empty( $ids['templates']['header'] ) ) {
+			$this->markTestSkipped( 'Parity fixtures not loaded.' );
+		}
+		$id     = (int) $ids['templates']['header'];
+		$config = apply_filters( 'elementor/document/config', array(), $id );
+		$this->assertArrayHasKey( 'ob_theme_builder', $config );
+		$this->assertSame( 'header', $config['ob_theme_builder']['location'] );
+		$this->assertSame( count( array_filter( (array) get_post_meta( $id, '_elementor_conditions', true ) ) ), $config['ob_theme_builder']['conditions'] );
+	}
+
+	public function test_editor_config_is_absent_for_an_ordinary_page() {
+		$ids = get_option( 'ob_parity_ids' );
+		if ( ! $ids || empty( $ids['page1'] ) ) {
+			$this->markTestSkipped( 'Parity fixtures not loaded.' );
+		}
+		$config = apply_filters( 'elementor/document/config', array(), (int) $ids['page1'] );
+		$this->assertArrayNotHasKey( 'ob_theme_builder', $config );
+	}
+
+	public function test_script_wires_the_publish_menu_and_the_save_hook() {
+		$script = file_get_contents( OPENBUILDER_PATH . 'assets/js/editor/template-conditions.js' );
+		$this->assertStringContainsString( 'documentOptionsMenu', $script );
+		$this->assertStringContainsString( "'document/save/default'", $script );
+		$this->assertStringContainsString( 'ob_theme_builder', $script );
+		$this->assertStringContainsString( 'args.force', $script );
+	}
 }

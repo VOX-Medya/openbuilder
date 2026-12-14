@@ -128,6 +128,7 @@ class Module {
 		add_action( 'manage_' . Source_Local::CPT . '_posts_columns', array( $this, 'admin_columns_headers' ) );
 		add_action( 'manage_' . Source_Local::CPT . '_posts_custom_column', array( $this, 'admin_columns_content' ), 10, 2 );
 
+		add_filter( 'elementor/document/config', array( $this, 'add_document_config' ), 10, 2 );
 		add_action( 'elementor/editor/after_enqueue_scripts', array( $this, 'enqueue_editor_conditions' ) );
 		add_action( 'elementor/editor/after_enqueue_styles', array( $this, 'enqueue_editor_conditions_style' ) );
 	}
@@ -152,6 +153,30 @@ class Module {
 			) . ';',
 			'before'
 		);
+	}
+
+	/**
+	 * Editor: tells the editor where a theme template prints and how many conditions it has, so the Publish menu
+	 * can offer Display Conditions and the first publish can ask for them (Pro keeps the same in `theme_builder`).
+	 *
+	 * @param array $config  Additional document configuration.
+	 * @param int   $post_id Post ID of the document.
+	 * @return array
+	 */
+	public function add_document_config( $config, $post_id ) {
+		$document = $this->get_document( $post_id );
+		if ( ! $document ) {
+			return $config;
+		}
+		$location = $document->get_location();
+		if ( ! $location ) {
+			return $config;
+		}
+		$config['ob_theme_builder'] = array(
+			'location'   => $location,
+			'conditions' => count( array_filter( (array) $document->get_main_meta( '_elementor_conditions' ) ) ),
+		);
+		return $config;
 	}
 
 	/**

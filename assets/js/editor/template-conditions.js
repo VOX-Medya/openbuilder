@@ -1,8 +1,10 @@
 /**
  * Display conditions of a theme template, edited without leaving the editor.
  *
- * Opens from the "Edit conditions" button in the template's settings. Uses the rule picker of the Theme
- * Builder screen (conditions-picker.js) and the same REST routes.
+ * Opens from the "Edit conditions" button in the template's settings and from the "Display Conditions" entry of
+ * the Publish menu (like Elementor Pro), and on the first publish of a template that has no conditions yet or is
+ * still a draft: that save is held back, the dialog asks where the template shows and, once confirmed, the save
+ * continues. Uses the rule picker of the Theme Builder screen (conditions-picker.js) and the same REST routes.
  */
 ( function () {
 	'use strict';
@@ -42,6 +44,11 @@
 	let saveButton = null;
 	let currentId = 0;
 	let opener = null;
+	// Publish mode: the dialog was opened by a held-back save and its primary button continues that save.
+	let publishMode = false;
+	let conditionsSaved = false;
+	// Per document: the conditions count the editor knows of, and whether the owner already confirmed the first publish.
+	const known = {};
 
 	function toast( message ) {
 		const editor = window.elementor;
@@ -63,7 +70,58 @@
 		}
 	}
 
+	function documentInfo( id ) {
+		const editor = window.elementor || {};
+		let document = null;
+		try {
+			document = id ? editor.documents.get( id ) : editor.documents.getCurrent();
+		} catch ( error ) {
+			document = null;
+		}
+		const info = document && document.config && document.config.ob_theme_builder;
+		if ( ! info || ! info.location ) {
+			return null;
+		}
+		const key = String( document.id );
+		if ( ! known[ key ] ) {
+			known[ key ] = { confirmed: false, count: parseInt( info.conditions, 10 ) || 0 };
+		}
+		return { id: parseInt( document.id, 10 ) || 0, location: info.location, state: known[ key ] };
+	}
+
+	function isDraft() {
+		try {
+			return 'draft' === window.elementor.settings.page.model.get( 'post_status' );
+		} catch ( error ) {
+			return false;
+		}
+	}
+
+	function publishLabel() {
+		return isDraft() ? __( 'Publish', 'openbuilder' ) : __( 'Update', 'openbuilder' );
+	}
+
+	function setPrimaryLabel() {
+		saveButton.textContent = publishMode ? publishLabel() : __( 'Save', 'openbuilder' );
+	}
+
+	// Continues the save that was held back. `force` skips the interception, so it cannot loop.
+	function continueSave() {
+		const info = documentInfo( currentId );
+		if ( info ) {
+			info.state.confirmed = true;
+		}
+		dialog.close();
+		if ( window.$e && window.$e.run ) {
+			window.$e.run( 'document/save/default', { force: true } );
+		}
+	}
+
 	function save() {
+		if ( publishMode && conditionsSaved ) {
+			continueSave();
+			return;
+		}
 		saveButton.disabled = true;
 		apiFetch( {
 			path: ns + '/templates/' + currentId + '/conditions',
@@ -71,13 +129,27 @@
 			data: { conditions: picker.read( list ) },
 		} )
 			.then( ( result ) => {
+				const info = documentInfo( currentId );
+				if ( info ) {
+					info.state.count = ( result.conditions || [] ).length;
+				}
+				if ( publishMode ) {
+					conditionsSaved = true;
+				}
 				if ( result.conflicts && result.conflicts.length ) {
 					notice.textContent = sprintf(
 						/* translators: %s: template names. */
 						__( 'Saved. These templates use the same condition, so the more specific one wins: %s', 'openbuilder' ),
 						result.conflicts.map( ( item ) => item.template_title ).join( ', ' )
 					);
+					if ( publishMode ) {
+						notice.textContent += ' ' + __( 'Select the button again to continue.', 'openbuilder' );
+					}
 					notice.hidden = false;
+					return;
+				}
+				if ( publishMode ) {
+					continueSave();
 					return;
 				}
 				dialog.close();
@@ -131,17 +203,26 @@
 				opener.focus();
 			}
 			opener = null;
+			publishMode = false;
 		} );
 		saveButton.addEventListener( 'click', save );
+		// Any change after a save with conflicts means the conditions have to be saved again before publishing.
+		[ 'input', 'change', 'click' ].forEach( ( name ) => list.addEventListener( name, () => {
+			conditionsSaved = false;
+		} ) );
 		document.body.appendChild( dialog );
 	}
 
-	function open() {
+	function open( options ) {
 		build();
-		currentId = documentId();
+		const publish = !! ( options && options.publish );
+		currentId = ( options && options.id ) || documentId();
 		if ( ! currentId || dialog.open ) {
 			return;
 		}
+		publishMode = publish;
+		conditionsSaved = false;
+		setPrimaryLabel();
 		opener = document.activeElement && document.activeElement !== document.body ? document.activeElement : null;
 		list.textContent = '';
 		notice.hidden = true;
@@ -151,13 +232,103 @@
 				( saved.length ? saved : [ 'include/general' ] ).forEach( ( string ) => picker.render( string, list ) );
 				dialog.showModal();
 			} )
-			.catch( ( error ) => toast( errorMessage( error ) ) );
+			.catch( ( error ) => {
+				publishMode = false;
+				toast( errorMessage( error ) );
+			} );
 	}
+
+	// Publish menu entry. The V2 app bar keeps its menus in packages that can load after this script.
+	let menuRegistered = false;
+
+	function registerMenuEntry() {
+		if ( menuRegistered ) {
+			return true;
+		}
+		const v2 = window.elementorV2 || {};
+		const menu = v2.editorAppBar && v2.editorAppBar.documentOptionsMenu;
+		if ( ! menu || ! menu.registerAction ) {
+			return false;
+		}
+		const documents = v2.editorDocuments || {};
+		const icons = v2.icons || {};
+		const Icon = icons.HierarchyIcon || icons.SettingsIcon;
+		if ( ! Icon ) {
+			return false;
+		}
+		menu.registerAction( {
+			id: 'openbuilder-display-conditions',
+			priority: 10,
+			useProps: function useDisplayConditionsProps() {
+				// Reading the active document through the hook re-renders the entry when the document changes.
+				const active = documents.__useActiveDocument ? documents.__useActiveDocument() : null;
+				const info = documentInfo( active ? active.id : 0 );
+				return {
+					icon: Icon,
+					title: __( 'Display Conditions', 'openbuilder' ),
+					visible: !! info,
+					onClick: () => open( { id: info ? info.id : 0 } ),
+				};
+			},
+		} );
+		menuRegistered = true;
+		return true;
+	}
+
+	// First publish: like Elementor Pro, the save of a template with a location is held back while it has no
+	// conditions or is still a draft, so the owner picks where it shows first.
+	function registerSaveHook() {
+		const editor = window.elementor;
+		const hookData = window.$e && window.$e.modules && window.$e.modules.hookData;
+		if ( ! editor || ! hookData || ! hookData.Dependency || ! window.$e.hooks || ! window.$e.hooks.registerDataDependency ) {
+			return false;
+		}
+		const ShowConditions = class extends hookData.Dependency {
+			getCommand() {
+				return 'document/save/default';
+			}
+
+			getId() {
+				return 'openbuilder-theme-builder-show-conditions';
+			}
+
+			getConditions( args ) {
+				if ( args && args.force ) {
+					return false;
+				}
+				const info = documentInfo( args && args.document ? args.document.id : 0 );
+				if ( ! info ) {
+					return false;
+				}
+				return ! info.state.confirmed && ( ! info.state.count || isDraft() );
+			}
+
+			apply( args ) {
+				const info = documentInfo( args && args.document ? args.document.id : 0 );
+				open( { id: info ? info.id : 0, publish: true } );
+				// Returning false stops this save; the dialog continues it with `force` once confirmed.
+				return false;
+			}
+		};
+		new ShowConditions().register();
+		return true;
+	}
+
+
+	let bound = false;
 
 	function bind() {
 		const editor = window.elementor;
-		if ( editor && editor.channels && editor.channels.editor ) {
-			editor.channels.editor.on( 'openbuilder:conditions:open', open );
+		if ( ! bound && editor && editor.channels && editor.channels.editor ) {
+			bound = true;
+			// The settings button passes no options; keep it opening in settings mode.
+			editor.channels.editor.on( 'openbuilder:conditions:open', () => open() );
+			registerSaveHook();
+			if ( ! registerMenuEntry() ) {
+				// The app bar package may not be there yet; try again when the editor has started.
+				window.addEventListener( 'elementor/editor/init', registerMenuEntry, { once: true } );
+				window.setTimeout( registerMenuEntry, 3000 );
+			}
 		}
 	}
 
