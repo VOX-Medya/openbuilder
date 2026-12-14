@@ -51,6 +51,8 @@ class Module {
 	 * Hooks into Elementor.
 	 */
 	public function register() {
+		// Exports must stay clean even while atomic forms are switched off.
+		( new Export_Sanitizer() )->register();
 		if ( did_action( 'elementor/init' ) ) {
 			$this->init();
 		} else {
@@ -65,6 +67,7 @@ class Module {
 		if ( ! self::is_active() ) {
 			return;
 		}
+		( new Mailchimp_Properties() )->register();
 		add_action( 'elementor/frontend/after_enqueue_styles', array( $this, 'add_inline_styles' ) );
 		add_action( 'elementor/widgets/register', array( $this, 'register_widgets' ) );
 		add_action( 'elementor/elements/elements_registered', array( $this, 'register_form_element' ), 20 );
