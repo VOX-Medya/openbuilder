@@ -83,8 +83,8 @@ Puedes volver atrás en cualquier momento, porque no se convierte nada.
 
 ## Idiomas
 
-- Inglés (idioma de origen) y turco (completo, 4.175 textos).
-- Alemán, español y francés: los textos propios de OpenBuilder (3.807) son
+- Inglés (idioma de origen) y turco (completo, 4.173 textos).
+- Alemán, español y francés: los textos propios de OpenBuilder (3.805) son
   traducciones asistidas por máquina que ningún hablante nativo ha revisado
   todavía. Las etiquetas compartidas con Elementor vienen de su paquete de
   idioma.

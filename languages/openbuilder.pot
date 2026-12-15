@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-15T01:05:27+00:00\n"
+"POT-Creation-Date: 2026-12-14T21:13:49+00:00\n"
 "Project-Id-Version: OpenBuilder 0.9.0\n"
 "Report-Msgid-Bugs-To: https://github.com/VOX-Medya/openbuilder/issues\n"
 "X-Domain: openbuilder\n"
@@ -1840,14 +1840,6 @@ msgstr ""
 
 #: src/Support/Frontend.php:72
 msgid "This is the last slide"
-msgstr ""
-
-#: src/Support/Updater.php:161
-msgid "The OpenBuilder update package is not the one the update server lists, so it was not installed."
-msgstr ""
-
-#: src/Support/Updater.php:172
-msgid "The OpenBuilder update package failed its checksum test and was not installed."
 msgstr ""
 
 #: src/ThemeBuilder/Conditions/Any_Child_Of.php:30

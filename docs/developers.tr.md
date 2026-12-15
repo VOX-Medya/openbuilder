@@ -137,26 +137,6 @@ olarak eşler.
 - `package.json` ve `package-lock.json` yayın paketlerinde yer almaz
   (`.distignore`).
 
-## Güncellemeler
-
-OpenBuilder WordPress.org'da değil, kendi sunucusundan güncellenir:
-
-- Eklenti başlığındaki `Update URI` değeri `https://mehmetaksoy.dev/updates/openbuilder/`.
-  - Bu yüzden WordPress güncellemeyi `update_plugins_mehmetaksoy.dev` filtresiyle `OpenBuilder\Support\Updater`'a sorar.
-  - Aynı adlı bir WordPress.org eklentisini hiçbir zaman önermez.
-- Denetleyici `https://mehmetaksoy.dev/updates/openbuilder/info.json` dosyasını okur. Cevabı bir saat, başarısız isteği 15 dakika saklar.
-  - Güncellemeler ekranındaki "Yeniden denetle" sunucuya yeniden sorar.
-  - WordPress'in günde iki kez yaptığı denetim sırasında sunucuya ulaşılamazsa güncelleme bir sonraki denetimde görünür.
-- Yeni sürüm Eklentiler ve Güncellemeler ekranlarında, WP-CLI'da ve otomatik güncellemelerde görünür. "Ayrıntıları görüntüle" penceresi JSON dosyasındaki `sections` alanını gösterir.
-- WordPress bir paketi kurmadan önce denetleyici paketi kendisi indirir ve SHA-256 değerini `sha256` ile karşılaştırır.
-  - Güncelleme klasöründen gelen ya da OpenBuilder'ı güncelleyen ama `info.json`'da yazmayan bir paketi reddeder. Önce sunucuya bir kez daha sorar, çünkü önbellekteki cevap eski olabilir.
-  - `download_url` HTTPS kullanmalı ve `info.json`'ı sunan sunucuda olmalı.
-- `wp-config.php` içindeki `OPENBUILDER_UPDATE_INFO_URL` ya da `openbuilder/update/info_url` filtresi adresi değiştirir.
-  - Boş değer güncellemeleri kapatır.
-  - Yalnızca `https://` adresleri kullanılır.
-
-`info.json` biçimi ve yeni sürümü yayınlama adımları için İngilizce [developers.md](developers.md#updates) belgesine bakın.
-
 ## Çeviriler
 
 - Metin alanı: `openbuilder`. Dosyalar `languages/` klasöründedir.

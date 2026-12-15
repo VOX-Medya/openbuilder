@@ -12,7 +12,6 @@
  * License:           GPL-3.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-3.0.html
  * Text Domain:       openbuilder
- * Update URI:        https://mehmetaksoy.dev/updates/openbuilder/
  * Domain Path:       /languages
  *
  * OpenBuilder is an independent project. It is not affiliated with, endorsed by or
@@ -36,5 +35,4 @@ require_once OPENBUILDER_PATH . 'src/Autoloader.php';
 \OpenBuilder\Autoloader::register();
 
 \OpenBuilder\Support\CacheReset::register();
-\OpenBuilder\Support\Updater::register();
 add_action( 'plugins_loaded', array( \OpenBuilder\Plugin::class, 'boot' ), 20 );
