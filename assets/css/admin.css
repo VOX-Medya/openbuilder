@@ -481,3 +481,60 @@
 .openbuilder-admin--list .wp-list-table .row-actions a,
 .openbuilder-admin--list .wp-list-table .row-actions .button-link { min-height: 0; padding: 0; border: 0; background: none; line-height: 1.4; }
 @media (hover: none) { .openbuilder-admin--list .wp-list-table .row-actions { position: static; display: block; } }
+
+/* ---------- support the developer ---------- */
+
+.ob-support {
+	position: relative;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 16px 24px;
+	padding: 20px 24px;
+	overflow: hidden;
+	border-radius: var(--ob-radius);
+	background: linear-gradient(115deg, var(--ob-rose) 0%, var(--ob-lavender) 52%, var(--ob-peach) 100%);
+	box-shadow: 0 0 0 1px rgba(138, 47, 85, 0.12), var(--ob-shadow);
+}
+.ob-support::before,
+.ob-support::after {
+	content: "";
+	position: absolute;
+	border-radius: 50%;
+	background: rgba(255, 255, 255, 0.45);
+	pointer-events: none;
+}
+.ob-support::before { width: 180px; height: 180px; inset-inline-end: -60px; top: -90px; }
+.ob-support::after { width: 110px; height: 110px; inset-inline-start: 38%; bottom: -70px; }
+.ob-support > * { position: relative; z-index: 1; }
+.ob-support__art { display: flex; flex: none; align-items: center; }
+.ob-support__art .ob-badge-icon { box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.9), 0 4px 10px rgba(43, 40, 64, 0.08); }
+.ob-support__art .ob-badge-icon + .ob-badge-icon { margin-inline-start: -10px; }
+.ob-support__art .ob-badge-icon:nth-child(2) { transform: translateY(-6px) rotate(-6deg); }
+.ob-support__art .ob-badge-icon:nth-child(3) { transform: rotate(6deg); }
+.ob-support__text { flex: 1 1 280px; }
+.ob-support__text strong,
+.ob-support__text span { display: block; }
+.ob-support__text strong { font-size: 15px; color: var(--ob-text); }
+.ob-support__text span { color: var(--ob-muted); }
+.ob-support__text .ob-support__eyebrow {
+	margin-block-end: 2px;
+	font-size: 12px;
+	font-weight: 600;
+	letter-spacing: 0.02em;
+	color: var(--ob-rose-ink);
+}
+.ob-support__actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.ob-support__actions .ob-button { gap: 6px; text-decoration: none; }
+.ob-support .ob-support__dismiss { background: rgba(255, 255, 255, 0.7); color: var(--ob-text); }
+.ob-support .ob-support__dismiss:hover,
+.ob-support .ob-support__dismiss:focus { background: #fff; color: var(--ob-text); }
+
+@media (max-width: 600px) {
+	.ob-support { padding: 16px; }
+	.ob-support__actions { width: 100%; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.ob-support__art .ob-badge-icon { transition: transform 0.2s ease; }
+}

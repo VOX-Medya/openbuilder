@@ -4,8 +4,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OpenBuilder 1.0.0\n"
 "Report-Msgid-Bugs-To: https://github.com/VOX-Medya/openbuilder/issues\n"
-"POT-Creation-Date: 2026-12-15T04:35:54+00:00\n"
-"PO-Revision-Date: 2026-12-15T04:35:57+00:00\n"
+"POT-Creation-Date: 2026-12-15T04:38:27+00:00\n"
+"PO-Revision-Date: 2026-12-15T04:38:29+00:00\n"
 "Last-Translator: OpenBuilder contributors\n"
 "Language-Team: Turkish\n"
 "Language: tr_TR\n"
@@ -16,7 +16,7 @@ msgstr ""
 "X-Domain: openbuilder\n"
 
 #. Plugin Name of the plugin
-#: openbuilder.php:3 src/Admin/Admin.php:99 src/Admin/Admin.php:100
+#: openbuilder.php:3 src/Admin/Admin.php:100 src/Admin/Admin.php:101
 #: src/Support/Categories.php:33 src/Widgets/Library/Source.php:38
 msgid "OpenBuilder"
 msgstr "OpenBuilder"
@@ -41,45 +41,45 @@ msgstr "Mehmet Aksoy"
 msgid "https://mehmetaksoy.dev/"
 msgstr "https://mehmetaksoy.dev/"
 
-#: src/Admin/Admin.php:81 src/Admin/Admin.php:373 src/Admin/ViewContext.php:120
+#: src/Admin/Admin.php:82 src/Admin/Admin.php:374 src/Admin/ViewContext.php:120
 #: src/Widgets/Woo/controls/woocommerce-my-account.php:115
 #: src/Widgets/Woo/controls/woocommerce-my-account.php:116
 msgid "Dashboard"
 msgstr "Pano"
 
-#: src/Admin/Admin.php:85 src/Admin/ViewContext.php:132 src/Modules.php:42
+#: src/Admin/Admin.php:86 src/Admin/ViewContext.php:132 src/Modules.php:42
 msgid "Theme Builder"
 msgstr "Tema Oluşturucu"
 
-#: src/Admin/Admin.php:88 src/Admin/ViewContext.php:215
+#: src/Admin/Admin.php:89 src/Admin/ViewContext.php:215
 msgid "Modules"
 msgstr "Modüller"
 
-#: src/Admin/Admin.php:89 src/Admin/ViewContext.php:225
+#: src/Admin/Admin.php:90 src/Admin/ViewContext.php:225
 msgid "Migration"
 msgstr "Geçiş"
 
-#: src/Admin/Admin.php:232 src/Admin/Admin.php:233
+#: src/Admin/Admin.php:233 src/Admin/Admin.php:234
 #: src/Admin/ViewContext.php:180 src/Widgets/Assets/Fonts.php:356
 #: src/Widgets/Assets/Manager.php:56 src/Widgets/Assets/Manager.php:100
 msgid "Custom Fonts"
 msgstr "Özel Yazı Tipleri"
 
-#: src/Admin/Admin.php:242 src/Admin/Admin.php:243
+#: src/Admin/Admin.php:243 src/Admin/Admin.php:244
 #: src/Admin/ViewContext.php:192 src/Widgets/Assets/Manager.php:57
 #: src/Widgets/Assets/Manager.php:101
 msgid "Custom Icons"
 msgstr "Özel Simgeler"
 
-#: src/Admin/Admin.php:273 src/Admin/ViewContext.php:168
+#: src/Admin/Admin.php:274 src/Admin/ViewContext.php:168
 msgid "Form Submissions"
 msgstr "Form Kayıtları"
 
-#: src/Admin/Admin.php:490
+#: src/Admin/Admin.php:491
 msgid "No snippets yet"
 msgstr "Henüz kod parçası yok"
 
-#: src/Admin/Admin.php:490
+#: src/Admin/Admin.php:491
 msgid ""
 "Custom code adds scripts and styles to the head or body of your pages, on "
 "the pages you choose."
@@ -87,15 +87,15 @@ msgstr ""
 "Özel kod, seçtiğiniz sayfalarda sayfalarınızın head ya da body bölümüne "
 "betik ve stil ekler."
 
-#: src/Admin/Admin.php:490 src/Widgets/Effects/Custom_Code.php:109
+#: src/Admin/Admin.php:491 src/Widgets/Effects/Custom_Code.php:109
 msgid "Add snippet"
 msgstr "Kod parçası ekle"
 
-#: src/Admin/Admin.php:491
+#: src/Admin/Admin.php:492
 msgid "No custom fonts yet"
 msgstr "Henüz özel yazı tipi yok"
 
-#: src/Admin/Admin.php:491
+#: src/Admin/Admin.php:492
 msgid ""
 "Upload your own font files and pick them in the editor next to the built-in "
 "fonts."
@@ -103,29 +103,29 @@ msgstr ""
 "Kendi yazı tipi dosyalarınızı yükleyin ve düzenleyicide yerleşik yazı "
 "tiplerinin yanından seçin."
 
-#: src/Admin/Admin.php:491
+#: src/Admin/Admin.php:492
 msgid "Add a font"
 msgstr "Yazı tipi ekle"
 
-#: src/Admin/Admin.php:492
+#: src/Admin/Admin.php:493
 msgid "No icon sets yet"
 msgstr "Henüz simge seti yok"
 
-#: src/Admin/Admin.php:492
+#: src/Admin/Admin.php:493
 msgid "Upload an icon set to use it in icon widgets, buttons and lists."
 msgstr ""
 "Simge bileşenlerinde, düğmelerde ve listelerde kullanmak için bir simge seti "
 "yükleyin."
 
-#: src/Admin/Admin.php:492
+#: src/Admin/Admin.php:493
 msgid "Add an icon set"
 msgstr "Simge seti ekle"
 
-#: src/Admin/Admin.php:493
+#: src/Admin/Admin.php:494
 msgid "No popups yet"
 msgstr "Henüz açılır pencere yok"
 
-#: src/Admin/Admin.php:493
+#: src/Admin/Admin.php:494
 msgid ""
 "Popups show a message, a form or an offer when a visitor does something on "
 "your pages."
@@ -133,51 +133,51 @@ msgstr ""
 "Açılır pencereler, bir ziyaretçi sayfalarınızda bir şey yaptığında bir "
 "ileti, form ya da teklif gösterir."
 
-#: src/Admin/Admin.php:493 src/Admin/Admin.php:650
+#: src/Admin/Admin.php:494 src/Admin/Admin.php:651
 msgid "Add popup"
 msgstr "Açılır pencere ekle"
 
-#: src/Admin/Admin.php:508
+#: src/Admin/Admin.php:509
 msgid "Thank you for building with OpenBuilder."
 msgstr "OpenBuilder ile oluşturduğunuz için teşekkür ederiz."
 
-#: src/Admin/Admin.php:517 src/Admin/Admin.php:551
+#: src/Admin/Admin.php:518 src/Admin/Admin.php:552
 msgid "Support the project"
 msgstr "Projeye destek olun"
 
-#: src/Admin/Admin.php:609
+#: src/Admin/Admin.php:610
 msgid "Open the Theme Builder"
 msgstr "Tema Oluşturucu'yu aç"
 
-#: src/Admin/Admin.php:620
+#: src/Admin/Admin.php:621
 msgid "Add header"
 msgstr "Üst kısım ekle"
 
-#: src/Admin/Admin.php:629
+#: src/Admin/Admin.php:630
 msgid "Scan again"
 msgstr "Yeniden tara"
 
-#: src/Admin/Admin.php:629 views/admin/migration.php:23
+#: src/Admin/Admin.php:630 views/admin/migration.php:23
 msgid "Scan my site"
 msgstr "Sitemi tara"
 
-#: src/Admin/Admin.php:636 src/Admin/ViewContext.php:209
+#: src/Admin/Admin.php:637 src/Admin/ViewContext.php:209
 msgid "Connect your font projects and icon kits."
 msgstr "Yazı tipi projelerinizi ve simge setlerinizi bağlayın."
 
-#: src/Admin/Admin.php:638
+#: src/Admin/Admin.php:639
 msgid "Save changes"
 msgstr "Değişiklikleri kaydet"
 
-#: src/Admin/Admin.php:675
+#: src/Admin/Admin.php:676
 msgid "Back to the list"
 msgstr "Listeye dön"
 
-#: src/Admin/Admin.php:695 views/admin/theme-builder.php:62
+#: src/Admin/Admin.php:696 views/admin/theme-builder.php:62
 msgid "Add new"
 msgstr "Yeni ekle"
 
-#: src/Admin/Admin.php:822 src/Widgets/Forms/Submissions/Admin_Page.php:276
+#: src/Admin/Admin.php:823 src/Widgets/Forms/Submissions/Admin_Page.php:276
 msgid "You do not have permission to view this page."
 msgstr "Bu sayfayı görüntüleme izniniz yok."
 
@@ -208,6 +208,30 @@ msgstr "Koşullardan biri bu sitede tanınmıyor."
 #: src/Admin/Rest.php:312
 msgid "The conditions could not be saved."
 msgstr "Koşullar kaydedilemedi."
+
+#. translators: %s: author name
+#: src/Admin/Support_Card.php:39
+#, php-format
+msgid "Made by %s"
+msgstr "Geliştiren: %s"
+
+#: src/Admin/Support_Card.php:95 src/Admin/Support_Card.php:107
+msgid "Support the developer"
+msgstr "Geliştiriciyi destekleyin"
+
+#: src/Admin/Support_Card.php:103
+msgid "OpenBuilder is free and open source."
+msgstr "OpenBuilder ücretsiz ve açık kaynaklıdır."
+
+#: src/Admin/Support_Card.php:104
+msgid "If it saves you a licence fee or time, you can support the developer."
+msgstr ""
+"Size lisans ücretinden ya da zamandan tasarruf ettiriyorsa geliştiriciyi "
+"destekleyebilirsiniz."
+
+#: src/Admin/Support_Card.php:108
+msgid "Don’t show again"
+msgstr "Bir daha gösterme"
 
 #: src/Admin/ViewContext.php:125
 msgid "Status, shortcuts and every OpenBuilder feature in one place."
@@ -6918,7 +6942,7 @@ msgid "Period"
 msgstr "Dönem"
 
 #: src/Widgets/Creative/controls/price-table.php:150
-#: views/admin/dashboard.php:60
+#: views/admin/dashboard.php:62
 msgid "Features"
 msgstr "Özellikler"
 
@@ -8672,7 +8696,7 @@ msgstr "Kaydırma efektleri"
 #: src/Widgets/Site/Posts/Portfolio.php:284
 #: src/Widgets/Site/Posts/Posts_Base.php:233
 #: src/Widgets/Site/Posts/Skins/Skin_Base.php:161
-#: src/Widgets/Site/Post_Info.php:462 views/admin/dashboard.php:76
+#: src/Widgets/Site/Post_Info.php:462 views/admin/dashboard.php:78
 msgid "Off"
 msgstr "Kapalı"
 
@@ -8685,7 +8709,7 @@ msgstr "Kapalı"
 #: src/Widgets/Site/Posts/Portfolio.php:285
 #: src/Widgets/Site/Posts/Posts_Base.php:232
 #: src/Widgets/Site/Posts/Skins/Skin_Base.php:162
-#: src/Widgets/Site/Post_Info.php:463 views/admin/dashboard.php:74
+#: src/Widgets/Site/Post_Info.php:463 views/admin/dashboard.php:76
 msgid "On"
 msgstr "Açık"
 
@@ -15219,7 +15243,7 @@ msgid "Close"
 msgstr "Kapat"
 
 #: src/Widgets/Loop/Mega_Menu.php:597 src/Widgets/Loop/Off_Canvas_Tag.php:78
-#: views/admin/dashboard.php:82
+#: views/admin/dashboard.php:84
 msgid "Open"
 msgstr "Aç"
 
@@ -21452,7 +21476,7 @@ msgstr "İlk taramayı çalıştır"
 msgid "Modules on"
 msgstr "Açık modüller"
 
-#: views/admin/dashboard.php:61
+#: views/admin/dashboard.php:63
 msgid ""
 "Everything OpenBuilder gives you for free. Open a feature or check whether "
 "its module is on."
@@ -21460,7 +21484,7 @@ msgstr ""
 "OpenBuilder'ın size ücretsiz verdiği her şey. Bir özelliği açın ya da "
 "modülünün açık olup olmadığına bakın."
 
-#: views/admin/dashboard.php:72 views/admin/modules.php:39
+#: views/admin/dashboard.php:74 views/admin/modules.php:39
 msgid "Coming soon"
 msgstr "Yakında"
 

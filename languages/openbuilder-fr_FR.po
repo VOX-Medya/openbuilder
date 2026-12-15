@@ -5,8 +5,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OpenBuilder 1.0.0\n"
 "Report-Msgid-Bugs-To: https://github.com/VOX-Medya/openbuilder/issues\n"
-"POT-Creation-Date: 2026-12-15T04:35:54+00:00\n"
-"PO-Revision-Date: 2026-12-15T04:35:57+00:00\n"
+"POT-Creation-Date: 2026-12-15T04:38:27+00:00\n"
+"PO-Revision-Date: 2026-12-15T04:38:29+00:00\n"
 "Last-Translator: Machine-assisted translation\n"
 "Language-Team: French\n"
 "Language: fr_FR\n"
@@ -17,7 +17,7 @@ msgstr ""
 "X-Domain: openbuilder\n"
 
 #. Plugin Name of the plugin
-#: openbuilder.php:3 src/Admin/Admin.php:99 src/Admin/Admin.php:100
+#: openbuilder.php:3 src/Admin/Admin.php:100 src/Admin/Admin.php:101
 #: src/Support/Categories.php:33 src/Widgets/Library/Source.php:38
 msgid "OpenBuilder"
 msgstr "OpenBuilder"
@@ -42,45 +42,45 @@ msgstr "Mehmet Aksoy"
 msgid "https://mehmetaksoy.dev/"
 msgstr "https://mehmetaksoy.dev/"
 
-#: src/Admin/Admin.php:81 src/Admin/Admin.php:373 src/Admin/ViewContext.php:120
+#: src/Admin/Admin.php:82 src/Admin/Admin.php:374 src/Admin/ViewContext.php:120
 #: src/Widgets/Woo/controls/woocommerce-my-account.php:115
 #: src/Widgets/Woo/controls/woocommerce-my-account.php:116
 msgid "Dashboard"
 msgstr ""
 
-#: src/Admin/Admin.php:85 src/Admin/ViewContext.php:132 src/Modules.php:42
+#: src/Admin/Admin.php:86 src/Admin/ViewContext.php:132 src/Modules.php:42
 msgid "Theme Builder"
 msgstr ""
 
-#: src/Admin/Admin.php:88 src/Admin/ViewContext.php:215
+#: src/Admin/Admin.php:89 src/Admin/ViewContext.php:215
 msgid "Modules"
 msgstr "Modules"
 
-#: src/Admin/Admin.php:89 src/Admin/ViewContext.php:225
+#: src/Admin/Admin.php:90 src/Admin/ViewContext.php:225
 msgid "Migration"
 msgstr "Migration"
 
-#: src/Admin/Admin.php:232 src/Admin/Admin.php:233
+#: src/Admin/Admin.php:233 src/Admin/Admin.php:234
 #: src/Admin/ViewContext.php:180 src/Widgets/Assets/Fonts.php:356
 #: src/Widgets/Assets/Manager.php:56 src/Widgets/Assets/Manager.php:100
 msgid "Custom Fonts"
 msgstr ""
 
-#: src/Admin/Admin.php:242 src/Admin/Admin.php:243
+#: src/Admin/Admin.php:243 src/Admin/Admin.php:244
 #: src/Admin/ViewContext.php:192 src/Widgets/Assets/Manager.php:57
 #: src/Widgets/Assets/Manager.php:101
 msgid "Custom Icons"
 msgstr ""
 
-#: src/Admin/Admin.php:273 src/Admin/ViewContext.php:168
+#: src/Admin/Admin.php:274 src/Admin/ViewContext.php:168
 msgid "Form Submissions"
 msgstr "Envois de formulaires"
 
-#: src/Admin/Admin.php:490
+#: src/Admin/Admin.php:491
 msgid "No snippets yet"
 msgstr "Aucun extrait de code pour le moment"
 
-#: src/Admin/Admin.php:490
+#: src/Admin/Admin.php:491
 msgid ""
 "Custom code adds scripts and styles to the head or body of your pages, on "
 "the pages you choose."
@@ -88,15 +88,15 @@ msgstr ""
 "Le code personnalisé ajoute des scripts et des styles dans le head ou le "
 "body de vos pages, sur les pages de votre choix."
 
-#: src/Admin/Admin.php:490 src/Widgets/Effects/Custom_Code.php:109
+#: src/Admin/Admin.php:491 src/Widgets/Effects/Custom_Code.php:109
 msgid "Add snippet"
 msgstr "Ajouter un extrait de code"
 
-#: src/Admin/Admin.php:491
+#: src/Admin/Admin.php:492
 msgid "No custom fonts yet"
 msgstr "Aucune police personnalisée pour le moment"
 
-#: src/Admin/Admin.php:491
+#: src/Admin/Admin.php:492
 msgid ""
 "Upload your own font files and pick them in the editor next to the built-in "
 "fonts."
@@ -104,29 +104,29 @@ msgstr ""
 "Téléversez vos propres fichiers de polices et sélectionnez-les dans "
 "l’éditeur aux côtés des polices intégrées."
 
-#: src/Admin/Admin.php:491
+#: src/Admin/Admin.php:492
 msgid "Add a font"
 msgstr "Ajouter une police"
 
-#: src/Admin/Admin.php:492
+#: src/Admin/Admin.php:493
 msgid "No icon sets yet"
 msgstr "Aucun jeu d’icônes pour le moment"
 
-#: src/Admin/Admin.php:492
+#: src/Admin/Admin.php:493
 msgid "Upload an icon set to use it in icon widgets, buttons and lists."
 msgstr ""
 "Téléversez un jeu d’icônes pour l’utiliser dans les widgets d’icônes, les "
 "boutons et les listes."
 
-#: src/Admin/Admin.php:492
+#: src/Admin/Admin.php:493
 msgid "Add an icon set"
 msgstr "Ajouter un jeu d’icônes"
 
-#: src/Admin/Admin.php:493
+#: src/Admin/Admin.php:494
 msgid "No popups yet"
 msgstr "Aucune fenêtre surgissante pour le moment"
 
-#: src/Admin/Admin.php:493
+#: src/Admin/Admin.php:494
 msgid ""
 "Popups show a message, a form or an offer when a visitor does something on "
 "your pages."
@@ -134,51 +134,51 @@ msgstr ""
 "Les fenêtres surgissantes affichent un message, un formulaire ou une offre "
 "lorsqu’un visiteur effectue une action sur vos pages."
 
-#: src/Admin/Admin.php:493 src/Admin/Admin.php:650
+#: src/Admin/Admin.php:494 src/Admin/Admin.php:651
 msgid "Add popup"
 msgstr "Ajouter une fenêtre surgissante"
 
-#: src/Admin/Admin.php:508
+#: src/Admin/Admin.php:509
 msgid "Thank you for building with OpenBuilder."
 msgstr "Merci de créer avec OpenBuilder."
 
-#: src/Admin/Admin.php:517 src/Admin/Admin.php:551
+#: src/Admin/Admin.php:518 src/Admin/Admin.php:552
 msgid "Support the project"
 msgstr "Soutenir le projet"
 
-#: src/Admin/Admin.php:609
+#: src/Admin/Admin.php:610
 msgid "Open the Theme Builder"
 msgstr "Ouvrir le constructeur de thème"
 
-#: src/Admin/Admin.php:620
+#: src/Admin/Admin.php:621
 msgid "Add header"
 msgstr "Ajouter un en-tête"
 
-#: src/Admin/Admin.php:629
+#: src/Admin/Admin.php:630
 msgid "Scan again"
 msgstr "Analyser à nouveau"
 
-#: src/Admin/Admin.php:629 views/admin/migration.php:23
+#: src/Admin/Admin.php:630 views/admin/migration.php:23
 msgid "Scan my site"
 msgstr "Analyser mon site"
 
-#: src/Admin/Admin.php:636 src/Admin/ViewContext.php:209
+#: src/Admin/Admin.php:637 src/Admin/ViewContext.php:209
 msgid "Connect your font projects and icon kits."
 msgstr "Connectez vos projets de polices et vos kits d’icônes."
 
-#: src/Admin/Admin.php:638
+#: src/Admin/Admin.php:639
 msgid "Save changes"
 msgstr "Enregistrer les modifications"
 
-#: src/Admin/Admin.php:675
+#: src/Admin/Admin.php:676
 msgid "Back to the list"
 msgstr "Retour à la liste"
 
-#: src/Admin/Admin.php:695 views/admin/theme-builder.php:62
+#: src/Admin/Admin.php:696 views/admin/theme-builder.php:62
 msgid "Add new"
 msgstr "Ajouter"
 
-#: src/Admin/Admin.php:822 src/Widgets/Forms/Submissions/Admin_Page.php:276
+#: src/Admin/Admin.php:823 src/Widgets/Forms/Submissions/Admin_Page.php:276
 msgid "You do not have permission to view this page."
 msgstr "Vous n’avez pas l’autorisation de consulter cette page."
 
@@ -209,6 +209,30 @@ msgstr "L’une des conditions est inconnue sur ce site."
 #: src/Admin/Rest.php:312
 msgid "The conditions could not be saved."
 msgstr "Les conditions n’ont pas pu être enregistrées."
+
+#. translators: %s: author name
+#: src/Admin/Support_Card.php:39
+#, php-format
+msgid "Made by %s"
+msgstr "Développé par %s"
+
+#: src/Admin/Support_Card.php:95 src/Admin/Support_Card.php:107
+msgid "Support the developer"
+msgstr "Soutenir le développeur"
+
+#: src/Admin/Support_Card.php:103
+msgid "OpenBuilder is free and open source."
+msgstr "OpenBuilder est gratuit et open source."
+
+#: src/Admin/Support_Card.php:104
+msgid "If it saves you a licence fee or time, you can support the developer."
+msgstr ""
+"S’il vous fait économiser une licence ou du temps, vous pouvez soutenir le "
+"développeur."
+
+#: src/Admin/Support_Card.php:108
+msgid "Don’t show again"
+msgstr "Ne plus afficher"
 
 #: src/Admin/ViewContext.php:125
 msgid "Status, shortcuts and every OpenBuilder feature in one place."
@@ -6936,7 +6960,7 @@ msgid "Period"
 msgstr "Période"
 
 #: src/Widgets/Creative/controls/price-table.php:150
-#: views/admin/dashboard.php:60
+#: views/admin/dashboard.php:62
 msgid "Features"
 msgstr ""
 
@@ -8696,7 +8720,7 @@ msgstr "Effets de défilement"
 #: src/Widgets/Site/Posts/Portfolio.php:284
 #: src/Widgets/Site/Posts/Posts_Base.php:233
 #: src/Widgets/Site/Posts/Skins/Skin_Base.php:161
-#: src/Widgets/Site/Post_Info.php:462 views/admin/dashboard.php:76
+#: src/Widgets/Site/Post_Info.php:462 views/admin/dashboard.php:78
 msgid "Off"
 msgstr ""
 
@@ -8709,7 +8733,7 @@ msgstr ""
 #: src/Widgets/Site/Posts/Portfolio.php:285
 #: src/Widgets/Site/Posts/Posts_Base.php:232
 #: src/Widgets/Site/Posts/Skins/Skin_Base.php:162
-#: src/Widgets/Site/Post_Info.php:463 views/admin/dashboard.php:74
+#: src/Widgets/Site/Post_Info.php:463 views/admin/dashboard.php:76
 msgid "On"
 msgstr ""
 
@@ -15269,7 +15293,7 @@ msgid "Close"
 msgstr ""
 
 #: src/Widgets/Loop/Mega_Menu.php:597 src/Widgets/Loop/Off_Canvas_Tag.php:78
-#: views/admin/dashboard.php:82
+#: views/admin/dashboard.php:84
 msgid "Open"
 msgstr ""
 
@@ -21564,7 +21588,7 @@ msgstr "Lancer la première analyse"
 msgid "Modules on"
 msgstr "Modules activés"
 
-#: views/admin/dashboard.php:61
+#: views/admin/dashboard.php:63
 msgid ""
 "Everything OpenBuilder gives you for free. Open a feature or check whether "
 "its module is on."
@@ -21572,7 +21596,7 @@ msgstr ""
 "Tout ce qu’OpenBuilder vous offre gratuitement. Ouvrez une fonctionnalité ou "
 "vérifiez si son module est activé."
 
-#: views/admin/dashboard.php:72 views/admin/modules.php:39
+#: views/admin/dashboard.php:74 views/admin/modules.php:39
 msgid "Coming soon"
 msgstr "Bientôt disponible"
 

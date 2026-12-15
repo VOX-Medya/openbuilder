@@ -55,6 +55,8 @@ $ob_features = $ob->feature_cards();
 		</div>
 	</section>
 
+	<?php \OpenBuilder\Admin\Support_Card::render(); ?>
+
 	<section class="ob-page__head">
 		<div>
 			<h2><?php esc_html_e( 'Features', 'openbuilder' ); ?></h2>
