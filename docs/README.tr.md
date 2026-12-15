@@ -79,14 +79,18 @@ pencereler ve Pro bileşenleri nedeniyle ödeme yapıyorsanız OpenBuilder aynı
 
 ## Elementor Pro'dan dört adımda geçiş
 
-1. **OpenBuilder'ı**, Elementor Pro'nun yanına kurun. İkisi de etkinken
-   OpenBuilder kenara çekilir ve yalnızca kendi ekranlarını gösterir.
+1. **OpenBuilder'ı siteye olduğu gibi, Elementor Pro etkinken kurun.** Önce
+   hiçbir şeyi kapatmanız gerekmez. İkisi de etkinken OpenBuilder uyumluluk
+   katmanını kapalı tutar: sayfalarınızı Elementor Pro eskisi gibi görüntüler,
+   OpenBuilder yalnızca kendi ekranlarını gösterir.
 2. **Geçiş denetimini**, **OpenBuilder › Migration check** bölümünde çalıştırın.
    Sayfalarınızın kullandığı Pro bileşenlerini ve özelliklerini, bunlardan
    hangilerini OpenBuilder'ın görüntülediğiyle birlikte listeler. Hiçbir şeyi
    değiştirmez.
-3. **Elementor Pro'yu devre dışı bırakın.** Şablonlarınız, açılır pencereleriniz,
-   formlarınız, koşullarınız ve dinamik etiketleriniz olduğu gibi çalışır.
+3. **Elementor Pro'yu devre dışı bırakın.** OpenBuilder aynı verilerden devam
+   eder: şablonlarınız, açılır pencereleriniz, formlarınız, koşullarınız ve
+   dinamik etiketleriniz olduğu gibi çalışır. Siteyi kontrol ettikten sonra
+   Elementor Pro'yu silebilirsiniz.
 4. **Form entegrasyonlarınızı koruyun.** E-posta pazarlama işlemleri API
    anahtarlarını **Elementor › Settings › Integrations** bölümünden okur; daha
    önce oraya kaydettiğiniz anahtarlar çalışmaya devam eder.
@@ -132,6 +136,19 @@ ayarlarını, form alanlarını ve dinamik etiket adlarını okur; böylece önc
 kaydedilmiş içeriği görüntüler. Önce geçiş denetimini çalıştırın: herhangi bir
 değişiklik yapmadan önce sitenizin neleri kullandığını ve OpenBuilder'ın
 bunlardan hangilerini desteklediğini gösterir.
+
+**OpenBuilder'ı Elementor Pro'nun etkin olduğu bir siteye kurabilir miyim?**
+Evet, geçişin öngörülen yolu budur. OpenBuilder'ı Elementor Pro etkinken kurup
+etkinleştirin; panosu, Elementor Pro'nun yanında çalıştığını söyler. Elementor
+Pro etkin olduğu sürece OpenBuilder sayfalarınızda hiçbir şeyi değiştirmez.
+Elementor Pro'yu devre dışı bıraktığınızda OpenBuilder aynı şablonları, açılır
+pencereleri, formları ve koşulları aynı veritabanından görüntüler. Bunu beş
+dilli canlı bir sitenin kopyasında denedik: iki eklenti de etkinken 40 sayfa,
+yalnızca Elementor Pro etkinken çıkanla aynı çıktı; Elementor Pro devre dışı
+bırakılınca sayfaların görünen metni değişmedi; Elementor Pro yeniden
+açılınca ilk sayfalar geri geldi. Bundan sonra Elementor Pro'yu silebilirsiniz.
+Eklentinin kaldırma rutini yoktur (4.4.3 sürümünde denetlendi); silmek yalnızca
+dosyalarını kaldırır, içeriğiniz veritabanında kalır.
 
 **Elementor Pro'ya geri dönebilir miyim?**
 Evet. Hiçbir şey dönüştürülmediğinden Elementor Pro'yu istediğiniz zaman yeniden

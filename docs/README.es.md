@@ -84,13 +84,17 @@ mismas funciones gratis y conserva las páginas que ya has creado.
 
 ## Cambiar desde Elementor Pro en cuatro pasos
 
-1. **Instala OpenBuilder** junto a Elementor Pro. Mientras ambos estén activos,
-   OpenBuilder se aparta y muestra únicamente sus propias pantallas.
+1. **Instala OpenBuilder en el sitio tal como está, con Elementor Pro todavía
+   activo.** No hace falta desactivar nada antes. Mientras ambos estén activos,
+   OpenBuilder mantiene apagada su capa de compatibilidad: Elementor Pro muestra
+   tus páginas exactamente igual que antes y OpenBuilder solo muestra sus
+   propias pantallas.
 2. **Ejecuta la comprobación de migración** en **OpenBuilder › Migration check**.
    Enumera los widgets Pro y las funciones que utilizan tus páginas e indica
    cuáles de ellos muestra OpenBuilder. No cambia nada.
-3. **Desactiva Elementor Pro.** Tus plantillas, popups, formularios, condiciones
-   y etiquetas dinámicas funcionan tal cual.
+3. **Desactiva Elementor Pro.** OpenBuilder continúa con los mismos datos: tus
+   plantillas, popups, formularios, condiciones y etiquetas dinámicas funcionan
+   tal cual. Cuando hayas revisado el sitio, puedes borrar Elementor Pro.
 4. **Conserva tus integraciones de formularios.** Las acciones de marketing por
    correo electrónico leen sus claves de API de **Elementor › Settings › Integrations**,
    así que las claves que guardaste allí anteriormente seguirán funcionando.
@@ -136,6 +140,19 @@ ajustes de popup, campos de formulario y nombres de etiquetas dinámicas, por lo
 que muestra lo que ya está guardado. Ejecuta primero la comprobación de
 migración: te muestra qué utiliza tu sitio y qué cubre OpenBuilder antes de que
 cambies nada.
+
+**¿Puedo instalar OpenBuilder en un sitio con Elementor Pro activo?**
+Sí, es la forma prevista de cambiar. Instala y activa OpenBuilder con Elementor
+Pro todavía activo; su panel indica entonces que funciona junto a Elementor Pro.
+Mientras Elementor Pro esté activo, OpenBuilder no cambia nada en tus páginas.
+Cuando desactivas Elementor Pro, OpenBuilder muestra las mismas plantillas,
+popups, formularios y condiciones a partir de la misma base de datos. Lo
+comprobamos en una copia de un sitio real en cinco idiomas: con los dos plugins
+activos, 40 páginas salieron iguales que con Elementor Pro solo; tras desactivar
+Elementor Pro, su texto visible no cambió; y al volver a activar Elementor Pro
+regresaron las páginas originales. Después puedes borrar Elementor Pro. No tiene
+rutina de desinstalación (comprobado con la versión 4.4.3), así que borrarlo
+solo elimina sus archivos y tu contenido se queda en la base de datos.
 
 **¿Puedo volver a Elementor Pro?**
 Sí. No se convierte nada, así que puedes volver a activar Elementor Pro en

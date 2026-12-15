@@ -72,12 +72,15 @@ Honesty builds more trust than a sales pitch. Here is what OpenBuilder does not 
 ## How to switch
 
 1. Back up the site.
-2. Install OpenBuilder next to Elementor Pro and activate it. It stays in the
-   background while Elementor Pro is active.
+2. Install and activate OpenBuilder on the site as it is, with Elementor Pro
+   still active. While Elementor Pro is active, OpenBuilder changes nothing on
+   your pages and shows only its own screens.
 3. Open **OpenBuilder › Migration check** and run the scan.
-4. Deactivate Elementor Pro.
+4. Deactivate Elementor Pro. OpenBuilder takes over from the same data.
 5. Check your header, footer, a few posts, a form and a popup.
-6. Cancel the renewal when you are happy.
+6. Delete Elementor Pro and cancel the renewal when you are happy. Deleting it
+   removes only its files: it has no uninstall routine (checked with version
+   4.4.3), so your content stays in the database.
 
 ## Who is behind it
 

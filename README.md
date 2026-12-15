@@ -72,13 +72,16 @@ the pages you already built.
 
 ## Switch from Elementor Pro in four steps
 
-1. **Install OpenBuilder** next to Elementor Pro. While both are active,
-   OpenBuilder steps aside and shows only its own screens.
+1. **Install OpenBuilder on the site as it is, with Elementor Pro still
+   active.** You do not need to switch anything off first. While both are
+   active, OpenBuilder keeps its compatibility layer off: Elementor Pro renders
+   your pages exactly as before, and OpenBuilder shows only its own screens.
 2. **Run the migration check** in **OpenBuilder › Migration check**. It lists the
    pro widgets and features your pages use and which of them OpenBuilder renders.
    It changes nothing.
-3. **Deactivate Elementor Pro.** Your templates, popups, forms, conditions and
-   dynamic tags work as they are.
+3. **Deactivate Elementor Pro.** OpenBuilder takes over from the same data:
+   your templates, popups, forms, conditions and dynamic tags work as they are.
+   Once you have checked the site, you can delete Elementor Pro.
 4. **Keep your form integrations.** Email marketing actions read their API keys
    from **Elementor › Settings › Integrations**, so keys you saved there earlier
    keep working.
@@ -123,6 +126,19 @@ template types, display conditions, popup settings, form fields and dynamic tag
 names, so it renders what is already saved. Run the migration check first: it
 shows what your site uses, and which of it OpenBuilder covers, before you change
 anything.
+
+**Can I install OpenBuilder on a site where Elementor Pro is active?**
+Yes, that is the intended way to switch. Install and activate OpenBuilder with
+Elementor Pro still active; its dashboard then says it is running next to
+Elementor Pro. While Elementor Pro is active, OpenBuilder changes nothing on
+your pages. When you deactivate Elementor Pro, OpenBuilder renders the same
+templates, popups, forms and conditions from the same database. We checked this
+on a copy of a live five-language site: with both plugins active, 40 pages came
+out the same as with Elementor Pro alone; after Elementor Pro was deactivated,
+their visible text stayed the same; and turning Elementor Pro back on restored
+the original pages. After that you can delete Elementor Pro. It has no
+uninstall routine (checked with version 4.4.3), so deleting it removes only its
+files and your content stays in the database.
 
 **Can I go back to Elementor Pro?**
 Yes. Nothing is converted, so you can reactivate Elementor Pro at any time.
