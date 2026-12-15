@@ -615,12 +615,12 @@ class Admin {
 				break;
 			case 'openbuilder-theme-builder':
 				if ( $ctx->theme_builder_active() ) {
-					$url = $ctx->create_url( 'header' );
-					if ( $url ) {
+					if ( $ctx->new_template_choices() ) {
 						$args['actions'][] = array(
-							'label'   => __( 'Add header', 'openbuilder' ),
-							'url'     => $url,
+							'label'   => __( 'Add new template', 'openbuilder' ),
+							'icon'    => 'add',
 							'primary' => true,
+							'attrs'   => array( 'data-ob-new-template' => '' ),
 						);
 					}
 				}

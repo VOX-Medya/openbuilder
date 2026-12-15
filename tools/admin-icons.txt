@@ -47,3 +47,12 @@ include            square-plus
 exclude            square-minus
 clock              clock
 user               user
+loop               repeat
+product            shopping-bag
+product-archive    store
+floating           message-circle-more
+page               file
+container          square-dashed
+block              square
+flexbox            columns-3
+grid               grid-3x3

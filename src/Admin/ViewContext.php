@@ -408,16 +408,19 @@ class ViewContext {
 	 */
 	public function template_tabs() {
 		return array(
-			'header'         => array( __( 'Header', 'openbuilder' ), 'header', 'lavender' ),
-			'footer'         => array( __( 'Footer', 'openbuilder' ), 'footer', 'sky' ),
-			'single-post'    => array( __( 'Single Post', 'openbuilder' ), 'single', 'mint' ),
-			'single-page'    => array( __( 'Single Page', 'openbuilder' ), 'single', 'mint' ),
-			'single'         => array( __( 'Single', 'openbuilder' ), 'single', 'mint' ),
-			'archive'        => array( __( 'Archive', 'openbuilder' ), 'archive', 'peach' ),
-			'search-results' => array( __( 'Search Results', 'openbuilder' ), 'search', 'lemon' ),
-			'error-404'      => array( __( 'Error 404', 'openbuilder' ), 'error-404', 'rose' ),
-			'section'        => array( __( 'Section', 'openbuilder' ), 'section', 'lavender' ),
-			'popup'          => array( __( 'Popups', 'openbuilder' ), 'popup', 'peach' ),
+			'header'          => array( __( 'Header', 'openbuilder' ), 'header', 'lavender' ),
+			'footer'          => array( __( 'Footer', 'openbuilder' ), 'footer', 'sky' ),
+			'single-post'     => array( __( 'Single Post', 'openbuilder' ), 'single', 'mint' ),
+			'single-page'     => array( __( 'Single Page', 'openbuilder' ), 'single', 'mint' ),
+			'single'          => array( __( 'Single', 'openbuilder' ), 'single', 'mint' ),
+			'product'         => array( __( 'Single Product', 'openbuilder' ), 'product', 'mint' ),
+			'archive'         => array( __( 'Archive', 'openbuilder' ), 'archive', 'peach' ),
+			'product-archive' => array( __( 'Products Archive', 'openbuilder' ), 'product-archive', 'peach' ),
+			'search-results'  => array( __( 'Search Results', 'openbuilder' ), 'search', 'lemon' ),
+			'error-404'       => array( __( 'Error 404', 'openbuilder' ), 'error-404', 'rose' ),
+			'section'         => array( __( 'Section', 'openbuilder' ), 'section', 'lavender' ),
+			'loop-item'       => array( __( 'Loop Items', 'openbuilder' ), 'loop', 'sky' ),
+			'popup'           => array( __( 'Popups', 'openbuilder' ), 'popup', 'peach' ),
 		);
 	}
 
@@ -545,6 +548,114 @@ class ViewContext {
 	}
 
 	/**
+	 * What the "Add new template" dialog knows about each Elementor content type:
+	 * type => group, icon, tone, description. Types not listed here still show,
+	 * under "Other".
+	 *
+	 * @return array<string, array{0:string,1:string,2:string,3:string}>
+	 */
+	private function new_template_types() {
+		$block = __( 'A reusable block built with the editor\'s new elements.', 'openbuilder' );
+		return array(
+			'header'           => array( 'site', 'header', 'lavender', __( 'The top of every page: logo, menu and search.', 'openbuilder' ) ),
+			'footer'           => array( 'site', 'footer', 'sky', __( 'The bottom of every page: links, contact details and copyright.', 'openbuilder' ) ),
+			'single-post'      => array( 'site', 'single', 'mint', __( 'The layout of a blog post.', 'openbuilder' ) ),
+			'single-page'      => array( 'site', 'single', 'mint', __( 'The layout of a page.', 'openbuilder' ) ),
+			'single'           => array( 'site', 'single', 'mint', __( 'The layout of any post type, custom post types included.', 'openbuilder' ) ),
+			'product'          => array( 'site', 'product', 'mint', __( 'The layout of a WooCommerce product page.', 'openbuilder' ) ),
+			'archive'          => array( 'site', 'archive', 'peach', __( 'Lists of posts: categories, tags, dates and authors.', 'openbuilder' ) ),
+			'product-archive'  => array( 'site', 'product-archive', 'peach', __( 'The shop page and product categories.', 'openbuilder' ) ),
+			'search-results'   => array( 'site', 'search', 'lemon', __( 'The page that lists search results.', 'openbuilder' ) ),
+			'error-404'        => array( 'site', 'error-404', 'rose', __( 'The page shown when an address does not exist.', 'openbuilder' ) ),
+			'loop-item'        => array( 'dynamic', 'loop', 'sky', __( 'One card of a Loop Grid or Loop Carousel.', 'openbuilder' ) ),
+			'popup'            => array( 'dynamic', 'popup', 'peach', __( 'A window that opens on a click, a timer or a scroll.', 'openbuilder' ) ),
+			'floating-buttons' => array( 'dynamic', 'floating', 'rose', __( 'A contact button that floats over your pages.', 'openbuilder' ) ),
+			'page'             => array( 'blocks', 'page', 'lavender', __( 'A full page layout you can reuse.', 'openbuilder' ) ),
+			'section'          => array( 'blocks', 'section', 'lavender', __( 'A part of a page you can reuse anywhere.', 'openbuilder' ) ),
+			'container'        => array( 'blocks', 'container', 'sky', __( 'A container layout you can reuse anywhere.', 'openbuilder' ) ),
+			'e-div-block'      => array( 'blocks', 'block', 'mint', $block ),
+			'e-flexbox'        => array( 'blocks', 'flexbox', 'mint', $block ),
+			'e-grid'           => array( 'blocks', 'grid', 'mint', $block ),
+			'e-form'           => array( 'blocks', 'form', 'mint', $block ),
+		);
+	}
+
+	/**
+	 * Every content type Elementor can create from the template library, grouped for
+	 * the "Add new template" dialog. Each choice: type, title, icon, tone, description, url.
+	 *
+	 * @return array[] Each group: label, items.
+	 */
+	public function new_template_choices() {
+		$groups = array(
+			'site'    => array(
+				'label' => __( 'Site parts', 'openbuilder' ),
+				'items' => array(),
+			),
+			'dynamic' => array(
+				'label' => __( 'Dynamic content', 'openbuilder' ),
+				'items' => array(),
+			),
+			'blocks'  => array(
+				'label' => __( 'Pages and blocks', 'openbuilder' ),
+				'items' => array(),
+			),
+			'other'   => array(
+				'label' => __( 'Other', 'openbuilder' ),
+				'items' => array(),
+			),
+		);
+		if ( ! class_exists( '\Elementor\Plugin' ) || empty( \Elementor\Plugin::$instance->documents ) ) {
+			return array();
+		}
+
+		$known   = $this->new_template_types();
+		$classes = \Elementor\Plugin::$instance->documents->get_document_types();
+		$order   = array_merge( array_keys( $known ), array_diff( array_keys( $classes ), array_keys( $known ) ) );
+		foreach ( $order as $type ) {
+			if ( ! isset( $classes[ $type ] ) || 'not-supported' === $type ) {
+				continue;
+			}
+			$class = $classes[ $type ];
+			$props = $class::get_properties();
+			if ( empty( $props['show_in_library'] ) && 'floating-buttons' !== $type ) {
+				continue;
+			}
+			$info = isset( $known[ $type ] ) ? $known[ $type ] : array( 'other', 'widget', 'lavender', '' );
+			// Elementor's own types get names from OpenBuilder's translations, so they
+			// read right even when Elementor's language pack is not installed.
+			$titles = array(
+				'floating-buttons' => __( 'Floating Element', 'openbuilder' ),
+				'page'             => __( 'Page', 'openbuilder' ),
+				'container'        => __( 'Container', 'openbuilder' ),
+				'e-div-block'      => __( 'Div Block', 'openbuilder' ),
+				'e-flexbox'        => __( 'Flexbox', 'openbuilder' ),
+				'e-grid'           => __( 'Grid', 'openbuilder' ),
+				'e-form'           => __( 'Form', 'openbuilder' ),
+			);
+			$url    = $class::get_create_url();
+			if ( ! $url ) {
+				continue;
+			}
+			$groups[ $info[0] ]['items'][] = array(
+				'type'        => $type,
+				'title'       => isset( $titles[ $type ] ) ? $titles[ $type ] : $class::get_title(),
+				'icon'        => $info[1],
+				'tone'        => $info[2],
+				'description' => $info[3],
+				'url'         => $url,
+			);
+		}
+
+		return array_filter(
+			$groups,
+			function ( $group ) {
+				return ! empty( $group['items'] );
+			}
+		);
+	}
+
+	/**
 	 * Template types shown on the Theme Builder screen, type => document class.
 	 *
 	 * @return array<string, string>
@@ -553,6 +664,18 @@ class ViewContext {
 		$types = \OpenBuilder\ThemeBuilder\Module::DOCUMENT_TYPES;
 		if ( class_exists( \OpenBuilder\Widgets\Popups\Document::class ) && \Elementor\Plugin::$instance->documents->get_document_type( 'popup', false ) ) {
 			$types['popup'] = \OpenBuilder\Widgets\Popups\Document::class;
+		}
+
+		// Loop items and the WooCommerce templates, when their modules registered them.
+		$extra = array(
+			'loop-item'       => \OpenBuilder\Widgets\Loop\Loop_Document::class,
+			'product'         => \OpenBuilder\Widgets\Woo\Documents\Product::class,
+			'product-archive' => \OpenBuilder\Widgets\Woo\Documents\Product_Archive::class,
+		);
+		foreach ( $extra as $type => $class ) {
+			if ( class_exists( $class ) && \Elementor\Plugin::$instance->documents->get_document_type( $type, false ) ) {
+				$types[ $type ] = $class;
+			}
 		}
 
 		/**

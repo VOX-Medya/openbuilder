@@ -5,8 +5,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OpenBuilder 1.0.0\n"
 "Report-Msgid-Bugs-To: https://github.com/VOX-Medya/openbuilder/issues\n"
-"POT-Creation-Date: 2026-12-15T04:38:27+00:00\n"
-"PO-Revision-Date: 2026-12-15T04:38:29+00:00\n"
+"POT-Creation-Date: 2026-12-15T04:51:56+00:00\n"
+"PO-Revision-Date: 2026-12-15T04:51:59+00:00\n"
 "Last-Translator: Machine-assisted translation\n"
 "Language-Team: Spanish\n"
 "Language: es_ES\n"
@@ -150,9 +150,9 @@ msgstr "Apoya el proyecto"
 msgid "Open the Theme Builder"
 msgstr "Abrir el maquetador de temas"
 
-#: src/Admin/Admin.php:621
-msgid "Add header"
-msgstr "Añadir cabecera"
+#: src/Admin/Admin.php:620
+msgid "Add new template"
+msgstr "Añadir nueva plantilla"
 
 #: src/Admin/Admin.php:630
 msgid "Scan again"
@@ -174,7 +174,7 @@ msgstr "Guardar cambios"
 msgid "Back to the list"
 msgstr "Volver a la lista"
 
-#: src/Admin/Admin.php:696 views/admin/theme-builder.php:62
+#: src/Admin/Admin.php:696 views/admin/theme-builder.php:63
 msgid "Add new"
 msgstr "Añadir nuevo"
 
@@ -244,7 +244,7 @@ msgstr ""
 "Cabeceras, pies de página y plantillas individuales y de archivo con "
 "condiciones de visualización."
 
-#: src/Admin/ViewContext.php:144 src/Admin/ViewContext.php:420
+#: src/Admin/ViewContext.php:144 src/Admin/ViewContext.php:423
 #: src/Modules.php:91 src/Widgets/Popups/Document.php:75
 #: src/Widgets/Popups/Menu_Item.php:51 src/Widgets/Popups/Module.php:556
 #: src/Widgets/Popups/Module.php:570 src/Widgets/Popups/Module.php:571
@@ -389,7 +389,11 @@ msgstr "Página individual"
 msgid "Single"
 msgstr ""
 
-#: src/Admin/ViewContext.php:416
+#: src/Admin/ViewContext.php:416 src/Widgets/Woo/Documents/Product.php:46
+msgid "Single Product"
+msgstr "Producto individual"
+
+#: src/Admin/ViewContext.php:417
 #: src/Compat/Pro/DisplayConditions/Conditions_Manager.php:111
 #: src/DynamicTags/Module.php:90 src/Support/Categories.php:36
 #: src/ThemeBuilder/Documents/Archive.php:42
@@ -405,7 +409,12 @@ msgstr ""
 msgid "Archive"
 msgstr "Archivo"
 
-#: src/Admin/ViewContext.php:417 src/ThemeBuilder/Conditions/Search.php:44
+#: src/Admin/ViewContext.php:418
+#: src/Widgets/Woo/Documents/Product_Archive.php:42
+msgid "Products Archive"
+msgstr "Archivo de productos"
+
+#: src/Admin/ViewContext.php:419 src/ThemeBuilder/Conditions/Search.php:44
 #: src/ThemeBuilder/Documents/Archive.php:92
 #: src/ThemeBuilder/Documents/Search_Results.php:30
 #: src/ThemeBuilder/Documents/Search_Results.php:37
@@ -415,17 +424,153 @@ msgstr "Archivo"
 msgid "Search Results"
 msgstr "Resultados de búsqueda"
 
-#: src/Admin/ViewContext.php:418 src/ThemeBuilder/Documents/Error_404.php:30
+#: src/Admin/ViewContext.php:420 src/ThemeBuilder/Documents/Error_404.php:30
 #: src/ThemeBuilder/Documents/Error_404.php:37
 msgid "Error 404"
 msgstr "Error 404"
 
-#: src/Admin/ViewContext.php:419 src/ThemeBuilder/Documents/Section.php:49
+#: src/Admin/ViewContext.php:421 src/ThemeBuilder/Documents/Section.php:49
 #: src/Widgets/Extras/controls/lottie.php:333
 #: src/Widgets/Extras/controls/video-playlist.php:79
 #: src/Widgets/Loop/controls/off-canvas.php:273
 #: src/Widgets/Woo/controls/woocommerce-notices.php:16
 msgid "Section"
+msgstr ""
+
+#: src/Admin/ViewContext.php:422 src/Widgets/Loop/Loop_Document.php:57
+msgid "Loop Items"
+msgstr "Elementos del bucle"
+
+#: src/Admin/ViewContext.php:558
+msgid "A reusable block built with the editor's new elements."
+msgstr "Un bloque reutilizable creado con los nuevos elementos del editor."
+
+#: src/Admin/ViewContext.php:560
+msgid "The top of every page: logo, menu and search."
+msgstr "La parte superior de cada página: logo, menú y búsqueda."
+
+#: src/Admin/ViewContext.php:561
+msgid "The bottom of every page: links, contact details and copyright."
+msgstr ""
+"La parte inferior de cada página: enlaces, datos de contacto y copyright."
+
+#: src/Admin/ViewContext.php:562
+msgid "The layout of a blog post."
+msgstr "El diseño de una entrada del blog."
+
+#: src/Admin/ViewContext.php:563
+msgid "The layout of a page."
+msgstr "El diseño de una página."
+
+#: src/Admin/ViewContext.php:564
+msgid "The layout of any post type, custom post types included."
+msgstr ""
+"El diseño de cualquier tipo de contenido, incluidos los personalizados."
+
+#: src/Admin/ViewContext.php:565
+msgid "The layout of a WooCommerce product page."
+msgstr "El diseño de una página de producto de WooCommerce."
+
+#: src/Admin/ViewContext.php:566
+msgid "Lists of posts: categories, tags, dates and authors."
+msgstr "Listas de entradas: categorías, etiquetas, fechas y autores."
+
+#: src/Admin/ViewContext.php:567
+msgid "The shop page and product categories."
+msgstr "La página de la tienda y las categorías de productos."
+
+#: src/Admin/ViewContext.php:568
+msgid "The page that lists search results."
+msgstr "La página que muestra los resultados de búsqueda."
+
+#: src/Admin/ViewContext.php:569
+msgid "The page shown when an address does not exist."
+msgstr "La página que se muestra cuando una dirección no existe."
+
+#: src/Admin/ViewContext.php:570
+msgid "One card of a Loop Grid or Loop Carousel."
+msgstr "Una tarjeta de un Loop Grid o Loop Carousel."
+
+#: src/Admin/ViewContext.php:571
+msgid "A window that opens on a click, a timer or a scroll."
+msgstr "Una ventana que se abre con un clic, un temporizador o al desplazarse."
+
+#: src/Admin/ViewContext.php:572
+msgid "A contact button that floats over your pages."
+msgstr "Un botón de contacto que flota sobre tus páginas."
+
+#: src/Admin/ViewContext.php:573
+msgid "A full page layout you can reuse."
+msgstr "Un diseño de página completa que puedes reutilizar."
+
+#: src/Admin/ViewContext.php:574
+msgid "A part of a page you can reuse anywhere."
+msgstr "Una parte de página que puedes reutilizar en cualquier lugar."
+
+#: src/Admin/ViewContext.php:575
+msgid "A container layout you can reuse anywhere."
+msgstr "Un diseño de contenedor que puedes reutilizar en cualquier lugar."
+
+#: src/Admin/ViewContext.php:592
+msgid "Site parts"
+msgstr "Partes del sitio"
+
+#: src/Admin/ViewContext.php:596
+msgid "Dynamic content"
+msgstr "Contenido dinámico"
+
+#: src/Admin/ViewContext.php:600
+msgid "Pages and blocks"
+msgstr "Páginas y bloques"
+
+#: src/Admin/ViewContext.php:604
+#: src/Compat/Pro/DisplayConditions/Conditions_Manager.php:121
+#: src/Widgets/Effects/Display_Conditions.php:417
+msgid "Other"
+msgstr ""
+
+#: src/Admin/ViewContext.php:628
+msgid "Floating Element"
+msgstr "Elemento flotante"
+
+#: src/Admin/ViewContext.php:629
+#: src/Compat/Pro/DisplayConditions/Conditions_Manager.php:107
+#: src/ThemeBuilder/Widgets/Post_Content.php:220
+#: src/Widgets/Effects/Display_Conditions.php:412
+#: src/Widgets/Extras/controls/lottie.php:224
+#: src/Widgets/Forms/Submissions/Admin_Page.php:476
+#: src/Widgets/Forms/Submissions/Admin_Page.php:585
+#: src/Widgets/Forms/Submissions/Export.php:66
+#: src/Widgets/Site/Posts/Skins/Full_Content_Trait.php:247
+#: src/Widgets/Site/Posts/Skins/Skin_Base.php:1108
+msgid "Page"
+msgstr ""
+
+#: src/Admin/ViewContext.php:630
+#: src/Widgets/Creative/controls/table-of-contents.php:89
+#: src/Widgets/Extras/controls/lottie.php:334
+msgid "Container"
+msgstr ""
+
+#: src/Admin/ViewContext.php:631
+msgid "Div Block"
+msgstr "Bloque Div"
+
+#: src/Admin/ViewContext.php:632
+msgid "Flexbox"
+msgstr "Flexbox"
+
+#: src/Admin/ViewContext.php:633 src/Widgets/Creative/controls/gallery.php:122
+msgid "Grid"
+msgstr ""
+
+#: src/Admin/ViewContext.php:634 src/Widgets/Forms/Actions/Integration.php:289
+#: src/Widgets/Forms/Form.php:41 src/Widgets/Forms/Form.php:993
+#: src/Widgets/Forms/Login.php:250
+#: src/Widgets/Forms/Submissions/Admin_Page.php:405
+#: src/Widgets/Forms/Submissions/Admin_Page.php:476
+#: src/Widgets/Forms/Submissions/Export.php:66
+msgid "Form"
 msgstr ""
 
 #: src/Compat/Experiments.php:107 src/Widgets/Loop/Mega_Menu.php:35
@@ -489,18 +634,6 @@ msgstr ""
 "preocupe: siempre puede ver la versión de la pantalla con el estilo de WP "
 "con un simple clic en un botón."
 
-#: src/Compat/Pro/DisplayConditions/Conditions_Manager.php:107
-#: src/ThemeBuilder/Widgets/Post_Content.php:220
-#: src/Widgets/Effects/Display_Conditions.php:412
-#: src/Widgets/Extras/controls/lottie.php:224
-#: src/Widgets/Forms/Submissions/Admin_Page.php:476
-#: src/Widgets/Forms/Submissions/Admin_Page.php:585
-#: src/Widgets/Forms/Submissions/Export.php:66
-#: src/Widgets/Site/Posts/Skins/Full_Content_Trait.php:247
-#: src/Widgets/Site/Posts/Skins/Skin_Base.php:1108
-msgid "Page"
-msgstr ""
-
 #: src/Compat/Pro/DisplayConditions/Conditions_Manager.php:108
 #: src/DynamicTags/Module.php:89 src/Widgets/Effects/Display_Conditions.php:413
 #: src/Widgets/Extras/controls/facebook-embed.php:28
@@ -517,11 +650,6 @@ msgstr "Usuario"
 #: src/Compat/Pro/DisplayConditions/Conditions_Manager.php:110
 msgid "Date and Time"
 msgstr "Fecha y hora"
-
-#: src/Compat/Pro/DisplayConditions/Conditions_Manager.php:121
-#: src/Widgets/Effects/Display_Conditions.php:417
-msgid "Other"
-msgstr ""
 
 #: src/Compat/Pro/DisplayConditions/Conditions_Manager.php:232
 #: src/DynamicTags/Tags/Post_Excerpt.php:74
@@ -5774,10 +5902,6 @@ msgstr ""
 msgid "Gallery layout"
 msgstr "Diseño de la galería"
 
-#: src/Widgets/Creative/controls/gallery.php:122
-msgid "Grid"
-msgstr ""
-
 #: src/Widgets/Creative/controls/gallery.php:124
 #: src/Widgets/Loop/controls/loop-grid.php:82
 #: src/Widgets/Site/Posts/Portfolio.php:186
@@ -5872,7 +5996,7 @@ msgstr "Etiqueta de mostrar todas las galerías"
 #: src/Widgets/Loop/Taxonomy/Taxonomy_Loop_Provider.php:303
 #: src/Widgets/Site/Posts/Portfolio.php:555
 #: src/Widgets/Site/Query/Group_Control_Query.php:267
-#: src/Widgets/Site/Sitemap.php:229 views/admin/theme-builder.php:45
+#: src/Widgets/Site/Sitemap.php:229 views/admin/theme-builder.php:46
 #: assets/js/conditions-picker.js:100
 msgid "All"
 msgstr ""
@@ -7800,11 +7924,6 @@ msgstr "Incluir"
 msgid "Headings by tags"
 msgstr "Encabezados por etiquetas"
 
-#: src/Widgets/Creative/controls/table-of-contents.php:89
-#: src/Widgets/Extras/controls/lottie.php:334
-msgid "Container"
-msgstr ""
-
 #: src/Widgets/Creative/controls/table-of-contents.php:96
 #: src/Widgets/Loop/Taxonomy/Taxonomy_Loop_Provider.php:211
 #: src/Widgets/Site/Query/Group_Control_Query.php:183
@@ -8436,7 +8555,7 @@ msgstr ""
 #: src/Widgets/Effects/Custom_Code_Admin.php:83
 #: src/Widgets/Effects/Custom_Code_Admin.php:132
 #: src/Widgets/Effects/Custom_Code_Admin.php:237
-#: views/admin/theme-builder.php:93 assets/js/editor/popup-publish.js:305
+#: views/admin/theme-builder.php:94 assets/js/editor/popup-publish.js:305
 msgid "Conditions"
 msgstr "Condiciones"
 
@@ -8459,7 +8578,7 @@ msgstr ""
 "ejecuta en todas las páginas."
 
 #: src/Widgets/Effects/Custom_Code_Admin.php:129
-#: views/admin/theme-builder.php:117 assets/js/editor/popup-publish.js:301
+#: views/admin/theme-builder.php:166 assets/js/editor/popup-publish.js:301
 #: assets/js/editor/template-conditions.js:184
 msgid "Add a condition"
 msgstr "Añadir una condición"
@@ -8486,7 +8605,7 @@ msgid "Load jQuery before this code"
 msgstr "Cargar jQuery antes de este código"
 
 #: src/Widgets/Effects/Display_Conditions.php:99
-#: src/Widgets/Forms/Global_Widgets.php:348 views/admin/theme-builder.php:95
+#: src/Widgets/Forms/Global_Widgets.php:348 views/admin/theme-builder.php:96
 msgid "Edit"
 msgstr ""
 
@@ -11973,14 +12092,6 @@ msgstr "URL de la API"
 msgid "Day of cycle"
 msgstr "Día del ciclo"
 
-#: src/Widgets/Forms/Actions/Integration.php:289 src/Widgets/Forms/Form.php:41
-#: src/Widgets/Forms/Form.php:993 src/Widgets/Forms/Login.php:250
-#: src/Widgets/Forms/Submissions/Admin_Page.php:405
-#: src/Widgets/Forms/Submissions/Admin_Page.php:476
-#: src/Widgets/Forms/Submissions/Export.php:66
-msgid "Form"
-msgstr ""
-
 #: src/Widgets/Forms/Actions/Integration.php:305
 msgid "Group"
 msgstr "Grupo"
@@ -13508,7 +13619,7 @@ msgid "Back to submissions"
 msgstr "Volver a los envíos"
 
 #: src/Widgets/Forms/Submissions/Admin_Page.php:570
-#: src/Widgets/Loop/Loop_Builder.php:135
+#: src/Widgets/Loop/Loop_Builder.php:135 views/admin/theme-builder.php:146
 msgid "Back"
 msgstr ""
 
@@ -15196,7 +15307,7 @@ msgid "Would you like to save the changes you've made?"
 msgstr "¿Desea guardar los cambios que ha realizado?"
 
 #: src/Widgets/Loop/Loop_Builder.php:133 src/Widgets/Notes/Ui/Frontend.php:168
-#: views/admin/theme-builder.php:122 assets/js/editor/popup-publish.js:299
+#: views/admin/theme-builder.php:171 assets/js/editor/popup-publish.js:299
 #: assets/js/editor/popup-publish.js:390
 #: assets/js/editor/template-conditions.js:114
 #: assets/js/editor/template-conditions.js:182
@@ -15215,10 +15326,6 @@ msgstr "No se ha podido abrir la plantilla del bucle. Inténtelo de nuevo."
 #: src/Widgets/Loop/Loop_Carousel.php:32
 msgid "Loop Carousel"
 msgstr "Carrusel de bucle"
-
-#: src/Widgets/Loop/Loop_Document.php:57
-msgid "Loop Items"
-msgstr "Elementos del bucle"
 
 #: src/Widgets/Loop/Loop_Document.php:384
 msgid "Source Type"
@@ -15273,7 +15380,7 @@ msgstr "Botón del menú"
 
 #: src/Widgets/Loop/Mega_Menu.php:596 src/Widgets/Loop/Off_Canvas_Tag.php:79
 #: src/Widgets/Notes/Ui/Frontend.php:157 src/Widgets/Popups/Module.php:195
-#: views/admin/theme-builder.php:113
+#: views/admin/theme-builder.php:115 views/admin/theme-builder.php:162
 #: assets/js/frontend/display-conditions-editor.js:276
 msgid "Close"
 msgstr ""
@@ -15490,6 +15597,7 @@ msgid "The taxonomy has no terms to show."
 msgstr "La taxonomía no tiene términos que mostrar."
 
 #: src/Widgets/Loop/Template_Query_Control.php:59
+#: views/admin/theme-builder.php:148
 msgid "Create template"
 msgstr "Crear plantilla"
 
@@ -15622,8 +15730,9 @@ msgstr "Escriba una respuesta"
 msgid "Only visible to me"
 msgstr "Visible solo para mí"
 
-#: src/Widgets/Notes/Ui/Frontend.php:169 views/admin/theme-builder.php:121
-#: assets/js/editor/global-widgets.js:242 assets/js/editor/popup-publish.js:302
+#: src/Widgets/Notes/Ui/Frontend.php:169 views/admin/theme-builder.php:147
+#: views/admin/theme-builder.php:170 assets/js/editor/global-widgets.js:242
+#: assets/js/editor/popup-publish.js:302
 #: assets/js/editor/template-conditions.js:185
 #: assets/js/frontend/display-conditions-editor.js:275
 msgid "Cancel"
@@ -21227,17 +21336,9 @@ msgstr "Radio del borde del botón de los detalles del pedido"
 msgid "Order details button padding"
 msgstr "Relleno del botón de los detalles del pedido"
 
-#: src/Widgets/Woo/Documents/Product.php:46
-msgid "Single Product"
-msgstr "Producto individual"
-
 #: src/Widgets/Woo/Documents/Product.php:53
 msgid "Single Products"
 msgstr "Productos individuales"
-
-#: src/Widgets/Woo/Documents/Product_Archive.php:42
-msgid "Products Archive"
-msgstr "Archivo de productos"
 
 #: src/Widgets/Woo/Documents/Product_Archive.php:49
 msgid "Products Archives"
@@ -21675,23 +21776,50 @@ msgstr ""
 msgid "The Theme Builder is resting"
 msgstr "El maquetador de temas está descansando"
 
-#: views/admin/theme-builder.php:44
+#: views/admin/theme-builder.php:45
 msgid "Template types"
 msgstr "Tipos de plantillas"
 
-#: views/admin/theme-builder.php:66
+#: views/admin/theme-builder.php:67
 msgid "Nothing here yet."
 msgstr "Aún no hay nada aquí."
 
-#: views/admin/theme-builder.php:74
+#: views/admin/theme-builder.php:75
 msgid "(no title)"
 msgstr ""
 
-#: views/admin/theme-builder.php:81
+#: views/admin/theme-builder.php:82
 msgid "Not shown anywhere yet"
 msgstr "Aún no se muestra en ningún sitio"
 
-#: views/admin/theme-builder.php:110
+#: views/admin/theme-builder.php:112
+msgid "Step 1 of 2"
+msgstr "Paso 1 de 2"
+
+#: views/admin/theme-builder.php:112
+msgid "Step 2 of 2"
+msgstr "Paso 2 de 2"
+
+#: views/admin/theme-builder.php:113
+msgid "What do you want to create?"
+msgstr "¿Qué quieres crear?"
+
+#: views/admin/theme-builder.php:113
+msgid "Name your template"
+msgstr "Pon nombre a tu plantilla"
+
+#: views/admin/theme-builder.php:140
+msgid "Template name"
+msgstr "Nombre de la plantilla"
+
+#: views/admin/theme-builder.php:142
+msgid ""
+"Leave it empty and Elementor names it for you. You can rename it at any time."
+msgstr ""
+"Déjalo vacío y Elementor le pondrá un nombre. Puedes cambiarlo cuando "
+"quieras."
+
+#: views/admin/theme-builder.php:159
 #: assets/js/editor/template-conditions.js:189
 msgid "Where should this template show?"
 msgstr "¿Dónde debe mostrarse esta plantilla?"

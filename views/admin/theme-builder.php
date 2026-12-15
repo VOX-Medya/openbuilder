@@ -24,8 +24,9 @@ if ( ! $ob->theme_builder_active() ) :
 	return;
 endif;
 
-$ob_groups = $ob->templates_by_type();
-$ob_tabs   = $ob->template_tabs();
+$ob_groups  = $ob->templates_by_type();
+$ob_tabs    = $ob->template_tabs();
+$ob_choices = $ob->new_template_choices();
 ?>
 <main class="ob-page">
 	<?php
@@ -42,9 +43,9 @@ $ob_tabs   = $ob->template_tabs();
 	}
 	?>
 	<nav class="ob-tb-tabs" role="tablist" aria-label="<?php esc_attr_e( 'Template types', 'openbuilder' ); ?>" data-tb-tabs>
-		<a class="ob-tb-tabs__tab is-active" role="tab" aria-selected="true" href="#all" data-tb-filter="all"><?php esc_html_e( 'All', 'openbuilder' ); ?> <span class="ob-count"><?php echo esc_html( number_format_i18n( $ob_total ) ); ?></span></a>
+		<a class="ob-tb-tabs__tab is-active" role="tab" aria-selected="true" href="#all" data-tb-filter="all"><?php $ob->icon( 'theme-builder', 'ob-tb-tabs__icon', 16 ); ?><?php esc_html_e( 'All', 'openbuilder' ); ?> <span class="ob-count"><?php echo esc_html( number_format_i18n( $ob_total ) ); ?></span></a>
 		<?php foreach ( $ob_visible as $ob_type => $ob_count ) : ?>
-			<a class="ob-tb-tabs__tab" role="tab" aria-selected="false" href="#<?php echo esc_attr( $ob_type ); ?>" data-tb-filter="<?php echo esc_attr( $ob_type ); ?>"><?php echo esc_html( $ob_tabs[ $ob_type ][0] ); ?> <span class="ob-count"><?php echo esc_html( number_format_i18n( $ob_count ) ); ?></span></a>
+			<a class="ob-tb-tabs__tab" role="tab" aria-selected="false" href="#<?php echo esc_attr( $ob_type ); ?>" data-tb-filter="<?php echo esc_attr( $ob_type ); ?>"><?php $ob->icon( $ob_tabs[ $ob_type ][1], 'ob-tb-tabs__icon', 16 ); ?><?php echo esc_html( $ob_tabs[ $ob_type ][0] ); ?> <span class="ob-count"><?php echo esc_html( number_format_i18n( $ob_count ) ); ?></span></a>
 		<?php endforeach; ?>
 	</nav>
 
@@ -59,7 +60,7 @@ $ob_tabs   = $ob->template_tabs();
 					<span class="ob-badge-icon ob-tone--<?php echo esc_attr( $ob_tab[2] ); ?>"><?php $ob->icon( $ob_tab[1], '', 20 ); ?></span>
 					<h2><?php echo esc_html( $ob_tab[0] ); ?></h2>
 					<span class="ob-count"><?php echo esc_html( number_format_i18n( count( $ob_items ) ) ); ?></span>
-					<a class="ob-button ob-button--ghost" href="<?php echo esc_url( $ob->create_url( $ob_type ) ); ?>"><?php esc_html_e( 'Add new', 'openbuilder' ); ?></a>
+					<a class="ob-button ob-button--ghost" href="<?php echo esc_url( $ob->create_url( $ob_type ) ); ?>" data-ob-new-template="<?php echo esc_attr( $ob_type ); ?>"><?php esc_html_e( 'Add new', 'openbuilder' ); ?></a>
 				</div>
 
 				<?php if ( empty( $ob_items ) ) : ?>
@@ -89,7 +90,7 @@ $ob_tabs   = $ob->template_tabs();
 									</ul>
 								</div>
 								<div class="ob-template__actions">
-									<?php if ( 'section' !== $ob_type ) : ?>
+									<?php if ( ! in_array( $ob_type, array( 'section', 'loop-item' ), true ) ) : ?>
 										<button type="button" class="ob-button ob-button--soft" data-edit-conditions="<?php echo esc_attr( $ob_post->ID ); ?>" data-title="<?php echo esc_attr( get_the_title( $ob_post ) ); ?>"><?php $ob->icon( 'filter', '', 16 ); ?><?php esc_html_e( 'Conditions', 'openbuilder' ); ?></button>
 									<?php endif; ?>
 									<a class="ob-button ob-button--primary" href="<?php echo esc_url( $ob->edit_url( $ob_post->ID ) ); ?>"><?php $ob->icon( 'edit', '', 16 ); ?><?php esc_html_e( 'Edit', 'openbuilder' ); ?></a>
@@ -101,6 +102,54 @@ $ob_tabs   = $ob->template_tabs();
 			</section>
 		<?php endforeach; ?>
 	</div>
+
+	<?php if ( $ob_choices ) : ?>
+	<dialog class="ob-dialog ob-dialog--wide ob-nt" id="ob-new-template" aria-labelledby="ob-nt-title">
+		<form method="dialog" class="ob-dialog__inner">
+			<header class="ob-dialog__head">
+				<span class="ob-badge-icon ob-tone--lavender"><?php $ob->icon( 'add', '', 20 ); ?></span>
+				<div>
+					<p class="ob-nt__step" data-nt-steplabel data-step1="<?php esc_attr_e( 'Step 1 of 2', 'openbuilder' ); ?>" data-step2="<?php esc_attr_e( 'Step 2 of 2', 'openbuilder' ); ?>"><?php esc_html_e( 'Step 1 of 2', 'openbuilder' ); ?></p>
+					<h2 id="ob-nt-title" data-nt-title data-step1="<?php esc_attr_e( 'What do you want to create?', 'openbuilder' ); ?>" data-step2="<?php esc_attr_e( 'Name your template', 'openbuilder' ); ?>"><?php esc_html_e( 'What do you want to create?', 'openbuilder' ); ?></h2>
+				</div>
+				<button type="submit" value="cancel" class="ob-icon-button" aria-label="<?php esc_attr_e( 'Close', 'openbuilder' ); ?>"><?php $ob->icon( 'close', '', 20 ); ?></button>
+			</header>
+			<div class="ob-dialog__body">
+				<div class="ob-nt__types" data-nt-step="type">
+					<?php foreach ( $ob_choices as $ob_choice_group ) : ?>
+						<section class="ob-nt__group">
+							<h3 class="ob-nt__group-title"><?php echo esc_html( $ob_choice_group['label'] ); ?></h3>
+							<div class="ob-nt__grid">
+								<?php foreach ( $ob_choice_group['items'] as $ob_choice ) : ?>
+									<button type="button" class="ob-nt__type" data-nt-type="<?php echo esc_attr( $ob_choice['type'] ); ?>" data-url="<?php echo esc_url( $ob_choice['url'] ); ?>" data-label="<?php echo esc_attr( $ob_choice['title'] ); ?>">
+										<span class="ob-badge-icon ob-tone--<?php echo esc_attr( $ob_choice['tone'] ); ?>"><?php $ob->icon( $ob_choice['icon'], '', 20 ); ?></span>
+										<span class="ob-nt__type-text">
+											<strong><?php echo esc_html( $ob_choice['title'] ); ?></strong>
+											<?php if ( $ob_choice['description'] ) : ?>
+												<span><?php echo esc_html( $ob_choice['description'] ); ?></span>
+											<?php endif; ?>
+										</span>
+									</button>
+								<?php endforeach; ?>
+							</div>
+						</section>
+					<?php endforeach; ?>
+				</div>
+				<div class="ob-nt__name" data-nt-step="name" hidden>
+					<div class="ob-nt__chosen" data-nt-chosen></div>
+					<label class="ob-nt__label" for="ob-nt-name"><?php esc_html_e( 'Template name', 'openbuilder' ); ?></label>
+					<input type="text" class="ob-nt__input" id="ob-nt-name" data-nt-name autocomplete="off" maxlength="200">
+					<p class="ob-muted ob-nt__help"><?php esc_html_e( 'Leave it empty and Elementor names it for you. You can rename it at any time.', 'openbuilder' ); ?></p>
+				</div>
+			</div>
+			<footer class="ob-dialog__foot">
+				<button type="button" class="ob-button ob-button--ghost ob-nt__back" data-nt-back hidden><?php esc_html_e( 'Back', 'openbuilder' ); ?></button>
+				<button type="submit" value="cancel" class="ob-button ob-button--ghost"><?php esc_html_e( 'Cancel', 'openbuilder' ); ?></button>
+				<button type="button" class="ob-button ob-button--primary" data-nt-create hidden><?php $ob->icon( 'arrow-right', '', 16 ); ?><?php esc_html_e( 'Create template', 'openbuilder' ); ?></button>
+			</footer>
+		</form>
+	</dialog>
+	<?php endif; ?>
 
 	<dialog class="ob-dialog" id="ob-conditions-dialog" aria-labelledby="ob-conditions-title">
 		<form method="dialog" class="ob-dialog__inner">

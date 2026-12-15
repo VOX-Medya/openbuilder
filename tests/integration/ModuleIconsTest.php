@@ -31,8 +31,8 @@ class ModuleIconsTest extends TestCase {
 				$aliases[] = strtok( $line, " \t" );
 			}
 		}
-		$this->assertCount( 48, $aliases );
-		$this->assertSame( 48, substr_count( $sprite, '<symbol ' ) );
+		$this->assertCount( 57, $aliases );
+		$this->assertSame( 57, substr_count( $sprite, '<symbol ' ) );
 		foreach ( $aliases as $alias ) {
 			$this->assertStringContainsString( 'id="ob-icon-' . $alias . '"', $sprite );
 		}

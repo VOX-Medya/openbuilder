@@ -6,6 +6,7 @@ First stable release. It contains everything developed during the 0.9 beta:
 
 - Code Highlight loads Prism 1.30.0 from the plugin itself instead of a CDN, so no request leaves the site.
 - The OpenBuilder dashboard shows a "Support the developer" card that each user can hide with "Don't show again". The plugin header names Mehmet Aksoy as the author and links mehmetaksoy.dev.
+- Theme Builder: "Add new template" opens a two-step dialog. First pick what to create from every type Elementor offers (site parts, loop items, popups, floating elements, pages and blocks), then name it; the editor opens next. Loop items and the WooCommerce product templates now have their own tabs, every tab has an icon, and the selected tab stays readable under the mouse and keyboard focus.
 
 - Plugin skeleton, environment detection (coexist, migration and clean modes).
 - Theme Builder: header, footer, single, single post, single page, archive, search results, error 404 and section templates.

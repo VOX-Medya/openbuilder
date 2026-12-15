@@ -286,3 +286,98 @@
 	} );
 	show( window.location.hash.slice( 1 ) || 'all' );
 }() );
+
+/* Theme Builder: "Add new template" in two steps, first the type, then the name. */
+( function () {
+	const dialog = document.getElementById( 'ob-new-template' );
+	if ( ! dialog ) {
+		return;
+	}
+	const stepType = dialog.querySelector( '[data-nt-step="type"]' );
+	const stepName = dialog.querySelector( '[data-nt-step="name"]' );
+	const title = dialog.querySelector( '[data-nt-title]' );
+	const stepLabel = dialog.querySelector( '[data-nt-steplabel]' );
+	const chosen = dialog.querySelector( '[data-nt-chosen]' );
+	const input = dialog.querySelector( '[data-nt-name]' );
+	const back = dialog.querySelector( '[data-nt-back]' );
+	const create = dialog.querySelector( '[data-nt-create]' );
+	let current = null;
+
+	const go = ( step ) => {
+		const first = 'type' === step;
+		stepType.hidden = ! first;
+		stepName.hidden = first;
+		back.hidden = first;
+		create.hidden = first;
+		title.textContent = first ? title.dataset.step1 : title.dataset.step2;
+		stepLabel.textContent = first ? stepLabel.dataset.step1 : stepLabel.dataset.step2;
+		if ( first ) {
+			const focus = current || stepType.querySelector( '[data-nt-type]' );
+			if ( focus ) {
+				focus.focus();
+			}
+		} else {
+			input.focus();
+		}
+	};
+
+	const pick = ( button ) => {
+		current = button;
+		chosen.replaceChildren(
+			button.querySelector( '.ob-badge-icon' ).cloneNode( true ),
+			button.querySelector( '.ob-nt__type-text' ).cloneNode( true )
+		);
+		input.value = '';
+		input.placeholder = button.dataset.label;
+		create.disabled = false;
+		go( 'name' );
+	};
+
+	const submit = () => {
+		if ( ! current ) {
+			return;
+		}
+		const url = new URL( current.dataset.url, window.location.href );
+		const name = input.value.trim();
+		if ( name ) {
+			url.searchParams.set( 'post_data[post_title]', name );
+		}
+		create.disabled = true;
+		window.location.assign( url.toString() );
+	};
+
+	document.addEventListener( 'click', ( event ) => {
+		const opener = event.target.closest( '[data-ob-new-template]' );
+		if ( ! opener ) {
+			return;
+		}
+		const type = opener.dataset.obNewTemplate;
+		const button = type ? dialog.querySelector( '[data-nt-type="' + CSS.escape( type ) + '"]' ) : null;
+		if ( type && ! button ) {
+			return; // Unknown type: follow the link.
+		}
+		event.preventDefault();
+		current = null;
+		dialog.showModal();
+		if ( button ) {
+			pick( button );
+		} else {
+			go( 'type' );
+		}
+	} );
+
+	stepType.addEventListener( 'click', ( event ) => {
+		const button = event.target.closest( '[data-nt-type]' );
+		if ( button ) {
+			pick( button );
+		}
+	} );
+	back.addEventListener( 'click', () => go( 'type' ) );
+	create.addEventListener( 'click', submit );
+	input.addEventListener( 'keydown', ( event ) => {
+		if ( 'Enter' === event.key ) {
+			event.preventDefault();
+			submit();
+		}
+	} );
+}() );

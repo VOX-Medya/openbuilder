@@ -214,7 +214,15 @@
 .ob-tb-tabs { border-bottom-color: var(--ob-line); }
 .ob-tb-tabs__tab { color: var(--ob-text); border-color: var(--ob-line); }
 .ob-tb-tabs__tab:hover, .ob-tb-tabs__tab:focus-visible { color: var(--ob-primary); border-color: var(--ob-primary); }
-.ob-tb-tabs__tab.is-active { background: var(--ob-primary); border-color: var(--ob-primary); }
+.ob-tb-tabs__tab.is-active,
+.ob-tb-tabs__tab.is-active:hover,
+.ob-tb-tabs__tab.is-active:focus,
+.ob-tb-tabs__tab.is-active:focus-visible { color: #fff; background: var(--ob-primary); border-color: var(--ob-primary); }
+.ob-tb-tabs__tab.is-active:hover { background: var(--ob-primary-hover); border-color: var(--ob-primary-hover); }
+.ob-tb-tabs__icon { flex: none; color: var(--ob-muted); }
+.ob-tb-tabs__tab:hover .ob-tb-tabs__icon,
+.ob-tb-tabs__tab:focus-visible .ob-tb-tabs__icon { color: var(--ob-primary); }
+.ob-tb-tabs__tab.is-active .ob-tb-tabs__icon { color: #fff; }
 
 /* Use the whole width that is free beside the WordPress menu. */
 .openbuilder-admin #wpcontent { padding-left: 0; padding-inline-start: 0; }
@@ -538,3 +546,40 @@
 @media (prefers-reduced-motion: no-preference) {
 	.ob-support__art .ob-badge-icon { transition: transform 0.2s ease; }
 }
+
+/* ---------- Theme Builder: add new template ---------- */
+
+.ob-dialog--wide { width: min(880px, calc(100vw - 32px)); }
+.ob-nt .ob-dialog__body { max-height: min(64vh, 640px); }
+.ob-nt__step { margin: 0 0 2px; font-size: 12px; font-weight: 600; letter-spacing: 0.02em; color: var(--ob-primary); }
+.ob-nt__types { display: grid; gap: 20px; }
+.ob-nt__group { display: grid; gap: 10px; }
+.ob-nt__group-title { margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ob-muted); }
+.ob-nt__grid { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+.ob-nt__type {
+	display: flex;
+	align-items: flex-start;
+	gap: 12px;
+	padding: 14px;
+	border: 1px solid var(--ob-line);
+	border-radius: var(--ob-radius);
+	background: var(--ob-surface);
+	color: var(--ob-text);
+	font: inherit;
+	text-align: start;
+	cursor: pointer;
+}
+.ob-nt__type:hover { border-color: var(--ob-primary); background: var(--ob-bg); }
+.ob-nt__type:focus-visible { outline: none; border-color: var(--ob-primary); box-shadow: 0 0 0 3px rgba(108, 92, 231, 0.18); }
+.ob-nt__type-text { display: grid; gap: 2px; min-width: 0; }
+.ob-nt__type-text strong { font-size: 14px; }
+.ob-nt__type-text span { font-size: 12px; line-height: 1.45; color: var(--ob-muted); }
+.ob-nt__name { display: grid; gap: 8px; }
+.ob-nt__chosen { display: flex; align-items: flex-start; gap: 12px; margin-block-end: 8px; padding: 14px; border-radius: var(--ob-radius); background: var(--ob-bg); }
+.ob-nt__label { font-weight: 600; }
+.ob-nt__input { width: 100%; min-height: 40px; padding: 8px 12px; border: 1px solid var(--ob-line); border-radius: var(--ob-radius-sm); font-size: 14px; }
+.ob-nt__input:focus { border-color: var(--ob-primary); box-shadow: 0 0 0 3px rgba(108, 92, 231, 0.18); outline: none; }
+.ob-nt__help { margin: 0; font-size: 12px; }
+.ob-nt__back { margin-inline-end: auto; }
+.ob-nt [data-nt-create] { gap: 6px; }
+.ob-nt [hidden] { display: none !important; }
