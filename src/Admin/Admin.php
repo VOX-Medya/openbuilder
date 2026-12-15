@@ -58,6 +58,7 @@ class Admin {
 		add_action( 'admin_menu', array( $this, 'finalize_menu' ), 999 );
 		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue' ) );
 		add_filter( 'plugin_action_links_' . plugin_basename( OPENBUILDER_FILE ), array( $this, 'action_links' ) );
+		add_filter( 'plugin_row_meta', array( $this, 'row_meta' ), 10, 2 );
 		add_filter( 'admin_body_class', array( $this, 'body_class' ) );
 		add_action( 'in_admin_header', array( $this, 'render_header' ) );
 		add_action( 'current_screen', array( $this, 'empty_list_state' ) );
@@ -504,7 +505,53 @@ class Admin {
 		if ( ! $this->is_openbuilder_screen( $screen ) ) {
 			return $text;
 		}
-		return esc_html__( 'Thank you for building with OpenBuilder.', 'openbuilder' );
+		$thanks = esc_html__( 'Thank you for building with OpenBuilder.', 'openbuilder' );
+		$url    = self::donate_url();
+		if ( '' === $url ) {
+			return $thanks;
+		}
+		return sprintf(
+			'%1$s · <a href="%2$s" target="_blank" rel="noopener noreferrer">%3$s</a>',
+			$thanks,
+			esc_url( $url ),
+			esc_html__( 'Support the project', 'openbuilder' ) . ' ♥'
+		);
+	}
+
+	/**
+	 * Address of the donation page, empty when donation links are switched off.
+	 *
+	 * @return string
+	 */
+	public static function donate_url() {
+		$url = defined( 'OPENBUILDER_DONATE_URL' ) ? (string) OPENBUILDER_DONATE_URL : '';
+		/**
+		 * Filters the donation page address. Return an empty string to hide every donation link.
+		 *
+		 * @param string $url Address.
+		 */
+		$url = (string) apply_filters( 'openbuilder/donate_url', $url );
+
+		return 0 === strpos( $url, 'https://' ) ? esc_url_raw( $url ) : '';
+	}
+
+	/**
+	 * Adds "Support the project" under OpenBuilder's description on the Plugins screen.
+	 *
+	 * @param string[] $meta Links under the description.
+	 * @param string   $file Plugin file.
+	 * @return string[]
+	 */
+	public function row_meta( $meta, $file ) {
+		$url = self::donate_url();
+		if ( plugin_basename( OPENBUILDER_FILE ) === $file && '' !== $url ) {
+			$meta[] = sprintf(
+				'<a href="%1$s" target="_blank" rel="noopener noreferrer">%2$s</a>',
+				esc_url( $url ),
+				esc_html__( 'Support the project', 'openbuilder' ) . ' ♥'
+			);
+		}
+		return $meta;
 	}
 
 	/**

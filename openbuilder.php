@@ -30,6 +30,10 @@ define( 'OPENBUILDER_PATH', plugin_dir_path( __FILE__ ) );
 define( 'OPENBUILDER_URL', plugin_dir_url( __FILE__ ) );
 // Lowest Elementor on which the front end, admin and editor were checked clean with every widget (2026-12-14).
 define( 'OPENBUILDER_MIN_ELEMENTOR', '3.30.0' );
+// Where "Support the project" links go. Define it as '' in wp-config.php to hide those links.
+if ( ! defined( 'OPENBUILDER_DONATE_URL' ) ) {
+	define( 'OPENBUILDER_DONATE_URL', 'https://mehmetaksoy.dev/' );
+}
 
 require_once OPENBUILDER_PATH . 'src/Autoloader.php';
 \OpenBuilder\Autoloader::register();

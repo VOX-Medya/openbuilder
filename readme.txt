@@ -1,5 +1,6 @@
 === OpenBuilder ===
 Contributors: openbuilder
+Donate link: https://mehmetaksoy.dev/
 Tags: page builder, theme builder, header footer, templates, dynamic content
 Requires at least: 6.8
 Tested up to: 7.2

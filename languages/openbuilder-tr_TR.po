@@ -4,8 +4,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OpenBuilder 0.9.0\n"
 "Report-Msgid-Bugs-To: https://github.com/VOX-Medya/openbuilder/issues\n"
-"POT-Creation-Date: 2026-12-14T21:13:49+00:00\n"
-"PO-Revision-Date: 2026-12-14T21:13:52+00:00\n"
+"POT-Creation-Date: 2026-12-15T01:23:15+00:00\n"
+"PO-Revision-Date: 2026-12-15T01:23:18+00:00\n"
 "Last-Translator: OpenBuilder contributors\n"
 "Language-Team: Turkish\n"
 "Language: tr_TR\n"
@@ -16,7 +16,7 @@ msgstr ""
 "X-Domain: openbuilder\n"
 
 #. Plugin Name of the plugin
-#: openbuilder.php:3 src/Admin/Admin.php:98 src/Admin/Admin.php:99
+#: openbuilder.php:3 src/Admin/Admin.php:99 src/Admin/Admin.php:100
 #: src/Support/Categories.php:33 src/Widgets/Library/Source.php:38
 msgid "OpenBuilder"
 msgstr "OpenBuilder"
@@ -36,45 +36,45 @@ msgstr ""
 msgid "OpenBuilder contributors"
 msgstr "OpenBuilder katkıcıları"
 
-#: src/Admin/Admin.php:80 src/Admin/Admin.php:372 src/Admin/ViewContext.php:120
+#: src/Admin/Admin.php:81 src/Admin/Admin.php:373 src/Admin/ViewContext.php:120
 #: src/Widgets/Woo/controls/woocommerce-my-account.php:115
 #: src/Widgets/Woo/controls/woocommerce-my-account.php:116
 msgid "Dashboard"
 msgstr "Pano"
 
-#: src/Admin/Admin.php:84 src/Admin/ViewContext.php:132 src/Modules.php:42
+#: src/Admin/Admin.php:85 src/Admin/ViewContext.php:132 src/Modules.php:42
 msgid "Theme Builder"
 msgstr "Tema Oluşturucu"
 
-#: src/Admin/Admin.php:87 src/Admin/ViewContext.php:215
+#: src/Admin/Admin.php:88 src/Admin/ViewContext.php:215
 msgid "Modules"
 msgstr "Modüller"
 
-#: src/Admin/Admin.php:88 src/Admin/ViewContext.php:225
+#: src/Admin/Admin.php:89 src/Admin/ViewContext.php:225
 msgid "Migration"
 msgstr "Geçiş"
 
-#: src/Admin/Admin.php:231 src/Admin/Admin.php:232
+#: src/Admin/Admin.php:232 src/Admin/Admin.php:233
 #: src/Admin/ViewContext.php:180 src/Widgets/Assets/Fonts.php:356
 #: src/Widgets/Assets/Manager.php:56 src/Widgets/Assets/Manager.php:100
 msgid "Custom Fonts"
 msgstr "Özel Yazı Tipleri"
 
-#: src/Admin/Admin.php:241 src/Admin/Admin.php:242
+#: src/Admin/Admin.php:242 src/Admin/Admin.php:243
 #: src/Admin/ViewContext.php:192 src/Widgets/Assets/Manager.php:57
 #: src/Widgets/Assets/Manager.php:101
 msgid "Custom Icons"
 msgstr "Özel Simgeler"
 
-#: src/Admin/Admin.php:272 src/Admin/ViewContext.php:168
+#: src/Admin/Admin.php:273 src/Admin/ViewContext.php:168
 msgid "Form Submissions"
 msgstr "Form Kayıtları"
 
-#: src/Admin/Admin.php:489
+#: src/Admin/Admin.php:490
 msgid "No snippets yet"
 msgstr "Henüz kod parçası yok"
 
-#: src/Admin/Admin.php:489
+#: src/Admin/Admin.php:490
 msgid ""
 "Custom code adds scripts and styles to the head or body of your pages, on "
 "the pages you choose."
@@ -82,15 +82,15 @@ msgstr ""
 "Özel kod, seçtiğiniz sayfalarda sayfalarınızın head ya da body bölümüne "
 "betik ve stil ekler."
 
-#: src/Admin/Admin.php:489 src/Widgets/Effects/Custom_Code.php:109
+#: src/Admin/Admin.php:490 src/Widgets/Effects/Custom_Code.php:109
 msgid "Add snippet"
 msgstr "Kod parçası ekle"
 
-#: src/Admin/Admin.php:490
+#: src/Admin/Admin.php:491
 msgid "No custom fonts yet"
 msgstr "Henüz özel yazı tipi yok"
 
-#: src/Admin/Admin.php:490
+#: src/Admin/Admin.php:491
 msgid ""
 "Upload your own font files and pick them in the editor next to the built-in "
 "fonts."
@@ -98,29 +98,29 @@ msgstr ""
 "Kendi yazı tipi dosyalarınızı yükleyin ve düzenleyicide yerleşik yazı "
 "tiplerinin yanından seçin."
 
-#: src/Admin/Admin.php:490
+#: src/Admin/Admin.php:491
 msgid "Add a font"
 msgstr "Yazı tipi ekle"
 
-#: src/Admin/Admin.php:491
+#: src/Admin/Admin.php:492
 msgid "No icon sets yet"
 msgstr "Henüz simge seti yok"
 
-#: src/Admin/Admin.php:491
+#: src/Admin/Admin.php:492
 msgid "Upload an icon set to use it in icon widgets, buttons and lists."
 msgstr ""
 "Simge bileşenlerinde, düğmelerde ve listelerde kullanmak için bir simge seti "
 "yükleyin."
 
-#: src/Admin/Admin.php:491
+#: src/Admin/Admin.php:492
 msgid "Add an icon set"
 msgstr "Simge seti ekle"
 
-#: src/Admin/Admin.php:492
+#: src/Admin/Admin.php:493
 msgid "No popups yet"
 msgstr "Henüz açılır pencere yok"
 
-#: src/Admin/Admin.php:492
+#: src/Admin/Admin.php:493
 msgid ""
 "Popups show a message, a form or an offer when a visitor does something on "
 "your pages."
@@ -128,47 +128,51 @@ msgstr ""
 "Açılır pencereler, bir ziyaretçi sayfalarınızda bir şey yaptığında bir "
 "ileti, form ya da teklif gösterir."
 
-#: src/Admin/Admin.php:492 src/Admin/Admin.php:603
+#: src/Admin/Admin.php:493 src/Admin/Admin.php:650
 msgid "Add popup"
 msgstr "Açılır pencere ekle"
 
-#: src/Admin/Admin.php:507
+#: src/Admin/Admin.php:508
 msgid "Thank you for building with OpenBuilder."
 msgstr "OpenBuilder ile oluşturduğunuz için teşekkür ederiz."
 
-#: src/Admin/Admin.php:562
+#: src/Admin/Admin.php:517 src/Admin/Admin.php:551
+msgid "Support the project"
+msgstr "Projeye destek olun"
+
+#: src/Admin/Admin.php:609
 msgid "Open the Theme Builder"
 msgstr "Tema Oluşturucu'yu aç"
 
-#: src/Admin/Admin.php:573
+#: src/Admin/Admin.php:620
 msgid "Add header"
 msgstr "Üst kısım ekle"
 
-#: src/Admin/Admin.php:582
+#: src/Admin/Admin.php:629
 msgid "Scan again"
 msgstr "Yeniden tara"
 
-#: src/Admin/Admin.php:582 views/admin/migration.php:23
+#: src/Admin/Admin.php:629 views/admin/migration.php:23
 msgid "Scan my site"
 msgstr "Sitemi tara"
 
-#: src/Admin/Admin.php:589 src/Admin/ViewContext.php:209
+#: src/Admin/Admin.php:636 src/Admin/ViewContext.php:209
 msgid "Connect your font projects and icon kits."
 msgstr "Yazı tipi projelerinizi ve simge setlerinizi bağlayın."
 
-#: src/Admin/Admin.php:591
+#: src/Admin/Admin.php:638
 msgid "Save changes"
 msgstr "Değişiklikleri kaydet"
 
-#: src/Admin/Admin.php:628
+#: src/Admin/Admin.php:675
 msgid "Back to the list"
 msgstr "Listeye dön"
 
-#: src/Admin/Admin.php:648 views/admin/theme-builder.php:62
+#: src/Admin/Admin.php:695 views/admin/theme-builder.php:62
 msgid "Add new"
 msgstr "Yeni ekle"
 
-#: src/Admin/Admin.php:775 src/Widgets/Forms/Submissions/Admin_Page.php:276
+#: src/Admin/Admin.php:822 src/Widgets/Forms/Submissions/Admin_Page.php:276
 msgid "You do not have permission to view this page."
 msgstr "Bu sayfayı görüntüleme izniniz yok."
 

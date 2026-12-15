@@ -84,8 +84,8 @@ Vous pouvez revenir en arrière à tout moment, puisque rien n'est converti.
 
 ## Langues
 
-- Anglais (langue source) et turc (complet, 4 173 textes).
-- Allemand, espagnol et français : les textes propres à OpenBuilder (3 805) sont
+- Anglais (langue source) et turc (complet, 4 174 textes).
+- Allemand, espagnol et français : les textes propres à OpenBuilder (3 806) sont
   des traductions assistées par machine qu'aucun locuteur natif n'a encore
   relues. Les libellés partagés avec Elementor viennent de son pack de langue.
 - Dans les autres langues, les libellés partagés sont repris du pack de langue

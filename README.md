@@ -77,8 +77,8 @@ You can switch back at any time, because nothing is converted.
 
 ## Languages
 
-- English (source) and Turkish (complete, 4,173 strings).
-- German, Spanish and French: OpenBuilder's own texts (3,805 strings) are
+- English (source) and Turkish (complete, 4,174 strings).
+- German, Spanish and French: OpenBuilder's own texts (3,806 strings) are
   machine-assisted translations that no native speaker has reviewed yet. Labels
   shared with Elementor come from Elementor's language pack.
 - In every other language, labels that OpenBuilder shares with Elementor are
