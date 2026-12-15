@@ -12,6 +12,7 @@ First stable release. It contains everything developed during the 0.9 beta:
 - Popups list: an empty tab shows the OpenBuilder empty state with an Add popup button again (Elementor's per-tab labels had replaced it with a bare line), the status pills and WPML's language links count only popups instead of every template, and WPML's language links look like the other pills.
 - Theme Builder on multilingual sites (WPML, Polylang): the list follows the admin language chosen in the admin bar, a language bar switches it (or shows all languages) and keeps the selected type tab, and each template shows its language plus links to its other language versions; missing versions are greyed out.
 - Theme Builder language badges show each language's flag; an existing version has a pencil and opens it, a missing one has a plus that copies the template into that language as a linked draft and opens it in Elementor (display conditions stay on the original, as WPML and Polylang expect).
+- Plugins screen: the author link under OpenBuilder opens in a new tab, like the support link. Dashboard: the support card sits at the top.
 
 - Plugin skeleton, environment detection (coexist, migration and clean modes).
 - Theme Builder: header, footer, single, single post, single page, archive, search results, error 404 and section templates.

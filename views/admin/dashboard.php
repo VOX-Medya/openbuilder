@@ -25,6 +25,8 @@ foreach ( array_keys( $ob_definitions ) as $ob_slug ) {
 $ob_features = $ob->feature_cards();
 ?>
 <main class="ob-page">
+	<?php \OpenBuilder\Admin\Support_Card::render(); ?>
+
 	<section class="ob-hero ob-tone--<?php echo esc_attr( $ob_mode['tone'] ); ?>">
 		<div class="ob-hero__icon"><?php $ob->icon( $ob_mode['icon'], '', 28 ); ?></div>
 		<div class="ob-hero__body">
@@ -54,8 +56,6 @@ $ob_features = $ob->feature_cards();
 			<span class="ob-stat__label"><?php esc_html_e( 'Modules on', 'openbuilder' ); ?></span>
 		</div>
 	</section>
-
-	<?php \OpenBuilder\Admin\Support_Card::render(); ?>
 
 	<section class="ob-page__head">
 		<div>
