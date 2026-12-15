@@ -567,11 +567,11 @@ class Admin_Page {
 		}
 
 		$in_trash = Query::STATUS_TRASH === $row['status'];
-		$back     = '<div class="ob-actions"><a class="ob-button ob-button--ghost" href="' . esc_url( $this->url( array( 'status' => $in_trash ? 'trash' : 'all' ) ) ) . '">' . Icons::get( 'arrow-right', '', 16 ) . '<span>' . esc_html__( 'Back', 'openbuilder' ) . '</span></a>' . $this->row_actions( $id, $in_trash, '' ) . '</div>';
+		$back     = '<div class="ob-sub-actions"><a class="ob-button ob-button--ghost ob-sub-actions__back" href="' . esc_url( $this->url( array( 'status' => $in_trash ? 'trash' : 'all' ) ) ) . '">' . Icons::get( 'arrow-left', '', 16 ) . '<span>' . esc_html__( 'Back', 'openbuilder' ) . '</span></a>' . $this->row_actions( $id, $in_trash, '' ) . '</div>';
 		/* translators: %d: submission number. */
 		$this->head( sprintf( __( 'Submission #%d', 'openbuilder' ), $id ), (string) $row['form_name'], $back );
 
-		echo '<section class="ob-grid ob-grid--2"><article class="ob-card"><div class="ob-card__head"><span class="ob-badge-icon ob-tone--lavender">' . Icons::get( 'form', '', 20 ) . '</span><h2>' . esc_html__( 'Fields', 'openbuilder' ) . '</h2></div><table class="ob-table"><tbody>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Icon markup is escaped by Icons::get().
+		echo '<section class="ob-grid ob-grid--2"><article class="ob-card"><div class="ob-card__head"><span class="ob-badge-icon ob-tone--lavender">' . Icons::get( 'form', '', 20 ) . '</span><h2>' . esc_html__( 'Fields', 'openbuilder' ) . '</h2></div><table class="ob-table ob-table--fields"><tbody>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Icon markup is escaped by Icons::get().
 		foreach ( $row['values'] as $value ) {
 			$label = isset( $labels[ $value['key'] ] ) ? $labels[ $value['key'] ] : $value['key'];
 			$text  = (string) $value['value'];
@@ -595,10 +595,16 @@ class Admin_Page {
 		}
 		echo '</ul>';
 		if ( ! empty( $row['log'] ) ) {
-			echo '<h3>' . esc_html__( 'Actions', 'openbuilder' ) . '</h3><ul class="ob-feature-list">';
+			echo '<h3 class="ob-sub-log__title">' . esc_html__( 'Actions', 'openbuilder' ) . '</h3><ul class="ob-sub-log">';
 			foreach ( $row['log'] as $entry ) {
-				$ok = 'success' === $entry['status'];
-				echo '<li><span>' . esc_html( $entry['action_label'] ) . ( $entry['log'] ? ' <span class="ob-muted">' . esc_html( $entry['log'] ) . '</span>' : '' ) . '</span><span class="ob-pill ' . ( $ok ? 'ob-tone--mint' : 'ob-tone--rose' ) . '">' . esc_html( $ok ? __( 'Done', 'openbuilder' ) : __( 'Failed', 'openbuilder' ) ) . '</span></li>';
+				$ok   = 'success' === $entry['status'];
+				$tone = $ok ? 'mint' : 'rose';
+				echo '<li class="ob-sub-log__item ob-sub-log__item--' . esc_attr( $ok ? 'done' : 'failed' ) . '">'
+					. '<span class="ob-badge-icon ob-tone--' . esc_attr( $tone ) . '">' . Icons::get( $ok ? 'check' : 'close', '', 18 ) . '</span>' // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Icon markup is escaped by Icons::get().
+					. '<span class="ob-sub-log__text"><strong>' . esc_html( $entry['action_label'] ) . '</strong>'
+					. ( $entry['log'] ? '<span>' . esc_html( $entry['log'] ) . '</span>' : '' ) . '</span>'
+					. '<span class="ob-status ob-tone--' . esc_attr( $tone ) . '">' . Icons::get( $ok ? 'check' : 'warning', '', 14 ) . esc_html( $ok ? __( 'Done', 'openbuilder' ) : __( 'Failed', 'openbuilder' ) ) . '</span>' // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Icon markup is escaped by Icons::get().
+					. '</li>';
 			}
 			echo '</ul>';
 		}
