@@ -8,7 +8,8 @@
  * Requires Plugins:  elementor
  * Elementor requires at least: 3.30.0
  * Elementor tested up to: 4.4.3
- * Author:            OpenBuilder contributors
+ * Author:            Mehmet Aksoy
+ * Author URI:        https://mehmetaksoy.dev/
  * License:           GPL-3.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-3.0.html
  * Text Domain:       openbuilder

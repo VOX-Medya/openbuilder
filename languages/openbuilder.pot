@@ -1,4 +1,4 @@
-# Copyright (C) 2026 OpenBuilder contributors
+# Copyright (C) 2026 Mehmet Aksoy
 # This file is distributed under the GPL-3.0-or-later.
 msgid ""
 msgstr ""
@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-15T02:06:02+00:00\n"
+"POT-Creation-Date: 2026-12-15T04:35:54+00:00\n"
 "Project-Id-Version: OpenBuilder 1.0.0\n"
 "Report-Msgid-Bugs-To: https://github.com/VOX-Medya/openbuilder/issues\n"
 "X-Domain: openbuilder\n"
@@ -30,7 +30,12 @@ msgstr ""
 
 #. Author of the plugin
 #: openbuilder.php:11
-msgid "OpenBuilder contributors"
+msgid "Mehmet Aksoy"
+msgstr ""
+
+#. Author URI of the plugin
+#: openbuilder.php:12
+msgid "https://mehmetaksoy.dev/"
 msgstr ""
 
 #: src/Admin/Admin.php:81
@@ -9136,39 +9141,39 @@ msgstr ""
 msgid "Stay inside parent"
 msgstr ""
 
-#: src/Widgets/Extras/Boot.php:73
+#: src/Widgets/Extras/Boot.php:74
 msgid "Gateway not connected. Contact seller"
 msgstr ""
 
-#: src/Widgets/Extras/Boot.php:74
+#: src/Widgets/Extras/Boot.php:75
 msgid "Something went wrong"
 msgstr ""
 
-#: src/Widgets/Extras/Boot.php:125
+#: src/Widgets/Extras/Boot.php:126
 msgid "Facebook SDK"
 msgstr ""
 
-#: src/Widgets/Extras/Boot.php:126
+#: src/Widgets/Extras/Boot.php:127
 msgid "The App ID connects the Facebook widgets to your Facebook app (analytics and comment moderation)."
 msgstr ""
 
-#: src/Widgets/Extras/Boot.php:130
+#: src/Widgets/Extras/Boot.php:131
 msgid "App ID"
 msgstr ""
 
-#: src/Widgets/Extras/Boot.php:142
+#: src/Widgets/Extras/Boot.php:143
 msgid "Stripe"
 msgstr ""
 
-#: src/Widgets/Extras/Boot.php:143
+#: src/Widgets/Extras/Boot.php:144
 msgid "Secret keys used by the Stripe Button widget to create checkout sessions."
 msgstr ""
 
-#: src/Widgets/Extras/Boot.php:147
+#: src/Widgets/Extras/Boot.php:148
 msgid "Test secret key"
 msgstr ""
 
-#: src/Widgets/Extras/Boot.php:151
+#: src/Widgets/Extras/Boot.php:152
 msgid "Live secret key"
 msgstr ""
 

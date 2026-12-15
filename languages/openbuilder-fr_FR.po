@@ -5,8 +5,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OpenBuilder 1.0.0\n"
 "Report-Msgid-Bugs-To: https://github.com/VOX-Medya/openbuilder/issues\n"
-"POT-Creation-Date: 2026-12-15T01:23:15+00:00\n"
-"PO-Revision-Date: 2026-12-15T02:06:05+00:00\n"
+"POT-Creation-Date: 2026-12-15T04:35:54+00:00\n"
+"PO-Revision-Date: 2026-12-15T04:35:57+00:00\n"
 "Last-Translator: Machine-assisted translation\n"
 "Language-Team: French\n"
 "Language: fr_FR\n"
@@ -34,8 +34,13 @@ msgstr ""
 
 #. Author of the plugin
 #: openbuilder.php:11
-msgid "OpenBuilder contributors"
-msgstr "Contributeurs OpenBuilder"
+msgid "Mehmet Aksoy"
+msgstr "Mehmet Aksoy"
+
+#. Author URI of the plugin
+#: openbuilder.php:12
+msgid "https://mehmetaksoy.dev/"
+msgstr "https://mehmetaksoy.dev/"
 
 #: src/Admin/Admin.php:81 src/Admin/Admin.php:373 src/Admin/ViewContext.php:120
 #: src/Widgets/Woo/controls/woocommerce-my-account.php:115
@@ -9092,19 +9097,19 @@ msgstr ""
 msgid "Stay inside parent"
 msgstr "Rester dans le parent"
 
-#: src/Widgets/Extras/Boot.php:73
+#: src/Widgets/Extras/Boot.php:74
 msgid "Gateway not connected. Contact seller"
 msgstr "Passerelle non connectée. Contactez le vendeur"
 
-#: src/Widgets/Extras/Boot.php:74
+#: src/Widgets/Extras/Boot.php:75
 msgid "Something went wrong"
 msgstr ""
 
-#: src/Widgets/Extras/Boot.php:125
+#: src/Widgets/Extras/Boot.php:126
 msgid "Facebook SDK"
 msgstr "SDK Facebook"
 
-#: src/Widgets/Extras/Boot.php:126
+#: src/Widgets/Extras/Boot.php:127
 msgid ""
 "The App ID connects the Facebook widgets to your Facebook app (analytics and "
 "comment moderation)."
@@ -9112,26 +9117,26 @@ msgstr ""
 "L’identifiant d’application relie les Widgets Facebook à votre application "
 "Facebook (statistiques et modération des commentaires)."
 
-#: src/Widgets/Extras/Boot.php:130
+#: src/Widgets/Extras/Boot.php:131
 msgid "App ID"
 msgstr "Identifiant d’application"
 
-#: src/Widgets/Extras/Boot.php:142
+#: src/Widgets/Extras/Boot.php:143
 msgid "Stripe"
 msgstr "Stripe"
 
-#: src/Widgets/Extras/Boot.php:143
+#: src/Widgets/Extras/Boot.php:144
 msgid ""
 "Secret keys used by the Stripe Button widget to create checkout sessions."
 msgstr ""
 "Clés secrètes utilisées par le Widget Bouton Stripe pour créer des sessions "
 "de paiement."
 
-#: src/Widgets/Extras/Boot.php:147
+#: src/Widgets/Extras/Boot.php:148
 msgid "Test secret key"
 msgstr "Clé secrète de test"
 
-#: src/Widgets/Extras/Boot.php:151
+#: src/Widgets/Extras/Boot.php:152
 msgid "Live secret key"
 msgstr "Clé secrète de production"
 
