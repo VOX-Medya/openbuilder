@@ -1,63 +1,106 @@
-# OpenBuilder
+# OpenBuilder: la alternativa gratuita y de código abierto a Elementor Pro
 
 [English](../README.md) · [Türkçe](README.tr.md) · [Deutsch](README.de.md) · **Español** · [Français](README.fr.md)
 
-Un complemento gratuito y con licencia GPL para el plugin gratuito Elementor:
-maquetador de temas, formularios, popups, plantillas de bucle, etiquetas
-dinámicas, widgets de WooCommerce, código personalizado, fuentes e iconos
-personalizados.
+**OpenBuilder es un plugin gratuito de WordPress, con licencia GPL, que añade
+las funciones profesionales de un maquetador de páginas de pago al plugin
+gratuito Elementor.** Estas funciones son un maquetador de temas, formularios,
+popups, plantillas de bucle, etiquetas dinámicas, widgets de WooCommerce,
+efectos de movimiento, código personalizado, fuentes e iconos personalizados.
+Lee los mismos nombres de widgets, ajustes y plantillas que Elementor Pro, por
+lo que un sitio existente con Elementor Pro conserva su diseño al cambiar: no
+se convierte nada y no se necesita una clave de licencia ni una renovación anual.
 
-Un sitio creado con el complemento de pago sigue funcionando después de
-desactivarlo: OpenBuilder lee los mismos nombres de widgets, claves de ajustes,
-tipos de plantilla, índice de condiciones, ajustes de popups, campos de
-formulario y nombres de etiquetas dinámicas. No se convierte nada.
+> OpenBuilder es un proyecto independiente. No está afiliado a Elementor Ltd., ni
+> cuenta con su respaldo o patrocinio. «Elementor» y «Elementor Pro» son marcas
+> registradas de sus respectivos propietarios y se mencionan aquí únicamente para
+> describir la compatibilidad.
 
-OpenBuilder es un proyecto independiente y no está afiliado a Elementor Ltd.
+---
 
-## Estado
+## Por qué cambiar
 
-Versión 0.9.0, beta, sin publicar. Comprobado con WordPress 7.2,
-PHP 8.3 y Elementor 4.4.3, con 738 pruebas de integración.
+| | **OpenBuilder** | Elementor Pro |
+|---|---|---|
+| Precio | **Gratis, para cualquier número de sitios** | Licencia anual de pago, desde $60 al año para un sitio¹ |
+| Licencia | GPL-3.0-or-later, todo el código es público | GPL, se vende como suscripción |
+| Clave de licencia o cuenta | **Ninguna** | Necesaria para las actualizaciones y la biblioteca de plantillas |
+| Número de sitios | **Ilimitado** | Según el plan (1, 3 o 25 sitios, y más en los planes para agencias)¹ |
+| Cuando dejas de pagar | No hay nada que interrumpir | Finalizan las actualizaciones y el soporte |
+| Widgets Pro en el plugin gratuito Elementor | 113 widgets, incluidos los de WooCommerce | Incluidos |
+| Tus páginas, plantillas, popups y formularios Pro existentes | **Se conservan tal cual, no se convierte nada** | n/a |
+| Avisos de actualización en el editor y la administración | **Eliminados** | n/a |
+| Pruebas automatizadas | 744 pruebas de integración | No son públicas |
 
-## Qué incluye
+¹ elementor.com/pricing, consultado el 15 de diciembre de 2026. Los precios y los planes pueden cambiar.
 
-- **Maquetador de temas:** plantillas de cabecera, pie, entrada individual,
-  archivo, resultados de búsqueda, 404, sección, producto, archivo de productos
-  y elemento de bucle, con condiciones de visualización y ubicaciones del tema.
-  Las condiciones se editan en la pantalla del maquetador o dentro del editor.
-- **Transferencia de kits:** exportar, importar y revertir plantillas de tema
-  con sus condiciones mediante kits de Elementor, sin el complemento de pago.
-- **Pantallas de administración:** ancho completo con una cabecera común y compacta.
-- **Widgets:** los 113 nombres de widgets clásicos del complemento de pago,
-  incluidos los de WooCommerce, con las mismas claves de ajustes.
-- **Formularios:** widget de formulario, tipos de campo y formularios de varios
-  pasos. Acciones tras el envío: correo, correo 2, redirección, webhook, Slack,
-  Discord, registro de actividad, CF7DB, popup, guardar envíos y los servicios
-  de email marketing Mailchimp, ActiveCampaign, GetResponse, ConvertKit,
-  MailerLite, Drip y MailPoet. Una pantalla de envíos con filtros,
-  acciones en lote y exportación a CSV.
-- **Popups:** disparadores, reglas de tiempo y condiciones de visualización.
-- **Bucle:** plantillas de bucle, Loop Grid, Loop Carousel, filtro de taxonomía
-  y búsqueda.
-- **Etiquetas dinámicas:** los 59 nombres de etiquetas del complemento de pago,
-  etiquetas de ACF y SCF, 12 etiquetas `ob-*` adicionales y opciones de salida
-  (valor alternativo, recorte, buscar y reemplazar, formato).
-- **Efectos:** condiciones de visualización por elemento (con 13 condiciones
-  adicionales), efectos de movimiento, elementos fijos, scroll snap y
-  transiciones de página.
-- **Herramientas del sitio:** CSS personalizado, atributos personalizados,
-  código personalizado, fuentes y conjuntos de iconos personalizados, gestor de
-  roles (edición solo de contenido), interruptores de módulos, un análisis de
-  migración y comandos de WP-CLI.
-- **El código personalizado existente sigue funcionando:** los hooks de
-  formularios, condiciones del tema y popups del complemento de pago se lanzan
-  con sus nombres originales. Consulta la
-  [guía para desarrolladores](developers.md) (en inglés).
+**En resumen:** si pagas por Elementor Pro únicamente por el maquetador de
+temas, los formularios, los popups y los widgets Pro, OpenBuilder te ofrece las
+mismas funciones gratis y conserva las páginas que ya has creado.
+
+## Qué añade OpenBuilder al plugin gratuito Elementor
+
+- **Maquetador de temas.** Plantillas de cabecera, pie de página, entrada
+  individual, página individual, archivo, resultados de búsqueda, 404, sección,
+  producto, archivo de productos y elemento de bucle, con condiciones de
+  visualización y ubicaciones del tema. Puedes editar las condiciones en la
+  pantalla del maquetador de temas o dentro del editor.
+- **Maquetador de formularios.** Un widget de formulario con todos los tipos de
+  campo, formularios de varios pasos y una pantalla de envíos con filtros,
+  acciones en lote y exportación CSV.
+  - Acciones tras el envío: correo electrónico, un segundo correo electrónico,
+    redirección, webhook, Slack, Discord, registro de actividad, popup, Collect
+    Submissions y CF7DB.
+  - Marketing por correo electrónico: Mailchimp, ActiveCampaign, GetResponse,
+    ConvertKit, MailerLite, Drip y MailPoet.
+- **Maquetador de popups.** Disparadores, reglas de tiempo y condiciones de
+  visualización.
+- **Maquetador de bucles.** Plantillas de bucle, Loop Grid, Loop Carousel,
+  filtro de taxonomía y búsqueda.
+- **113 widgets Pro** con sus nombres habituales y las mismas claves de
+  controles. Incluyen Posts, Portfolio, Slides, Nav Menu, Price Table, Countdown,
+  Flip Box, Animated Headline, Gallery, Media Carousel, Table of Contents y los
+  widgets de WooCommerce.
+- **Etiquetas dinámicas.** Los 59 nombres de etiquetas conocidos, etiquetas de
+  ACF y SCF, 12 etiquetas `ob-*` adicionales y opciones de salida: valor
+  alternativo, recortar, buscar y reemplazar, y formato.
+- **Efectos.** Efectos de movimiento, elementos fijos, ajuste de desplazamiento,
+  transiciones de página y condiciones de visualización de elementos, con 13
+  condiciones adicionales.
+- **Herramientas del sitio.** CSS personalizado, atributos personalizados,
+  código personalizado, fuentes personalizadas, conjuntos de iconos
+  personalizados y Adobe Fonts. También incluye un gestor de roles con edición
+  solo del contenido, interruptores de módulos, un análisis de migración y
+  comandos de WP-CLI.
+- **Iconos incluidos.** Conjuntos de iconos Lucide, Tabler y Phosphor en el
+  selector de iconos. Cada página carga únicamente el SVG en línea de los iconos
+  que utiliza.
+- **Kits.** Exporta, importa y revierte plantillas de tema junto con sus
+  condiciones de visualización.
+- **El código personalizado creado para el complemento premium sigue
+  funcionando.** Sus hooks de formulario, condiciones de tema y popup se
+  ejecutan con sus nombres originales. Consulta la
+  [guía para desarrolladores](developers.md).
+
+## Cambiar desde Elementor Pro en cuatro pasos
+
+1. **Instala OpenBuilder** junto a Elementor Pro. Mientras ambos estén activos,
+   OpenBuilder se aparta y muestra únicamente sus propias pantallas.
+2. **Ejecuta la comprobación de migración** en **OpenBuilder › Migration check**.
+   Enumera los widgets Pro y las funciones que utilizan tus páginas e indica
+   cuáles de ellos muestra OpenBuilder. No cambia nada.
+3. **Desactiva Elementor Pro.** Tus plantillas, popups, formularios, condiciones
+   y etiquetas dinámicas funcionan tal cual.
+4. **Conserva tus integraciones de formularios.** Las acciones de marketing por
+   correo electrónico leen sus claves de API de **Elementor › Settings › Integrations**,
+   así que las claves que guardaste allí anteriormente seguirán funcionando.
+
+Puedes volver atrás en cualquier momento, porque no se convirtió nada.
 
 ## Requisitos
 
-- WordPress 6.8 o superior y PHP 7.4 o superior
-- El plugin gratuito Elementor, 3.30 o superior (probado hasta 4.4.3)
+- WordPress 6.8 o superior y PHP 7.4 o superior.
+- El plugin gratuito Elementor, versión 3.30 o superior (probado hasta 4.4.3).
 
 ## Instalación
 
@@ -66,61 +109,124 @@ PHP 8.3 y Elementor 4.4.3, con 738 pruebas de integración.
    OpenBuilder.
 3. Abre **OpenBuilder** en el menú de administración.
 
-## Migrar desde el complemento de pago
+## Estado y pruebas
 
-1. Activa OpenBuilder junto al complemento de pago. En este modo OpenBuilder se
-   hace a un lado y solo muestra sus propias pantallas.
-2. Abre **OpenBuilder > Migration check** y ejecuta el análisis. Enumera los
-   widgets y funciones de pago que usan tus páginas y cuáles de ellos muestra
-   OpenBuilder. No se cambia nada.
-3. Desactiva el complemento de pago. Tus plantillas, popups, formularios y
-   condiciones se usan tal como están.
-4. Las acciones de email marketing leen sus claves de API en **Elementor >
-   Ajustes > Integraciones**. Las claves guardadas allí antes siguen
-   funcionando.
+- **Versión:** 0.9.0, beta.
+- **Comprobado con:** WordPress 7.2, PHP 8.3 y Elementor 4.4.3.
+- **Pruebas automatizadas:** 744 pruebas de integración.
+- **Comprobación de paridad:** muestra las mismas páginas con Elementor Pro y
+  OpenBuilder desde una sola base de datos y compara el HTML.
+- **Sitios activos:** en diciembre de 2026, la persona encargada del
+  mantenimiento utiliza OpenBuilder en 100 sitios activos.
 
-Puedes volver atrás en cualquier momento, porque no se convierte nada.
+## Preguntas frecuentes
+
+**¿OpenBuilder es realmente gratuito?**
+Sí. Es software GPL sin nivel de pago, clave de licencia, cuenta ni límite en el
+número de sitios. Si te ayuda a ahorrar dinero, puedes
+[apoyar el proyecto](https://mehmetaksoy.dev/).
+
+**¿Necesito Elementor Pro?**
+No. OpenBuilder solo necesita el plugin gratuito Elementor de WordPress.org.
+
+**¿Se estropearán mis páginas de Elementor Pro al cambiar?**
+Están diseñadas para que eso no ocurra. OpenBuilder lee los mismos nombres de
+widgets, claves de ajustes, tipos de plantilla, condiciones de visualización,
+ajustes de popup, campos de formulario y nombres de etiquetas dinámicas, por lo
+que muestra lo que ya está guardado. Ejecuta primero la comprobación de
+migración: te muestra qué utiliza tu sitio y qué cubre OpenBuilder antes de que
+cambies nada.
+
+**¿Puedo volver a Elementor Pro?**
+Sí. No se convierte nada, así que puedes volver a activar Elementor Pro en
+cualquier momento.
+
+**¿Funciona con WooCommerce?**
+Sí. Se incluyen plantillas de producto y de archivo de productos, así como
+widgets de producto, carrito, finalizar compra y mini carrito.
+
+**¿OpenBuilder está creado por Elementor?**
+No. Es un proyecto independiente de código abierto y no está afiliado a
+Elementor Ltd.
+
+**¿Qué idiomas admite?**
+El inglés y el turco están completos. El alemán, el español y el francés están
+incluidos como traducciones asistidas por máquinas. Las etiquetas que
+OpenBuilder comparte con Elementor proceden de los paquetes de idioma de
+Elementor en todos los idiomas.
 
 ## Idiomas
 
-- Inglés (idioma de origen) y turco (completo, 4.174 textos).
-- Alemán, español y francés: los textos propios de OpenBuilder (3.806) son
-  traducciones asistidas por máquina que ningún hablante nativo ha revisado
-  todavía. Las etiquetas compartidas con Elementor vienen de su paquete de
-  idioma.
-- En los demás idiomas, las etiquetas compartidas se toman del paquete de
-  idioma de Elementor. Los textos propios de OpenBuilder siguen en inglés por
-  ahora.
-- Para añadir un idioma, traduce `languages/openbuilder.pot`. Consulta
-  [Translations](developers.md#translations).
+- **Inglés** (idioma de origen) y **turco**: completos, 4.174 cadenas.
+- **Alemán, español y francés:** los textos propios de OpenBuilder (3.806
+  cadenas) son traducciones asistidas por máquinas que todavía no ha revisado
+  ningún hablante nativo. Las etiquetas compartidas con Elementor proceden de
+  sus paquetes de idioma.
+- **Todos los demás idiomas:** las etiquetas que OpenBuilder comparte con
+  Elementor se toman de los paquetes de idioma de Elementor. Por ahora, los
+  textos propios de OpenBuilder se mantienen en inglés.
+- **Añadir un idioma:** traduce `languages/openbuilder.pot`. Consulta
+  [Traducciones](developers.md#translations).
 
 ## Documentación
 
-- [Guía para desarrolladores](developers.md) (en inglés): hooks, compatibilidad
-  con los hooks del complemento de pago, interruptores de módulos, WP-CLI,
-  servicios de email marketing y traducciones
-- [Biblioteca de plantillas](template-library.md) (en inglés)
-- [Promociones de pago eliminadas](promotions.md) (en inglés)
-- [Registro de cambios](../CHANGELOG.md) (en inglés)
-- [Material de terceros](../THIRD-PARTY.md) (en inglés)
+- [Guía para desarrolladores](developers.md) ([Türkçe](developers.tr.md)):
+  hooks, compatibilidad con hooks premium, interruptores de módulos, WP-CLI,
+  servicios de marketing por correo electrónico y traducciones.
+- [OpenBuilder frente a Elementor Pro](openbuilder-vs-elementor-pro.md) (en inglés)
+- [Biblioteca de plantillas](template-library.md)
+- [Avisos de actualización que OpenBuilder elimina](promotions.md)
+- [Registro de cambios](../CHANGELOG.md)
+- [Material de terceros](../THIRD-PARTY.md)
 
 ## Carencias conocidas
 
-- No se reproducen las rutas REST del complemento de pago para los envíos de
-  formularios. Las rutas de OpenBuilder están en `openbuilder/v1/submissions`.
-- Las acciones de email marketing están cubiertas por pruebas con respuestas
-  simuladas de los servicios. Aún no se han ejecutado con cuentas reales.
-- Los scripts y estilos se entregan minificados (`*.min.js`, `*.min.css`). Con
-  `SCRIPT_DEBUG` activado se cargan los archivos fuente legibles. `npm run build`
-  vuelve a generar los archivos minificados.
-- WordPress 6.8 se probó con Elementor 4.1 a 4.4.3. PHP 7.4 solo se revisó con
-  un análisis estático, sin ejecutarlo. Elementor
-  3.30 es la versión más baja en la que la parte pública, la administración y el
-  editor se comprobaron sin errores con todos los widgets (2026-12-14). Por debajo,
-  OpenBuilder muestra un aviso y queda desactivado.
-- Conjuntos de iconos: Lucide (activado por defecto), Tabler y Phosphor (desactivados
-  por defecto) están en el selector de iconos, cada uno con su interruptor en Módulos.
-  Una página recibe solo el SVG en línea de los iconos que usa. Licencias: `THIRD-PARTY.md`.
+- **Rutas REST:** no se reproducen las rutas REST propias del complemento
+  premium para los envíos de formularios. Las rutas de OpenBuilder están en
+  `openbuilder/v1/submissions`.
+- **Servicios de marketing por correo electrónico:** las acciones están
+  cubiertas por pruebas con respuestas simuladas de los servicios. Todavía no
+  se han probado con cuentas activas.
+- **Versiones anteriores:** WordPress 6.8 se probó con Elementor 4.1 a 4.4.3.
+  PHP 7.4 solo se comprobó mediante un análisis estático, no se ejecutó.
+- **Versión mínima de Elementor:** 3.30 es la versión más antigua con la que se
+  comprobó que la parte pública, la administración y el editor funcionaban sin
+  problemas con todos los widgets. Con una versión anterior de Elementor,
+  OpenBuilder muestra un aviso y permanece desactivado.
+
+## Desarrollo
+
+    # Integration tests against a test site with Elementor and OpenBuilder active
+    OB_WP_LOAD=/path/to/wp-load.php phpunit
+
+    # Coding standards (needs WordPress Coding Standards)
+    composer install && composer lint
+
+    # Translation template and language files
+    wp i18n make-pot . languages/openbuilder.pot --exclude=vendor,tests,node_modules,tools
+    wp i18n make-mo languages && wp i18n make-php languages && wp i18n make-json languages
+
+    # Rebuild the minified scripts and styles (esbuild; run npm install once)
+    npm run build
+
+    # Rebuild the admin icon sprite (tools/admin-icons.txt) and the icon sets
+    # from the pinned lucide-static, @tabler/icons and @phosphor-icons/core packages
+    node tools/build-admin-icons.mjs
+    npm run build:icon-sets
+
+- **Archivos minificados:** los scripts y estilos se distribuyen minificados
+  (`*.min.js`, `*.min.css`) junto a sus fuentes legibles. Con `SCRIPT_DEBUG`
+  activado, se cargan las fuentes.
+- **Comprobación de paridad:** consulta `tests/parity/`.
+- **Archivo zip de la versión:** `.distignore` enumera lo que se excluye
+  (dependencias de desarrollo, pruebas y herramientas de compilación).
+
+## Apoya el proyecto
+
+OpenBuilder está creado y mantenido por [Mehmet Aksoy](https://mehmetaksoy.dev/).
+Si ha sustituido una licencia de pago para ti,
+una [donación](https://mehmetaksoy.dev/) ayuda a mantenerlo. Añadir una estrella
+al repositorio también ayuda a otras personas a encontrarlo.
 
 ## Licencia
 

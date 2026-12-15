@@ -1,58 +1,94 @@
-# OpenBuilder
+# OpenBuilder: the free, open-source Elementor Pro alternative
 
 **English** · [Türkçe](docs/README.tr.md) · [Deutsch](docs/README.de.md) · [Español](docs/README.es.md) · [Français](docs/README.fr.md)
 
-A free, GPL add-on for the free Elementor plugin: theme builder, forms, popups,
-loop templates, dynamic tags, WooCommerce widgets, custom code, custom fonts and
-icons.
+**OpenBuilder is a free WordPress plugin, licensed under the GPL, that adds the
+professional features of a paid page builder licence to the free Elementor
+plugin.** Those features are a theme builder, forms, popups, loop templates, dynamic
+tags, WooCommerce widgets, motion effects, custom code, custom fonts and icons.
+It reads the same widget names, settings and templates as Elementor Pro, so an
+existing Elementor Pro site keeps its design when you switch: nothing is
+converted, and no licence key or yearly renewal is needed.
 
-A site built with the premium add-on keeps working after that add-on is
-switched off: OpenBuilder reads the same widget names, setting keys, template
-types, conditions index, popup settings, form fields and dynamic tag names, and
-nothing is converted.
+> OpenBuilder is an independent project. It is not affiliated with, endorsed by or
+> sponsored by Elementor Ltd. "Elementor" and "Elementor Pro" are trademarks of
+> their owner and are named here only to describe compatibility.
 
-OpenBuilder is an independent project and is not affiliated with Elementor Ltd.
+---
 
-## Status
+## Why switch
 
-Version 0.9.0, beta, not released. Checked on WordPress 7.2, PHP 8.3
-and Elementor 4.4.3, with 738 integration tests.
+| | **OpenBuilder** | Elementor Pro |
+|---|---|---|
+| Price | **Free, for any number of sites** | Paid yearly licence, from $60 per year for one site¹ |
+| Licence | GPL-3.0-or-later, all code public | GPL, sold as a subscription |
+| Licence key or account | **None** | Required for updates and the template library |
+| Number of sites | **Unlimited** | Set by the plan (1, 3 or 25 sites, and more on agency plans)¹ |
+| When you stop paying | Nothing to stop | Updates and support end |
+| Pro widgets on the free Elementor plugin | 113 widgets, including the WooCommerce widgets | Included |
+| Your existing Pro pages, templates, popups and forms | **Kept as they are, nothing converted** | n/a |
+| Upgrade prompts in the editor and admin | **Removed** | n/a |
+| Automated tests | 744 integration tests | Not public |
 
-## What you get
+¹ elementor.com/pricing, checked on 15 December 2026. Prices and plans can change.
 
-- **Theme Builder:** header, footer, single, archive, search results, 404,
-  section, product, product archive and loop item templates, with display
-  conditions and theme locations. Conditions are edited on the Theme Builder screen or
-  inside the editor.
-- **Kit transfer:** export, import and revert theme templates with their display
-  conditions through Elementor kits, without the premium add-on.
-- **Admin screens:** full-width layouts with one shared slim header.
-- **Widgets:** the 113 classic premium widget names, WooCommerce widgets
-  included, with the same control keys.
-- **Forms:** form widget, field types and multi-step forms. Actions after
-  submit: email, email 2, redirect, webhook, Slack, Discord, activity log,
-  CF7DB, popup, Collect Submissions and the email marketing services Mailchimp,
-  ActiveCampaign, GetResponse, ConvertKit, MailerLite, Drip and MailPoet. A
+**In short:** if you pay for Elementor Pro only for the theme builder, forms,
+popups and pro widgets, OpenBuilder gives you the same features for free and keeps
+the pages you already built.
+
+## What OpenBuilder adds to the free Elementor plugin
+
+- **Theme Builder.** Header, footer, single post, single page, archive, search
+  results, 404, section, product, product archive and loop item templates, with
+  display conditions and theme locations. You can edit the conditions on the
+  Theme Builder screen or inside the editor.
+- **Form builder.** A form widget with every field type, multi-step forms and a
   submissions screen with filters, bulk actions and CSV export.
-- **Popups:** triggers, timing rules and display conditions.
-- **Loop:** loop templates, Loop Grid, Loop Carousel, taxonomy filter and
-  search.
-- **Dynamic tags:** the 59 premium tag names, ACF and SCF tags, 12 additional
-  `ob-*` tags and output options (fallback, truncate, find and replace,
-  format).
-- **Effects:** element display conditions (with 13 additional conditions),
-  motion effects, sticky, scroll snap and page transitions.
-- **Site tools:** custom CSS, custom attributes, custom code, custom fonts and
-  icon sets, role manager (content-only editing), module switches, a migration
-  scan and WP-CLI commands.
-- **Existing custom code keeps running:** the premium add-on's form, theme
-  condition and popup hooks are fired under their original names. See the
+  - Actions after submit: email, a second email, redirect, webhook, Slack,
+    Discord, activity log, popup, Collect Submissions and CF7DB.
+  - Email marketing: Mailchimp, ActiveCampaign, GetResponse, ConvertKit,
+    MailerLite, Drip and MailPoet.
+- **Popup builder.** Triggers, timing rules and display conditions.
+- **Loop builder.** Loop templates, Loop Grid, Loop Carousel, taxonomy filter
+  and search.
+- **113 pro widgets** under their usual names and with the same control keys.
+  These include Posts, Portfolio, Slides, Nav Menu, Price Table, Countdown,
+  Flip Box, Animated Headline, Gallery, Media Carousel, Table of Contents and the
+  WooCommerce widgets.
+- **Dynamic tags.** The 59 familiar tag names, ACF and SCF tags, 12 extra `ob-*`
+  tags, and output options: fallback, truncate, find and replace, and format.
+- **Effects.** Motion effects, sticky elements, scroll snap, page transitions
+  and element display conditions, with 13 extra conditions.
+- **Site tools.** Custom CSS, custom attributes, custom code, custom fonts,
+  custom icon sets and Adobe Fonts. Also a role manager with content-only
+  editing, module switches, a migration scan and WP-CLI commands.
+- **Icons included.** Lucide, Tabler and Phosphor icon sets in the icon picker. A
+  page loads only the inline SVG of the icons it uses.
+- **Kits.** Export, import and revert theme templates together with their display
+  conditions.
+- **Custom code built for the premium add-on keeps running.** Its form, theme
+  condition and popup hooks fire under their original names. See the
   [developer guide](docs/developers.md).
+
+## Switch from Elementor Pro in four steps
+
+1. **Install OpenBuilder** next to Elementor Pro. While both are active,
+   OpenBuilder steps aside and shows only its own screens.
+2. **Run the migration check** in **OpenBuilder › Migration check**. It lists the
+   pro widgets and features your pages use and which of them OpenBuilder renders.
+   It changes nothing.
+3. **Deactivate Elementor Pro.** Your templates, popups, forms, conditions and
+   dynamic tags work as they are.
+4. **Keep your form integrations.** Email marketing actions read their API keys
+   from **Elementor › Settings › Integrations**, so keys you saved there earlier
+   keep working.
+
+You can switch back at any time, because nothing was converted.
 
 ## Requirements
 
-- WordPress 6.8 or newer and PHP 7.4 or newer
-- The free Elementor plugin, 3.30 or newer (tested up to 4.4.3)
+- WordPress 6.8 or newer and PHP 7.4 or newer.
+- The free Elementor plugin, version 3.30 or newer (tested up to 4.4.3).
 
 ## Installation
 
@@ -61,59 +97,83 @@ and Elementor 4.4.3, with 738 integration tests.
    OpenBuilder.
 3. Open **OpenBuilder** in the admin menu.
 
-## Moving from the premium add-on
+## Status and testing
 
-1. Activate OpenBuilder next to the premium add-on. In this mode OpenBuilder
-   steps aside and only shows its own screens.
-2. Open **OpenBuilder > Migration check** and run the scan. It lists the premium
-   widgets and features your pages use and which of them OpenBuilder renders.
-   Nothing is changed.
-3. Deactivate the premium add-on. Your templates, popups, forms and conditions
-   are used as they are.
-4. Email marketing form actions read their API keys from **Elementor >
-   Settings > Integrations**. Keys saved there earlier keep working.
+- **Version:** 0.9.0, beta.
+- **Checked on:** WordPress 7.2, PHP 8.3 and Elementor 4.4.3.
+- **Automated tests:** 744 integration tests.
+- **Parity check:** renders the same pages with Elementor Pro and with
+  OpenBuilder from one database and compares the HTML.
+- **Live sites:** in December 2026 the maintainer runs OpenBuilder on 100 live
+  sites.
 
-You can switch back at any time, because nothing is converted.
+## Frequently asked questions
+
+**Is OpenBuilder really free?**
+Yes. It is GPL software with no paid tier, no licence key, no account and no
+limit on the number of sites. If it saves you money, you can
+[support the project](https://mehmetaksoy.dev/).
+
+**Do I need Elementor Pro?**
+No. OpenBuilder needs only the free Elementor plugin from WordPress.org.
+
+**Will my Elementor Pro pages break when I switch?**
+They are designed not to. OpenBuilder reads the same widget names, setting keys,
+template types, display conditions, popup settings, form fields and dynamic tag
+names, so it renders what is already saved. Run the migration check first: it
+shows what your site uses, and which of it OpenBuilder covers, before you change
+anything.
+
+**Can I go back to Elementor Pro?**
+Yes. Nothing is converted, so you can reactivate Elementor Pro at any time.
+
+**Does it work with WooCommerce?**
+Yes. Product and product archive templates, and product, cart, checkout and
+mini-cart widgets, are included.
+
+**Is OpenBuilder made by Elementor?**
+No. It is an independent open-source project and is not affiliated with
+Elementor Ltd.
+
+**Which languages does it support?**
+English and Turkish are complete. German, Spanish and French are included as
+machine-assisted translations. Labels that OpenBuilder shares with Elementor
+come from Elementor's own language packs, in every language.
 
 ## Languages
 
-- English (source) and Turkish (complete, 4,174 strings).
-- German, Spanish and French: OpenBuilder's own texts (3,806 strings) are
+- **English** (source) and **Turkish**: complete, 4,174 strings.
+- **German, Spanish and French:** OpenBuilder's own texts (3,806 strings) are
   machine-assisted translations that no native speaker has reviewed yet. Labels
-  shared with Elementor come from Elementor's language pack.
-- In every other language, labels that OpenBuilder shares with Elementor are
-  taken from Elementor's own language pack. OpenBuilder's own texts stay in
-  English there for now.
-- To add a language, translate `languages/openbuilder.pot`. See
+  shared with Elementor come from Elementor's language packs.
+- **Every other language:** labels that OpenBuilder shares with Elementor are
+  taken from Elementor's language packs. OpenBuilder's own texts stay in English
+  there for now.
+- **Adding a language:** translate `languages/openbuilder.pot`. See
   [Translations](docs/developers.md#translations).
 
 ## Documentation
 
 - [Developer guide](docs/developers.md) ([Türkçe](docs/developers.tr.md)):
   hooks, premium hook compatibility, module switches, WP-CLI, email marketing
-  services and translations
+  services and translations.
+- [OpenBuilder vs Elementor Pro](docs/openbuilder-vs-elementor-pro.md): a detailed, sourced comparison
 - [Template library](docs/template-library.md)
-- [Upgrade promotions that are removed](docs/promotions.md)
+- [Upgrade prompts that OpenBuilder removes](docs/promotions.md)
 - [Changelog](CHANGELOG.md)
 - [Third-party material](THIRD-PARTY.md)
 
 ## Known gaps
 
-- The premium add-on's own REST paths for form submissions are not mirrored.
-  OpenBuilder's routes are under `openbuilder/v1/submissions`.
-- The email marketing actions are covered by tests with simulated service
-  answers. They have not been run against live accounts yet.
-- Scripts and styles ship minified (`*.min.js`, `*.min.css`). With `SCRIPT_DEBUG`
-  on, the readable sources load instead. `npm run build` rebuilds the minified
-  files.
-- WordPress 6.8 was tested with Elementor 4.1 to 4.4.3. PHP 7.4 was only checked
-  with a static scan, not run.
-  The minimum Elementor 3.30 is the lowest version on which the front end, the
-  admin and the editor were checked clean with every widget (2026-12-14). Below
-  it OpenBuilder shows a notice and stays switched off.
-- Icon sets: Lucide (on by default), Tabler and Phosphor (off by default) are
-  built into the icon picker, each with its own switch on the Modules screen. A
-  page gets only the inline SVG of the icons it uses. Licences: `THIRD-PARTY.md`.
+- **REST routes:** the premium add-on's own REST paths for form submissions are
+  not mirrored. OpenBuilder's routes are under `openbuilder/v1/submissions`.
+- **Email marketing services:** the actions are covered by tests with simulated
+  service answers. They have not been run against live accounts yet.
+- **Older versions:** WordPress 6.8 was tested with Elementor 4.1 to 4.4.3.
+  PHP 7.4 was checked only with a static scan, not run.
+- **Minimum Elementor:** 3.30 is the lowest version on which the front end, the
+  admin and the editor were checked clean with every widget. With an older
+  Elementor, OpenBuilder shows a notice and stays switched off.
 
 ## Development
 
@@ -135,12 +195,21 @@ You can switch back at any time, because nothing is converted.
     node tools/build-admin-icons.mjs
     npm run build:icon-sets
 
-The parity check renders the same pages with the premium add-on and with
-OpenBuilder against one database and compares the HTML. See `tests/parity/`.
+- **Minified files:** scripts and styles ship minified (`*.min.js`, `*.min.css`)
+  next to their readable sources. With `SCRIPT_DEBUG` on, the sources load
+  instead.
+- **Parity check:** see `tests/parity/`.
+- **Release zip:** `.distignore` lists what stays out of it (development
+  dependencies, tests and build tools).
 
-`.distignore` lists what stays out of a release zip (development dependencies,
-tests and build tools).
+## Support the project
+
+OpenBuilder is built and maintained by [Mehmet Aksoy](https://mehmetaksoy.dev/).
+If it replaced a paid licence for you, a
+[donation](https://mehmetaksoy.dev/) keeps it going. Starring the repository also
+helps other people find it.
 
 ## Licence
 
 GPL-3.0-or-later. See `LICENSE`.
+

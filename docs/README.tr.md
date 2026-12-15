@@ -1,133 +1,228 @@
-# OpenBuilder
+# OpenBuilder: ücretsiz, açık kaynaklı Elementor Pro alternatifi
 
 [English](../README.md) · **Türkçe** · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md)
 
-Ücretsiz Elementor eklentisi için ücretsiz, GPL lisanslı bir eklenti: tema
-oluşturucu, formlar, açılır pencereler, döngü şablonları, dinamik etiketler,
-WooCommerce bileşenleri, özel kod, özel yazı tipleri ve simgeler.
+**OpenBuilder, GPL lisanslı ücretsiz bir WordPress eklentisidir ve ücretsiz
+Elementor eklentisine ücretli bir sayfa oluşturucunun profesyonel özelliklerini
+ekler.** Bu özellikler arasında tema oluşturucu, formlar, açılır pencereler,
+döngü şablonları, dinamik etiketler, WooCommerce bileşenleri, hareket efektleri,
+özel kod, özel yazı tipleri ve simgeler bulunur. Elementor Pro ile aynı bileşen
+adlarını, ayarları ve şablonları okur; bu nedenle geçiş yaptığınızda mevcut
+Elementor Pro sitenizin tasarımı korunur: hiçbir şey dönüştürülmez, lisans
+anahtarı ya da yıllık yenileme gerekmez.
 
-Ücretli eklentiyle kurulmuş bir site, o eklenti kapatıldıktan sonra da
-çalışmaya devam eder: OpenBuilder aynı bileşen adlarını, ayar anahtarlarını,
-şablon türlerini, koşul dizinini, açılır pencere ayarlarını, form alanlarını ve
-dinamik etiket adlarını okur. Hiçbir şey dönüştürülmez.
+> OpenBuilder bağımsız bir projedir. Elementor Ltd. ile bağlantısı yoktur,
+> şirket tarafından onaylanmamış ve desteklenmemiştir. "Elementor" ve
+> "Elementor Pro" adları sahiplerinin ticari markalarıdır ve burada yalnızca
+> uyumluluğu açıklamak amacıyla kullanılmıştır.
 
-OpenBuilder bağımsız bir projedir ve Elementor Ltd. ile bir bağı yoktur.
+---
 
-## Durum
+## Neden geçiş yapmalı?
 
-Sürüm 0.9.0, beta, henüz yayımlanmadı. WordPress 7.2, PHP 8.3
-ve Elementor 4.4.3 üzerinde, 738 entegrasyon testiyle denendi.
+| | **OpenBuilder** | Elementor Pro |
+|---|---|---|
+| Fiyat | **İstediğiniz sayıda site için ücretsiz** | Ücretli yıllık lisans; tek site için yılda $60'tan başlar¹ |
+| Lisans | GPL-3.0-or-later, tüm kodlar herkese açık | GPL, abonelik olarak satılır |
+| Lisans anahtarı veya hesap | **Yok** | Güncellemeler ve şablon kitaplığı için gerekir |
+| Site sayısı | **Sınırsız** | Plana göre belirlenir (1, 3 veya 25 site; ajans planlarında daha fazla)¹ |
+| Ödemeyi durdurduğunuzda | Kaybedilecek bir şey yok | Güncellemeler ve destek sona erer |
+| Ücretsiz Elementor eklentisindeki Pro bileşenleri | WooCommerce bileşenleri dahil 113 bileşen | Dahil |
+| Mevcut Pro sayfalarınız, şablonlarınız, açılır pencereleriniz ve formlarınız | **Olduğu gibi korunur, hiçbir şey dönüştürülmez** | — |
+| Düzenleyici ve yönetim alanındaki yükseltme istemleri | **Kaldırılır** | — |
+| Otomatik testler | 744 entegrasyon testi | Herkese açık değil |
 
-## Neler var
+¹ elementor.com/pricing; 15 Aralık 2026 tarihinde kontrol edildi. Fiyatlar ve planlar değişebilir.
 
-- **Tema Oluşturucu:** üst kısım, alt kısım, tekil, arşiv, arama sonuçları,
-  404, bölüm, ürün, ürün arşivi ve döngü öğesi şablonları; görüntüleme
-  koşulları ve tema konumlarıyla birlikte. Koşullar Tema Oluşturucu ekranından
-  ya da editörün içinden düzenlenir.
-- **Kit aktarımı:** ücretli eklenti olmadan Elementor kitleriyle tema
-  şablonlarını ve görüntüleme koşullarını dışa aktarma, içe aktarma ve geri alma.
-- **Yönetim ekranları:** ortak, ince bir başlıkla tam genişlikte düzen.
-- **Bileşenler:** ücretli eklentinin 113 klasik bileşen adı, WooCommerce
-  bileşenleri dahil, aynı ayar anahtarlarıyla.
-- **Formlar:** form bileşeni, alan türleri ve çok adımlı formlar. Gönderim
-  sonrası eylemler: e-posta, e-posta 2, yönlendirme, webhook, Slack, Discord,
-  etkinlik günlüğü, CF7DB, açılır pencere, kayıt toplama ve e-posta pazarlama
-  servisleri Mailchimp, ActiveCampaign, GetResponse, ConvertKit, MailerLite,
-  Drip ve MailPoet. Süzgeçleri, toplu işlemleri ve CSV dışa aktarımı olan bir form kayıtları
+**Kısacası:** Elementor Pro için yalnızca tema oluşturucu, formlar, açılır
+pencereler ve Pro bileşenleri nedeniyle ödeme yapıyorsanız OpenBuilder aynı
+özellikleri ücretsiz sunar ve daha önce oluşturduğunuz sayfaları korur.
+
+## OpenBuilder'ın ücretsiz Elementor eklentisine ekledikleri
+
+- **Tema Oluşturucu.** Üstbilgi, altbilgi, tekil yazı, tekil sayfa, arşiv,
+  arama sonuçları, 404, bölüm, ürün, ürün arşivi ve döngü öğesi şablonları;
+  görüntüleme koşulları ve tema konumlarıyla birlikte. Koşulları Tema
+  Oluşturucu ekranından veya düzenleyicinin içinden düzenleyebilirsiniz.
+- **Form oluşturucu.** Her alan türünü içeren bir form bileşeni, çok adımlı
+  formlar ve süzgeçleri, toplu işlemleri ve CSV dışa aktarımı olan bir gönderim
   ekranı.
-- **Açılır pencereler:** tetikleyiciler, zamanlama kuralları ve görüntüleme
-  koşulları.
-- **Döngü:** döngü şablonları, Döngü Izgarası, Döngü Karuseli, taksonomi
-  süzgeci ve arama.
-- **Dinamik etiketler:** ücretli eklentinin 59 etiket adı, ACF ve SCF
-  etiketleri, 12 ek `ob-*` etiketi ve çıktı seçenekleri (yedek değer, kısaltma,
-  bul ve değiştir, biçim).
-- **Efektler:** öğe görüntüleme koşulları (13 ek koşulla), hareket efektleri,
-  yapışkan öğeler, kaydırma tutturma ve sayfa geçişleri.
-- **Site araçları:** özel CSS, özel öznitelikler, özel kod, özel yazı tipleri
-  ve simge setleri, rol yöneticisi (yalnızca içerik düzenleme), modül
-  anahtarları, geçiş taraması ve WP-CLI komutları.
-- **Mevcut özel kodlar çalışmaya devam eder:** ücretli eklentinin form, tema
-  koşulu ve açılır pencere kancaları özgün adlarıyla tetiklenir. Ayrıntılar
-  [geliştirici kılavuzunda](developers.tr.md).
+  - Gönderim sonrası işlemler: e-posta, ikinci bir e-posta, yönlendirme,
+    webhook, Slack, Discord, etkinlik günlüğü, açılır pencere, Collect
+    Submissions ve CF7DB.
+  - E-posta pazarlama: Mailchimp, ActiveCampaign, GetResponse, ConvertKit,
+    MailerLite, Drip ve MailPoet.
+- **Açılır pencere oluşturucu.** Tetikleyiciler, zamanlama kuralları ve
+  görüntüleme koşulları.
+- **Döngü oluşturucu.** Döngü şablonları, Döngü Izgarası, Döngü Karuseli,
+  sınıflandırma süzgeci ve arama.
+- **113 Pro bileşeni**, alışılmış adlarıyla ve aynı denetim anahtarlarıyla.
+  Bunlara Posts, Portfolio, Slides, Nav Menu, Price Table, Countdown, Flip
+  Box, Animated Headline, Gallery, Media Carousel, Table of Contents ve
+  WooCommerce bileşenleri dahildir.
+- **Dinamik etiketler.** Alışılmış 59 etiket adı, ACF ve SCF etiketleri, 12 ek
+  `ob-*` etiketi ve çıktı seçenekleri: yedek değer, kısaltma, bul ve değiştir
+  ile biçim.
+- **Efektler.** Hareket efektleri, yapışkan öğeler, kaydırma hizalaması, sayfa
+  geçişleri ve öğe görüntüleme koşulları; 13 ek koşulla birlikte.
+- **Site araçları.** Özel CSS, özel öznitelikler, özel kod, özel yazı tipleri,
+  özel simge setleri ve Adobe Fonts. Ayrıca yalnızca içerik düzenleme
+  özelliğine sahip bir rol yöneticisi, modül anahtarları, geçiş taraması ve
+  WP-CLI komutları.
+- **Dahil simgeler.** Simge seçicide Lucide, Tabler ve Phosphor simge setleri.
+  Bir sayfa yalnızca kullandığı simgelerin satır içi SVG'sini yükler.
+- **Kitler.** Tema şablonlarını görüntüleme koşullarıyla birlikte dışa aktarın,
+  içe aktarın ve önceki hâline döndürün.
+- **Ücretli eklenti için yazılmış özel kod çalışmaya devam eder.** Eklentinin
+  form, tema koşulu ve açılır pencere kancaları özgün adlarıyla tetiklenir.
+  [Geliştirici kılavuzuna](developers.md) bakın.
+
+## Elementor Pro'dan dört adımda geçiş
+
+1. **OpenBuilder'ı**, Elementor Pro'nun yanına kurun. İkisi de etkinken
+   OpenBuilder kenara çekilir ve yalnızca kendi ekranlarını gösterir.
+2. **Geçiş denetimini**, **OpenBuilder › Migration check** bölümünde çalıştırın.
+   Sayfalarınızın kullandığı Pro bileşenlerini ve özelliklerini, bunlardan
+   hangilerini OpenBuilder'ın görüntülediğiyle birlikte listeler. Hiçbir şeyi
+   değiştirmez.
+3. **Elementor Pro'yu devre dışı bırakın.** Şablonlarınız, açılır pencereleriniz,
+   formlarınız, koşullarınız ve dinamik etiketleriniz olduğu gibi çalışır.
+4. **Form entegrasyonlarınızı koruyun.** E-posta pazarlama işlemleri API
+   anahtarlarını **Elementor › Settings › Integrations** bölümünden okur; daha
+   önce oraya kaydettiğiniz anahtarlar çalışmaya devam eder.
+
+Hiçbir şey dönüştürülmediği için istediğiniz zaman geri dönebilirsiniz.
 
 ## Gereksinimler
 
-- WordPress 6.8 veya üstü, PHP 7.4 veya üstü
-- Ücretsiz Elementor eklentisi, 3.30 veya üstü (4.4.3'e kadar denendi)
+- WordPress 6.8 veya üzeri ve PHP 7.4 veya üzeri.
+- Ücretsiz Elementor eklentisi, 3.30 veya üzeri (4.4.3 sürümüne kadar test edildi).
 
 ## Kurulum
 
 1. Ücretsiz Elementor eklentisini kurup etkinleştirin.
-2. `openbuilder` klasörünü `wp-content/plugins/` içine kopyalayın ve
+2. `openbuilder` klasörünü `wp-content/plugins/` dizinine kopyalayın ve
    OpenBuilder'ı etkinleştirin.
-3. Yönetim menüsünden **OpenBuilder**'ı açın.
+3. Yönetim menüsünde **OpenBuilder**'ı açın.
 
-## Ücretli eklentiden geçiş
+## Durum ve testler
 
-1. OpenBuilder'ı ücretli eklentinin yanında etkinleştirin. Bu durumda
-   OpenBuilder kenara çekilir ve yalnızca kendi ekranlarını gösterir.
-2. **OpenBuilder > Geçiş denetimi** ekranını açıp taramayı çalıştırın.
-   Sayfalarınızın kullandığı ücretli bileşenleri ve özellikleri, bunlardan
-   hangilerini OpenBuilder'ın çizdiğini listeler. Hiçbir şey değiştirilmez.
-3. Ücretli eklentiyi devre dışı bırakın. Şablonlarınız, açılır pencereleriniz,
-   formlarınız ve koşullarınız olduğu gibi kullanılır.
-4. E-posta pazarlama form eylemleri API anahtarlarını **Elementor > Ayarlar >
-   Entegrasyonlar** bölümünden okur. Oraya daha önce kaydedilen anahtarlar
-   çalışmaya devam eder.
+- **Sürüm:** 0.9.0, beta.
+- **Kontrol edildiği ortam:** WordPress 7.2, PHP 8.3 ve Elementor 4.4.3.
+- **Otomatik testler:** 744 entegrasyon testi.
+- **Eşdeğerlik denetimi:** Aynı veritabanındaki Elementor Pro ve OpenBuilder ile
+  aynı sayfaları oluşturur ve HTML'lerini karşılaştırır.
+- **Canlı siteler:** Geliştirici, Aralık 2026'da OpenBuilder'ı 100 canlı
+  sitede kullanıyor.
 
-Hiçbir şey dönüştürülmediği için istediğiniz zaman geri dönebilirsiniz.
+## Sık sorulan sorular
+
+**OpenBuilder gerçekten ücretsiz mi?**
+Evet. Ücretli bir paketi, lisans anahtarı, hesabı veya site sayısı sınırı
+olmayan GPL lisanslı bir yazılımdır. Size para kazandırıyorsa
+[projeyi destekleyebilirsiniz](https://mehmetaksoy.dev/).
+
+**Elementor Pro'ya ihtiyacım var mı?**
+Hayır. OpenBuilder için WordPress.org'daki ücretsiz Elementor eklentisi yeterlidir.
+
+**Geçiş yaptığımda Elementor Pro sayfalarım bozulur mu?**
+Bozulmaması için tasarlanmıştır. OpenBuilder aynı bileşen adlarını, ayar
+anahtarlarını, şablon türlerini, görüntüleme koşullarını, açılır pencere
+ayarlarını, form alanlarını ve dinamik etiket adlarını okur; böylece önceden
+kaydedilmiş içeriği görüntüler. Önce geçiş denetimini çalıştırın: herhangi bir
+değişiklik yapmadan önce sitenizin neleri kullandığını ve OpenBuilder'ın
+bunlardan hangilerini desteklediğini gösterir.
+
+**Elementor Pro'ya geri dönebilir miyim?**
+Evet. Hiçbir şey dönüştürülmediğinden Elementor Pro'yu istediğiniz zaman yeniden
+etkinleştirebilirsiniz.
+
+**WooCommerce ile çalışıyor mu?**
+Evet. Ürün ve ürün arşivi şablonları ile ürün, sepet, ödeme ve mini sepet
+bileşenleri dahildir.
+
+**OpenBuilder'ı Elementor mı geliştirdi?**
+Hayır. Bu, bağımsız ve açık kaynaklı bir projedir; Elementor Ltd. ile bağlantısı
+yoktur.
+
+**Hangi dilleri destekliyor?**
+İngilizce ve Türkçe çeviriler tamamlanmıştır. Almanca, İspanyolca ve Fransızca
+makine desteğiyle çevrilmiştir. OpenBuilder'ın Elementor ile ortak kullandığı
+etiketler her dilde Elementor'un kendi dil paketlerinden gelir.
 
 ## Diller
 
-- İngilizce (kaynak) ve Türkçe (tam, 4.174 metin).
-- Almanca, İspanyolca ve Fransızca: OpenBuilder'a özgü metinler (3.806) makine
-  destekli çevrildi; henüz ana dili bu dil olan biri tarafından gözden
-  geçirilmedi. Elementor ile ortak etiketler Elementor'un dil paketinden gelir.
-- Diğer bütün dillerde ortak etiketler Elementor'un dil paketinden alınır.
-  OpenBuilder'a özgü metinler o dillerde şimdilik İngilizce kalır.
-- Yeni bir dil eklemek için `languages/openbuilder.pot` dosyasını çevirin.
-  Ayrıntılar: [Çeviriler](developers.tr.md#çeviriler).
+- **İngilizce** (kaynak) ve **Türkçe:** tamamlandı, 4.174 metin.
+- **Almanca, İspanyolca ve Fransızca:** OpenBuilder'a özgü metinler (3.806
+  metin) makine desteğiyle çevrilmiştir ve henüz ana dili bu dillerden biri
+  olan biri tarafından gözden geçirilmemiştir. Elementor ile ortak etiketler
+  Elementor'un dil paketlerinden gelir.
+- **Diğer tüm diller:** OpenBuilder'ın Elementor ile ortak kullandığı etiketler
+  Elementor'un dil paketlerinden alınır. OpenBuilder'a özgü metinler şimdilik
+  bu dillerde İngilizce kalır.
+- **Dil ekleme:** `languages/openbuilder.pot` dosyasını çevirin.
+  [Çeviriler](developers.md#translations) bölümüne bakın.
 
 ## Belgeler
 
-- [Geliştirici kılavuzu](developers.tr.md) ([English](developers.md)):
+- [Geliştirici kılavuzu](developers.md) ([Türkçe](developers.tr.md)):
   kancalar, ücretli eklenti kancalarıyla uyumluluk, modül anahtarları, WP-CLI,
-  e-posta pazarlama servisleri ve çeviriler
-- [Şablon kitaplığı](template-library.md) (İngilizce)
-- [Kaldırılan yükseltme tanıtımları](promotions.md) (İngilizce)
-- [Değişiklik günlüğü](../CHANGELOG.md) (İngilizce)
-- [Üçüncü taraf içerikler](../THIRD-PARTY.md) (İngilizce)
+  e-posta pazarlama servisleri ve çeviriler.
+- [OpenBuilder ile Elementor Pro karşılaştırması](openbuilder-vs-elementor-pro.md) (İngilizce)
+- [Şablon kitaplığı](template-library.md)
+- [OpenBuilder'ın kaldırdığı yükseltme istemleri](promotions.md)
+- [Değişiklik günlüğü](../CHANGELOG.md)
+- [Üçüncü taraf materyalleri](../THIRD-PARTY.md)
 
 ## Bilinen eksikler
 
-- Ücretli eklentinin form kayıtları için kendi REST yolları sunulmuyor.
-  OpenBuilder'ın uçları `openbuilder/v1/submissions` altındadır.
-- E-posta pazarlama eylemleri, servis yanıtlarının taklit edildiği testlerle
-  denendi. Gerçek hesaplarla henüz çalıştırılmadı.
-- Betikler ve stiller küçültülmüş olarak gelir (`*.min.js`, `*.min.css`).
-  `SCRIPT_DEBUG` açıkken okunabilir kaynak dosyalar yüklenir. Küçültülmüş
-  dosyaları `npm run build` yeniden üretir.
-- WordPress 6.8, Elementor 4.1 ile 4.4.3 arasıyla denendi. PHP 7.4 yalnızca
-  durağan taramayla denetlendi, çalıştırılmadı. En düşük
-  Elementor sürümü 3.30: ön yüz, yönetim ve editör bu sürümde tüm bileşenlerle
-  temiz çalıştı (2026-12-14). Daha eskisinde OpenBuilder uyarı gösterip kapalı kalır.
-- Simge setleri: Lucide (varsayılan açık), Tabler ve Phosphor (varsayılan kapalı)
-  simge seçicide yerleşik; her birinin Modüller ekranında kendi anahtarı var. Bir
-  sayfa yalnızca kullandığı simgelerin satır içi SVG'sini alır. Lisanslar: `THIRD-PARTY.md`.
+- **REST uçları:** Ücretli eklentinin form gönderimleri için kullandığı kendi
+  REST yolları yansıtılmamıştır. OpenBuilder'ın yolları
+  `openbuilder/v1/submissions` altındadır.
+- **E-posta pazarlama servisleri:** İşlemler, taklit edilmiş servis yanıtlarıyla
+  test edilmiştir. Henüz canlı hesaplarda çalıştırılmamıştır.
+- **Eski sürümler:** WordPress 6.8, Elementor 4.1 ile 4.4.3 arasındaki
+  sürümlerle test edilmiştir. PHP 7.4 yalnızca statik taramayla kontrol
+  edilmiştir, çalıştırılmamıştır.
+- **En düşük Elementor sürümü:** 3.30; ön yüz, yönetim alanı ve düzenleyici bu
+  sürümde tüm bileşenlerle sorunsuz çalışacak şekilde kontrol edilmiştir. Daha
+  eski bir Elementor sürümünde OpenBuilder bir bildirim gösterir ve devre dışı
+  kalır.
 
 ## Geliştirme
 
     # Elementor ve OpenBuilder'ın etkin olduğu bir test sitesine karşı entegrasyon testleri
     OB_WP_LOAD=/path/to/wp-load.php phpunit
 
-    # Kod standartları (WordPress Coding Standards gerekir)
+    # Kodlama standartları (WordPress Coding Standards gerekir)
     composer install && composer lint
 
     # Çeviri şablonu ve dil dosyaları
     wp i18n make-pot . languages/openbuilder.pot --exclude=vendor,tests,node_modules,tools
     wp i18n make-mo languages && wp i18n make-php languages && wp i18n make-json languages
 
+    # Küçültülmüş betikleri ve stilleri yeniden oluşturma (esbuild; npm install komutunu bir kez çalıştırın)
+    npm run build
+
+    # Yönetim simge çizimini (tools/admin-icons.txt) ve simge setlerini sabitlenmiş
+    # lucide-static, @tabler/icons ve @phosphor-icons/core paketlerinden yeniden oluşturma
+    node tools/build-admin-icons.mjs
+    npm run build:icon-sets
+
+- **Küçültülmüş dosyalar:** Betikler ve stiller, okunabilir kaynaklarının
+  yanında küçültülmüş olarak (`*.min.js`, `*.min.css`) dağıtılır.
+  `SCRIPT_DEBUG` etkin olduğunda kaynak dosyalar yüklenir.
+- **Eşdeğerlik denetimi:** `tests/parity/` dizinine bakın.
+- **Dağıtım ZIP dosyası:** `.distignore`, ZIP dosyasına alınmayanları (geliştirme
+  bağımlılıkları, testler ve derleme araçları) listeler.
+
+## Projeyi destekleyin
+
+OpenBuilder, [Mehmet Aksoy](https://mehmetaksoy.dev/) tarafından geliştirilip
+bakımı yapılmaktadır. Sizin için ücretli bir lisansın yerini aldıysa,
+[bağışınız](https://mehmetaksoy.dev/) projenin devam etmesini sağlar. Depoya
+yıldız vermeniz de başkalarının projeyi bulmasına yardımcı olur.
+
 ## Lisans
 
-GPL-3.0-or-later. Bkz. `LICENSE`.
+GPL-3.0-or-later. `LICENSE` dosyasına bakın.
