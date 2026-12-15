@@ -18,6 +18,7 @@ Added after the first wave:
 - Custom code, custom fonts and icons, custom CSS, custom attributes, role manager (content-only editing) and WP-CLI commands.
 - ACF and SCF dynamic tags, 12 additional `ob-*` tags, advanced output options, extra loop sources and 13 additional display conditions.
 - OpenBuilder tab in the template library, removal of upgrade promotions.
+- Updates from the project's own server (`Update URI` https://mehmetaksoy.dev/updates/openbuilder/), with an SHA-256 check of every package.
 - Minimum Elementor raised from 3.20.0 to 3.30.0 (tested up to 4.4.3): the lowest version on which the front end, admin and editor were checked clean with every widget. On 3.24–3.28 the logged-in front end lost Elementor's frontend modules; on 3.20–3.23, 13–19 widgets were not registered. Below the minimum OpenBuilder shows a notice and stays off.
 - Forms show Elementor's translated default for the server-error and invalid-form outcomes, as the premium add-on does, even when the form has its own text for them: that text was never shown before, and on a translated page it can be in the wrong language.
 - Editor: the header, footer and other templates on the page show an edit handle on hover, as with the premium add-on; a click opens that template.
