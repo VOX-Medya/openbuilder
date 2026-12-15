@@ -6,7 +6,7 @@ msgstr ""
 "Project-Id-Version: OpenBuilder 0.9.0\n"
 "Report-Msgid-Bugs-To: https://github.com/VOX-Medya/openbuilder/issues\n"
 "POT-Creation-Date: 2026-12-14T21:13:49+00:00\n"
-"PO-Revision-Date: 2026-12-14T21:13:52+00:00\n"
+"PO-Revision-Date: 2026-12-15T00:22:30+00:00\n"
 "Last-Translator: Machine-assisted translation\n"
 "Language-Team: German\n"
 "Language: de_DE\n"
@@ -1861,11 +1861,11 @@ msgstr ""
 
 #: src/Support/Frontend.php:71
 msgid "This is the first slide"
-msgstr ""
+msgstr "Dies ist der erste Slide"
 
 #: src/Support/Frontend.php:72
 msgid "This is the last slide"
-msgstr ""
+msgstr "Dies ist der letzte Slide"
 
 #: src/ThemeBuilder/Conditions/Any_Child_Of.php:30
 msgid "Any Child Of"
@@ -2011,7 +2011,7 @@ msgstr "Einzelansichten"
 #: src/ThemeBuilder/Documents/Single_Base.php:88
 #: src/ThemeBuilder/LocationsManager.php:547
 msgid "Content Area"
-msgstr ""
+msgstr "Inhaltsbereich"
 
 #: src/ThemeBuilder/Documents/Single_Page.php:37
 msgid "Single Pages"
@@ -3043,18 +3043,18 @@ msgstr "Wiedergabe/Pause-Steuerung"
 
 #: src/Widgets/Atomic/Carousel/Autoplay_Pause.php:35
 msgid "Pause Button"
-msgstr ""
+msgstr "Pause-Button"
 
 #: src/Widgets/Atomic/Carousel/Autoplay_Play.php:35
 msgid "Play Button"
-msgstr ""
+msgstr "Abspielen-Button"
 
 #: src/Widgets/Atomic/Carousel/Carousel.php:73
 #: src/Widgets/Atomic/Carousel/I18n.php:26
 #: src/Widgets/Creative/controls/media-carousel.php:658
 #: src/Widgets/Loop/Nested_Carousel.php:44
 msgid "Carousel"
-msgstr ""
+msgstr "Karussell"
 
 #: src/Widgets/Atomic/Carousel/Carousel.php:149
 msgid "Carousel Name"
@@ -3432,7 +3432,7 @@ msgstr "Nach unten gleiten"
 
 #: src/Widgets/Creative/controls/animated-headline.php:59
 msgid "Marker"
-msgstr ""
+msgstr "Marker"
 
 #: src/Widgets/Creative/controls/animated-headline.php:63
 #: src/Widgets/Creative/controls/call-to-action.php:527
@@ -5293,7 +5293,7 @@ msgstr "Aktionen nach Ablauf"
 #: src/Widgets/Forms/Actions/Redirect.php:32
 #: src/Widgets/Forms/Atomic/Submit_Handler.php:969
 msgid "Redirect"
-msgstr ""
+msgstr "Weiterleitung"
 
 #: src/Widgets/Creative/controls/countdown.php:198
 #: src/Widgets/Forms/Form.php:642 src/Widgets/Forms/Form.php:654
@@ -8277,7 +8277,7 @@ msgstr "Referrer enthält"
 #: src/Widgets/Woo/Products.php:45
 #: src/Widgets/Woo/Skins/Skin_Loop_Product.php:40
 msgid "Products"
-msgstr ""
+msgstr "Produkte"
 
 #: src/Widgets/Effects/Conditions/Ob_Woo_Conditions.php:233
 msgid "Cart Contains"
@@ -9410,7 +9410,7 @@ msgstr "Umgekehrte zeitliche Reihenfolge"
 #: src/Widgets/Site/Posts/Skins/Skin_Base.php:416
 #: src/Widgets/Site/Post_Info.php:180
 msgid "Time"
-msgstr ""
+msgstr "Zeit"
 
 #: src/Widgets/Extras/controls/facebook-embed.php:30
 msgid "Comment"
@@ -9767,7 +9767,7 @@ msgstr "Umkehren"
 
 #: src/Widgets/Extras/controls/lottie.php:316
 msgid "Pause"
-msgstr ""
+msgstr "Pause"
 
 #: src/Widgets/Extras/controls/lottie.php:325
 msgid "Hover area"
@@ -10264,7 +10264,7 @@ msgstr "Horizontaler Rahmenstil"
 #: src/Widgets/Woo/controls/woocommerce-purchase-summary.php:1210
 #: src/Widgets/Woo/Settings/Site_Settings.php:565
 msgid "Groove"
-msgstr ""
+msgstr "Groove"
 
 #: src/Widgets/Extras/controls/progress-tracker.php:239
 msgid "Horizontal border width"
@@ -11725,7 +11725,7 @@ msgstr "Discord"
 #: src/Widgets/Forms/Actions/Slack.php:43
 #: src/Widgets/Forms/Actions/Webhook.php:43
 msgid "Webhook URL"
-msgstr ""
+msgstr "Webhook-URL"
 
 #: src/Widgets/Forms/Actions/Discord.php:48
 msgid "Webhook URL from your Discord channel settings."
@@ -11958,14 +11958,14 @@ msgstr "Erneute Anmeldung erlauben"
 #: src/Widgets/Forms/Actions/Mailing_Services.php:1076
 #: src/Widgets/Forms/Actions/Mailing_Services.php:1118
 msgid "First name"
-msgstr ""
+msgstr "Vorname"
 
 #: src/Widgets/Forms/Actions/Integration.php:346
 #: src/Widgets/Forms/Actions/Mailing_Services.php:1007
 #: src/Widgets/Forms/Actions/Mailing_Services.php:1024
 #: src/Widgets/Forms/Actions/Mailing_Services.php:1076
 msgid "Last name"
-msgstr ""
+msgstr "Nachname"
 
 #: src/Widgets/Forms/Actions/Mailing_Services.php:104
 msgid "Email marketing services"
@@ -12035,13 +12035,13 @@ msgstr "Sie sind nicht berechtigt, dies zu tun."
 
 #: src/Widgets/Forms/Actions/Redirect.php:43
 msgid "Redirect to"
-msgstr ""
+msgstr "Weiterleiten an"
 
 #: src/Widgets/Forms/Actions/Save_To_Database.php:57
 #: src/Widgets/Forms/Atomic/Collection_Controls.php:154
 #: src/Widgets/Forms/Atomic/Collection_Controls.php:197
 msgid "Collect submissions"
-msgstr ""
+msgstr "Übermittlungen sammeln"
 
 #. translators: %s: link to the submissions screen.
 #: src/Widgets/Forms/Actions/Save_To_Database.php:72
@@ -12056,7 +12056,7 @@ msgstr "OpenBuilder > Einsendungen"
 #: src/Widgets/Forms/Actions/Save_To_Database.php:84
 #: src/Widgets/Forms/Atomic/Collection_Controls.php:204
 msgid "User IP"
-msgstr ""
+msgstr "Benutzer-IP"
 
 #: src/Widgets/Forms/Actions/Slack.php:32
 msgid "Slack"
@@ -12131,7 +12131,7 @@ msgstr "Akismet-Spamschutz"
 
 #: src/Widgets/Forms/Atomic/Checkbox.php:55 src/Widgets/Forms/Form.php:156
 msgid "Checkbox"
-msgstr ""
+msgstr "Checkbox"
 
 #: src/Widgets/Forms/Atomic/Checkbox.php:97
 msgid "Checkbox group name"
@@ -12171,7 +12171,7 @@ msgstr "Ausgewählt"
 #: src/Widgets/Forms/Atomic/Submit_Handler.php:1261
 #: src/Widgets/Forms/Form_Record.php:367
 msgid "User Agent"
-msgstr ""
+msgstr "User-Agent"
 
 #: src/Widgets/Forms/Atomic/Collection_Controls.php:213
 msgid "Include metadata"
@@ -12183,7 +12183,7 @@ msgstr "Datumsauswahl"
 
 #: src/Widgets/Forms/Atomic/Field_Element.php:205
 msgid "AI agents"
-msgstr ""
+msgstr "KI-Agenten"
 
 #: src/Widgets/Forms/Atomic/File_Upload.php:54 src/Widgets/Forms/Form.php:161
 msgid "File upload"
@@ -12307,7 +12307,7 @@ msgstr ""
 #: src/Widgets/Forms/Atomic/Mailchimp_Controls.php:255
 #: src/Widgets/Forms/Atomic/Recaptcha_Score.php:279
 msgid "Set up"
-msgstr ""
+msgstr "Einrichten"
 
 #: src/Widgets/Forms/Atomic/Mailchimp_Controls.php:278
 msgid "Add comma separated tags"
@@ -12467,7 +12467,7 @@ msgstr "Mehrfachauswahl erlauben"
 
 #: src/Widgets/Forms/Atomic/Submit_Button.php:54 src/Widgets/Forms/Form.php:727
 msgid "Submit button"
-msgstr ""
+msgstr "Absenden-Button"
 
 #: src/Widgets/Forms/Atomic/Submit_Button.php:77 src/Widgets/Forms/Form.php:734
 #: src/Widgets/Forms/Form.php:1883
@@ -12926,7 +12926,7 @@ msgstr "Formularfelder"
 
 #: src/Widgets/Forms/Form.php:585
 msgid "Form name"
-msgstr ""
+msgstr "Formularname"
 
 #: src/Widgets/Forms/Form.php:587
 msgid "New Form"
@@ -12977,7 +12977,7 @@ msgstr ""
 
 #: src/Widgets/Forms/Form.php:819
 msgid "Actions after submit"
-msgstr ""
+msgstr "Aktionen nach dem Absenden"
 
 #: src/Widgets/Forms/Form.php:830
 msgid "Add action"
@@ -13021,7 +13021,7 @@ msgstr "Browserstandard"
 
 #: src/Widgets/Forms/Form.php:957
 msgid "Success message"
-msgstr ""
+msgstr "Erfolgsmeldung"
 
 #: src/Widgets/Forms/Form.php:958
 msgid "Form error"
@@ -13439,7 +13439,7 @@ msgstr ""
 #: src/Widgets/Forms/Submissions/Admin_Page.php:467
 #: src/Widgets/Forms/Submissions/Admin_Page.php:468
 msgid "Bulk actions"
-msgstr ""
+msgstr "Mehrfachaktionen"
 
 #: src/Widgets/Forms/Submissions/Admin_Page.php:472
 #: src/Widgets/Woo/Checkout.php:300
@@ -16975,7 +16975,7 @@ msgstr "E-Mail-Adresse des Autors"
 
 #: src/Widgets/Tags/Author_Info.php:67 src/Widgets/Tags/User_Info.php:75
 msgid "Bio"
-msgstr ""
+msgstr "Biografie"
 
 #: src/Widgets/Tags/Author_Meta.php:33
 msgid "Author Meta"
@@ -17035,7 +17035,7 @@ msgstr ""
 
 #: src/Widgets/Tags/Contact_URL.php:82
 msgid "Messenger"
-msgstr ""
+msgstr "Messenger"
 
 #: src/Widgets/Tags/Contact_URL.php:83
 msgid "Viber"
@@ -21235,7 +21235,7 @@ msgstr "Diesen Artikel entfernen"
 
 #: src/Widgets/Woo/My_Account.php:36
 msgid "My Account"
-msgstr ""
+msgstr "Mein Konto"
 
 #: src/Widgets/Woo/Notices.php:34
 msgid "WooCommerce Notices"

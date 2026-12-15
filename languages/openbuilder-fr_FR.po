@@ -6,7 +6,7 @@ msgstr ""
 "Project-Id-Version: OpenBuilder 0.9.0\n"
 "Report-Msgid-Bugs-To: https://github.com/VOX-Medya/openbuilder/issues\n"
 "POT-Creation-Date: 2026-12-14T21:13:49+00:00\n"
-"PO-Revision-Date: 2026-12-14T21:13:52+00:00\n"
+"PO-Revision-Date: 2026-12-15T00:22:30+00:00\n"
 "Last-Translator: Machine-assisted translation\n"
 "Language-Team: French\n"
 "Language: fr_FR\n"
@@ -3067,7 +3067,7 @@ msgstr ""
 #: src/Widgets/Creative/controls/media-carousel.php:658
 #: src/Widgets/Loop/Nested_Carousel.php:44
 msgid "Carousel"
-msgstr ""
+msgstr "Carrousel"
 
 #: src/Widgets/Atomic/Carousel/Carousel.php:149
 msgid "Carousel Name"
@@ -3445,7 +3445,7 @@ msgstr "Glissement vers le bas"
 
 #: src/Widgets/Creative/controls/animated-headline.php:59
 msgid "Marker"
-msgstr ""
+msgstr "Marqueur"
 
 #: src/Widgets/Creative/controls/animated-headline.php:63
 #: src/Widgets/Creative/controls/call-to-action.php:527
@@ -5306,7 +5306,7 @@ msgstr "Actions à l’expiration"
 #: src/Widgets/Forms/Actions/Redirect.php:32
 #: src/Widgets/Forms/Atomic/Submit_Handler.php:969
 msgid "Redirect"
-msgstr ""
+msgstr "Redirection"
 
 #: src/Widgets/Creative/controls/countdown.php:198
 #: src/Widgets/Forms/Form.php:642 src/Widgets/Forms/Form.php:654
@@ -8125,7 +8125,7 @@ msgid ""
 "comparators use MM-DD-YYYY; meta dates are parsed from common formats."
 msgstr ""
 "Métadonnée ou champ ACF de la publication actuelle (élément de boucle). Les "
-"dates des comparateurs de dates utilisent MM-DD-YYYY; les dates des "
+"dates des comparateurs de dates utilisent MM-JJ-AAAA ; les dates des "
 "métadonnées sont analysées à partir des formats courants."
 
 #: src/Widgets/Effects/Conditions/Ob_Conditions.php:565
@@ -8197,11 +8197,11 @@ msgstr "Pas entre"
 
 #: src/Widgets/Effects/Conditions/Ob_Conditions.php:618
 msgid "Start date (MM-DD-YYYY)"
-msgstr "Date de début (MM-DD-YYYY)"
+msgstr "Date de début (MM-JJ-AAAA)"
 
 #: src/Widgets/Effects/Conditions/Ob_Conditions.php:619
 msgid "End date (MM-DD-YYYY)"
-msgstr "Date de fin (MM-DD-YYYY)"
+msgstr "Date de fin (MM-JJ-AAAA)"
 
 #: src/Widgets/Effects/Conditions/Ob_Conditions.php:621
 msgid "Both dates are inclusive and use the site timezone."
@@ -8572,7 +8572,7 @@ msgstr "Dans les étiquettes"
 
 #: src/Widgets/Effects/Display_Conditions.php:341
 msgid "Date (MM-DD-YYYY)"
-msgstr "Date (MM-DD-YYYY)"
+msgstr "Date (MM-JJ-AAAA)"
 
 #: src/Widgets/Effects/Display_Conditions.php:342
 #: src/Widgets/Site/Posts/Skins/Skin_Base.php:418
@@ -12045,7 +12045,7 @@ msgstr "Vous n’êtes pas autorisé à effectuer cette action."
 
 #: src/Widgets/Forms/Actions/Redirect.php:43
 msgid "Redirect to"
-msgstr ""
+msgstr "Rediriger vers"
 
 #: src/Widgets/Forms/Actions/Save_To_Database.php:57
 #: src/Widgets/Forms/Atomic/Collection_Controls.php:154
@@ -12193,7 +12193,7 @@ msgstr "Sélecteur de date"
 
 #: src/Widgets/Forms/Atomic/Field_Element.php:205
 msgid "AI agents"
-msgstr ""
+msgstr "Agents IA"
 
 #: src/Widgets/Forms/Atomic/File_Upload.php:54 src/Widgets/Forms/Form.php:161
 msgid "File upload"
@@ -12317,7 +12317,7 @@ msgstr ""
 #: src/Widgets/Forms/Atomic/Mailchimp_Controls.php:255
 #: src/Widgets/Forms/Atomic/Recaptcha_Score.php:279
 msgid "Set up"
-msgstr ""
+msgstr "Configurer"
 
 #: src/Widgets/Forms/Atomic/Mailchimp_Controls.php:278
 msgid "Add comma separated tags"
@@ -22028,7 +22028,7 @@ msgstr "La recherche a échoué. Veuillez réessayer."
 
 #: assets/js/frontend/display-conditions-editor.js:216
 msgid "Enter a valid date in MM-DD-YYYY format."
-msgstr "Saisissez une date valide au format MM-DD-YYYY."
+msgstr "Saisissez une date valide au format MM-JJ-AAAA."
 
 #: assets/js/frontend/display-conditions-editor.js:239
 msgid "OR"
