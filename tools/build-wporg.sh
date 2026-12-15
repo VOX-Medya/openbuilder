@@ -1,10 +1,13 @@
 #!/bin/sh
-# Builds the WordPress.org zip of the committed HEAD: .distignore plus the
-# GitHub-only pages (README.md and docs/), which WordPress.org does not need.
-# Usage: sh tools/build-wporg.sh [output folder, default ~/Desktop]
+# Builds a release zip of the committed HEAD without the .distignore entries.
+# Default: the WordPress.org zip, which also leaves out the GitHub-only pages
+# (README.md and docs/). With "github" as the second argument: the GitHub
+# release zip, which keeps them.
+# Usage: sh tools/build-wporg.sh [output folder, default ~/Desktop] [wporg|github]
 set -eu
 root=$(cd "$(dirname "$0")/.." && pwd)
 out=${1:-"$HOME/Desktop"}
+kind=${2:-wporg}
 version=$(sed -n "s/^ \* Version: *//p" "$root/openbuilder.php" | tr -d '[:space:]')
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
@@ -18,14 +21,14 @@ grep -v '^#' "$root/.distignore" | grep -v '^[[:space:]]*$' | while IFS= read -r
 		*) find . -name "$entry" -exec rm -rf {} + ;;
 	esac
 done
-rm -rf README.md docs
+[ "$kind" = github ] || rm -rf README.md docs
 
 stable=$(sed -n 's/^Stable tag: *//p' readme.txt | tr -d '[:space:]')
 [ "$stable" = "$version" ] || { echo "readme.txt Stable tag $stable is not the plugin version $version" >&2; exit 1; }
 
-zip_file="$out/openbuilder-$version-wporg.zip"
+if [ "$kind" = github ]; then zip_file="$out/openbuilder-$version.zip"; else zip_file="$out/openbuilder-$version-wporg.zip"; fi
 rm -f "$zip_file"
 cd "$work" && zip -qr -X "$zip_file" openbuilder
 size=$(wc -c < "$zip_file" | tr -d ' ')
 echo "$zip_file: $size bytes, $(unzip -l "$zip_file" | tail -1 | awk '{print $2}') files"
-[ "$size" -lt 10485760 ] || { echo "Over the 10 MB WordPress.org upload limit" >&2; exit 1; }
+[ "$kind" = github ] || [ "$size" -lt 10485760 ] || { echo "Over the 10 MB WordPress.org upload limit" >&2; exit 1; }
