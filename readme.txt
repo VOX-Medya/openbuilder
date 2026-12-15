@@ -141,7 +141,7 @@ Video widgets show YouTube thumbnails from `img.youtube.com` and play YouTube or
 1. Dashboard: status, theme templates, widget coverage and every feature with its switch.
 2. Theme Builder: headers, footers, singles, archives and more, each with its display conditions.
 3. Display conditions: choose where a template or popup appears.
-4. Form submissions: filters, bulk actions and CSV export.
+4. Form submissions: every entry from your forms, with date filters and search.
 5. Modules: switch off any feature group you do not use.
 6. The editor with OpenBuilder's widgets in the panel.
 
