@@ -43,6 +43,13 @@ class ViewContext {
 	public $pages;
 
 	/**
+	 * Languages of WPML or Polylang, cached per request.
+	 *
+	 * @var array|null
+	 */
+	private $languages = null;
+
+	/**
 	 * Constructor.
 	 *
 	 * @param Modules $modules Module registry.
@@ -373,6 +380,7 @@ class ViewContext {
 	 */
 	public function templates_by_type() {
 		$types  = array_keys( $this->document_types() );
+		$lang   = $this->current_language();
 		$posts  = get_posts(
 			array(
 				'post_type'      => 'elementor_library',
@@ -393,6 +401,9 @@ class ViewContext {
 		foreach ( $posts as $post ) {
 			// Drafts and private templates are listed only to users who may edit them: titles are content too.
 			if ( 'publish' !== $post->post_status && ! current_user_can( 'edit_post', $post->ID ) ) {
+				continue;
+			}
+			if ( ! $this->in_language( $post->ID, $lang ) ) {
 				continue;
 			}
 			$type              = get_post_meta( $post->ID, '_elementor_template_type', true );
@@ -423,14 +434,171 @@ class ViewContext {
 				),
 			)
 		);
+		$lang  = $this->current_language();
 		return array_values(
 			array_filter(
 				$posts,
-				function ( $post ) {
-					return current_user_can( 'delete_post', $post->ID );
+				function ( $post ) use ( $lang ) {
+					return current_user_can( 'delete_post', $post->ID ) && $this->in_language( $post->ID, $lang );
 				}
 			)
 		);
+	}
+
+	/**
+	 * Languages of WPML or Polylang: code => label (short), name. Empty on a one-language site.
+	 *
+	 * @return array<string, array{label:string,name:string}>
+	 */
+	public function languages() {
+		if ( null !== $this->languages ) {
+			return $this->languages;
+		}
+		$out  = array();
+		$wpml = apply_filters( 'wpml_active_languages', null, array( 'skip_missing' => 0 ) );
+		if ( is_array( $wpml ) && $wpml ) {
+			foreach ( $wpml as $code => $lang ) {
+				$out[ (string) $code ] = array(
+					'label' => strtoupper( strtok( (string) $code, '-_' ) ),
+					'name'  => isset( $lang['translated_name'] ) && '' !== $lang['translated_name'] ? (string) $lang['translated_name'] : (string) $code,
+				);
+			}
+		} elseif ( function_exists( 'pll_languages_list' ) ) {
+			foreach ( (array) pll_languages_list( array( 'fields' => '' ) ) as $lang ) {
+				if ( is_object( $lang ) && isset( $lang->slug ) ) {
+					$out[ (string) $lang->slug ] = array(
+						'label' => strtoupper( strtok( (string) $lang->slug, '-_' ) ),
+						'name'  => isset( $lang->name ) ? (string) $lang->name : (string) $lang->slug,
+					);
+				}
+			}
+		}
+		$this->languages = count( $out ) > 1 ? $out : array();
+		return $this->languages;
+	}
+
+	/**
+	 * Language the admin works in, as WPML's or Polylang's admin bar switcher sets it:
+	 * a code, 'all', or '' on a one-language site.
+	 *
+	 * @return string
+	 */
+	public function current_language() {
+		$languages = $this->languages();
+		if ( ! $languages ) {
+			return '';
+		}
+		$code = apply_filters( 'wpml_current_language', null );
+		if ( null === $code && function_exists( 'pll_current_language' ) ) {
+			$code = pll_current_language();
+		}
+		return ( is_string( $code ) && isset( $languages[ $code ] ) ) ? $code : 'all';
+	}
+
+	/**
+	 * Language code of a template, or '' when it has none.
+	 *
+	 * @param int $post_id Template ID.
+	 * @return string
+	 */
+	public function post_language( $post_id ) {
+		if ( ! $this->languages() ) {
+			return '';
+		}
+		$details = apply_filters( 'wpml_post_language_details', null, $post_id );
+		if ( is_array( $details ) && ! empty( $details['language_code'] ) ) {
+			return (string) $details['language_code'];
+		}
+		if ( function_exists( 'pll_get_post_language' ) ) {
+			return (string) pll_get_post_language( $post_id );
+		}
+		return '';
+	}
+
+	/**
+	 * Whether a template belongs in the list of a language. Templates without a language show everywhere.
+	 *
+	 * @param int    $post_id Template ID.
+	 * @param string $lang    Language code, 'all' or ''.
+	 * @return bool
+	 */
+	private function in_language( $post_id, $lang ) {
+		if ( '' === $lang || 'all' === $lang ) {
+			return true;
+		}
+		$own = $this->post_language( $post_id );
+		return '' === $own || $own === $lang;
+	}
+
+	/**
+	 * The other language versions of a template: code => template ID.
+	 *
+	 * @param int $post_id Template ID.
+	 * @return array<string,int>
+	 */
+	public function translations( $post_id ) {
+		if ( ! $this->languages() ) {
+			return array();
+		}
+		$out  = array();
+		$trid = apply_filters( 'wpml_element_trid', null, $post_id, 'post_elementor_library' );
+		if ( $trid ) {
+			foreach ( (array) apply_filters( 'wpml_get_element_translations', null, $trid, 'post_elementor_library' ) as $code => $row ) {
+				if ( is_object( $row ) && ! empty( $row->element_id ) ) {
+					$out[ (string) $code ] = (int) $row->element_id;
+				}
+			}
+		} elseif ( function_exists( 'pll_get_post_translations' ) ) {
+			$out = array_map( 'intval', (array) pll_get_post_translations( $post_id ) );
+		}
+		unset( $out[ $this->post_language( $post_id ) ] );
+		return $out;
+	}
+
+	/**
+	 * Templates per language for the language filter: code => count, plus 'all'.
+	 *
+	 * @return array<string,int>
+	 */
+	public function language_counts() {
+		$languages = $this->languages();
+		if ( ! $languages ) {
+			return array();
+		}
+		$counts        = array_fill_keys( array_keys( $languages ), 0 );
+		$posts         = get_posts(
+			array(
+				'post_type'      => 'elementor_library',
+				'post_status'    => array( 'publish', 'draft', 'private' ),
+				'posts_per_page' => 200,
+				'fields'         => 'ids',
+				'meta_query'     => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_query_meta_query
+					array(
+						'key'     => '_elementor_template_type',
+						'value'   => array_keys( $this->document_types() ),
+						'compare' => 'IN',
+					),
+				),
+			)
+		);
+		$counts['all'] = count( $posts );
+		foreach ( $posts as $id ) {
+			$code = $this->post_language( $id );
+			if ( isset( $counts[ $code ] ) ) {
+				++$counts[ $code ];
+			}
+		}
+		return $counts;
+	}
+
+	/**
+	 * Theme Builder link that switches the admin language (WPML and Polylang both read ?lang=).
+	 *
+	 * @param string $code Language code or 'all'.
+	 * @return string
+	 */
+	public function language_url( $code ) {
+		return $this->url( 'openbuilder-theme-builder', array( 'lang' => $code ) );
 	}
 
 	/**

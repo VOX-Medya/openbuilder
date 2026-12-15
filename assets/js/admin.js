@@ -285,6 +285,13 @@
 		show( tab.dataset.tbFilter );
 	} );
 	show( window.location.hash.slice( 1 ) || 'all' );
+	// Switching the language keeps the selected type tab.
+	document.addEventListener( 'click', ( event ) => {
+		const link = event.target.closest( 'a[data-ob-lang]' );
+		if ( link && window.location.hash ) {
+			link.href = link.href.split( '#' )[ 0 ] + window.location.hash;
+		}
+	} );
 }() );
 
 /* Theme Builder: "Add new template" in two steps, first the type, then the name. */

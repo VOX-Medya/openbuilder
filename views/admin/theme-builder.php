@@ -29,6 +29,8 @@ $ob_tabs    = $ob->template_tabs();
 $ob_choices = $ob->new_template_choices();
 $ob_trashed = $ob->trashed_templates();
 $ob_notice  = $ob->trash_notice();
+$ob_langs   = $ob->languages();
+$ob_lang    = $ob->current_language();
 ?>
 <main class="ob-page">
 	<?php if ( $ob_notice ) : ?>
@@ -63,6 +65,17 @@ $ob_notice  = $ob->trash_notice();
 		<?php endif; ?>
 	</nav>
 
+	<?php if ( $ob_langs ) : ?>
+		<?php $ob_lang_counts = $ob->language_counts(); ?>
+		<nav class="ob-tb-langs" aria-label="<?php esc_attr_e( 'Template languages', 'openbuilder' ); ?>">
+			<?php $ob->icon( 'globe', 'ob-tb-langs__icon', 16 ); ?>
+			<a class="ob-tb-langs__item<?php echo 'all' === $ob_lang ? ' is-active' : ''; ?>" href="<?php echo esc_url( $ob->language_url( 'all' ) ); ?>" data-ob-lang<?php echo 'all' === $ob_lang ? ' aria-current="true"' : ''; ?>><?php esc_html_e( 'All languages', 'openbuilder' ); ?> <span class="ob-count"><?php echo esc_html( number_format_i18n( $ob_lang_counts['all'] ) ); ?></span></a>
+			<?php foreach ( $ob_langs as $ob_code => $ob_language ) : ?>
+				<a class="ob-tb-langs__item<?php echo $ob_code === $ob_lang ? ' is-active' : ''; ?>" href="<?php echo esc_url( $ob->language_url( $ob_code ) ); ?>" title="<?php echo esc_attr( $ob_language['name'] ); ?>" data-ob-lang<?php echo $ob_code === $ob_lang ? ' aria-current="true"' : ''; ?>><?php echo esc_html( $ob_language['label'] ); ?> <span class="ob-count"><?php echo esc_html( number_format_i18n( $ob_lang_counts[ $ob_code ] ) ); ?></span></a>
+			<?php endforeach; ?>
+		</nav>
+	<?php endif; ?>
+
 	<div class="ob-tb">
 		<?php foreach ( $ob_visible as $ob_type => $ob_count ) : ?>
 			<?php
@@ -89,6 +102,29 @@ $ob_notice  = $ob->trash_notice();
 										<strong><?php echo esc_html( get_the_title( $ob_post ) ? get_the_title( $ob_post ) : __( '(no title)', 'openbuilder' ) ); ?></strong>
 										<?php if ( 'publish' !== $ob_post->post_status ) : ?>
 											<span class="ob-pill ob-pill--lemon"><?php echo esc_html( get_post_status_object( $ob_post->post_status )->label ); ?></span>
+										<?php endif; ?>
+										<?php
+										$ob_own = $ob_langs ? $ob->post_language( $ob_post->ID ) : '';
+										if ( isset( $ob_langs[ $ob_own ] ) ) :
+											?>
+											<span class="ob-lang" title="<?php echo esc_attr( $ob_langs[ $ob_own ]['name'] ); ?>"><?php echo esc_html( $ob_langs[ $ob_own ]['label'] ); ?></span>
+											<?php
+											$ob_translations = $ob->translations( $ob_post->ID );
+											?>
+											<span class="ob-lang-others">
+												<?php
+												foreach ( $ob_langs as $ob_code => $ob_language ) :
+													if ( $ob_code === $ob_own ) {
+														continue;
+													}
+													?>
+													<?php if ( isset( $ob_translations[ $ob_code ] ) && current_user_can( 'edit_post', $ob_translations[ $ob_code ] ) ) : ?>
+														<a class="ob-lang ob-lang--link" href="<?php echo esc_url( $ob->edit_url( $ob_translations[ $ob_code ] ) ); ?>" title="<?php echo esc_attr( sprintf( /* translators: %s: language name */ __( 'Edit the %s version', 'openbuilder' ), $ob_language['name'] ) ); ?>"><?php echo esc_html( $ob_language['label'] ); ?></a>
+													<?php else : ?>
+														<span class="ob-lang ob-lang--missing" title="<?php echo esc_attr( sprintf( /* translators: %s: language name */ __( 'No %s version yet', 'openbuilder' ), $ob_language['name'] ) ); ?>"><?php echo esc_html( $ob_language['label'] ); ?></span>
+													<?php endif; ?>
+												<?php endforeach; ?>
+											</span>
 										<?php endif; ?>
 									</div>
 									<ul class="ob-chips" data-chips>
