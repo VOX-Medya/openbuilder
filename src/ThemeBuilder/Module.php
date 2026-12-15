@@ -291,7 +291,7 @@ class Module {
 			if ( apply_filters( 'openbuilder/admin/is_screen', false ) ) {
 				$saved = array_filter( (array) get_post_meta( $post_id, '_elementor_conditions', true ), 'strlen' );
 				if ( ! $saved ) {
-					echo '<span class="ob-chip ob-chip--none">' . esc_html__( 'None', 'openbuilder' ) . '</span>';
+					echo '<span class="ob-chip ob-chip--hidden">' . esc_html__( 'None', 'openbuilder' ) . '</span>';
 					return;
 				}
 				echo '<ul class="ob-chips ob-chips--cell">';

@@ -57,3 +57,4 @@ block              square
 flexbox            columns-3
 grid               grid-3x3
 restore            undo-2
+hidden             eye-off

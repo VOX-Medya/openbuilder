@@ -93,7 +93,7 @@ $ob_notice  = $ob->trash_notice();
 									</div>
 									<ul class="ob-chips" data-chips>
 										<?php if ( empty( $ob_chips ) ) : ?>
-											<li class="ob-chip ob-chip--none"><?php esc_html_e( 'Not shown anywhere yet', 'openbuilder' ); ?></li>
+											<li class="ob-chip ob-chip--hidden"><?php $ob->icon( 'hidden', '', 14 ); ?><span><?php esc_html_e( 'Not shown anywhere yet', 'openbuilder' ); ?></span></li>
 										<?php endif; ?>
 										<?php foreach ( $ob_chips as $ob_chip ) : ?>
 											<li class="ob-chip ob-chip--<?php echo esc_attr( $ob_chip['type'] ); ?>">
@@ -138,7 +138,7 @@ $ob_notice  = $ob->trash_notice();
 							<div class="ob-template__main">
 								<div class="ob-template__title"><strong><?php echo esc_html( $ob_title ); ?></strong></div>
 								<ul class="ob-chips">
-									<li class="ob-chip ob-chip--none"><?php echo esc_html( isset( $ob_tabs[ $ob_type ] ) ? $ob_tabs[ $ob_type ][0] : $ob_type ); ?></li>
+									<li class="ob-chip ob-chip--type"><?php echo esc_html( isset( $ob_tabs[ $ob_type ] ) ? $ob_tabs[ $ob_type ][0] : $ob_type ); ?></li>
 								</ul>
 							</div>
 							<div class="ob-template__actions">

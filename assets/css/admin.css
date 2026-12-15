@@ -128,6 +128,8 @@ a.ob-tb-tabs__tab:focus { border-radius: 999px; box-shadow: none; }
 .ob-chip--exclude { background: var(--ob-rose); color: var(--ob-rose-ink); }
 .ob-chip--pending { background: var(--ob-lemon); color: var(--ob-lemon-ink); }
 .ob-chip--none { background: var(--ob-bg); color: var(--ob-muted); }
+.ob-chip--hidden { background: var(--ob-rose); color: var(--ob-rose-ink); }
+.ob-chip--type { background: var(--ob-lavender); color: var(--ob-lavender-ink); }
 
 /* Buttons */
 .ob-button {
