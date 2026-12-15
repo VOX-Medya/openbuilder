@@ -5,8 +5,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OpenBuilder 0.9.0\n"
 "Report-Msgid-Bugs-To: https://github.com/VOX-Medya/openbuilder/issues\n"
-"POT-Creation-Date: 2026-12-14T21:13:49+00:00\n"
-"PO-Revision-Date: 2026-12-15T00:22:30+00:00\n"
+"POT-Creation-Date: 2026-12-15T01:05:27+00:00\n"
+"PO-Revision-Date: 2026-12-15T01:05:30+00:00\n"
 "Last-Translator: Machine-assisted translation\n"
 "Language-Team: German\n"
 "Language: de_DE\n"
@@ -1866,6 +1866,22 @@ msgstr "Dies ist der erste Slide"
 #: src/Support/Frontend.php:72
 msgid "This is the last slide"
 msgstr "Dies ist der letzte Slide"
+
+#: src/Support/Updater.php:161
+msgid ""
+"The OpenBuilder update package is not the one the update server lists, so it "
+"was not installed."
+msgstr ""
+"Dieses OpenBuilder-Update-Paket ist nicht das vom Update-Server angegebene "
+"und wurde daher nicht installiert."
+
+#: src/Support/Updater.php:172
+msgid ""
+"The OpenBuilder update package failed its checksum test and was not "
+"installed."
+msgstr ""
+"Das OpenBuilder-Update-Paket hat die Prüfsummenprüfung nicht bestanden und "
+"wurde nicht installiert."
 
 #: src/ThemeBuilder/Conditions/Any_Child_Of.php:30
 msgid "Any Child Of"
