@@ -80,8 +80,8 @@ Hiçbir şey dönüştürülmediği için istediğiniz zaman geri dönebilirsini
 
 ## Diller
 
-- İngilizce (kaynak) ve Türkçe (tam, 3.991 metin).
-- Almanca, İspanyolca ve Fransızca: OpenBuilder'a özgü metinler (3.623) makine
+- İngilizce (kaynak) ve Türkçe (tam, 4.173 metin).
+- Almanca, İspanyolca ve Fransızca: OpenBuilder'a özgü metinler (3.805) makine
   destekli çevrildi; henüz ana dili bu dil olan biri tarafından gözden
   geçirilmedi. Elementor ile ortak etiketler Elementor'un dil paketinden gelir.
 - Diğer bütün dillerde ortak etiketler Elementor'un dil paketinden alınır.

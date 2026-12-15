@@ -83,8 +83,8 @@ Der Weg zurück ist jederzeit möglich, weil nichts umgewandelt wird.
 
 ## Sprachen
 
-- Englisch (Ausgangssprache) und Türkisch (vollständig, 3.991 Texte).
-- Deutsch, Spanisch und Französisch: Die OpenBuilder-eigenen Texte (3.623) sind
+- Englisch (Ausgangssprache) und Türkisch (vollständig, 4.173 Texte).
+- Deutsch, Spanisch und Französisch: Die OpenBuilder-eigenen Texte (3.805) sind
   maschinengestützt übersetzt und noch von keinem Muttersprachler geprüft.
   Beschriftungen, die OpenBuilder mit Elementor teilt, kommen aus dem
   Sprachpaket von Elementor.
