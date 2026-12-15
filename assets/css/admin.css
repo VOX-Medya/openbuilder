@@ -68,6 +68,13 @@
 .ob-button:focus-visible, .ob-icon-button:focus-visible, .ob-actions a:focus-visible {
 	outline: 2px solid var(--ob-primary); outline-offset: 2px; box-shadow: none;
 }
+/* WordPress core gives every focused link a 2px corner, a blue ring and a dark blue colour (a:focus).
+   Links drawn as buttons and tabs keep their own shape and colour; keyboard focus shows the outline above. */
+a.ob-button:focus, .ob-actions a:focus { border-radius: var(--ob-radius-sm); box-shadow: none; }
+a.ob-button--ghost:focus, a.ob-button--soft:focus { color: var(--ob-lavender-ink); }
+.ob-actions a:focus { color: var(--ob-text); }
+a.ob-tb-tabs__tab:focus { border-radius: 999px; box-shadow: none; }
+.ob-tb-tabs__tab:focus-visible { outline: 2px solid var(--ob-primary); outline-offset: 2px; }
 
 /* Page */
 .ob-page { box-sizing: border-box; width: 100%; max-width: none; margin: 0; padding: 24px var(--ob-pad) 40px; display: grid; gap: 24px; align-content: start; }
