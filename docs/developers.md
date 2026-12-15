@@ -29,6 +29,7 @@ Filters:
 | `openbuilder/kit/include_templates` | Whether to add theme templates when a kit request omits them; arguments: boolean (default true), context (`export` or `import`), kit process. Explicit customization exclusions still apply. |
 | `openbuilder/forms/atomic/validation_error` | Extra atomic form validation after built-in checks; arguments: error (default null), sanitized values by posted ID, saved field elements by element ID. Return a non-empty string to stop submission. |
 | `openbuilder/admin/is_screen` | Whether the current admin screen belongs to OpenBuilder; boolean input, default false at the call site |
+| `openbuilder/donate_url` | Address of the "Support the project" links on the Plugins screen and in the footer of OpenBuilder's screens (default `OPENBUILDER_DONATE_URL`, https://mehmetaksoy.dev/). Only `https://` addresses are used; return an empty string to hide the links. |
 | `openbuilder/admin/page_header` | Header title, description and actions; arguments: header array, navigation screen ID. Add/edit screens replace the actions with a link back to the list afterwards. |
 | `openbuilder/compat/enabled` | Switch the compatibility layer on or off |
 | `openbuilder/modules`, `openbuilder/modules/statuses` | The module list and its switches |
