@@ -107,7 +107,12 @@ $ob_lang    = $ob->current_language();
 										$ob_own = $ob_langs ? $ob->post_language( $ob_post->ID ) : '';
 										if ( isset( $ob_langs[ $ob_own ] ) ) :
 											?>
-											<span class="ob-lang" title="<?php echo esc_attr( $ob_langs[ $ob_own ]['name'] ); ?>"><?php echo esc_html( $ob_langs[ $ob_own ]['label'] ); ?></span>
+											<span class="ob-lang ob-lang--own" title="<?php echo esc_attr( $ob_langs[ $ob_own ]['name'] ); ?>">
+												<?php if ( $ob_langs[ $ob_own ]['flag'] ) : ?>
+													<img class="ob-lang__flag" src="<?php echo esc_url( $ob_langs[ $ob_own ]['flag'] ); ?>" alt="" width="16" height="12">
+												<?php endif; ?>
+												<?php echo esc_html( $ob_langs[ $ob_own ]['label'] ); ?>
+											</span>
 											<?php
 											$ob_translations = $ob->translations( $ob_post->ID );
 											?>
@@ -118,10 +123,23 @@ $ob_lang    = $ob->current_language();
 														continue;
 													}
 													?>
-													<?php if ( isset( $ob_translations[ $ob_code ] ) && current_user_can( 'edit_post', $ob_translations[ $ob_code ] ) ) : ?>
-														<a class="ob-lang ob-lang--link" href="<?php echo esc_url( $ob->edit_url( $ob_translations[ $ob_code ] ) ); ?>" title="<?php echo esc_attr( sprintf( /* translators: %s: language name */ __( 'Edit the %s version', 'openbuilder' ), $ob_language['name'] ) ); ?>"><?php echo esc_html( $ob_language['label'] ); ?></a>
+													<?php
+													$ob_flag = $ob_language['flag'] ? '<img class="ob-lang__flag" src="' . esc_url( $ob_language['flag'] ) . '" alt="" width="16" height="12">' : '';
+													if ( isset( $ob_translations[ $ob_code ] ) ) :
+														$ob_tr_label = sprintf( /* translators: %s: language name */ __( '%s version exists', 'openbuilder' ), $ob_language['name'] );
+														?>
+														<?php if ( current_user_can( 'edit_post', $ob_translations[ $ob_code ] ) ) : ?>
+															<a class="ob-lang ob-lang--has" href="<?php echo esc_url( $ob->edit_url( $ob_translations[ $ob_code ] ) ); ?>" title="<?php echo esc_attr( $ob_tr_label . ' · ' . sprintf( /* translators: %s: language name */ __( 'Edit the %s version', 'openbuilder' ), $ob_language['name'] ) ); ?>"><?php echo $ob_flag; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Built from esc_url() above. ?><?php echo esc_html( $ob_language['label'] ); ?><?php $ob->icon( 'edit', 'ob-lang__state', 12 ); ?><span class="screen-reader-text"><?php echo esc_html( $ob_tr_label ); ?></span></a>
+														<?php else : ?>
+															<span class="ob-lang ob-lang--has" title="<?php echo esc_attr( $ob_tr_label ); ?>"><?php echo $ob_flag; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Built from esc_url() above. ?><?php echo esc_html( $ob_language['label'] ); ?><?php $ob->icon( 'edit', 'ob-lang__state', 12 ); ?><span class="screen-reader-text"><?php echo esc_html( $ob_tr_label ); ?></span></span>
+														<?php endif; ?>
 													<?php else : ?>
-														<span class="ob-lang ob-lang--missing" title="<?php echo esc_attr( sprintf( /* translators: %s: language name */ __( 'No %s version yet', 'openbuilder' ), $ob_language['name'] ) ); ?>"><?php echo esc_html( $ob_language['label'] ); ?></span>
+														<?php $ob_tr_label = sprintf( /* translators: %s: language name */ __( 'No %s version yet', 'openbuilder' ), $ob_language['name'] ); ?>
+														<?php if ( \OpenBuilder\Admin\Template_Translation::can( $ob_post->ID ) ) : ?>
+															<a class="ob-lang ob-lang--missing" href="<?php echo esc_url( \OpenBuilder\Admin\Template_Translation::url( $ob_post->ID, $ob_code ) ); ?>" title="<?php echo esc_attr( $ob_tr_label . ' · ' . sprintf( /* translators: %s: language name */ __( 'Create the %s version', 'openbuilder' ), $ob_language['name'] ) ); ?>"><?php echo $ob_flag; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Built from esc_url() above. ?><?php echo esc_html( $ob_language['label'] ); ?><?php $ob->icon( 'add', 'ob-lang__state', 12 ); ?><span class="screen-reader-text"><?php echo esc_html( $ob_tr_label ); ?></span></a>
+														<?php else : ?>
+															<span class="ob-lang ob-lang--missing" title="<?php echo esc_attr( $ob_tr_label ); ?>"><?php echo $ob_flag; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Built from esc_url() above. ?><?php echo esc_html( $ob_language['label'] ); ?><span class="screen-reader-text"><?php echo esc_html( $ob_tr_label ); ?></span></span>
+														<?php endif; ?>
 													<?php endif; ?>
 												<?php endforeach; ?>
 											</span>

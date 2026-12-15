@@ -4,8 +4,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OpenBuilder 1.0.0\n"
 "Report-Msgid-Bugs-To: https://github.com/VOX-Medya/openbuilder/issues\n"
-"POT-Creation-Date: 2026-12-15T06:24:43+00:00\n"
-"PO-Revision-Date: 2026-12-15T06:24:46+00:00\n"
+"POT-Creation-Date: 2026-12-15T06:32:40+00:00\n"
+"PO-Revision-Date: 2026-12-15T06:32:43+00:00\n"
 "Last-Translator: OpenBuilder contributors\n"
 "Language-Team: Turkish\n"
 "Language: tr_TR\n"
@@ -16,7 +16,7 @@ msgstr ""
 "X-Domain: openbuilder\n"
 
 #. Plugin Name of the plugin
-#: openbuilder.php:3 src/Admin/Admin.php:101 src/Admin/Admin.php:102
+#: openbuilder.php:3 src/Admin/Admin.php:102 src/Admin/Admin.php:103
 #: src/Support/Categories.php:33 src/Widgets/Library/Source.php:38
 msgid "OpenBuilder"
 msgstr "OpenBuilder"
@@ -41,45 +41,45 @@ msgstr "Mehmet Aksoy"
 msgid "https://mehmetaksoy.dev/"
 msgstr "https://mehmetaksoy.dev/"
 
-#: src/Admin/Admin.php:83 src/Admin/Admin.php:375 src/Admin/ViewContext.php:127
+#: src/Admin/Admin.php:84 src/Admin/Admin.php:376 src/Admin/ViewContext.php:127
 #: src/Widgets/Woo/controls/woocommerce-my-account.php:115
 #: src/Widgets/Woo/controls/woocommerce-my-account.php:116
 msgid "Dashboard"
 msgstr "Pano"
 
-#: src/Admin/Admin.php:87 src/Admin/ViewContext.php:139 src/Modules.php:42
+#: src/Admin/Admin.php:88 src/Admin/ViewContext.php:139 src/Modules.php:42
 msgid "Theme Builder"
 msgstr "Tema Oluşturucu"
 
-#: src/Admin/Admin.php:90 src/Admin/ViewContext.php:222
+#: src/Admin/Admin.php:91 src/Admin/ViewContext.php:222
 msgid "Modules"
 msgstr "Modüller"
 
-#: src/Admin/Admin.php:91 src/Admin/ViewContext.php:232
+#: src/Admin/Admin.php:92 src/Admin/ViewContext.php:232
 msgid "Migration"
 msgstr "Geçiş"
 
-#: src/Admin/Admin.php:234 src/Admin/Admin.php:235
+#: src/Admin/Admin.php:235 src/Admin/Admin.php:236
 #: src/Admin/ViewContext.php:187 src/Widgets/Assets/Fonts.php:356
 #: src/Widgets/Assets/Manager.php:56 src/Widgets/Assets/Manager.php:100
 msgid "Custom Fonts"
 msgstr "Özel Yazı Tipleri"
 
-#: src/Admin/Admin.php:244 src/Admin/Admin.php:245
+#: src/Admin/Admin.php:245 src/Admin/Admin.php:246
 #: src/Admin/ViewContext.php:199 src/Widgets/Assets/Manager.php:57
 #: src/Widgets/Assets/Manager.php:101
 msgid "Custom Icons"
 msgstr "Özel Simgeler"
 
-#: src/Admin/Admin.php:275 src/Admin/ViewContext.php:175
+#: src/Admin/Admin.php:276 src/Admin/ViewContext.php:175
 msgid "Form Submissions"
 msgstr "Form Kayıtları"
 
-#: src/Admin/Admin.php:614
+#: src/Admin/Admin.php:615
 msgid "No snippets yet"
 msgstr "Henüz kod parçası yok"
 
-#: src/Admin/Admin.php:614
+#: src/Admin/Admin.php:615
 msgid ""
 "Custom code adds scripts and styles to the head or body of your pages, on "
 "the pages you choose."
@@ -87,15 +87,15 @@ msgstr ""
 "Özel kod, seçtiğiniz sayfalarda sayfalarınızın head ya da body bölümüne "
 "betik ve stil ekler."
 
-#: src/Admin/Admin.php:614 src/Widgets/Effects/Custom_Code.php:109
+#: src/Admin/Admin.php:615 src/Widgets/Effects/Custom_Code.php:109
 msgid "Add snippet"
 msgstr "Kod parçası ekle"
 
-#: src/Admin/Admin.php:615
+#: src/Admin/Admin.php:616
 msgid "No custom fonts yet"
 msgstr "Henüz özel yazı tipi yok"
 
-#: src/Admin/Admin.php:615
+#: src/Admin/Admin.php:616
 msgid ""
 "Upload your own font files and pick them in the editor next to the built-in "
 "fonts."
@@ -103,29 +103,29 @@ msgstr ""
 "Kendi yazı tipi dosyalarınızı yükleyin ve düzenleyicide yerleşik yazı "
 "tiplerinin yanından seçin."
 
-#: src/Admin/Admin.php:615
+#: src/Admin/Admin.php:616
 msgid "Add a font"
 msgstr "Yazı tipi ekle"
 
-#: src/Admin/Admin.php:616
+#: src/Admin/Admin.php:617
 msgid "No icon sets yet"
 msgstr "Henüz simge seti yok"
 
-#: src/Admin/Admin.php:616
+#: src/Admin/Admin.php:617
 msgid "Upload an icon set to use it in icon widgets, buttons and lists."
 msgstr ""
 "Simge bileşenlerinde, düğmelerde ve listelerde kullanmak için bir simge seti "
 "yükleyin."
 
-#: src/Admin/Admin.php:616
+#: src/Admin/Admin.php:617
 msgid "Add an icon set"
 msgstr "Simge seti ekle"
 
-#: src/Admin/Admin.php:617
+#: src/Admin/Admin.php:618
 msgid "No popups yet"
 msgstr "Henüz açılır pencere yok"
 
-#: src/Admin/Admin.php:617
+#: src/Admin/Admin.php:618
 msgid ""
 "Popups show a message, a form or an offer when a visitor does something on "
 "your pages."
@@ -133,51 +133,51 @@ msgstr ""
 "Açılır pencereler, bir ziyaretçi sayfalarınızda bir şey yaptığında bir "
 "ileti, form ya da teklif gösterir."
 
-#: src/Admin/Admin.php:617 src/Admin/Admin.php:774
+#: src/Admin/Admin.php:618 src/Admin/Admin.php:775
 msgid "Add popup"
 msgstr "Açılır pencere ekle"
 
-#: src/Admin/Admin.php:632
+#: src/Admin/Admin.php:633
 msgid "Thank you for building with OpenBuilder."
 msgstr "OpenBuilder ile oluşturduğunuz için teşekkür ederiz."
 
-#: src/Admin/Admin.php:641 src/Admin/Admin.php:675
+#: src/Admin/Admin.php:642 src/Admin/Admin.php:676
 msgid "Support the project"
 msgstr "Projeye destek olun"
 
-#: src/Admin/Admin.php:733
+#: src/Admin/Admin.php:734
 msgid "Open the Theme Builder"
 msgstr "Tema Oluşturucu'yu aç"
 
-#: src/Admin/Admin.php:743
+#: src/Admin/Admin.php:744
 msgid "Add new template"
 msgstr "Yeni şablon ekle"
 
-#: src/Admin/Admin.php:753
+#: src/Admin/Admin.php:754
 msgid "Scan again"
 msgstr "Yeniden tara"
 
-#: src/Admin/Admin.php:753 views/admin/migration.php:23
+#: src/Admin/Admin.php:754 views/admin/migration.php:23
 msgid "Scan my site"
 msgstr "Sitemi tara"
 
-#: src/Admin/Admin.php:760 src/Admin/ViewContext.php:216
+#: src/Admin/Admin.php:761 src/Admin/ViewContext.php:216
 msgid "Connect your font projects and icon kits."
 msgstr "Yazı tipi projelerinizi ve simge setlerinizi bağlayın."
 
-#: src/Admin/Admin.php:762
+#: src/Admin/Admin.php:763
 msgid "Save changes"
 msgstr "Değişiklikleri kaydet"
 
-#: src/Admin/Admin.php:799
+#: src/Admin/Admin.php:800
 msgid "Back to the list"
 msgstr "Listeye dön"
 
-#: src/Admin/Admin.php:819 views/admin/theme-builder.php:90
+#: src/Admin/Admin.php:820 views/admin/theme-builder.php:90
 msgid "Add new"
 msgstr "Yeni ekle"
 
-#: src/Admin/Admin.php:946 src/Widgets/Forms/Submissions/Admin_Page.php:276
+#: src/Admin/Admin.php:947 src/Widgets/Forms/Submissions/Admin_Page.php:276
 msgid "You do not have permission to view this page."
 msgstr "Bu sayfayı görüntüleme izniniz yok."
 
@@ -233,6 +233,21 @@ msgstr ""
 msgid "Don’t show again"
 msgstr "Bir daha gösterme"
 
+#: src/Admin/Template_Translation.php:83
+#: src/Widgets/Forms/Submissions/Admin_Page.php:188
+#: src/Widgets/Forms/Submissions/Admin_Page.php:230
+#: src/Widgets/Forms/Submissions/Admin_Page.php:245
+msgid "You do not have permission to do this."
+msgstr "Bunu yapma izniniz yok."
+
+#: src/Admin/Template_Translation.php:89
+msgid "This language cannot be used here."
+msgstr "Bu dil burada kullanılamaz."
+
+#: src/Admin/Template_Translation.php:99
+msgid "The translation could not be created."
+msgstr "Çeviri oluşturulamadı."
+
 #: src/Admin/ViewContext.php:132
 msgid "Status, shortcuts and every OpenBuilder feature in one place."
 msgstr "Durum, kısayollar ve tüm OpenBuilder özellikleri tek yerde."
@@ -242,7 +257,7 @@ msgid "Headers, footers, single and archive templates with display conditions."
 msgstr ""
 "Görüntüleme koşullarıyla üst kısım, alt kısım, tekil ve arşiv şablonları."
 
-#: src/Admin/ViewContext.php:151 src/Admin/ViewContext.php:685
+#: src/Admin/ViewContext.php:151 src/Admin/ViewContext.php:687
 #: src/Modules.php:91 src/Widgets/Popups/Document.php:75
 #: src/Widgets/Popups/Menu_Item.php:51 src/Widgets/Popups/Module.php:556
 #: src/Widgets/Popups/Module.php:570 src/Widgets/Popups/Module.php:571
@@ -348,19 +363,19 @@ msgstr ""
 "OpenBuilder, ücretsiz Elementor eklentisinin üzerinde çalışır. Başlamak için "
 "Elementor'u kurup etkinleştirin."
 
-#: src/Admin/ViewContext.php:646
+#: src/Admin/ViewContext.php:648
 msgid "The template was moved to the trash. It is no longer shown on the site."
 msgstr "Şablon çöp kutusuna taşındı. Artık sitede gösterilmiyor."
 
-#: src/Admin/ViewContext.php:652
+#: src/Admin/ViewContext.php:654
 msgid "The template was restored from the trash."
 msgstr "Şablon çöp kutusundan geri alındı."
 
-#: src/Admin/ViewContext.php:658
+#: src/Admin/ViewContext.php:660
 msgid "The template was deleted permanently."
 msgstr "Şablon kalıcı olarak silindi."
 
-#: src/Admin/ViewContext.php:673 src/ThemeBuilder/Documents/Header.php:40
+#: src/Admin/ViewContext.php:675 src/ThemeBuilder/Documents/Header.php:40
 #: src/ThemeBuilder/LocationsManager.php:196
 #: src/Widgets/Creative/controls/price-table.php:16
 #: src/Widgets/Creative/controls/price-table.php:323
@@ -369,7 +384,7 @@ msgstr "Şablon kalıcı olarak silindi."
 msgid "Header"
 msgstr "Üst Kısım"
 
-#: src/Admin/ViewContext.php:674 src/ThemeBuilder/Documents/Footer.php:39
+#: src/Admin/ViewContext.php:676 src/ThemeBuilder/Documents/Footer.php:39
 #: src/ThemeBuilder/LocationsManager.php:202
 #: src/Widgets/Creative/controls/price-table.php:224
 #: src/Widgets/Creative/controls/price-table.php:954
@@ -377,15 +392,15 @@ msgstr "Üst Kısım"
 msgid "Footer"
 msgstr "Alt Kısım"
 
-#: src/Admin/ViewContext.php:675 src/ThemeBuilder/Documents/Single_Post.php:30
+#: src/Admin/ViewContext.php:677 src/ThemeBuilder/Documents/Single_Post.php:30
 msgid "Single Post"
 msgstr "Tekil Yazı"
 
-#: src/Admin/ViewContext.php:676 src/ThemeBuilder/Documents/Single_Page.php:30
+#: src/Admin/ViewContext.php:678 src/ThemeBuilder/Documents/Single_Page.php:30
 msgid "Single Page"
 msgstr "Tekil Sayfa"
 
-#: src/Admin/ViewContext.php:677 src/Support/Categories.php:35
+#: src/Admin/ViewContext.php:679 src/Support/Categories.php:35
 #: src/ThemeBuilder/Documents/Single.php:30
 #: src/ThemeBuilder/Documents/Single_Base.php:37
 #: src/ThemeBuilder/Documents/Single_Base.php:110
@@ -395,11 +410,11 @@ msgstr "Tekil Sayfa"
 msgid "Single"
 msgstr "Tekil"
 
-#: src/Admin/ViewContext.php:678 src/Widgets/Woo/Documents/Product.php:46
+#: src/Admin/ViewContext.php:680 src/Widgets/Woo/Documents/Product.php:46
 msgid "Single Product"
 msgstr "Tekil Ürün"
 
-#: src/Admin/ViewContext.php:679
+#: src/Admin/ViewContext.php:681
 #: src/Compat/Pro/DisplayConditions/Conditions_Manager.php:111
 #: src/DynamicTags/Module.php:90 src/Support/Categories.php:36
 #: src/ThemeBuilder/Documents/Archive.php:42
@@ -415,12 +430,12 @@ msgstr "Tekil Ürün"
 msgid "Archive"
 msgstr "Arşiv"
 
-#: src/Admin/ViewContext.php:680
+#: src/Admin/ViewContext.php:682
 #: src/Widgets/Woo/Documents/Product_Archive.php:42
 msgid "Products Archive"
 msgstr "Ürün Arşivi"
 
-#: src/Admin/ViewContext.php:681 src/ThemeBuilder/Conditions/Search.php:44
+#: src/Admin/ViewContext.php:683 src/ThemeBuilder/Conditions/Search.php:44
 #: src/ThemeBuilder/Documents/Archive.php:92
 #: src/ThemeBuilder/Documents/Search_Results.php:30
 #: src/ThemeBuilder/Documents/Search_Results.php:37
@@ -430,12 +445,12 @@ msgstr "Ürün Arşivi"
 msgid "Search Results"
 msgstr "Arama Sonuçları"
 
-#: src/Admin/ViewContext.php:682 src/ThemeBuilder/Documents/Error_404.php:30
+#: src/Admin/ViewContext.php:684 src/ThemeBuilder/Documents/Error_404.php:30
 #: src/ThemeBuilder/Documents/Error_404.php:37
 msgid "Error 404"
 msgstr "404 Hatası"
 
-#: src/Admin/ViewContext.php:683 src/ThemeBuilder/Documents/Section.php:49
+#: src/Admin/ViewContext.php:685 src/ThemeBuilder/Documents/Section.php:49
 #: src/Widgets/Extras/controls/lottie.php:333
 #: src/Widgets/Extras/controls/video-playlist.php:79
 #: src/Widgets/Loop/controls/off-canvas.php:273
@@ -443,104 +458,104 @@ msgstr "404 Hatası"
 msgid "Section"
 msgstr "Bölüm"
 
-#: src/Admin/ViewContext.php:684 src/Widgets/Loop/Loop_Document.php:57
+#: src/Admin/ViewContext.php:686 src/Widgets/Loop/Loop_Document.php:57
 msgid "Loop Items"
 msgstr "Döngü Öğeleri"
 
-#: src/Admin/ViewContext.php:820
+#: src/Admin/ViewContext.php:822
 msgid "A reusable block built with the editor's new elements."
 msgstr ""
 "Düzenleyicinin yeni öğeleriyle oluşturulan yeniden kullanılabilir blok."
 
-#: src/Admin/ViewContext.php:822
+#: src/Admin/ViewContext.php:824
 msgid "The top of every page: logo, menu and search."
 msgstr "Her sayfanın üst kısmı: logo, menü ve arama."
 
-#: src/Admin/ViewContext.php:823
+#: src/Admin/ViewContext.php:825
 msgid "The bottom of every page: links, contact details and copyright."
 msgstr ""
 "Her sayfanın alt kısmı: bağlantılar, iletişim bilgileri ve telif hakkı."
 
-#: src/Admin/ViewContext.php:824
+#: src/Admin/ViewContext.php:826
 msgid "The layout of a blog post."
 msgstr "Bir blog yazısının düzeni."
 
-#: src/Admin/ViewContext.php:825
+#: src/Admin/ViewContext.php:827
 msgid "The layout of a page."
 msgstr "Bir sayfanın düzeni."
 
-#: src/Admin/ViewContext.php:826
+#: src/Admin/ViewContext.php:828
 msgid "The layout of any post type, custom post types included."
 msgstr "Özel yazı türleri dahil her yazı türünün düzeni."
 
-#: src/Admin/ViewContext.php:827
+#: src/Admin/ViewContext.php:829
 msgid "The layout of a WooCommerce product page."
 msgstr "WooCommerce ürün sayfasının düzeni."
 
-#: src/Admin/ViewContext.php:828
+#: src/Admin/ViewContext.php:830
 msgid "Lists of posts: categories, tags, dates and authors."
 msgstr "Yazı listeleri: kategoriler, etiketler, tarihler ve yazarlar."
 
-#: src/Admin/ViewContext.php:829
+#: src/Admin/ViewContext.php:831
 msgid "The shop page and product categories."
 msgstr "Mağaza sayfası ve ürün kategorileri."
 
-#: src/Admin/ViewContext.php:830
+#: src/Admin/ViewContext.php:832
 msgid "The page that lists search results."
 msgstr "Arama sonuçlarını listeleyen sayfa."
 
-#: src/Admin/ViewContext.php:831
+#: src/Admin/ViewContext.php:833
 msgid "The page shown when an address does not exist."
 msgstr "Var olmayan bir adres açıldığında gösterilen sayfa."
 
-#: src/Admin/ViewContext.php:832
+#: src/Admin/ViewContext.php:834
 msgid "One card of a Loop Grid or Loop Carousel."
 msgstr "Loop Grid ya da Loop Carousel'daki tek bir kart."
 
-#: src/Admin/ViewContext.php:833
+#: src/Admin/ViewContext.php:835
 msgid "A window that opens on a click, a timer or a scroll."
 msgstr ""
 "Tıklamayla, belirli bir sürenin sonunda ya da kaydırınca açılan pencere."
 
-#: src/Admin/ViewContext.php:834
+#: src/Admin/ViewContext.php:836
 msgid "A contact button that floats over your pages."
 msgstr "Sayfalarınızın üzerinde yüzen bir iletişim düğmesi."
 
-#: src/Admin/ViewContext.php:835
+#: src/Admin/ViewContext.php:837
 msgid "A full page layout you can reuse."
 msgstr "Yeniden kullanabileceğiniz tam sayfa düzeni."
 
-#: src/Admin/ViewContext.php:836
+#: src/Admin/ViewContext.php:838
 msgid "A part of a page you can reuse anywhere."
 msgstr "Her yerde yeniden kullanabileceğiniz bir sayfa bölümü."
 
-#: src/Admin/ViewContext.php:837
+#: src/Admin/ViewContext.php:839
 msgid "A container layout you can reuse anywhere."
 msgstr "Her yerde yeniden kullanabileceğiniz bir kapsayıcı düzeni."
 
-#: src/Admin/ViewContext.php:854
+#: src/Admin/ViewContext.php:856
 msgid "Site parts"
 msgstr "Site parçaları"
 
-#: src/Admin/ViewContext.php:858
+#: src/Admin/ViewContext.php:860
 msgid "Dynamic content"
 msgstr "Dinamik içerik"
 
-#: src/Admin/ViewContext.php:862
+#: src/Admin/ViewContext.php:864
 msgid "Pages and blocks"
 msgstr "Sayfalar ve bloklar"
 
-#: src/Admin/ViewContext.php:866
+#: src/Admin/ViewContext.php:868
 #: src/Compat/Pro/DisplayConditions/Conditions_Manager.php:121
 #: src/Widgets/Effects/Display_Conditions.php:417
 msgid "Other"
 msgstr "Diğer"
 
-#: src/Admin/ViewContext.php:890
+#: src/Admin/ViewContext.php:892
 msgid "Floating Element"
 msgstr "Yüzen Öğe"
 
-#: src/Admin/ViewContext.php:891
+#: src/Admin/ViewContext.php:893
 #: src/Compat/Pro/DisplayConditions/Conditions_Manager.php:107
 #: src/ThemeBuilder/Widgets/Post_Content.php:220
 #: src/Widgets/Effects/Display_Conditions.php:412
@@ -553,25 +568,25 @@ msgstr "Yüzen Öğe"
 msgid "Page"
 msgstr "Sayfa"
 
-#: src/Admin/ViewContext.php:892
+#: src/Admin/ViewContext.php:894
 #: src/Widgets/Creative/controls/table-of-contents.php:89
 #: src/Widgets/Extras/controls/lottie.php:334
 msgid "Container"
 msgstr "Kapsayıcı"
 
-#: src/Admin/ViewContext.php:893
+#: src/Admin/ViewContext.php:895
 msgid "Div Block"
 msgstr "Div Bloğu"
 
-#: src/Admin/ViewContext.php:894
+#: src/Admin/ViewContext.php:896
 msgid "Flexbox"
 msgstr "Esnek Kutu (Flexbox)"
 
-#: src/Admin/ViewContext.php:895 src/Widgets/Creative/controls/gallery.php:122
+#: src/Admin/ViewContext.php:897 src/Widgets/Creative/controls/gallery.php:122
 msgid "Grid"
 msgstr "Izgara"
 
-#: src/Admin/ViewContext.php:896 src/Widgets/Forms/Actions/Integration.php:289
+#: src/Admin/ViewContext.php:898 src/Widgets/Forms/Actions/Integration.php:289
 #: src/Widgets/Forms/Form.php:41 src/Widgets/Forms/Form.php:993
 #: src/Widgets/Forms/Login.php:250
 #: src/Widgets/Forms/Submissions/Admin_Page.php:405
@@ -8553,7 +8568,7 @@ msgstr "Kod"
 #: src/Widgets/Effects/Custom_Code_Admin.php:83
 #: src/Widgets/Effects/Custom_Code_Admin.php:132
 #: src/Widgets/Effects/Custom_Code_Admin.php:237
-#: views/admin/theme-builder.php:144 assets/js/editor/popup-publish.js:305
+#: views/admin/theme-builder.php:162 assets/js/editor/popup-publish.js:305
 msgid "Conditions"
 msgstr "Koşullar"
 
@@ -8573,7 +8588,7 @@ msgid ""
 msgstr "Bu kodun çalışacağı sayfaları seçin. Koşul yoksa her sayfada çalışır."
 
 #: src/Widgets/Effects/Custom_Code_Admin.php:129
-#: views/admin/theme-builder.php:251 assets/js/editor/popup-publish.js:301
+#: views/admin/theme-builder.php:269 assets/js/editor/popup-publish.js:301
 #: assets/js/editor/template-conditions.js:184
 msgid "Add a condition"
 msgstr "Koşul ekle"
@@ -8600,7 +8615,7 @@ msgid "Load jQuery before this code"
 msgstr "Bu koddan önce jQuery'yi yükle"
 
 #: src/Widgets/Effects/Display_Conditions.php:99
-#: src/Widgets/Forms/Global_Widgets.php:348 views/admin/theme-builder.php:146
+#: src/Widgets/Forms/Global_Widgets.php:348 views/admin/theme-builder.php:164
 msgid "Edit"
 msgstr "Düzenle"
 
@@ -13412,12 +13427,6 @@ msgstr "CSV olarak dışa aktar"
 msgid "Submissions"
 msgstr "Form Kayıtları"
 
-#: src/Widgets/Forms/Submissions/Admin_Page.php:188
-#: src/Widgets/Forms/Submissions/Admin_Page.php:230
-#: src/Widgets/Forms/Submissions/Admin_Page.php:245
-msgid "You do not have permission to do this."
-msgstr "Bunu yapma izniniz yok."
-
 #: src/Widgets/Forms/Submissions/Admin_Page.php:289
 msgid ""
 "Form entries appear here once a form with \"Collect submissions\" receives "
@@ -13539,27 +13548,27 @@ msgid "Filter by status"
 msgstr "Duruma göre süz"
 
 #: src/Widgets/Forms/Submissions/Admin_Page.php:432
-#: views/admin/theme-builder.php:64 views/admin/theme-builder.php:163
+#: views/admin/theme-builder.php:64 views/admin/theme-builder.php:181
 msgid "Trash"
 msgstr "Çöp"
 
 #: src/Widgets/Forms/Submissions/Admin_Page.php:452
 #: src/Widgets/Forms/Submissions/Admin_Page.php:534
-#: views/admin/theme-builder.php:181
+#: views/admin/theme-builder.php:199
 msgid "Restore"
 msgstr "Geri yükle"
 
 #. translators: %s: template title
 #: src/Widgets/Forms/Submissions/Admin_Page.php:453
 #: src/Widgets/Forms/Submissions/Admin_Page.php:535
-#: views/admin/theme-builder.php:182
+#: views/admin/theme-builder.php:200
 msgid "Delete permanently"
 msgstr "Kalıcı olarak sil"
 
 #. translators: %s: template title
 #: src/Widgets/Forms/Submissions/Admin_Page.php:456
 #: src/Widgets/Forms/Submissions/Admin_Page.php:537
-#: views/admin/theme-builder.php:149
+#: views/admin/theme-builder.php:167
 msgid "Move to trash"
 msgstr "Çöpe taşı"
 
@@ -13613,7 +13622,7 @@ msgid "Back to submissions"
 msgstr "Kayıtlara dön"
 
 #: src/Widgets/Forms/Submissions/Admin_Page.php:570
-#: src/Widgets/Loop/Loop_Builder.php:135 views/admin/theme-builder.php:231
+#: src/Widgets/Loop/Loop_Builder.php:135 views/admin/theme-builder.php:249
 msgid "Back"
 msgstr "Geri"
 
@@ -15290,7 +15299,7 @@ msgid "Would you like to save the changes you've made?"
 msgstr "Yaptığınız değişiklikleri kaydetmek ister misiniz?"
 
 #: src/Widgets/Loop/Loop_Builder.php:133 src/Widgets/Notes/Ui/Frontend.php:168
-#: views/admin/theme-builder.php:256 assets/js/editor/popup-publish.js:299
+#: views/admin/theme-builder.php:274 assets/js/editor/popup-publish.js:299
 #: assets/js/editor/popup-publish.js:390
 #: assets/js/editor/template-conditions.js:114
 #: assets/js/editor/template-conditions.js:182
@@ -15363,7 +15372,7 @@ msgstr "Menü Düğmesi"
 
 #: src/Widgets/Loop/Mega_Menu.php:596 src/Widgets/Loop/Off_Canvas_Tag.php:79
 #: src/Widgets/Notes/Ui/Frontend.php:157 src/Widgets/Popups/Module.php:195
-#: views/admin/theme-builder.php:200 views/admin/theme-builder.php:247
+#: views/admin/theme-builder.php:218 views/admin/theme-builder.php:265
 #: assets/js/frontend/display-conditions-editor.js:276
 msgid "Close"
 msgstr "Kapat"
@@ -15580,7 +15589,7 @@ msgid "The taxonomy has no terms to show."
 msgstr "Taksonominin gösterilecek terimi yok."
 
 #: src/Widgets/Loop/Template_Query_Control.php:59
-#: views/admin/theme-builder.php:233
+#: views/admin/theme-builder.php:251
 msgid "Create template"
 msgstr "Şablon oluştur"
 
@@ -15711,8 +15720,8 @@ msgstr "Yanıt yazın"
 msgid "Only visible to me"
 msgstr "Yalnızca bana görünür"
 
-#: src/Widgets/Notes/Ui/Frontend.php:169 views/admin/theme-builder.php:232
-#: views/admin/theme-builder.php:255 assets/js/editor/global-widgets.js:242
+#: src/Widgets/Notes/Ui/Frontend.php:169 views/admin/theme-builder.php:250
+#: views/admin/theme-builder.php:273 assets/js/editor/global-widgets.js:242
 #: assets/js/editor/popup-publish.js:302
 #: assets/js/editor/template-conditions.js:185
 #: assets/js/frontend/display-conditions-editor.js:275
@@ -21722,33 +21731,45 @@ msgstr "Tüm diller"
 msgid "Nothing here yet."
 msgstr "Burada henüz bir şey yok."
 
-#: views/admin/theme-builder.php:102 views/admin/theme-builder.php:171
+#: views/admin/theme-builder.php:102 views/admin/theme-builder.php:189
 msgid "(no title)"
 msgstr "(başlık yok)"
 
 #. translators: %s: language name
-#: views/admin/theme-builder.php:122
+#: views/admin/theme-builder.php:129
+#, php-format
+msgid "%s version exists"
+msgstr "%s sürümü var"
+
+#. translators: %s: language name
+#: views/admin/theme-builder.php:132
 #, php-format
 msgid "Edit the %s version"
 msgstr "%s sürümünü düzenle"
 
 #. translators: %s: language name
-#: views/admin/theme-builder.php:124
+#: views/admin/theme-builder.php:137
 #, php-format
 msgid "No %s version yet"
 msgstr "Henüz %s sürümü yok"
 
-#: views/admin/theme-builder.php:132
+#. translators: %s: language name
+#: views/admin/theme-builder.php:139
+#, php-format
+msgid "Create the %s version"
+msgstr "%s sürümünü oluştur"
+
+#: views/admin/theme-builder.php:150
 msgid "Not shown anywhere yet"
 msgstr "Henüz hiçbir yerde gösterilmiyor"
 
 #. translators: %s: template title
-#: views/admin/theme-builder.php:149
+#: views/admin/theme-builder.php:167
 #, php-format
 msgid "Move \"%s\" to the trash"
 msgstr "\"%s\" şablonunu çöp kutusuna taşı"
 
-#: views/admin/theme-builder.php:166
+#: views/admin/theme-builder.php:184
 msgid ""
 "Templates in the trash are not shown on the site. Restore one to use it "
 "again, or delete it permanently."
@@ -21757,39 +21778,39 @@ msgstr ""
 "alın ya da kalıcı olarak silin."
 
 #. translators: %s: template title
-#: views/admin/theme-builder.php:182
+#: views/admin/theme-builder.php:200
 #, php-format
 msgid "Delete \"%s\" permanently? This cannot be undone."
 msgstr "\"%s\" kalıcı olarak silinsin mi? Bu işlem geri alınamaz."
 
-#: views/admin/theme-builder.php:197
+#: views/admin/theme-builder.php:215
 msgid "Step 1 of 2"
 msgstr "Adım 1 / 2"
 
-#: views/admin/theme-builder.php:197
+#: views/admin/theme-builder.php:215
 msgid "Step 2 of 2"
 msgstr "Adım 2 / 2"
 
-#: views/admin/theme-builder.php:198
+#: views/admin/theme-builder.php:216
 msgid "What do you want to create?"
 msgstr "Ne oluşturmak istiyorsunuz?"
 
-#: views/admin/theme-builder.php:198
+#: views/admin/theme-builder.php:216
 msgid "Name your template"
 msgstr "Şablonunuza ad verin"
 
-#: views/admin/theme-builder.php:225
+#: views/admin/theme-builder.php:243
 msgid "Template name"
 msgstr "Şablon adı"
 
-#: views/admin/theme-builder.php:227
+#: views/admin/theme-builder.php:245
 msgid ""
 "Leave it empty and Elementor names it for you. You can rename it at any time."
 msgstr ""
 "Boş bırakırsanız Elementor bir ad verir. Adı istediğiniz zaman "
 "değiştirebilirsiniz."
 
-#: views/admin/theme-builder.php:244
+#: views/admin/theme-builder.php:262
 #: assets/js/editor/template-conditions.js:189
 msgid "Where should this template show?"
 msgstr "Bu şablon nerede gösterilsin?"

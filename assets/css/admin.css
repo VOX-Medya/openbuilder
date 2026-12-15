@@ -648,9 +648,15 @@ a.ob-tb-langs__item:focus { border-radius: 999px; box-shadow: none; color: var(-
 .ob-tb-langs__item.is-active, a.ob-tb-langs__item.is-active:focus { background: var(--ob-lavender); border-color: var(--ob-lavender); color: var(--ob-lavender-ink); font-weight: 600; }
 .ob-tb-langs__item .ob-count { padding: 0 6px; font-size: 11px; }
 .ob-template__title { flex-wrap: wrap; }
-.ob-lang { display: inline-flex; align-items: center; padding: 2px 7px; border-radius: 6px; background: var(--ob-sky); color: var(--ob-sky-ink); font-size: 11px; font-weight: 700; letter-spacing: 0.02em; line-height: 1.5; text-decoration: none; }
+.ob-lang { display: inline-flex; align-items: center; gap: 5px; padding: 2px 7px; border: 1px solid transparent; border-radius: 6px; font-size: 11px; font-weight: 700; letter-spacing: 0.02em; line-height: 1.5; text-decoration: none; }
+.ob-lang__flag { display: block; width: 16px; height: 12px; border-radius: 2px; object-fit: cover; box-shadow: 0 0 0 1px rgba(43, 40, 64, 0.08); }
+.ob-lang__state { flex: none; }
+.ob-lang--own { background: var(--ob-sky); color: var(--ob-sky-ink); }
 .ob-lang-others { display: inline-flex; flex-wrap: wrap; gap: 4px; margin-inline-start: 4px; }
-.ob-lang-others .ob-lang { background: transparent; border: 1px solid var(--ob-line); color: var(--ob-muted); font-weight: 600; }
-.ob-lang--link:hover, a.ob-lang--link:focus { border-color: var(--ob-primary); color: var(--ob-primary); box-shadow: none; border-radius: 6px; }
-.ob-lang--missing { opacity: 0.45; border-style: dashed !important; }
+.ob-lang--has { background: var(--ob-mint); color: var(--ob-mint-ink); }
+a.ob-lang--has:hover, a.ob-lang--has:focus { border-color: var(--ob-mint-ink); color: var(--ob-mint-ink); box-shadow: none; border-radius: 6px; }
+.ob-lang--missing { background: transparent; border: 1px dashed var(--ob-line); color: var(--ob-muted); font-weight: 600; }
+.ob-lang--missing .ob-lang__flag { filter: grayscale(1); opacity: 0.5; }
+a.ob-lang--missing:hover, a.ob-lang--missing:focus { border-style: solid; border-color: var(--ob-primary); color: var(--ob-primary); box-shadow: none; border-radius: 6px; }
+a.ob-lang--missing:hover .ob-lang__flag, a.ob-lang--missing:focus .ob-lang__flag { filter: none; opacity: 1; }
 

@@ -55,6 +55,7 @@ class Admin {
 	 */
 	public function register() {
 		Support_Card::register();
+		Template_Translation::register();
 		add_action( 'admin_menu', array( $this, 'register_menu' ), 30 );
 		add_action( 'admin_menu', array( $this, 'finalize_menu' ), 999 );
 		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue' ) );

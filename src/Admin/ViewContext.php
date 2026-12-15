@@ -446,9 +446,9 @@ class ViewContext {
 	}
 
 	/**
-	 * Languages of WPML or Polylang: code => label (short), name. Empty on a one-language site.
+	 * Languages of WPML or Polylang: code => label (short), name, flag image URL. Empty on a one-language site.
 	 *
-	 * @return array<string, array{label:string,name:string}>
+	 * @return array<string, array{label:string,name:string,flag:string}>
 	 */
 	public function languages() {
 		if ( null !== $this->languages ) {
@@ -461,6 +461,7 @@ class ViewContext {
 				$out[ (string) $code ] = array(
 					'label' => strtoupper( strtok( (string) $code, '-_' ) ),
 					'name'  => isset( $lang['translated_name'] ) && '' !== $lang['translated_name'] ? (string) $lang['translated_name'] : (string) $code,
+					'flag'  => isset( $lang['country_flag_url'] ) ? (string) $lang['country_flag_url'] : '',
 				);
 			}
 		} elseif ( function_exists( 'pll_languages_list' ) ) {
@@ -469,6 +470,7 @@ class ViewContext {
 					$out[ (string) $lang->slug ] = array(
 						'label' => strtoupper( strtok( (string) $lang->slug, '-_' ) ),
 						'name'  => isset( $lang->name ) ? (string) $lang->name : (string) $lang->slug,
+						'flag'  => isset( $lang->flag_url ) ? (string) $lang->flag_url : '',
 					);
 				}
 			}
