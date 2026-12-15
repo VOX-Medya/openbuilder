@@ -18,9 +18,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 class Boot {
 
 	/**
-	 * Prism version loaded from cdnjs (the code highlight widget).
+	 * Version of Prism bundled in assets/lib/prism (the code highlight widget).
 	 */
-	const PRISM_VERSION = '1.23.0';
+	const PRISM_VERSION = '1.30.0';
 
 	/**
 	 * Hooks into WordPress and Elementor.
@@ -36,10 +36,11 @@ class Boot {
 	}
 
 	/**
-	 * Registers Prism (MIT) from cdnjs under the handles saved pages use.
+	 * Registers the bundled Prism (MIT) under the handles saved pages use. The
+	 * autoloader loads each language from the bundled components folder.
 	 */
 	public function register_prism() {
-		$base    = 'https://cdnjs.cloudflare.com/ajax/libs/prism/' . self::PRISM_VERSION;
+		$base    = OPENBUILDER_URL . 'assets/lib/prism';
 		$scripts = array(
 			'prismjs_core'              => array( '/components/prism-core.min.js', array() ),
 			'prismjs_loader'            => array( '/plugins/autoloader/prism-autoloader.min.js', array( 'prismjs_core' ) ),

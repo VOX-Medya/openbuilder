@@ -34,6 +34,15 @@ files and applies the declaration changes that Elementor Pro (GPLv3) makes
 between its own left-to-right and right-to-left stylesheets, so right-to-left
 pages keep the same layout. Rerun the tool when a left-to-right file changes.
 
+## Prism 1.30.0 (prismjs, MIT)
+
+`assets/lib/prism/`: the minified core, the language components and the autoloader,
+normalize-whitespace, line-numbers, line-highlight, toolbar and copy-to-clipboard
+plugins, used by the Code Highlight widget. Copyright (c) 2012 Lea Verou. Source:
+https://prismjs.com, npm package `prismjs` 1.30.0 (readable sources:
+https://github.com/PrismJS/prism/tree/v1.30.0). Licence: MIT, full text in
+`assets/lib/prism/LICENSE`.
+
 ## SmartMenus jQuery plugin 1.2.1
 
 `assets/lib/smartmenus/` — Copyright Vasil Dinkov, Vadikom Web Ltd. MIT licence
