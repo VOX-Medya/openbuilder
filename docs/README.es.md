@@ -111,7 +111,7 @@ Puedes volver atrás en cualquier momento, porque no se convirtió nada.
 
 ## Estado y pruebas
 
-- **Versión:** 0.9.0, beta.
+- **Versión:** 1.0.0, estable (primera versión, 15 de diciembre de 2026).
 - **Comprobado con:** WordPress 7.2, PHP 8.3 y Elementor 4.4.3.
 - **Pruebas automatizadas:** 744 pruebas de integración.
 - **Comprobación de paridad:** muestra las mismas páginas con Elementor Pro y

@@ -3,10 +3,10 @@
 # This file is distributed under the GPL-3.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: OpenBuilder 0.9.0\n"
+"Project-Id-Version: OpenBuilder 1.0.0\n"
 "Report-Msgid-Bugs-To: https://github.com/VOX-Medya/openbuilder/issues\n"
 "POT-Creation-Date: 2026-12-15T01:23:15+00:00\n"
-"PO-Revision-Date: 2026-12-15T01:23:18+00:00\n"
+"PO-Revision-Date: 2026-12-15T02:06:05+00:00\n"
 "Last-Translator: Machine-assisted translation\n"
 "Language-Team: French\n"
 "Language: fr_FR\n"

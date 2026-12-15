@@ -5,7 +5,7 @@ Tags: page builder, theme builder, elementor, form builder, popup
 Requires at least: 6.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.9.0
+Stable tag: 1.0.0
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -147,8 +147,8 @@ Video widgets show YouTube thumbnails from `img.youtube.com` and play YouTube or
 
 == Changelog ==
 
-= 0.9.0 =
-* First public version: theme builder with display conditions, more than 100 widgets, forms, popups, loop templates, dynamic tags, custom code, custom fonts and icons, admin screens and migration check.
+= 1.0.0 =
+* First stable release: theme builder with display conditions, more than 100 widgets, forms, popups, loop templates, dynamic tags, custom code, custom fonts and icons, admin screens and migration check.
 * Email marketing form actions (Mailchimp, ActiveCampaign, GetResponse, ConvertKit, MailerLite, Drip, MailPoet), filters, bulk actions and CSV export of form submissions, display conditions inside the editor.
 * Kit export, import and revert of theme templates with display conditions.
 * "Support the project" link on the Plugins screen and in the footer of OpenBuilder's screens.

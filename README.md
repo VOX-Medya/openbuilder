@@ -99,7 +99,7 @@ You can switch back at any time, because nothing was converted.
 
 ## Status and testing
 
-- **Version:** 0.9.0, beta.
+- **Version:** 1.0.0, stable (first release, 15 December 2026).
 - **Checked on:** WordPress 7.2, PHP 8.3 and Elementor 4.4.3.
 - **Automated tests:** 744 integration tests.
 - **Parity check:** renders the same pages with Elementor Pro and with

@@ -39,7 +39,7 @@ class DonationLinkTest extends TestCase {
 
 	public function test_only_openbuilder_gets_the_plugin_row_link() {
 		$admin = $this->admin();
-		$meta  = $admin->row_meta( array( 'Version 0.9.0' ), plugin_basename( OPENBUILDER_FILE ) );
+		$meta  = $admin->row_meta( array( 'Version 1.0.0' ), plugin_basename( OPENBUILDER_FILE ) );
 		$this->assertCount( 2, $meta );
 		$this->assertStringContainsString( 'href="https://mehmetaksoy.dev/"', $meta[1] );
 		$this->assertStringContainsString( 'rel="noopener noreferrer"', $meta[1] );

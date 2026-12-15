@@ -1,6 +1,8 @@
 # Changelog
 
-## 0.9.0 (beta, 14 December 2026, not released)
+## 1.0.0 (15 December 2026)
+
+First stable release. It contains everything developed during the 0.9 beta:
 
 - Plugin skeleton, environment detection (coexist, migration and clean modes).
 - Theme Builder: header, footer, single, single post, single page, archive, search results, error 404 and section templates.
