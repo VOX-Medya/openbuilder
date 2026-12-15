@@ -1,7 +1,7 @@
-=== OpenBuilder ===
-Contributors: openbuilder
+=== OpenBuilder – Theme Builder, Forms & Popups for Elementor ===
+Contributors: mehmetaksoy
 Donate link: https://mehmetaksoy.dev/
-Tags: page builder, theme builder, header footer, templates, dynamic content
+Tags: page builder, theme builder, elementor, form builder, popup
 Requires at least: 6.8
 Tested up to: 7.2
 Requires PHP: 7.4
@@ -9,39 +9,147 @@ Stable tag: 0.9.0
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
-Free theme builder, forms, popups, dynamic tags and pro-level widgets for the free Elementor plugin.
+Free theme builder, forms, popups, loop templates, dynamic tags and 100+ widgets for the free Elementor plugin. No licence key, no limits.
 
 == Description ==
 
-OpenBuilder adds a theme builder (headers, footers, single, archive, search and 404 templates with display conditions), forms with a submissions screen, popups, loop templates, WooCommerce widgets, dynamic tags, element display conditions, custom code, custom fonts and icons to the free Elementor plugin.
+OpenBuilder adds professional site-building features to the free Elementor plugin. Everything is free, with no licence key, no account and no limit on the number of sites.
 
-Templates, widgets and settings are stored in the same format Elementor uses, so sites that already have them keep rendering them after OpenBuilder is activated. Nothing is converted, and you can switch back at any time.
+= Theme Builder =
 
-When another add-on that provides the same features is active, OpenBuilder keeps its compatibility layer off and only shows its own screens.
+Design your header, footer, single post, page, archive, search results, 404, product and product archive templates visually. Each template has display conditions: the whole site, chosen post types, categories, tags, authors, single pages or WooCommerce pages. You can edit conditions on the Theme Builder screen or inside the editor.
+
+= Form builder =
+
+* A form widget with every common field type, multi-step forms and spam protection with reCAPTCHA or a honeypot.
+* Actions after submit: email, a second email, redirect, webhook, Slack, Discord, activity log, popup and saving the submission.
+* Email marketing: Mailchimp, ActiveCampaign, GetResponse, ConvertKit, MailerLite, Drip and MailPoet.
+* A submissions screen with filters, bulk actions and CSV export.
+
+= Popup builder =
+
+Build popups in the editor and show them on page load, scroll, click, exit intent or inactivity, with timing rules and display conditions.
+
+= Loop builder =
+
+Loop templates, Loop Grid, Loop Carousel, taxonomy filter and search for posts, products and custom post types.
+
+= Widgets =
+
+More than 100 widgets, including Posts, Portfolio, Slides, Nav Menu, Price Table, Countdown, Flip Box, Animated Headline, Gallery, Media Carousel, Table of Contents, share buttons, and WooCommerce widgets for products, cart, checkout and mini cart.
+
+= Dynamic content =
+
+Dynamic tags for post, archive, site, author, user and WooCommerce data, ACF and SCF fields, with fallback, truncate, find-and-replace and format options.
+
+= Effects and site tools =
+
+* Motion effects, sticky elements, scroll snap, page transitions and element display conditions.
+* Custom CSS, custom attributes, custom code snippets, custom fonts, Adobe Fonts and custom icon sets.
+* Built-in Lucide, Tabler and Phosphor icon sets. A page loads only the inline SVG of the icons it uses.
+* A role manager for content-only editing, module switches to turn off what you do not use, kit export and import of theme templates, and WP-CLI commands.
+
+= Works with what you already built =
+
+Templates, widgets and settings are stored in the format Elementor uses, so sites that already have such templates keep rendering them after OpenBuilder is activated. Nothing is converted. When another add-on that provides the same features is active, OpenBuilder keeps its own versions switched off and only shows its own screens. A migration check lists which features your pages use and which of them OpenBuilder renders, without changing anything.
+
+= Languages =
+
+English and Turkish are complete. German, Spanish and French are included as machine-assisted translations. Labels that OpenBuilder shares with Elementor come from Elementor's own language packs.
 
 OpenBuilder is an independent project. It is not affiliated with or endorsed by Elementor Ltd. Elementor is a trademark of its owner.
 
 == Installation ==
 
-1. Install and activate the free Elementor plugin.
-2. Upload the `openbuilder` folder to `/wp-content/plugins/` and activate it.
+1. Install and activate the free Elementor plugin (3.30 or newer).
+2. In Plugins > Add New, search for OpenBuilder, install it and activate it. Or upload the `openbuilder` folder to `/wp-content/plugins/` and activate it.
 3. Open OpenBuilder in the admin menu.
 
 == Frequently Asked Questions ==
 
-= What does uninstall remove? =
+= Is OpenBuilder free? =
 
-Uninstall removes OpenBuilder's module switches, migration report, pending cache flag and cached user count on each site, including every site of a multisite network. Templates, display conditions and builder data are kept. The form submissions tables (`e_submissions*`, with the site's table prefix) and uploaded custom icon sets are also kept on purpose because the premium add-on uses the same data.
+Yes. It is GPL software with no paid version, no licence key and no limit on the number of sites.
+
+= Do I need any other add-on? =
+
+No. OpenBuilder needs only the free Elementor plugin.
+
+= Does it work with WooCommerce? =
+
+Yes. It adds product and product archive templates and widgets for products, cart, checkout and the mini cart.
+
+= Can I turn off features I do not use? =
+
+Yes. Every feature group is a module with its own switch on the Modules screen.
 
 = Which Elementor version is required? =
 
-Elementor 3.30.0 or newer (`OPENBUILDER_MIN_ELEMENTOR`), tested up to 4.4.3. 3.30.0 is the lowest version on which the front end, the admin and the editor were checked clean with every widget. With an older Elementor, OpenBuilder shows a notice and stays switched off; templates and settings are kept.
+Elementor 3.30.0 or newer, tested up to 4.4.3. With an older Elementor, OpenBuilder shows a notice and stays switched off; templates and settings are kept.
+
+= What does uninstall remove? =
+
+Uninstall removes OpenBuilder's module switches, migration report, pending cache flag and cached user count on each site, including every site of a multisite network. Templates, display conditions and builder data are kept. The form submissions tables (`e_submissions*`, with the site's table prefix) and uploaded custom icon sets are also kept on purpose, because other add-ons can use the same data.
+
+== External services ==
+
+OpenBuilder itself does not phone home, collect statistics or show ads. Some widgets and form actions connect to a third-party service, but only after a site administrator adds that widget or sets up that action. Each service is listed below with what is sent and when.
+
+= Google reCAPTCHA and reCAPTCHA Enterprise =
+
+Used by the reCAPTCHA form field to block spam. When a page with that field loads, the visitor's browser loads `https://www.google.com/recaptcha/api.js`. When the form is sent, the site sends the reCAPTCHA token, and for Enterprise the site key and project ID, to Google to check it. Terms: https://policies.google.com/terms. Privacy: https://policies.google.com/privacy.
+
+= Email marketing services =
+
+Used by the form actions an administrator turns on. When a visitor submits such a form, the site sends the mapped form fields, usually email address and name, to the chosen service with the administrator's API key. When the administrator configures the action in the editor, the site loads the account's lists, tags and fields.
+
+* Mailchimp (`*.api.mailchimp.com`). Terms: https://mailchimp.com/legal/terms/. Privacy: https://mailchimp.com/legal/privacy/.
+* ActiveCampaign (the account's own API address). Terms: https://www.activecampaign.com/legal/terms-of-service. Privacy: https://www.activecampaign.com/legal/privacy-policy.
+* GetResponse (`api.getresponse.com`). Terms: https://www.getresponse.com/legal. Privacy: https://www.getresponse.com/legal/privacy.
+* Kit, formerly ConvertKit (`api.convertkit.com`). Terms: https://kit.com/terms. Privacy: https://kit.com/privacy.
+* MailerLite (`connect.mailerlite.com`, `api.mailerlite.com`). Terms: https://www.mailerlite.com/legal/terms-of-service. Privacy: https://www.mailerlite.com/legal/privacy-policy.
+* Drip (`api.getdrip.com`). Terms: https://www.drip.com/terms. Privacy: https://www.drip.com/privacy.
+
+MailPoet runs inside WordPress and sends nothing out.
+
+= Slack, Discord and webhooks =
+
+Used by the Slack, Discord and Webhook form actions. When a visitor submits the form, the site sends the submitted fields to the address the administrator entered. Slack: https://slack.com/terms-of-service and https://slack.com/trust/privacy/privacy-policy. Discord: https://discord.com/terms and https://discord.com/privacy. A webhook goes to the administrator's own address.
+
+= Stripe =
+
+Used by the Stripe Button widget. When a visitor clicks the button, the site sends the product name, price, currency, quantity and return addresses to `api.stripe.com` to create a checkout session, and the visitor goes to Stripe's checkout page. Terms: https://stripe.com/legal/ssa. Privacy: https://stripe.com/privacy.
+
+= PayPal =
+
+Used by the PayPal Button widget. When a visitor clicks the button, the browser goes to `www.paypal.com` with the item name, price and the merchant's PayPal account. Terms: https://www.paypal.com/legalhub/home. Privacy: https://www.paypal.com/myaccount/privacy/privacyhub.
+
+= Facebook =
+
+Used by the Facebook Button, Comments, Embed and Page widgets. On pages with such a widget, the visitor's browser loads the Facebook SDK from `connect.facebook.net`. Terms: https://www.facebook.com/terms.php. Privacy: https://www.facebook.com/privacy/policy/.
+
+= Adobe Fonts and Font Awesome Pro kits =
+
+Used only when an administrator enters a kit. With an Adobe Fonts kit, pages load the kit's stylesheet from `use.typekit.net`, and the settings screen reads the kit's fonts from `typekit.com` with the administrator's token. With a Font Awesome Pro kit, pages load the kit script from `kit.fontawesome.com`. Adobe: https://www.adobe.com/legal/terms.html and https://www.adobe.com/privacy.html. Font Awesome: https://fontawesome.com/tos and https://fontawesome.com/privacy.
+
+= Videos, maps and share links =
+
+Video widgets show YouTube thumbnails from `img.youtube.com` and play YouTube or Vimeo videos from those services when a visitor starts them. Share buttons and "add to calendar" links send nothing until a visitor clicks them; then the browser opens the chosen network or calendar service.
+
+== Screenshots ==
+
+1. Dashboard: status, theme templates, widget coverage and every feature with its switch.
+2. Theme Builder: headers, footers, singles, archives and more, each with its display conditions.
+3. Display conditions: choose where a template or popup appears.
+4. Form submissions: filters, bulk actions and CSV export.
+5. Modules: switch off any feature group you do not use.
+6. The editor with OpenBuilder's widgets in the panel.
 
 == Changelog ==
 
 = 0.9.0 =
-* Beta, not released yet: theme builder with display conditions, widgets, forms, popups, loop templates, dynamic tags, custom code, custom fonts and icons, admin screens and migration check.
+* First public version: theme builder with display conditions, more than 100 widgets, forms, popups, loop templates, dynamic tags, custom code, custom fonts and icons, admin screens and migration check.
 * Email marketing form actions (Mailchimp, ActiveCampaign, GetResponse, ConvertKit, MailerLite, Drip, MailPoet), filters, bulk actions and CSV export of form submissions, display conditions inside the editor.
-* Kit export, import and revert of theme templates with display conditions, including legacy import screens and location conflict choices.
-* Full-width admin screens with one slim header, shared empty states and readable condition chips.
-* Translation ready. Turkish included. German, Spanish and French are machine-assisted translations that no native speaker has reviewed yet. Labels shared with Elementor come from Elementor's language pack.
+* Kit export, import and revert of theme templates with display conditions.
+* "Support the project" link on the Plugins screen and in the footer of OpenBuilder's screens.
+* Translation ready. Turkish included. German, Spanish and French are machine-assisted translations.
