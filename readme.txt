@@ -1,6 +1,6 @@
 === OpenBuilder – Theme Builder, Forms & Popups for Elementor ===
 Contributors: mehmetaksoyq
-Donate link: https://mehmetaksoy.dev/
+Donate link: https://buymeacoffee.com/mehmetaksoy
 Tags: page builder, theme builder, elementor, form builder, popup
 Requires at least: 6.8
 Tested up to: 7.2

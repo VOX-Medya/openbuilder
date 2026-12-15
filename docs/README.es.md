@@ -124,7 +124,7 @@ Puedes volver atrás en cualquier momento, porque no se convirtió nada.
 **¿OpenBuilder es realmente gratuito?**
 Sí. Es software GPL sin nivel de pago, clave de licencia, cuenta ni límite en el
 número de sitios. Si te ayuda a ahorrar dinero, puedes
-[apoyar el proyecto](https://mehmetaksoy.dev/).
+[apoyar el proyecto](https://buymeacoffee.com/mehmetaksoy).
 
 **¿Necesito Elementor Pro?**
 No. OpenBuilder solo necesita el plugin gratuito Elementor de WordPress.org.
@@ -225,7 +225,7 @@ Elementor en todos los idiomas.
 
 OpenBuilder está creado y mantenido por [Mehmet Aksoy](https://mehmetaksoy.dev/).
 Si ha sustituido una licencia de pago para ti,
-una [donación](https://mehmetaksoy.dev/) ayuda a mantenerlo. Añadir una estrella
+una [donación](https://buymeacoffee.com/mehmetaksoy) ayuda a mantenerlo. Añadir una estrella
 al repositorio también ayuda a otras personas a encontrarlo.
 
 ## Licencia

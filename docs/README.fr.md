@@ -127,7 +127,7 @@ Vous pouvez revenir en arrière à tout moment, puisque rien n’a été convert
 Oui. C’est un logiciel sous licence GPL, sans offre payante, sans clé de
 licence, sans compte et sans limite du nombre de sites. Si le projet vous fait
 économiser de l’argent, vous pouvez
-[soutenir le projet](https://mehmetaksoy.dev/).
+[soutenir le projet](https://buymeacoffee.com/mehmetaksoy).
 
 **Ai-je besoin d’Elementor Pro ?**
 Non. OpenBuilder nécessite uniquement l’extension gratuite Elementor disponible
@@ -228,7 +228,7 @@ toutes les langues.
 
 OpenBuilder est développé et maintenu par [Mehmet Aksoy](https://mehmetaksoy.dev/).
 Si le projet a remplacé une licence payante pour vous, un
-[don](https://mehmetaksoy.dev/) l’aide à perdurer. Ajouter une étoile au dépôt
+[don](https://buymeacoffee.com/mehmetaksoy) l’aide à perdurer. Ajouter une étoile au dépôt
 aide également d’autres personnes à le découvrir.
 
 ## Licence

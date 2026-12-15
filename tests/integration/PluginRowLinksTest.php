@@ -37,6 +37,30 @@ class PluginRowLinksTest extends TestCase {
 		}
 	}
 
+	public function test_the_author_name_follows_the_author_address() {
+		$admin = ( new ReflectionClass( Admin::class ) )->newInstanceWithoutConstructor();
+		$file  = plugin_basename( OPENBUILDER_FILE );
+		$this->assertSame( 'https://mehmetaksoy.dev/', Admin::author_url() );
+
+		$set = static function () {
+			return 'https://mehmetaksoy.dev/openbuilder/';
+		};
+		add_filter( 'openbuilder/author_url', $set );
+		try {
+			$meta = $admin->row_meta( array( 'By <a href="https://mehmetaksoy.dev/">Mehmet Aksoy</a>' ), $file );
+			$this->assertSame( 'By <a target="_blank" rel="noopener noreferrer" href="https://mehmetaksoy.dev/openbuilder/">Mehmet Aksoy</a>', $meta[0] );
+		} finally {
+			remove_filter( 'openbuilder/author_url', $set );
+		}
+
+		add_filter( 'openbuilder/author_url', '__return_empty_string' );
+		try {
+			$this->assertSame( '', Admin::author_url() );
+		} finally {
+			remove_filter( 'openbuilder/author_url', '__return_empty_string' );
+		}
+	}
+
 	public function test_other_plugins_are_left_alone() {
 		$admin = ( new ReflectionClass( Admin::class ) )->newInstanceWithoutConstructor();
 		$meta  = array( 'By <a href="https://example.com/">Someone</a>' );

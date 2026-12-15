@@ -40,6 +40,20 @@ final class Support_Card {
 	}
 
 	/**
+	 * The byline with the author's name linked to OPENBUILDER_AUTHOR_URL, escaped.
+	 *
+	 * @return string
+	 */
+	public static function byline_html() {
+		$url  = Admin::author_url();
+		$name = '' === $url
+			? esc_html( 'Mehmet Aksoy' )
+			: '<a href="' . esc_url( $url ) . '" target="_blank" rel="noopener noreferrer">' . esc_html( 'Mehmet Aksoy' ) . '</a>';
+		/* translators: %s: author name */
+		return sprintf( esc_html__( 'Made by %s', 'openbuilder' ), $name );
+	}
+
+	/**
 	 * Whether the card shows for a user.
 	 *
 	 * @param int $user_id User ID.
@@ -99,7 +113,7 @@ final class Support_Card {
 				<span class="ob-badge-icon ob-tone--peach"><?php Icons::render( 'logo', '', 20 ); ?></span>
 			</span>
 			<div class="ob-support__text">
-				<span class="ob-support__eyebrow"><?php echo esc_html( self::byline() ); ?></span>
+				<span class="ob-support__eyebrow"><?php echo self::byline_html(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in byline_html(). ?></span>
 				<strong><?php esc_html_e( 'OpenBuilder is free and open source.', 'openbuilder' ); ?></strong>
 				<span><?php esc_html_e( 'If it saves you a licence fee or time, you can support the developer.', 'openbuilder' ); ?></span>
 			</div>

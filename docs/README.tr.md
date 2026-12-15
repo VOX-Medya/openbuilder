@@ -120,7 +120,7 @@ Hiçbir şey dönüştürülmediği için istediğiniz zaman geri dönebilirsini
 **OpenBuilder gerçekten ücretsiz mi?**
 Evet. Ücretli bir paketi, lisans anahtarı, hesabı veya site sayısı sınırı
 olmayan GPL lisanslı bir yazılımdır. Size para kazandırıyorsa
-[projeyi destekleyebilirsiniz](https://mehmetaksoy.dev/).
+[projeyi destekleyebilirsiniz](https://buymeacoffee.com/mehmetaksoy).
 
 **Elementor Pro'ya ihtiyacım var mı?**
 Hayır. OpenBuilder için WordPress.org'daki ücretsiz Elementor eklentisi yeterlidir.
@@ -220,7 +220,7 @@ etiketler her dilde Elementor'un kendi dil paketlerinden gelir.
 
 OpenBuilder, [Mehmet Aksoy](https://mehmetaksoy.dev/) tarafından geliştirilip
 bakımı yapılmaktadır. Sizin için ücretli bir lisansın yerini aldıysa,
-[bağışınız](https://mehmetaksoy.dev/) projenin devam etmesini sağlar. Depoya
+[bağışınız](https://buymeacoffee.com/mehmetaksoy) projenin devam etmesini sağlar. Depoya
 yıldız vermeniz de başkalarının projeyi bulmasına yardımcı olur.
 
 ## Lisans

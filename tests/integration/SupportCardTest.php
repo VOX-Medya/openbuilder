@@ -48,7 +48,8 @@ class SupportCardTest extends TestCase {
 		$html = $this->card();
 		$this->assertStringContainsString( 'class="ob-support"', $html );
 		$this->assertStringContainsString( 'Mehmet Aksoy', $html );
-		$this->assertStringContainsString( 'href="https://mehmetaksoy.dev/"', $html );
+		$this->assertStringContainsString( '<a href="https://mehmetaksoy.dev/" target="_blank" rel="noopener noreferrer">Mehmet Aksoy</a>', $html );
+		$this->assertStringContainsString( 'href="https://buymeacoffee.com/mehmetaksoy"', $html );
 		$this->assertStringContainsString( 'rel="noopener noreferrer"', $html );
 		$this->assertStringContainsString( 'action=openbuilder_dismiss_support_card', $html );
 		$this->assertStringContainsString( '_wpnonce=', $html );

@@ -33,15 +33,15 @@ class DonationLinkTest extends TestCase {
 	}
 
 	public function test_the_readme_and_the_default_address_agree() {
-		$this->assertSame( 'https://mehmetaksoy.dev/', Admin::donate_url() );
-		$this->assertStringContainsString( "\nDonate link: https://mehmetaksoy.dev/\n", file_get_contents( OPENBUILDER_PATH . 'readme.txt' ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
+		$this->assertSame( 'https://buymeacoffee.com/mehmetaksoy', Admin::donate_url() );
+		$this->assertStringContainsString( "\nDonate link: https://buymeacoffee.com/mehmetaksoy\n", file_get_contents( OPENBUILDER_PATH . 'readme.txt' ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
 	}
 
 	public function test_only_openbuilder_gets_the_plugin_row_link() {
 		$admin = $this->admin();
 		$meta  = $admin->row_meta( array( 'Version 1.0.0' ), plugin_basename( OPENBUILDER_FILE ) );
 		$this->assertCount( 2, $meta );
-		$this->assertStringContainsString( 'href="https://mehmetaksoy.dev/"', $meta[1] );
+		$this->assertStringContainsString( 'href="https://buymeacoffee.com/mehmetaksoy"', $meta[1] );
 		$this->assertStringContainsString( 'rel="noopener noreferrer"', $meta[1] );
 		$this->assertSame( array( 'Version 1' ), $admin->row_meta( array( 'Version 1' ), 'akismet/akismet.php' ) );
 	}
@@ -51,7 +51,7 @@ class DonationLinkTest extends TestCase {
 		set_current_screen( 'toplevel_page_openbuilder' );
 		$footer = $admin->footer_text( 'WordPress' );
 		$this->assertStringStartsWith( 'Thank you for building with OpenBuilder.', $footer );
-		$this->assertStringContainsString( 'href="https://mehmetaksoy.dev/"', $footer );
+		$this->assertStringContainsString( 'href="https://buymeacoffee.com/mehmetaksoy"', $footer );
 
 		set_current_screen( 'dashboard' );
 		$this->assertSame( 'WordPress', $admin->footer_text( 'WordPress' ) );

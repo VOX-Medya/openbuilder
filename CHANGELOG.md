@@ -13,6 +13,7 @@ First stable release. It contains everything developed during the 0.9 beta:
 - Theme Builder on multilingual sites (WPML, Polylang): the list follows the admin language chosen in the admin bar, a language bar switches it (or shows all languages) and keeps the selected type tab, and each template shows its language plus links to its other language versions; missing versions are greyed out.
 - Theme Builder language badges show each language's flag; an existing version has a pencil and opens it, a missing one has a plus that copies the template into that language as a linked draft and opens it in Elementor (display conditions stay on the original, as WPML and Polylang expect).
 - Plugins screen: the author link under OpenBuilder opens in a new tab, like the support link. Dashboard: the support card sits at the top.
+- "Support the project" and "Support the developer" links open Buy Me a Coffee (buymeacoffee.com/mehmetaksoy). The author's name links to mehmetaksoy.dev, now also on the dashboard card; `OPENBUILDER_AUTHOR_URL` or the `openbuilder/author_url` filter changes that address in one place.
 
 - Plugin skeleton, environment detection (coexist, migration and clean modes).
 - Theme Builder: header, footer, single, single post, single page, archive, search results, error 404 and section templates.

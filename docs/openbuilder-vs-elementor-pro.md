@@ -89,4 +89,4 @@ OpenBuilder is built and maintained by [Mehmet Aksoy](https://mehmetaksoy.dev/).
   sites.
 
 If OpenBuilder saves you a licence fee, consider
-[supporting the project](https://mehmetaksoy.dev/).
+[supporting the project](https://buymeacoffee.com/mehmetaksoy).

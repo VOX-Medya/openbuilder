@@ -661,6 +661,23 @@ class Admin {
 	}
 
 	/**
+	 * Address the author's name links to, empty when switched off.
+	 *
+	 * @return string
+	 */
+	public static function author_url() {
+		$url = defined( 'OPENBUILDER_AUTHOR_URL' ) ? (string) OPENBUILDER_AUTHOR_URL : '';
+		/**
+		 * Filters the address the author's name links to. Return an empty string for plain text.
+		 *
+		 * @param string $url Address.
+		 */
+		$url = (string) apply_filters( 'openbuilder/author_url', $url );
+
+		return 0 === strpos( $url, 'https://' ) ? esc_url_raw( $url ) : '';
+	}
+
+	/**
 	 * Adds "Support the project" under OpenBuilder's description on the Plugins screen.
 	 *
 	 * @param string[] $meta Links under the description.
@@ -670,6 +687,13 @@ class Admin {
 	public function row_meta( $meta, $file ) {
 		if ( plugin_basename( OPENBUILDER_FILE ) !== $file ) {
 			return $meta;
+		}
+		// WordPress takes the author link from the plugin header; follow OPENBUILDER_AUTHOR_URL instead.
+		$author = self::author_url();
+		if ( '' !== $author ) {
+			foreach ( $meta as $index => $item ) {
+				$meta[ $index ] = preg_replace( '/<a ([^>]*)href="[^"]*"([^>]*)>Mehmet Aksoy<\/a>/', '<a $1href="' . esc_url( $author ) . '"$2>Mehmet Aksoy</a>', (string) $item );
+			}
 		}
 		// WordPress prints the author link without a target: open outside links in a new tab.
 		foreach ( $meta as $index => $item ) {

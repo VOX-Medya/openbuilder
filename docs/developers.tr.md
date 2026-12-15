@@ -21,7 +21,8 @@ kılavuzdadır](developers.md#hooks). En sık kullanılanlar:
 | `openbuilder/kit/include_templates` | Kit isteğinde belirtilmeyen tema şablonlarının eklenip eklenmeyeceği; argümanlar: mantıksal değer (varsayılan true), bağlam (`export` veya `import`), kit işlemi. Açık özelleştirme seçimleriyle dışlanan şablonlar eklenmez. |
 | `openbuilder/forms/atomic/validation_error` | Yerleşik kontrollerden sonra atomik formu doğrular; argümanlar: hata (varsayılan null), gönderilen kimliklere göre temizlenmiş değerler, öğe kimliklerine göre kayıtlı alan öğeleri. Boş olmayan bir metin döndürmek gönderimi durdurur. |
 | `openbuilder/admin/is_screen` | Geçerli yönetim ekranının OpenBuilder'a ait olup olmadığı; mantıksal girdi, çağrıdaki varsayılan false |
-| `openbuilder/donate_url` | Eklentiler ekranındaki ve OpenBuilder ekranlarının alt bilgisindeki "Projeye destek olun" bağlantılarının adresi (varsayılan `OPENBUILDER_DONATE_URL`, https://mehmetaksoy.dev/). Yalnızca `https://` adresleri kullanılır; boş değer bağlantıları gizler. |
+| `openbuilder/donate_url` | Eklentiler ekranındaki ve OpenBuilder ekranlarının alt bilgisindeki "Projeye destek olun" bağlantılarının adresi (varsayılan `OPENBUILDER_DONATE_URL`, https://buymeacoffee.com/mehmetaksoy). Yalnızca `https://` adresleri kullanılır; boş değer bağlantıları gizler. |
+| `openbuilder/author_url` | Eklentiler ekranında ve panodaki kartta yazar adının bağlandığı adres (varsayılan `OPENBUILDER_AUTHOR_URL`, https://mehmetaksoy.dev/). Yalnızca `https://` adresleri kullanılır; boş değer adı düz metin yapar. |
 | `openbuilder/admin/page_header` | Başlık, açıklama ve eylemler; argümanlar: başlık dizisi, gezinme ekranı kimliği. Ekleme/düzenleme ekranlarında eylemler daha sonra listeye dönüş bağlantısıyla değiştirilir. |
 
 `openbuilder/widgets/families` ile sağlanan bileşen aileleri bir `requires`

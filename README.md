@@ -112,7 +112,7 @@ You can switch back at any time, because nothing was converted.
 **Is OpenBuilder really free?**
 Yes. It is GPL software with no paid tier, no licence key, no account and no
 limit on the number of sites. If it saves you money, you can
-[support the project](https://mehmetaksoy.dev/).
+[support the project](https://buymeacoffee.com/mehmetaksoy).
 
 **Do I need Elementor Pro?**
 No. OpenBuilder needs only the free Elementor plugin from WordPress.org.
@@ -206,7 +206,7 @@ come from Elementor's own language packs, in every language.
 
 OpenBuilder is built and maintained by [Mehmet Aksoy](https://mehmetaksoy.dev/).
 If it replaced a paid licence for you, a
-[donation](https://mehmetaksoy.dev/) keeps it going. Starring the repository also
+[donation](https://buymeacoffee.com/mehmetaksoy) keeps it going. Starring the repository also
 helps other people find it.
 
 ## Licence

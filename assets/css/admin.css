@@ -556,6 +556,8 @@ a.ob-tb-tabs__tab:focus { border-radius: 999px; box-shadow: none; }
 	letter-spacing: 0.02em;
 	color: var(--ob-rose-ink);
 }
+.ob-support__eyebrow a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.ob-support__eyebrow a:hover, .ob-support__eyebrow a:focus { text-decoration-thickness: 2px; box-shadow: none; }
 .ob-support__actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .ob-support__actions .ob-button { gap: 6px; text-decoration: none; }
 .ob-support .ob-support__dismiss { background: rgba(255, 255, 255, 0.7); color: var(--ob-text); }
