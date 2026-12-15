@@ -27,8 +27,19 @@ endif;
 $ob_groups  = $ob->templates_by_type();
 $ob_tabs    = $ob->template_tabs();
 $ob_choices = $ob->new_template_choices();
+$ob_trashed = $ob->trashed_templates();
+$ob_notice  = $ob->trash_notice();
 ?>
 <main class="ob-page">
+	<?php if ( $ob_notice ) : ?>
+		<div class="ob-notice ob-tone--mint ob-tb-notice" role="status">
+			<?php $ob->icon( 'check', '', 18 ); ?>
+			<span><?php echo esc_html( $ob_notice['text'] ); ?></span>
+			<?php if ( $ob_notice['undo'] ) : ?>
+				<a class="ob-tb-notice__undo" href="<?php echo esc_url( $ob_notice['undo'] ); ?>"><?php esc_html_e( 'Undo', 'openbuilder' ); ?></a>
+			<?php endif; ?>
+		</div>
+	<?php endif; ?>
 	<?php
 	// Types shown on the page; generic types only show when used.
 	$ob_visible = array();
@@ -47,6 +58,9 @@ $ob_choices = $ob->new_template_choices();
 		<?php foreach ( $ob_visible as $ob_type => $ob_count ) : ?>
 			<a class="ob-tb-tabs__tab" role="tab" aria-selected="false" href="#<?php echo esc_attr( $ob_type ); ?>" data-tb-filter="<?php echo esc_attr( $ob_type ); ?>"><?php $ob->icon( $ob_tabs[ $ob_type ][1], 'ob-tb-tabs__icon', 16 ); ?><?php echo esc_html( $ob_tabs[ $ob_type ][0] ); ?> <span class="ob-count"><?php echo esc_html( number_format_i18n( $ob_count ) ); ?></span></a>
 		<?php endforeach; ?>
+		<?php if ( $ob_trashed ) : ?>
+			<a class="ob-tb-tabs__tab ob-tb-tabs__tab--trash" role="tab" aria-selected="false" href="#trash" data-tb-filter="trash"><?php $ob->icon( 'trash', 'ob-tb-tabs__icon', 16 ); ?><?php esc_html_e( 'Trash', 'openbuilder' ); ?> <span class="ob-count"><?php echo esc_html( number_format_i18n( count( $ob_trashed ) ) ); ?></span></a>
+		<?php endif; ?>
 	</nav>
 
 	<div class="ob-tb">
@@ -94,6 +108,10 @@ $ob_choices = $ob->new_template_choices();
 										<button type="button" class="ob-button ob-button--soft" data-edit-conditions="<?php echo esc_attr( $ob_post->ID ); ?>" data-title="<?php echo esc_attr( get_the_title( $ob_post ) ); ?>"><?php $ob->icon( 'filter', '', 16 ); ?><?php esc_html_e( 'Conditions', 'openbuilder' ); ?></button>
 									<?php endif; ?>
 									<a class="ob-button ob-button--primary" href="<?php echo esc_url( $ob->edit_url( $ob_post->ID ) ); ?>"><?php $ob->icon( 'edit', '', 16 ); ?><?php esc_html_e( 'Edit', 'openbuilder' ); ?></a>
+									<?php $ob_trash_url = $ob->trash_url( $ob_post->ID ); ?>
+									<?php if ( $ob_trash_url ) : ?>
+										<a class="ob-icon-button ob-icon-button--danger ob-template__trash" href="<?php echo esc_url( $ob_trash_url ); ?>" data-ob-trash aria-label="<?php echo esc_attr( sprintf( /* translators: %s: template title */ __( 'Move "%s" to the trash', 'openbuilder' ), get_the_title( $ob_post ) ) ); ?>" title="<?php esc_attr_e( 'Move to trash', 'openbuilder' ); ?>"><?php $ob->icon( 'trash', '', 18 ); ?></a>
+									<?php endif; ?>
 								</div>
 							</li>
 						<?php endforeach; ?>
@@ -101,6 +119,37 @@ $ob_choices = $ob->new_template_choices();
 				<?php endif; ?>
 			</section>
 		<?php endforeach; ?>
+
+		<?php if ( $ob_trashed ) : ?>
+			<section class="ob-tb__group ob-tb__group--trash" id="ob-type-trash" data-tb-type="trash" hidden>
+				<div class="ob-tb__group-head">
+					<span class="ob-badge-icon ob-tone--rose"><?php $ob->icon( 'trash', '', 20 ); ?></span>
+					<h2><?php esc_html_e( 'Trash', 'openbuilder' ); ?></h2>
+					<span class="ob-count"><?php echo esc_html( number_format_i18n( count( $ob_trashed ) ) ); ?></span>
+				</div>
+				<p class="ob-tb__hint"><?php esc_html_e( 'Templates in the trash are not shown on the site. Restore one to use it again, or delete it permanently.', 'openbuilder' ); ?></p>
+				<ul class="ob-tb__list">
+					<?php foreach ( $ob_trashed as $ob_post ) : ?>
+						<?php
+						$ob_type  = get_post_meta( $ob_post->ID, '_elementor_template_type', true );
+						$ob_title = get_the_title( $ob_post ) ? get_the_title( $ob_post ) : __( '(no title)', 'openbuilder' );
+						?>
+						<li class="ob-template" data-template-id="<?php echo esc_attr( $ob_post->ID ); ?>">
+							<div class="ob-template__main">
+								<div class="ob-template__title"><strong><?php echo esc_html( $ob_title ); ?></strong></div>
+								<ul class="ob-chips">
+									<li class="ob-chip ob-chip--none"><?php echo esc_html( isset( $ob_tabs[ $ob_type ] ) ? $ob_tabs[ $ob_type ][0] : $ob_type ); ?></li>
+								</ul>
+							</div>
+							<div class="ob-template__actions">
+								<a class="ob-button ob-button--soft" href="<?php echo esc_url( $ob->restore_url( $ob_post->ID ) ); ?>"><?php $ob->icon( 'restore', '', 16 ); ?><?php esc_html_e( 'Restore', 'openbuilder' ); ?></a>
+								<a class="ob-button ob-button--danger" href="<?php echo esc_url( $ob->delete_url( $ob_post->ID ) ); ?>" data-ob-confirm="<?php echo esc_attr( sprintf( /* translators: %s: template title */ __( 'Delete "%s" permanently? This cannot be undone.', 'openbuilder' ), $ob_title ) ); ?>"><?php $ob->icon( 'trash', '', 16 ); ?><?php esc_html_e( 'Delete permanently', 'openbuilder' ); ?></a>
+							</div>
+						</li>
+					<?php endforeach; ?>
+				</ul>
+			</section>
+		<?php endif; ?>
 	</div>
 
 	<?php if ( $ob_choices ) : ?>

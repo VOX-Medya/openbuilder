@@ -77,6 +77,7 @@ class ConditionsManager {
 		add_action( 'wp_loaded', array( $this, 'register_conditions' ) ); // After post types exist.
 		add_action( 'wp_trash_post', array( $this, 'purge_post_from_cache' ) );
 		add_action( 'untrashed_post', array( $this, 'on_untrash_post' ) );
+		add_filter( 'wp_untrash_post_status', array( $this, 'untrash_status' ), 10, 3 );
 		add_action( 'deleted_post', array( $this, 'purge_post_from_cache' ) );
 	}
 
@@ -598,6 +599,22 @@ class ConditionsManager {
 	 */
 	public function purge_post_from_cache( $post_id ) {
 		return $this->cache->remove( $post_id )->save();
+	}
+
+	/**
+	 * A template taken out of the trash gets its old status back. WordPress makes
+	 * every restored post a draft, which would silently switch a header or footer off.
+	 *
+	 * @param string $new_status      Status WordPress picked.
+	 * @param int    $post_id         Post ID.
+	 * @param string $previous_status Status before trashing.
+	 * @return string
+	 */
+	public function untrash_status( $new_status, $post_id, $previous_status ) {
+		if ( 'elementor_library' === get_post_type( $post_id ) && $previous_status && 'trash' !== $previous_status ) {
+			return $previous_status;
+		}
+		return $new_status;
 	}
 
 	/**

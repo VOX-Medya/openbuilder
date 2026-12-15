@@ -402,6 +402,100 @@ class ViewContext {
 	}
 
 	/**
+	 * Templates in the trash, newest first, that the user may restore or delete.
+	 *
+	 * @return \WP_Post[]
+	 */
+	public function trashed_templates() {
+		$posts = get_posts(
+			array(
+				'post_type'      => 'elementor_library',
+				'post_status'    => 'trash',
+				'posts_per_page' => 200,
+				'orderby'        => 'modified',
+				'order'          => 'DESC',
+				'meta_query'     => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_query_meta_query
+					array(
+						'key'     => '_elementor_template_type',
+						'value'   => array_keys( $this->document_types() ),
+						'compare' => 'IN',
+					),
+				),
+			)
+		);
+		return array_values(
+			array_filter(
+				$posts,
+				function ( $post ) {
+					return current_user_can( 'delete_post', $post->ID );
+				}
+			)
+		);
+	}
+
+	/**
+	 * WordPress's own nonce-checked link that moves a template to the trash, or '' when the user may not.
+	 *
+	 * @param int $post_id Template ID.
+	 * @return string
+	 */
+	public function trash_url( $post_id ) {
+		return current_user_can( 'delete_post', $post_id ) ? (string) get_delete_post_link( $post_id ) : '';
+	}
+
+	/**
+	 * Link that takes a template out of the trash.
+	 *
+	 * @param int $post_id Template ID.
+	 * @return string
+	 */
+	public function restore_url( $post_id ) {
+		return wp_nonce_url( admin_url( 'post.php?post=' . (int) $post_id . '&action=untrash' ), 'untrash-post_' . (int) $post_id );
+	}
+
+	/**
+	 * Link that deletes a template for good.
+	 *
+	 * @param int $post_id Template ID.
+	 * @return string
+	 */
+	public function delete_url( $post_id ) {
+		return current_user_can( 'delete_post', $post_id ) ? (string) get_delete_post_link( $post_id, '', true ) : '';
+	}
+
+	/**
+	 * The message for the page WordPress sends back to after a trash, restore or delete.
+	 *
+	 * @return array{text:string,undo:string}|null
+	 */
+	public function trash_notice() {
+		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- display only; WordPress checked the nonce before redirecting here.
+		if ( isset( $_GET['trashed'] ) ) {
+			$ids  = isset( $_GET['ids'] ) ? array_filter( array_map( 'absint', explode( ',', sanitize_text_field( wp_unslash( $_GET['ids'] ) ) ) ) ) : array();
+			$id   = $ids ? (int) reset( $ids ) : 0;
+			$undo = ( $id && 'trash' === get_post_status( $id ) && current_user_can( 'delete_post', $id ) ) ? $this->restore_url( $id ) : '';
+			return array(
+				'text' => __( 'The template was moved to the trash. It is no longer shown on the site.', 'openbuilder' ),
+				'undo' => $undo,
+			);
+		}
+		if ( isset( $_GET['untrashed'] ) ) {
+			return array(
+				'text' => __( 'The template was restored from the trash.', 'openbuilder' ),
+				'undo' => '',
+			);
+		}
+		if ( isset( $_GET['deleted'] ) ) {
+			return array(
+				'text' => __( 'The template was deleted permanently.', 'openbuilder' ),
+				'undo' => '',
+			);
+		}
+		// phpcs:enable WordPress.Security.NonceVerification.Recommended
+		return null;
+	}
+
+	/**
 	 * Template type tabs: type => label, icon, tone.
 	 *
 	 * @return array

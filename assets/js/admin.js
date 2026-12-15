@@ -272,7 +272,7 @@
 			tab.setAttribute( 'aria-selected', on ? 'true' : 'false' );
 		} );
 		groups.forEach( ( group ) => {
-			group.hidden = 'all' !== type && group.dataset.tbType !== type;
+			group.hidden = 'all' === type ? 'trash' === group.dataset.tbType : group.dataset.tbType !== type;
 		} );
 	};
 	bar.addEventListener( 'click', ( event ) => {
@@ -381,3 +381,11 @@
 		}
 	} );
 }() );
+
+/* Links that cannot be undone ask first. */
+document.addEventListener( 'click', ( event ) => {
+	const link = event.target.closest( 'a[data-ob-confirm]' );
+	if ( link && ! window.confirm( link.dataset.obConfirm ) ) {
+		event.preventDefault();
+	}
+} );

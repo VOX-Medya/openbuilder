@@ -5,8 +5,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OpenBuilder 1.0.0\n"
 "Report-Msgid-Bugs-To: https://github.com/VOX-Medya/openbuilder/issues\n"
-"POT-Creation-Date: 2026-12-15T04:51:56+00:00\n"
-"PO-Revision-Date: 2026-12-15T04:51:59+00:00\n"
+"POT-Creation-Date: 2026-12-15T05:45:54+00:00\n"
+"PO-Revision-Date: 2026-12-15T05:45:57+00:00\n"
 "Last-Translator: Machine-assisted translation\n"
 "Language-Team: Spanish\n"
 "Language: es_ES\n"
@@ -174,7 +174,7 @@ msgstr "Guardar cambios"
 msgid "Back to the list"
 msgstr "Volver a la lista"
 
-#: src/Admin/Admin.php:696 views/admin/theme-builder.php:63
+#: src/Admin/Admin.php:696 views/admin/theme-builder.php:77
 msgid "Add new"
 msgstr "Añadir nuevo"
 
@@ -244,7 +244,7 @@ msgstr ""
 "Cabeceras, pies de página y plantillas individuales y de archivo con "
 "condiciones de visualización."
 
-#: src/Admin/ViewContext.php:144 src/Admin/ViewContext.php:423
+#: src/Admin/ViewContext.php:144 src/Admin/ViewContext.php:517
 #: src/Modules.php:91 src/Widgets/Popups/Document.php:75
 #: src/Widgets/Popups/Menu_Item.php:51 src/Widgets/Popups/Module.php:556
 #: src/Widgets/Popups/Module.php:570 src/Widgets/Popups/Module.php:571
@@ -354,7 +354,19 @@ msgstr ""
 "OpenBuilder funciona sobre el plugin gratuito Elementor. Instale y active "
 "Elementor para empezar."
 
-#: src/Admin/ViewContext.php:411 src/ThemeBuilder/Documents/Header.php:40
+#: src/Admin/ViewContext.php:478
+msgid "The template was moved to the trash. It is no longer shown on the site."
+msgstr "La plantilla se movió a la papelera. Ya no se muestra en el sitio."
+
+#: src/Admin/ViewContext.php:484
+msgid "The template was restored from the trash."
+msgstr "La plantilla se restauró desde la papelera."
+
+#: src/Admin/ViewContext.php:490
+msgid "The template was deleted permanently."
+msgstr "La plantilla se eliminó de forma permanente."
+
+#: src/Admin/ViewContext.php:505 src/ThemeBuilder/Documents/Header.php:40
 #: src/ThemeBuilder/LocationsManager.php:196
 #: src/Widgets/Creative/controls/price-table.php:16
 #: src/Widgets/Creative/controls/price-table.php:323
@@ -363,7 +375,7 @@ msgstr ""
 msgid "Header"
 msgstr ""
 
-#: src/Admin/ViewContext.php:412 src/ThemeBuilder/Documents/Footer.php:39
+#: src/Admin/ViewContext.php:506 src/ThemeBuilder/Documents/Footer.php:39
 #: src/ThemeBuilder/LocationsManager.php:202
 #: src/Widgets/Creative/controls/price-table.php:224
 #: src/Widgets/Creative/controls/price-table.php:954
@@ -371,15 +383,15 @@ msgstr ""
 msgid "Footer"
 msgstr "Pie de página"
 
-#: src/Admin/ViewContext.php:413 src/ThemeBuilder/Documents/Single_Post.php:30
+#: src/Admin/ViewContext.php:507 src/ThemeBuilder/Documents/Single_Post.php:30
 msgid "Single Post"
 msgstr "Entrada individual"
 
-#: src/Admin/ViewContext.php:414 src/ThemeBuilder/Documents/Single_Page.php:30
+#: src/Admin/ViewContext.php:508 src/ThemeBuilder/Documents/Single_Page.php:30
 msgid "Single Page"
 msgstr "Página individual"
 
-#: src/Admin/ViewContext.php:415 src/Support/Categories.php:35
+#: src/Admin/ViewContext.php:509 src/Support/Categories.php:35
 #: src/ThemeBuilder/Documents/Single.php:30
 #: src/ThemeBuilder/Documents/Single_Base.php:37
 #: src/ThemeBuilder/Documents/Single_Base.php:110
@@ -389,11 +401,11 @@ msgstr "Página individual"
 msgid "Single"
 msgstr ""
 
-#: src/Admin/ViewContext.php:416 src/Widgets/Woo/Documents/Product.php:46
+#: src/Admin/ViewContext.php:510 src/Widgets/Woo/Documents/Product.php:46
 msgid "Single Product"
 msgstr "Producto individual"
 
-#: src/Admin/ViewContext.php:417
+#: src/Admin/ViewContext.php:511
 #: src/Compat/Pro/DisplayConditions/Conditions_Manager.php:111
 #: src/DynamicTags/Module.php:90 src/Support/Categories.php:36
 #: src/ThemeBuilder/Documents/Archive.php:42
@@ -409,12 +421,12 @@ msgstr "Producto individual"
 msgid "Archive"
 msgstr "Archivo"
 
-#: src/Admin/ViewContext.php:418
+#: src/Admin/ViewContext.php:512
 #: src/Widgets/Woo/Documents/Product_Archive.php:42
 msgid "Products Archive"
 msgstr "Archivo de productos"
 
-#: src/Admin/ViewContext.php:419 src/ThemeBuilder/Conditions/Search.php:44
+#: src/Admin/ViewContext.php:513 src/ThemeBuilder/Conditions/Search.php:44
 #: src/ThemeBuilder/Documents/Archive.php:92
 #: src/ThemeBuilder/Documents/Search_Results.php:30
 #: src/ThemeBuilder/Documents/Search_Results.php:37
@@ -424,12 +436,12 @@ msgstr "Archivo de productos"
 msgid "Search Results"
 msgstr "Resultados de búsqueda"
 
-#: src/Admin/ViewContext.php:420 src/ThemeBuilder/Documents/Error_404.php:30
+#: src/Admin/ViewContext.php:514 src/ThemeBuilder/Documents/Error_404.php:30
 #: src/ThemeBuilder/Documents/Error_404.php:37
 msgid "Error 404"
 msgstr "Error 404"
 
-#: src/Admin/ViewContext.php:421 src/ThemeBuilder/Documents/Section.php:49
+#: src/Admin/ViewContext.php:515 src/ThemeBuilder/Documents/Section.php:49
 #: src/Widgets/Extras/controls/lottie.php:333
 #: src/Widgets/Extras/controls/video-playlist.php:79
 #: src/Widgets/Loop/controls/off-canvas.php:273
@@ -437,103 +449,103 @@ msgstr "Error 404"
 msgid "Section"
 msgstr ""
 
-#: src/Admin/ViewContext.php:422 src/Widgets/Loop/Loop_Document.php:57
+#: src/Admin/ViewContext.php:516 src/Widgets/Loop/Loop_Document.php:57
 msgid "Loop Items"
 msgstr "Elementos del bucle"
 
-#: src/Admin/ViewContext.php:558
+#: src/Admin/ViewContext.php:652
 msgid "A reusable block built with the editor's new elements."
 msgstr "Un bloque reutilizable creado con los nuevos elementos del editor."
 
-#: src/Admin/ViewContext.php:560
+#: src/Admin/ViewContext.php:654
 msgid "The top of every page: logo, menu and search."
 msgstr "La parte superior de cada página: logo, menú y búsqueda."
 
-#: src/Admin/ViewContext.php:561
+#: src/Admin/ViewContext.php:655
 msgid "The bottom of every page: links, contact details and copyright."
 msgstr ""
 "La parte inferior de cada página: enlaces, datos de contacto y copyright."
 
-#: src/Admin/ViewContext.php:562
+#: src/Admin/ViewContext.php:656
 msgid "The layout of a blog post."
 msgstr "El diseño de una entrada del blog."
 
-#: src/Admin/ViewContext.php:563
+#: src/Admin/ViewContext.php:657
 msgid "The layout of a page."
 msgstr "El diseño de una página."
 
-#: src/Admin/ViewContext.php:564
+#: src/Admin/ViewContext.php:658
 msgid "The layout of any post type, custom post types included."
 msgstr ""
 "El diseño de cualquier tipo de contenido, incluidos los personalizados."
 
-#: src/Admin/ViewContext.php:565
+#: src/Admin/ViewContext.php:659
 msgid "The layout of a WooCommerce product page."
 msgstr "El diseño de una página de producto de WooCommerce."
 
-#: src/Admin/ViewContext.php:566
+#: src/Admin/ViewContext.php:660
 msgid "Lists of posts: categories, tags, dates and authors."
 msgstr "Listas de entradas: categorías, etiquetas, fechas y autores."
 
-#: src/Admin/ViewContext.php:567
+#: src/Admin/ViewContext.php:661
 msgid "The shop page and product categories."
 msgstr "La página de la tienda y las categorías de productos."
 
-#: src/Admin/ViewContext.php:568
+#: src/Admin/ViewContext.php:662
 msgid "The page that lists search results."
 msgstr "La página que muestra los resultados de búsqueda."
 
-#: src/Admin/ViewContext.php:569
+#: src/Admin/ViewContext.php:663
 msgid "The page shown when an address does not exist."
 msgstr "La página que se muestra cuando una dirección no existe."
 
-#: src/Admin/ViewContext.php:570
+#: src/Admin/ViewContext.php:664
 msgid "One card of a Loop Grid or Loop Carousel."
 msgstr "Una tarjeta de un Loop Grid o Loop Carousel."
 
-#: src/Admin/ViewContext.php:571
+#: src/Admin/ViewContext.php:665
 msgid "A window that opens on a click, a timer or a scroll."
 msgstr "Una ventana que se abre con un clic, un temporizador o al desplazarse."
 
-#: src/Admin/ViewContext.php:572
+#: src/Admin/ViewContext.php:666
 msgid "A contact button that floats over your pages."
 msgstr "Un botón de contacto que flota sobre tus páginas."
 
-#: src/Admin/ViewContext.php:573
+#: src/Admin/ViewContext.php:667
 msgid "A full page layout you can reuse."
 msgstr "Un diseño de página completa que puedes reutilizar."
 
-#: src/Admin/ViewContext.php:574
+#: src/Admin/ViewContext.php:668
 msgid "A part of a page you can reuse anywhere."
 msgstr "Una parte de página que puedes reutilizar en cualquier lugar."
 
-#: src/Admin/ViewContext.php:575
+#: src/Admin/ViewContext.php:669
 msgid "A container layout you can reuse anywhere."
 msgstr "Un diseño de contenedor que puedes reutilizar en cualquier lugar."
 
-#: src/Admin/ViewContext.php:592
+#: src/Admin/ViewContext.php:686
 msgid "Site parts"
 msgstr "Partes del sitio"
 
-#: src/Admin/ViewContext.php:596
+#: src/Admin/ViewContext.php:690
 msgid "Dynamic content"
 msgstr "Contenido dinámico"
 
-#: src/Admin/ViewContext.php:600
+#: src/Admin/ViewContext.php:694
 msgid "Pages and blocks"
 msgstr "Páginas y bloques"
 
-#: src/Admin/ViewContext.php:604
+#: src/Admin/ViewContext.php:698
 #: src/Compat/Pro/DisplayConditions/Conditions_Manager.php:121
 #: src/Widgets/Effects/Display_Conditions.php:417
 msgid "Other"
 msgstr ""
 
-#: src/Admin/ViewContext.php:628
+#: src/Admin/ViewContext.php:722
 msgid "Floating Element"
 msgstr "Elemento flotante"
 
-#: src/Admin/ViewContext.php:629
+#: src/Admin/ViewContext.php:723
 #: src/Compat/Pro/DisplayConditions/Conditions_Manager.php:107
 #: src/ThemeBuilder/Widgets/Post_Content.php:220
 #: src/Widgets/Effects/Display_Conditions.php:412
@@ -546,25 +558,25 @@ msgstr "Elemento flotante"
 msgid "Page"
 msgstr ""
 
-#: src/Admin/ViewContext.php:630
+#: src/Admin/ViewContext.php:724
 #: src/Widgets/Creative/controls/table-of-contents.php:89
 #: src/Widgets/Extras/controls/lottie.php:334
 msgid "Container"
 msgstr ""
 
-#: src/Admin/ViewContext.php:631
+#: src/Admin/ViewContext.php:725
 msgid "Div Block"
 msgstr "Bloque Div"
 
-#: src/Admin/ViewContext.php:632
+#: src/Admin/ViewContext.php:726
 msgid "Flexbox"
 msgstr "Flexbox"
 
-#: src/Admin/ViewContext.php:633 src/Widgets/Creative/controls/gallery.php:122
+#: src/Admin/ViewContext.php:727 src/Widgets/Creative/controls/gallery.php:122
 msgid "Grid"
 msgstr ""
 
-#: src/Admin/ViewContext.php:634 src/Widgets/Forms/Actions/Integration.php:289
+#: src/Admin/ViewContext.php:728 src/Widgets/Forms/Actions/Integration.php:289
 #: src/Widgets/Forms/Form.php:41 src/Widgets/Forms/Form.php:993
 #: src/Widgets/Forms/Login.php:250
 #: src/Widgets/Forms/Submissions/Admin_Page.php:405
@@ -5996,7 +6008,7 @@ msgstr "Etiqueta de mostrar todas las galerías"
 #: src/Widgets/Loop/Taxonomy/Taxonomy_Loop_Provider.php:303
 #: src/Widgets/Site/Posts/Portfolio.php:555
 #: src/Widgets/Site/Query/Group_Control_Query.php:267
-#: src/Widgets/Site/Sitemap.php:229 views/admin/theme-builder.php:46
+#: src/Widgets/Site/Sitemap.php:229 views/admin/theme-builder.php:57
 #: assets/js/conditions-picker.js:100
 msgid "All"
 msgstr ""
@@ -8555,7 +8567,7 @@ msgstr ""
 #: src/Widgets/Effects/Custom_Code_Admin.php:83
 #: src/Widgets/Effects/Custom_Code_Admin.php:132
 #: src/Widgets/Effects/Custom_Code_Admin.php:237
-#: views/admin/theme-builder.php:94 assets/js/editor/popup-publish.js:305
+#: views/admin/theme-builder.php:108 assets/js/editor/popup-publish.js:305
 msgid "Conditions"
 msgstr "Condiciones"
 
@@ -8578,7 +8590,7 @@ msgstr ""
 "ejecuta en todas las páginas."
 
 #: src/Widgets/Effects/Custom_Code_Admin.php:129
-#: views/admin/theme-builder.php:166 assets/js/editor/popup-publish.js:301
+#: views/admin/theme-builder.php:215 assets/js/editor/popup-publish.js:301
 #: assets/js/editor/template-conditions.js:184
 msgid "Add a condition"
 msgstr "Añadir una condición"
@@ -8605,7 +8617,7 @@ msgid "Load jQuery before this code"
 msgstr "Cargar jQuery antes de este código"
 
 #: src/Widgets/Effects/Display_Conditions.php:99
-#: src/Widgets/Forms/Global_Widgets.php:348 views/admin/theme-builder.php:96
+#: src/Widgets/Forms/Global_Widgets.php:348 views/admin/theme-builder.php:110
 msgid "Edit"
 msgstr ""
 
@@ -13549,21 +13561,27 @@ msgid "Filter by status"
 msgstr "Filtrar por estado"
 
 #: src/Widgets/Forms/Submissions/Admin_Page.php:432
+#: views/admin/theme-builder.php:62 views/admin/theme-builder.php:127
 msgid "Trash"
 msgstr "Papelera"
 
 #: src/Widgets/Forms/Submissions/Admin_Page.php:452
 #: src/Widgets/Forms/Submissions/Admin_Page.php:534
+#: views/admin/theme-builder.php:145
 msgid "Restore"
 msgstr "Restaurar"
 
+#. translators: %s: template title
 #: src/Widgets/Forms/Submissions/Admin_Page.php:453
 #: src/Widgets/Forms/Submissions/Admin_Page.php:535
+#: views/admin/theme-builder.php:146
 msgid "Delete permanently"
 msgstr "Eliminar permanentemente"
 
+#. translators: %s: template title
 #: src/Widgets/Forms/Submissions/Admin_Page.php:456
 #: src/Widgets/Forms/Submissions/Admin_Page.php:537
+#: views/admin/theme-builder.php:113
 msgid "Move to trash"
 msgstr "Mover a la papelera"
 
@@ -13619,7 +13637,7 @@ msgid "Back to submissions"
 msgstr "Volver a los envíos"
 
 #: src/Widgets/Forms/Submissions/Admin_Page.php:570
-#: src/Widgets/Loop/Loop_Builder.php:135 views/admin/theme-builder.php:146
+#: src/Widgets/Loop/Loop_Builder.php:135 views/admin/theme-builder.php:195
 msgid "Back"
 msgstr ""
 
@@ -15307,7 +15325,7 @@ msgid "Would you like to save the changes you've made?"
 msgstr "¿Desea guardar los cambios que ha realizado?"
 
 #: src/Widgets/Loop/Loop_Builder.php:133 src/Widgets/Notes/Ui/Frontend.php:168
-#: views/admin/theme-builder.php:171 assets/js/editor/popup-publish.js:299
+#: views/admin/theme-builder.php:220 assets/js/editor/popup-publish.js:299
 #: assets/js/editor/popup-publish.js:390
 #: assets/js/editor/template-conditions.js:114
 #: assets/js/editor/template-conditions.js:182
@@ -15380,7 +15398,7 @@ msgstr "Botón del menú"
 
 #: src/Widgets/Loop/Mega_Menu.php:596 src/Widgets/Loop/Off_Canvas_Tag.php:79
 #: src/Widgets/Notes/Ui/Frontend.php:157 src/Widgets/Popups/Module.php:195
-#: views/admin/theme-builder.php:115 views/admin/theme-builder.php:162
+#: views/admin/theme-builder.php:164 views/admin/theme-builder.php:211
 #: assets/js/frontend/display-conditions-editor.js:276
 msgid "Close"
 msgstr ""
@@ -15597,7 +15615,7 @@ msgid "The taxonomy has no terms to show."
 msgstr "La taxonomía no tiene términos que mostrar."
 
 #: src/Widgets/Loop/Template_Query_Control.php:59
-#: views/admin/theme-builder.php:148
+#: views/admin/theme-builder.php:197
 msgid "Create template"
 msgstr "Crear plantilla"
 
@@ -15730,8 +15748,8 @@ msgstr "Escriba una respuesta"
 msgid "Only visible to me"
 msgstr "Visible solo para mí"
 
-#: src/Widgets/Notes/Ui/Frontend.php:169 views/admin/theme-builder.php:147
-#: views/admin/theme-builder.php:170 assets/js/editor/global-widgets.js:242
+#: src/Widgets/Notes/Ui/Frontend.php:169 views/admin/theme-builder.php:196
+#: views/admin/theme-builder.php:219 assets/js/editor/global-widgets.js:242
 #: assets/js/editor/popup-publish.js:302
 #: assets/js/editor/template-conditions.js:185
 #: assets/js/frontend/display-conditions-editor.js:275
@@ -21776,50 +21794,74 @@ msgstr ""
 msgid "The Theme Builder is resting"
 msgstr "El maquetador de temas está descansando"
 
-#: views/admin/theme-builder.php:45
+#: views/admin/theme-builder.php:39
+msgid "Undo"
+msgstr "Deshacer"
+
+#: views/admin/theme-builder.php:56
 msgid "Template types"
 msgstr "Tipos de plantillas"
 
-#: views/admin/theme-builder.php:67
+#: views/admin/theme-builder.php:81
 msgid "Nothing here yet."
 msgstr "Aún no hay nada aquí."
 
-#: views/admin/theme-builder.php:75
+#: views/admin/theme-builder.php:89 views/admin/theme-builder.php:135
 msgid "(no title)"
 msgstr ""
 
-#: views/admin/theme-builder.php:82
+#: views/admin/theme-builder.php:96
 msgid "Not shown anywhere yet"
 msgstr "Aún no se muestra en ningún sitio"
 
-#: views/admin/theme-builder.php:112
+#. translators: %s: template title
+#: views/admin/theme-builder.php:113
+#, php-format
+msgid "Move \"%s\" to the trash"
+msgstr "Mover «%s» a la papelera"
+
+#: views/admin/theme-builder.php:130
+msgid ""
+"Templates in the trash are not shown on the site. Restore one to use it "
+"again, or delete it permanently."
+msgstr ""
+"Las plantillas de la papelera no se muestran en el sitio. Restaura una para "
+"volver a usarla o elimínala de forma permanente."
+
+#. translators: %s: template title
+#: views/admin/theme-builder.php:146
+#, php-format
+msgid "Delete \"%s\" permanently? This cannot be undone."
+msgstr "¿Eliminar «%s» de forma permanente? No se puede deshacer."
+
+#: views/admin/theme-builder.php:161
 msgid "Step 1 of 2"
 msgstr "Paso 1 de 2"
 
-#: views/admin/theme-builder.php:112
+#: views/admin/theme-builder.php:161
 msgid "Step 2 of 2"
 msgstr "Paso 2 de 2"
 
-#: views/admin/theme-builder.php:113
+#: views/admin/theme-builder.php:162
 msgid "What do you want to create?"
 msgstr "¿Qué quieres crear?"
 
-#: views/admin/theme-builder.php:113
+#: views/admin/theme-builder.php:162
 msgid "Name your template"
 msgstr "Pon nombre a tu plantilla"
 
-#: views/admin/theme-builder.php:140
+#: views/admin/theme-builder.php:189
 msgid "Template name"
 msgstr "Nombre de la plantilla"
 
-#: views/admin/theme-builder.php:142
+#: views/admin/theme-builder.php:191
 msgid ""
 "Leave it empty and Elementor names it for you. You can rename it at any time."
 msgstr ""
 "Déjalo vacío y Elementor le pondrá un nombre. Puedes cambiarlo cuando "
 "quieras."
 
-#: views/admin/theme-builder.php:159
+#: views/admin/theme-builder.php:208
 #: assets/js/editor/template-conditions.js:189
 msgid "Where should this template show?"
 msgstr "¿Dónde debe mostrarse esta plantilla?"

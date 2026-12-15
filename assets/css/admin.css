@@ -590,3 +590,15 @@ a.ob-tb-tabs__tab:focus { border-radius: 999px; box-shadow: none; }
 .ob-nt__back { margin-inline-end: auto; }
 .ob-nt [data-nt-create] { gap: 6px; }
 .ob-nt [hidden] { display: none !important; }
+
+/* Theme Builder: trash */
+.ob-template__actions { align-items: center; }
+.ob-template__trash { width: var(--ob-control-h, 40px); height: var(--ob-control-h, 40px); color: var(--ob-muted); }
+a.ob-template__trash:focus { border-radius: 8px; box-shadow: none; color: var(--ob-rose-ink); }
+.ob-template__trash:focus-visible { outline: 2px solid var(--ob-primary); outline-offset: 2px; }
+.ob-button--danger { background: var(--ob-rose); color: var(--ob-rose-ink); }
+.ob-button--danger:hover, a.ob-button--danger:focus { background: #f7cddc; color: var(--ob-rose-ink); }
+.ob-tb__hint { margin: 0 0 12px; color: var(--ob-muted); }
+.ob-tb-notice { align-items: center; margin: 0 0 16px; }
+.ob-tb-notice__undo { margin-inline-start: auto; font-weight: 600; color: inherit; }
+.ob-tb__group[hidden] { display: none; }
