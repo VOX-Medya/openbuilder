@@ -63,6 +63,7 @@ class Admin {
 		add_filter( 'admin_body_class', array( $this, 'body_class' ) );
 		add_action( 'in_admin_header', array( $this, 'render_header' ) );
 		add_action( 'current_screen', array( $this, 'empty_list_state' ) );
+		add_action( 'current_screen', array( $this, 'library_tab_counts' ) );
 		add_filter( 'openbuilder/admin/is_screen', array( $this, 'filter_is_screen' ) );
 		// Late, so it replaces the rating request that Elementor prints at the default priority.
 		add_filter( 'admin_footer_text', array( $this, 'footer_text' ), 99 );
@@ -470,7 +471,7 @@ class Admin {
 			$url     = $context->theme_builder_active() ? $context->create_url( 'popup' ) : '';
 		}
 		$can                     = current_user_can( $type->cap->create_posts );
-		$type->labels->not_found = Empty_State::get(
+		$html                    = Empty_State::get(
 			array(
 				'icon'  => $texts[ $nav_id ][0],
 				'title' => $texts[ $nav_id ][1],
@@ -479,6 +480,128 @@ class Admin {
 				'url'   => $url,
 			)
 		);
+		$type->labels->not_found = $html;
+		// Elementor renames the template library labels per tab on all_admin_notices, after
+		// this runs, which replaced the empty state with a bare "No Popups found" line.
+		add_action(
+			'all_admin_notices',
+			function () use ( $type, $html ) {
+				$type->labels->not_found = $html;
+			},
+			20
+		);
+	}
+
+	/**
+	 * On a template library tab (popups and the like), the status links and the WPML
+	 * language links count only that tab's templates, not the whole library.
+	 *
+	 * @param \WP_Screen $screen Current screen.
+	 */
+	public function library_tab_counts( $screen ) {
+		$type = self::library_tab_type( $screen );
+		if ( '' === $type ) {
+			return;
+		}
+		add_filter( 'views_edit-elementor_library', array( $this, 'filter_library_views' ), 20 );
+		add_filter( 'wpml_language_filter_extra_conditions_snippet', array( $this, 'filter_wpml_count_snippet' ) );
+	}
+
+	/**
+	 * Template type of the library tab on screen, or ''.
+	 *
+	 * @param \WP_Screen|null $screen Screen.
+	 * @return string
+	 */
+	public static function library_tab_type( $screen ) {
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only screen detection.
+		$type = isset( $_GET['elementor_library_type'] ) ? sanitize_key( wp_unslash( $_GET['elementor_library_type'] ) ) : '';
+		if ( ! $screen || 'edit' !== $screen->base || 'elementor_library' !== $screen->post_type || ! taxonomy_exists( 'elementor_library_type' ) ) {
+			return '';
+		}
+		return $type;
+	}
+
+	/**
+	 * Status counts of one template type: status => count, plus 'all' and 'mine'.
+	 *
+	 * @param string $type Template type.
+	 * @return array<string,int>
+	 */
+	public static function library_type_counts( $type ) {
+		$posts  = get_posts(
+			array(
+				'post_type'        => 'elementor_library',
+				'post_status'      => array_values( get_post_stati( array( 'show_in_admin_status_list' => true ) ) ),
+				'posts_per_page'   => -1,
+				'suppress_filters' => false, // The list itself follows the WPML or Polylang admin language.
+				'no_found_rows'    => true,
+				'tax_query'        => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query
+					array(
+						'taxonomy' => 'elementor_library_type',
+						'field'    => 'slug',
+						'terms'    => $type,
+					),
+				),
+			)
+		);
+		$all    = get_post_stati( array( 'show_in_admin_all_list' => true ) );
+		$counts = array(
+			'all'  => 0,
+			'mine' => 0,
+		);
+		foreach ( $posts as $post ) {
+			$counts[ $post->post_status ] = ( isset( $counts[ $post->post_status ] ) ? $counts[ $post->post_status ] : 0 ) + 1;
+			if ( in_array( $post->post_status, $all, true ) ) {
+				++$counts['all'];
+				if ( get_current_user_id() === (int) $post->post_author ) {
+					++$counts['mine'];
+				}
+			}
+		}
+		return $counts;
+	}
+
+	/**
+	 * Rewrites the numbers in the status links for the library tab on screen.
+	 *
+	 * @param array $views Status links.
+	 * @return array
+	 */
+	public function filter_library_views( $views ) {
+		$type = self::library_tab_type( get_current_screen() );
+		if ( '' === $type ) {
+			return $views;
+		}
+		$counts = self::library_type_counts( $type );
+		foreach ( $views as $key => $html ) {
+			$count = isset( $counts[ $key ] ) ? $counts[ $key ] : 0;
+			if ( 0 === $count && 'all' !== $key ) {
+				unset( $views[ $key ] );
+				continue;
+			}
+			$views[ $key ] = preg_replace( '/\(\s*[\d.,\s]+\)/u', '(' . number_format_i18n( $count ) . ')', $html, 1 );
+		}
+		return $views;
+	}
+
+	/**
+	 * WPML counts posts per language with its own SQL; on a library tab only that tab's templates count.
+	 *
+	 * @param string $snippet SQL that WPML appends to the count query.
+	 * @return string
+	 */
+	public function filter_wpml_count_snippet( $snippet ) {
+		global $wpdb;
+		$type = self::library_tab_type( function_exists( 'get_current_screen' ) ? get_current_screen() : null );
+		if ( '' === $type ) {
+			return $snippet;
+		}
+		$only = $wpdb->prepare(
+			" AND p.ID IN ( SELECT tr.object_id FROM {$wpdb->term_relationships} tr JOIN {$wpdb->term_taxonomy} tt ON tt.term_taxonomy_id = tr.term_taxonomy_id JOIN {$wpdb->terms} te ON te.term_id = tt.term_id WHERE tt.taxonomy = 'elementor_library_type' AND te.slug = %s ) ",
+			$type
+		);
+		return $only . $snippet;
 	}
 
 	/**
