@@ -668,8 +668,15 @@ class Admin {
 	 * @return string[]
 	 */
 	public function row_meta( $meta, $file ) {
+		if ( plugin_basename( OPENBUILDER_FILE ) !== $file ) {
+			return $meta;
+		}
+		// WordPress prints the author link without a target: open outside links in a new tab.
+		foreach ( $meta as $index => $item ) {
+			$meta[ $index ] = preg_replace( '/<a (?![^>]*\btarget=)(?![^>]*\bclass="[^"]*thickbox)([^>]*\bhref="https?:\/\/[^"]*")/', '<a target="_blank" rel="noopener noreferrer" $1', (string) $item );
+		}
 		$url = self::donate_url();
-		if ( plugin_basename( OPENBUILDER_FILE ) === $file && '' !== $url ) {
+		if ( '' !== $url ) {
 			$meta[] = sprintf(
 				'<a href="%1$s" target="_blank" rel="noopener noreferrer">%2$s</a>',
 				esc_url( $url ),
