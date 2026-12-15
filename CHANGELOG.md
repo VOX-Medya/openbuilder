@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- The author's name ("Mehmet Aksoy") on the Plugins screen and the dashboard card, and the plugin header's Author URI, link to OpenBuilder's project page: https://mehmetaksoy.dev/open-source/#openbuilder.
+
 ## 1.0.0 (15 December 2026)
 
 First stable release. It contains everything developed during the 0.9 beta:

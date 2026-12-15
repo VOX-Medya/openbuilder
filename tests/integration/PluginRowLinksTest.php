@@ -40,7 +40,7 @@ class PluginRowLinksTest extends TestCase {
 	public function test_the_author_name_follows_the_author_address() {
 		$admin = ( new ReflectionClass( Admin::class ) )->newInstanceWithoutConstructor();
 		$file  = plugin_basename( OPENBUILDER_FILE );
-		$this->assertSame( 'https://mehmetaksoy.dev/', Admin::author_url() );
+		$this->assertSame( 'https://mehmetaksoy.dev/open-source/#openbuilder', Admin::author_url() );
 
 		$set = static function () {
 			return 'https://mehmetaksoy.dev/openbuilder/';

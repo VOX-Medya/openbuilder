@@ -38,8 +38,8 @@ msgstr "Mehmet Aksoy"
 
 #. Author URI of the plugin
 #: openbuilder.php:12
-msgid "https://mehmetaksoy.dev/"
-msgstr "https://mehmetaksoy.dev/"
+msgid "https://mehmetaksoy.dev/open-source/#openbuilder"
+msgstr "https://mehmetaksoy.dev/open-source/#openbuilder"
 
 #: src/Admin/Admin.php:84 src/Admin/Admin.php:376 src/Admin/ViewContext.php:127
 #: src/Widgets/Woo/controls/woocommerce-my-account.php:115

@@ -35,7 +35,7 @@ msgstr ""
 
 #. Author URI of the plugin
 #: openbuilder.php:12
-msgid "https://mehmetaksoy.dev/"
+msgid "https://mehmetaksoy.dev/open-source/#openbuilder"
 msgstr ""
 
 #: src/Admin/Admin.php:84

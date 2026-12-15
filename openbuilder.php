@@ -9,7 +9,7 @@
  * Elementor requires at least: 3.30.0
  * Elementor tested up to: 4.4.3
  * Author:            Mehmet Aksoy
- * Author URI:        https://mehmetaksoy.dev/
+ * Author URI:        https://mehmetaksoy.dev/open-source/#openbuilder
  * License:           GPL-3.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-3.0.html
  * Text Domain:       openbuilder
@@ -31,9 +31,9 @@ define( 'OPENBUILDER_PATH', plugin_dir_path( __FILE__ ) );
 define( 'OPENBUILDER_URL', plugin_dir_url( __FILE__ ) );
 // Lowest Elementor on which the front end, admin and editor were checked clean with every widget (2026-12-14).
 define( 'OPENBUILDER_MIN_ELEMENTOR', '3.30.0' );
-// Where "Mehmet Aksoy" links go. Point it at the project page once mehmetaksoy.dev has one.
+// Where "Mehmet Aksoy" links go: the project's page on mehmetaksoy.dev.
 if ( ! defined( 'OPENBUILDER_AUTHOR_URL' ) ) {
-	define( 'OPENBUILDER_AUTHOR_URL', 'https://mehmetaksoy.dev/' );
+	define( 'OPENBUILDER_AUTHOR_URL', 'https://mehmetaksoy.dev/open-source/#openbuilder' );
 }
 
 // Where "Support the project" links go. Define it as '' in wp-config.php to hide those links.
