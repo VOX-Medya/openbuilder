@@ -4,8 +4,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: OpenBuilder 1.0.0\n"
-"Report-Msgid-Bugs-To: https://github.com/VOX-Medya/openbuilder/issues\n"
-"POT-Creation-Date: 2026-12-15T06:32:40+00:00\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/openbuilder\n"
+"POT-Creation-Date: 2026-12-22T06:19:13+00:00\n"
 "PO-Revision-Date: 2026-12-15T06:32:43+00:00\n"
 "Last-Translator: Machine-assisted translation\n"
 "Language-Team: French\n"
@@ -42,37 +42,37 @@ msgstr "Mehmet Aksoy"
 msgid "https://mehmetaksoy.dev/open-source/#openbuilder"
 msgstr "https://mehmetaksoy.dev/open-source/#openbuilder"
 
-#: src/Admin/Admin.php:84 src/Admin/Admin.php:376 src/Admin/ViewContext.php:127
+#: src/Admin/Admin.php:84 src/Admin/Admin.php:376 src/Admin/ViewContext.php:132
 #: src/Widgets/Woo/controls/woocommerce-my-account.php:115
 #: src/Widgets/Woo/controls/woocommerce-my-account.php:116
 msgid "Dashboard"
 msgstr ""
 
-#: src/Admin/Admin.php:88 src/Admin/ViewContext.php:139 src/Modules.php:42
+#: src/Admin/Admin.php:88 src/Admin/ViewContext.php:144 src/Modules.php:42
 msgid "Theme Builder"
 msgstr ""
 
-#: src/Admin/Admin.php:91 src/Admin/ViewContext.php:222
+#: src/Admin/Admin.php:91 src/Admin/ViewContext.php:227
 msgid "Modules"
 msgstr "Modules"
 
-#: src/Admin/Admin.php:92 src/Admin/ViewContext.php:232
+#: src/Admin/Admin.php:92 src/Admin/ViewContext.php:237
 msgid "Migration"
 msgstr "Migration"
 
 #: src/Admin/Admin.php:235 src/Admin/Admin.php:236
-#: src/Admin/ViewContext.php:187 src/Widgets/Assets/Fonts.php:356
+#: src/Admin/ViewContext.php:192 src/Widgets/Assets/Fonts.php:356
 #: src/Widgets/Assets/Manager.php:56 src/Widgets/Assets/Manager.php:100
 msgid "Custom Fonts"
 msgstr ""
 
 #: src/Admin/Admin.php:245 src/Admin/Admin.php:246
-#: src/Admin/ViewContext.php:199 src/Widgets/Assets/Manager.php:57
+#: src/Admin/ViewContext.php:204 src/Widgets/Assets/Manager.php:57
 #: src/Widgets/Assets/Manager.php:101
 msgid "Custom Icons"
 msgstr ""
 
-#: src/Admin/Admin.php:276 src/Admin/ViewContext.php:175
+#: src/Admin/Admin.php:276 src/Admin/ViewContext.php:180
 msgid "Form Submissions"
 msgstr "Envois de formulaires"
 
@@ -134,7 +134,7 @@ msgstr ""
 "Les fenêtres surgissantes affichent un message, un formulaire ou une offre "
 "lorsqu’un visiteur effectue une action sur vos pages."
 
-#: src/Admin/Admin.php:618 src/Admin/Admin.php:775
+#: src/Admin/Admin.php:618 src/Admin/Admin.php:806
 msgid "Add popup"
 msgstr "Ajouter une fenêtre surgissante"
 
@@ -142,43 +142,43 @@ msgstr "Ajouter une fenêtre surgissante"
 msgid "Thank you for building with OpenBuilder."
 msgstr "Merci de créer avec OpenBuilder."
 
-#: src/Admin/Admin.php:642 src/Admin/Admin.php:676
+#: src/Admin/Admin.php:642 src/Admin/Admin.php:707
 msgid "Support the project"
 msgstr "Soutenir le projet"
 
-#: src/Admin/Admin.php:734
+#: src/Admin/Admin.php:765
 msgid "Open the Theme Builder"
 msgstr "Ouvrir le constructeur de thème"
 
-#: src/Admin/Admin.php:744
+#: src/Admin/Admin.php:775
 msgid "Add new template"
 msgstr "Ajouter un modèle"
 
-#: src/Admin/Admin.php:754
+#: src/Admin/Admin.php:785
 msgid "Scan again"
 msgstr "Analyser à nouveau"
 
-#: src/Admin/Admin.php:754 views/admin/migration.php:23
+#: src/Admin/Admin.php:785 views/admin/migration.php:23
 msgid "Scan my site"
 msgstr "Analyser mon site"
 
-#: src/Admin/Admin.php:761 src/Admin/ViewContext.php:216
+#: src/Admin/Admin.php:792 src/Admin/ViewContext.php:221
 msgid "Connect your font projects and icon kits."
 msgstr "Connectez vos projets de polices et vos kits d’icônes."
 
-#: src/Admin/Admin.php:763
+#: src/Admin/Admin.php:794
 msgid "Save changes"
 msgstr "Enregistrer les modifications"
 
-#: src/Admin/Admin.php:800
+#: src/Admin/Admin.php:831
 msgid "Back to the list"
 msgstr "Retour à la liste"
 
-#: src/Admin/Admin.php:820 views/admin/theme-builder.php:90
+#: src/Admin/Admin.php:851 views/admin/theme-builder.php:90
 msgid "Add new"
 msgstr "Ajouter"
 
-#: src/Admin/Admin.php:947 src/Widgets/Forms/Submissions/Admin_Page.php:276
+#: src/Admin/Admin.php:978 src/Widgets/Forms/Submissions/Admin_Page.php:276
 msgid "You do not have permission to view this page."
 msgstr "Vous n’avez pas l’autorisation de consulter cette page."
 
@@ -211,26 +211,26 @@ msgid "The conditions could not be saved."
 msgstr "Les conditions n’ont pas pu être enregistrées."
 
 #. translators: %s: author name
-#: src/Admin/Support_Card.php:39
+#: src/Admin/Support_Card.php:39 src/Admin/Support_Card.php:53
 #, php-format
 msgid "Made by %s"
 msgstr "Développé par %s"
 
-#: src/Admin/Support_Card.php:95 src/Admin/Support_Card.php:107
+#: src/Admin/Support_Card.php:109 src/Admin/Support_Card.php:121
 msgid "Support the developer"
 msgstr "Soutenir le développeur"
 
-#: src/Admin/Support_Card.php:103
+#: src/Admin/Support_Card.php:117
 msgid "OpenBuilder is free and open source."
 msgstr "OpenBuilder est gratuit et open source."
 
-#: src/Admin/Support_Card.php:104
+#: src/Admin/Support_Card.php:118
 msgid "If it saves you a licence fee or time, you can support the developer."
 msgstr ""
 "S’il vous fait économiser une licence ou du temps, vous pouvez soutenir le "
 "développeur."
 
-#: src/Admin/Support_Card.php:108
+#: src/Admin/Support_Card.php:122
 msgid "Don’t show again"
 msgstr "Ne plus afficher"
 
@@ -249,32 +249,32 @@ msgstr "Cette langue ne peut pas être utilisée ici."
 msgid "The translation could not be created."
 msgstr "La traduction n'a pas pu être créée."
 
-#: src/Admin/ViewContext.php:132
+#: src/Admin/ViewContext.php:137
 msgid "Status, shortcuts and every OpenBuilder feature in one place."
 msgstr ""
 "État, raccourcis et toutes les fonctionnalités OpenBuilder au même endroit."
 
-#: src/Admin/ViewContext.php:144 src/Modules.php:43
+#: src/Admin/ViewContext.php:149 src/Modules.php:43
 msgid "Headers, footers, single and archive templates with display conditions."
 msgstr ""
 "En-têtes, pieds de page, modèles de contenu individuel et d’archives avec "
 "conditions d’affichage."
 
-#: src/Admin/ViewContext.php:151 src/Admin/ViewContext.php:687
+#: src/Admin/ViewContext.php:156 src/Admin/ViewContext.php:737
 #: src/Modules.php:91 src/Widgets/Popups/Document.php:75
 #: src/Widgets/Popups/Menu_Item.php:51 src/Widgets/Popups/Module.php:556
 #: src/Widgets/Popups/Module.php:570 src/Widgets/Popups/Module.php:571
 msgid "Popups"
 msgstr ""
 
-#: src/Admin/ViewContext.php:156
+#: src/Admin/ViewContext.php:161
 msgid ""
 "Popup templates with triggers and display rules — free, no premium add-on."
 msgstr ""
 "Modèles de fenêtres surgissantes avec déclencheurs et règles d’affichage — "
 "gratuits, sans module premium."
 
-#: src/Admin/ViewContext.php:163 src/Modules.php:105
+#: src/Admin/ViewContext.php:168 src/Modules.php:105
 #: src/Widgets/Effects/Custom_Code.php:107
 #: src/Widgets/Effects/Custom_Code_Admin.php:70
 #: src/Widgets/Effects/Custom_Code_Admin.php:71
@@ -282,47 +282,55 @@ msgstr ""
 msgid "Custom Code"
 msgstr ""
 
-#: src/Admin/ViewContext.php:168
+#: src/Admin/ViewContext.php:173
 msgid "Head and body snippets with conditions, without a paid add-on."
 msgstr ""
 "Extraits de code dans le head et le body avec conditions, sans module payant."
 
-#: src/Admin/ViewContext.php:180
+#: src/Admin/ViewContext.php:185
 msgid "Read and manage entries collected by your free Form widget."
 msgstr ""
 "Consultez et gérez les entrées recueillies par votre widget Formulaire "
 "gratuit."
 
-#: src/Admin/ViewContext.php:192
+#: src/Admin/ViewContext.php:197
 msgid "Upload and use your own fonts in the editor."
 msgstr "Téléversez et utilisez vos propres polices dans l’éditeur."
 
-#: src/Admin/ViewContext.php:204
+#: src/Admin/ViewContext.php:209
 msgid "Register custom icon sets for widgets and buttons."
 msgstr ""
 "Enregistrez des jeux d’icônes personnalisés pour les widgets et les boutons."
 
-#: src/Admin/ViewContext.php:211 src/Widgets/Assets/Integrations.php:40
+#: src/Admin/ViewContext.php:216 src/Widgets/Assets/Integrations.php:40
 msgid "Font & Icon Settings"
 msgstr "Réglages des polices & icônes"
 
-#: src/Admin/ViewContext.php:227
+#: src/Admin/ViewContext.php:232
 msgid "Switch individual OpenBuilder features on or off."
 msgstr ""
 "Activez ou désactivez individuellement les fonctionnalités OpenBuilder."
 
-#: src/Admin/ViewContext.php:237
+#: src/Admin/ViewContext.php:242
 msgid ""
 "Scan your site for premium widgets and see what OpenBuilder already covers."
 msgstr ""
 "Analysez votre site pour repérer les widgets premium et voir ce "
 "qu’OpenBuilder prend déjà en charge."
 
-#: src/Admin/ViewContext.php:337
+#: src/Admin/ViewContext.php:318
+msgid ""
+"Free companion plugin: makes AVIF and WebP copies of your images and serves "
+"the smallest one each browser accepts."
+msgstr ""
+"Extension compagnon gratuite : crée des copies AVIF et WebP de vos images et "
+"sert à chaque navigateur la plus légère qu’elle accepte."
+
+#: src/Admin/ViewContext.php:387
 msgid "Running next to the premium add-on"
 msgstr "Fonctionnement aux côtés du module premium"
 
-#: src/Admin/ViewContext.php:340
+#: src/Admin/ViewContext.php:390
 msgid ""
 "The premium add-on is active, so OpenBuilder keeps its compatibility layer "
 "off and does not touch your templates. Switch the add-on off whenever you "
@@ -333,11 +341,11 @@ msgstr ""
 "lorsque vous le souhaitez; OpenBuilder prend le relais avec les mêmes "
 "données."
 
-#: src/Admin/ViewContext.php:344
+#: src/Admin/ViewContext.php:394
 msgid "Taking over saved templates"
 msgstr "Prise en charge des modèles enregistrés"
 
-#: src/Admin/ViewContext.php:347
+#: src/Admin/ViewContext.php:397
 msgid ""
 "Your site has templates saved with the premium add-on. OpenBuilder renders "
 "them as they are. Nothing was converted, so you can switch the add-on back "
@@ -347,11 +355,11 @@ msgstr ""
 "OpenBuilder les affiche tels quels. Aucune conversion n’a été effectuée, "
 "vous pouvez donc réactiver le module à tout moment."
 
-#: src/Admin/ViewContext.php:351
+#: src/Admin/ViewContext.php:401
 msgid "Fresh start"
 msgstr "Nouveau départ"
 
-#: src/Admin/ViewContext.php:354
+#: src/Admin/ViewContext.php:404
 msgid ""
 "No premium templates found. Create headers, footers and other templates in "
 "the Theme Builder. They use the standard format, so nothing is locked in."
@@ -360,11 +368,11 @@ msgstr ""
 "d’autres modèles dans le constructeur de thème. Ils utilisent le format "
 "standard, vous gardez donc votre liberté."
 
-#: src/Admin/ViewContext.php:359
+#: src/Admin/ViewContext.php:409
 msgid "Elementor is not active"
 msgstr "Elementor n’est pas actif"
 
-#: src/Admin/ViewContext.php:362
+#: src/Admin/ViewContext.php:412
 msgid ""
 "OpenBuilder works on top of the free Elementor plugin. Install and activate "
 "Elementor to get started."
@@ -372,19 +380,19 @@ msgstr ""
 "OpenBuilder s’appuie sur l’extension gratuite Elementor. Installez et "
 "activez Elementor pour commencer."
 
-#: src/Admin/ViewContext.php:648
+#: src/Admin/ViewContext.php:698
 msgid "The template was moved to the trash. It is no longer shown on the site."
 msgstr "Le modèle a été mis à la corbeille. Il n'est plus affiché sur le site."
 
-#: src/Admin/ViewContext.php:654
+#: src/Admin/ViewContext.php:704
 msgid "The template was restored from the trash."
 msgstr "Le modèle a été restauré depuis la corbeille."
 
-#: src/Admin/ViewContext.php:660
+#: src/Admin/ViewContext.php:710
 msgid "The template was deleted permanently."
 msgstr "Le modèle a été supprimé définitivement."
 
-#: src/Admin/ViewContext.php:675 src/ThemeBuilder/Documents/Header.php:40
+#: src/Admin/ViewContext.php:725 src/ThemeBuilder/Documents/Header.php:40
 #: src/ThemeBuilder/LocationsManager.php:196
 #: src/Widgets/Creative/controls/price-table.php:16
 #: src/Widgets/Creative/controls/price-table.php:323
@@ -393,7 +401,7 @@ msgstr "Le modèle a été supprimé définitivement."
 msgid "Header"
 msgstr ""
 
-#: src/Admin/ViewContext.php:676 src/ThemeBuilder/Documents/Footer.php:39
+#: src/Admin/ViewContext.php:726 src/ThemeBuilder/Documents/Footer.php:39
 #: src/ThemeBuilder/LocationsManager.php:202
 #: src/Widgets/Creative/controls/price-table.php:224
 #: src/Widgets/Creative/controls/price-table.php:954
@@ -401,15 +409,15 @@ msgstr ""
 msgid "Footer"
 msgstr "Pied de page"
 
-#: src/Admin/ViewContext.php:677 src/ThemeBuilder/Documents/Single_Post.php:30
+#: src/Admin/ViewContext.php:727 src/ThemeBuilder/Documents/Single_Post.php:30
 msgid "Single Post"
 msgstr "Publication individuelle"
 
-#: src/Admin/ViewContext.php:678 src/ThemeBuilder/Documents/Single_Page.php:30
+#: src/Admin/ViewContext.php:728 src/ThemeBuilder/Documents/Single_Page.php:30
 msgid "Single Page"
 msgstr "Page individuelle"
 
-#: src/Admin/ViewContext.php:679 src/Support/Categories.php:35
+#: src/Admin/ViewContext.php:729 src/Support/Categories.php:35
 #: src/ThemeBuilder/Documents/Single.php:30
 #: src/ThemeBuilder/Documents/Single_Base.php:37
 #: src/ThemeBuilder/Documents/Single_Base.php:110
@@ -419,11 +427,11 @@ msgstr "Page individuelle"
 msgid "Single"
 msgstr ""
 
-#: src/Admin/ViewContext.php:680 src/Widgets/Woo/Documents/Product.php:46
+#: src/Admin/ViewContext.php:730 src/Widgets/Woo/Documents/Product.php:46
 msgid "Single Product"
 msgstr "Produit unique"
 
-#: src/Admin/ViewContext.php:681
+#: src/Admin/ViewContext.php:731
 #: src/Compat/Pro/DisplayConditions/Conditions_Manager.php:111
 #: src/DynamicTags/Module.php:90 src/Support/Categories.php:36
 #: src/ThemeBuilder/Documents/Archive.php:42
@@ -439,12 +447,12 @@ msgstr "Produit unique"
 msgid "Archive"
 msgstr "Archive"
 
-#: src/Admin/ViewContext.php:682
+#: src/Admin/ViewContext.php:732
 #: src/Widgets/Woo/Documents/Product_Archive.php:42
 msgid "Products Archive"
 msgstr "Archive de produits"
 
-#: src/Admin/ViewContext.php:683 src/ThemeBuilder/Conditions/Search.php:44
+#: src/Admin/ViewContext.php:733 src/ThemeBuilder/Conditions/Search.php:44
 #: src/ThemeBuilder/Documents/Archive.php:92
 #: src/ThemeBuilder/Documents/Search_Results.php:30
 #: src/ThemeBuilder/Documents/Search_Results.php:37
@@ -454,12 +462,12 @@ msgstr "Archive de produits"
 msgid "Search Results"
 msgstr "Résultats de recherche"
 
-#: src/Admin/ViewContext.php:684 src/ThemeBuilder/Documents/Error_404.php:30
+#: src/Admin/ViewContext.php:734 src/ThemeBuilder/Documents/Error_404.php:30
 #: src/ThemeBuilder/Documents/Error_404.php:37
 msgid "Error 404"
 msgstr "Erreur 404"
 
-#: src/Admin/ViewContext.php:685 src/ThemeBuilder/Documents/Section.php:49
+#: src/Admin/ViewContext.php:735 src/ThemeBuilder/Documents/Section.php:49
 #: src/Widgets/Extras/controls/lottie.php:333
 #: src/Widgets/Extras/controls/video-playlist.php:79
 #: src/Widgets/Loop/controls/off-canvas.php:273
@@ -467,102 +475,102 @@ msgstr "Erreur 404"
 msgid "Section"
 msgstr ""
 
-#: src/Admin/ViewContext.php:686 src/Widgets/Loop/Loop_Document.php:57
+#: src/Admin/ViewContext.php:736 src/Widgets/Loop/Loop_Document.php:57
 msgid "Loop Items"
 msgstr "Éléments de boucle"
 
-#: src/Admin/ViewContext.php:822
+#: src/Admin/ViewContext.php:872
 msgid "A reusable block built with the editor's new elements."
 msgstr ""
 "Un bloc réutilisable construit avec les nouveaux éléments de l’éditeur."
 
-#: src/Admin/ViewContext.php:824
+#: src/Admin/ViewContext.php:874
 msgid "The top of every page: logo, menu and search."
 msgstr "Le haut de chaque page : logo, menu et recherche."
 
-#: src/Admin/ViewContext.php:825
+#: src/Admin/ViewContext.php:875
 msgid "The bottom of every page: links, contact details and copyright."
 msgstr "Le bas de chaque page : liens, coordonnées et copyright."
 
-#: src/Admin/ViewContext.php:826
+#: src/Admin/ViewContext.php:876
 msgid "The layout of a blog post."
 msgstr "La mise en page d’un article de blog."
 
-#: src/Admin/ViewContext.php:827
+#: src/Admin/ViewContext.php:877
 msgid "The layout of a page."
 msgstr "La mise en page d’une page."
 
-#: src/Admin/ViewContext.php:828
+#: src/Admin/ViewContext.php:878
 msgid "The layout of any post type, custom post types included."
 msgstr "La mise en page de tout type de contenu, types personnalisés compris."
 
-#: src/Admin/ViewContext.php:829
+#: src/Admin/ViewContext.php:879
 msgid "The layout of a WooCommerce product page."
 msgstr "La mise en page d’une page produit WooCommerce."
 
-#: src/Admin/ViewContext.php:830
+#: src/Admin/ViewContext.php:880
 msgid "Lists of posts: categories, tags, dates and authors."
 msgstr "Listes d’articles : catégories, étiquettes, dates et auteurs."
 
-#: src/Admin/ViewContext.php:831
+#: src/Admin/ViewContext.php:881
 msgid "The shop page and product categories."
 msgstr "La page boutique et les catégories de produits."
 
-#: src/Admin/ViewContext.php:832
+#: src/Admin/ViewContext.php:882
 msgid "The page that lists search results."
 msgstr "La page qui liste les résultats de recherche."
 
-#: src/Admin/ViewContext.php:833
+#: src/Admin/ViewContext.php:883
 msgid "The page shown when an address does not exist."
 msgstr "La page affichée quand une adresse n’existe pas."
 
-#: src/Admin/ViewContext.php:834
+#: src/Admin/ViewContext.php:884
 msgid "One card of a Loop Grid or Loop Carousel."
 msgstr "Une carte d’une grille ou d’un carrousel Loop."
 
-#: src/Admin/ViewContext.php:835
+#: src/Admin/ViewContext.php:885
 msgid "A window that opens on a click, a timer or a scroll."
 msgstr "Une fenêtre qui s’ouvre au clic, après un délai ou au défilement."
 
-#: src/Admin/ViewContext.php:836
+#: src/Admin/ViewContext.php:886
 msgid "A contact button that floats over your pages."
 msgstr "Un bouton de contact qui flotte au-dessus de vos pages."
 
-#: src/Admin/ViewContext.php:837
+#: src/Admin/ViewContext.php:887
 msgid "A full page layout you can reuse."
 msgstr "Une mise en page complète réutilisable."
 
-#: src/Admin/ViewContext.php:838
+#: src/Admin/ViewContext.php:888
 msgid "A part of a page you can reuse anywhere."
 msgstr "Une partie de page réutilisable partout."
 
-#: src/Admin/ViewContext.php:839
+#: src/Admin/ViewContext.php:889
 msgid "A container layout you can reuse anywhere."
 msgstr "Une mise en page de conteneur réutilisable partout."
 
-#: src/Admin/ViewContext.php:856
+#: src/Admin/ViewContext.php:906
 msgid "Site parts"
 msgstr "Parties du site"
 
-#: src/Admin/ViewContext.php:860
+#: src/Admin/ViewContext.php:910
 msgid "Dynamic content"
 msgstr "Contenu dynamique"
 
-#: src/Admin/ViewContext.php:864
+#: src/Admin/ViewContext.php:914
 msgid "Pages and blocks"
 msgstr "Pages et blocs"
 
-#: src/Admin/ViewContext.php:868
+#: src/Admin/ViewContext.php:918
 #: src/Compat/Pro/DisplayConditions/Conditions_Manager.php:121
 #: src/Widgets/Effects/Display_Conditions.php:417
 msgid "Other"
 msgstr ""
 
-#: src/Admin/ViewContext.php:892
+#: src/Admin/ViewContext.php:942
 msgid "Floating Element"
 msgstr "Élément flottant"
 
-#: src/Admin/ViewContext.php:893
+#: src/Admin/ViewContext.php:943
 #: src/Compat/Pro/DisplayConditions/Conditions_Manager.php:107
 #: src/ThemeBuilder/Widgets/Post_Content.php:220
 #: src/Widgets/Effects/Display_Conditions.php:412
@@ -575,25 +583,25 @@ msgstr "Élément flottant"
 msgid "Page"
 msgstr ""
 
-#: src/Admin/ViewContext.php:894
+#: src/Admin/ViewContext.php:944
 #: src/Widgets/Creative/controls/table-of-contents.php:89
 #: src/Widgets/Extras/controls/lottie.php:334
 msgid "Container"
 msgstr ""
 
-#: src/Admin/ViewContext.php:895
+#: src/Admin/ViewContext.php:945
 msgid "Div Block"
 msgstr "Bloc Div"
 
-#: src/Admin/ViewContext.php:896
+#: src/Admin/ViewContext.php:946
 msgid "Flexbox"
 msgstr "Flexbox"
 
-#: src/Admin/ViewContext.php:897 src/Widgets/Creative/controls/gallery.php:122
+#: src/Admin/ViewContext.php:947 src/Widgets/Creative/controls/gallery.php:122
 msgid "Grid"
 msgstr ""
 
-#: src/Admin/ViewContext.php:898 src/Widgets/Forms/Actions/Integration.php:289
+#: src/Admin/ViewContext.php:948 src/Widgets/Forms/Actions/Integration.php:289
 #: src/Widgets/Forms/Form.php:41 src/Widgets/Forms/Form.php:993
 #: src/Widgets/Forms/Login.php:250
 #: src/Widgets/Forms/Submissions/Admin_Page.php:405
@@ -8504,7 +8512,7 @@ msgstr "Produit en stock"
 #: src/Widgets/Effects/Display_Conditions.php:353
 #: src/Widgets/Effects/Display_Conditions.php:374
 #: src/Widgets/Notes/User/Personal_Data.php:125
-#: src/Widgets/TagsPlus/Post_Field.php:88 views/admin/dashboard.php:31
+#: src/Widgets/TagsPlus/Post_Field.php:88 views/admin/dashboard.php:33
 #: views/admin/migration.php:59
 msgid "Status"
 msgstr ""
@@ -8865,7 +8873,7 @@ msgstr "Effets de défilement"
 #: src/Widgets/Site/Posts/Portfolio.php:284
 #: src/Widgets/Site/Posts/Posts_Base.php:233
 #: src/Widgets/Site/Posts/Skins/Skin_Base.php:161
-#: src/Widgets/Site/Post_Info.php:462 views/admin/dashboard.php:78
+#: src/Widgets/Site/Post_Info.php:462 views/admin/dashboard.php:80
 msgid "Off"
 msgstr ""
 
@@ -8878,7 +8886,7 @@ msgstr ""
 #: src/Widgets/Site/Posts/Portfolio.php:285
 #: src/Widgets/Site/Posts/Posts_Base.php:232
 #: src/Widgets/Site/Posts/Skins/Skin_Base.php:162
-#: src/Widgets/Site/Post_Info.php:463 views/admin/dashboard.php:76
+#: src/Widgets/Site/Post_Info.php:463 views/admin/dashboard.php:78
 msgid "On"
 msgstr ""
 
@@ -15426,7 +15434,7 @@ msgid "Close"
 msgstr ""
 
 #: src/Widgets/Loop/Mega_Menu.php:597 src/Widgets/Loop/Off_Canvas_Tag.php:78
-#: views/admin/dashboard.php:84
+#: views/admin/dashboard.php:90
 msgid "Open"
 msgstr ""
 
@@ -21699,19 +21707,19 @@ msgstr "Termes du produit"
 msgid "No products in the cart."
 msgstr "Aucun produit dans le panier."
 
-#: views/admin/dashboard.php:41
+#: views/admin/dashboard.php:43
 msgid "Theme templates"
 msgstr "Modèles du thème"
 
-#: views/admin/dashboard.php:46
+#: views/admin/dashboard.php:48
 msgid "Widgets covered"
 msgstr "Widgets pris en charge"
 
-#: views/admin/dashboard.php:48
+#: views/admin/dashboard.php:50
 msgid "Run the first scan"
 msgstr "Lancer la première analyse"
 
-#: views/admin/dashboard.php:54
+#: views/admin/dashboard.php:56
 msgid "Modules on"
 msgstr "Modules activés"
 
@@ -21726,6 +21734,18 @@ msgstr ""
 #: views/admin/dashboard.php:74 views/admin/modules.php:39
 msgid "Coming soon"
 msgstr "Bientôt disponible"
+
+#: views/admin/dashboard.php:76
+msgid "Not installed"
+msgstr "Non installé"
+
+#: views/admin/dashboard.php:86
+msgid "Download"
+msgstr "Télécharger"
+
+#: views/admin/dashboard.php:86
+msgid "(opens in a new tab)"
+msgstr "(s’ouvre dans un nouvel onglet)"
 
 #: views/admin/migration.php:21
 msgid "No scan yet"

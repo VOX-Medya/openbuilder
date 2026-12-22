@@ -60,3 +60,5 @@ restore            undo-2
 hidden             eye-off
 arrow-left         arrow-left
 globe              globe
+image              image
+download           download

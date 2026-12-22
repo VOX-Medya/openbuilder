@@ -1,7 +1,10 @@
 # Changelog
 
-## Unreleased
+## 1.1.0 (22 December 2026)
 
+- Dashboard: an OpenImage card with a Download button that opens the free companion image plugin's repository (https://github.com/VOX-Medya/openimage). It shows only to users who can install plugins and only until OpenImage is active; OpenImage then adds its own card.
+- New `openbuilder_feature_cards` filter. Companion plugins add their own card to the dashboard (keys: id, title, description, icon, tone, active, url or download, planned); unknown keys and invalid values are dropped.
+- Admin icons: `image` and `download` added to the Lucide sprite.
 - The author's name ("Mehmet Aksoy") on the Plugins screen and the dashboard card, and the plugin header's Author URI, link to OpenBuilder's project page: https://mehmetaksoy.dev/open-source/#openbuilder.
 
 ## 1.0.0 (15 December 2026)
