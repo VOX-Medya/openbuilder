@@ -72,6 +72,8 @@ $ob_features = $ob->feature_cards();
 					<h2><?php echo esc_html( $ob_feature['title'] ); ?></h2>
 					<?php if ( ! empty( $ob_feature['planned'] ) ) : ?>
 						<span class="ob-pill ob-pill--lemon"><?php esc_html_e( 'Coming soon', 'openbuilder' ); ?></span>
+					<?php elseif ( ! empty( $ob_feature['download'] ) ) : ?>
+						<span class="ob-pill ob-pill--muted"><?php esc_html_e( 'Not installed', 'openbuilder' ); ?></span>
 					<?php elseif ( ! empty( $ob_feature['active'] ) ) : ?>
 						<span class="ob-pill ob-pill--mint"><?php esc_html_e( 'On', 'openbuilder' ); ?></span>
 					<?php else : ?>
@@ -79,7 +81,11 @@ $ob_features = $ob->feature_cards();
 					<?php endif; ?>
 				</div>
 				<p class="ob-muted"><?php echo esc_html( $ob_feature['description'] ); ?></p>
-				<?php if ( ! empty( $ob_feature['url'] ) && empty( $ob_feature['planned'] ) ) : ?>
+				<?php if ( ! empty( $ob_feature['download'] ) ) : ?>
+					<p class="ob-module__open">
+						<a class="ob-button ob-button--soft" href="<?php echo esc_url( $ob_feature['download'] ); ?>" target="_blank" rel="noopener noreferrer"><?php $ob->icon( 'download', '', 16 ); ?><?php esc_html_e( 'Download', 'openbuilder' ); ?><span class="screen-reader-text"><?php esc_html_e( '(opens in a new tab)', 'openbuilder' ); ?></span></a>
+					</p>
+				<?php elseif ( ! empty( $ob_feature['url'] ) && empty( $ob_feature['planned'] ) ) : ?>
 					<p class="ob-module__open">
 						<a class="ob-button ob-button--soft" href="<?php echo esc_url( $ob_feature['url'] ); ?>"><?php esc_html_e( 'Open', 'openbuilder' ); ?></a>
 					</p>

@@ -110,7 +110,7 @@ Sie können jederzeit zurückwechseln, da nichts umgewandelt wurde.
 
 ## Status und Tests
 
-- **Version:** 1.0.0, stabil (erste Version, 15. Dezember 2026).
+- **Version:** 1.1.0, stabil (22. Dezember 2026; erste Version 1.0.0 am 15. Dezember 2026).
 - **Geprüft mit:** WordPress 7.2, PHP 8.3 und Elementor 4.4.3.
 - **Automatisierte Tests:** 744 Integrationstests.
 - **Paritätsprüfung:** Rendert dieselben Seiten mit Elementor Pro und mit

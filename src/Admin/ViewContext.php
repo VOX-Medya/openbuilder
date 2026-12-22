@@ -22,6 +22,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 class ViewContext {
 
 	/**
+	 * Where OpenImage is downloaded.
+	 */
+	const OPENIMAGE_URL = 'https://github.com/VOX-Medya/openimage';
+
+	/**
 	 * Module registry.
 	 *
 	 * @var Modules
@@ -304,6 +309,51 @@ class ViewContext {
 			);
 		}
 
+		// OpenImage, the free image plugin from the same author: a download link until it is
+		// installed. Once active, OpenImage adds its own card through the filter below.
+		if ( ! defined( 'OPENIMAGE_VERSION' ) && current_user_can( 'install_plugins' ) ) {
+			$cards[] = array(
+				'id'          => 'openimage',
+				'title'       => 'OpenImage',
+				'description' => __( 'Free companion plugin: makes AVIF and WebP copies of your images and serves the smallest one each browser accepts.', 'openbuilder' ),
+				'icon'        => 'image',
+				'tone'        => 'sky',
+				'active'      => false,
+				'download'    => self::OPENIMAGE_URL,
+			);
+		}
+
+		/**
+		 * Filters the feature cards on the OpenBuilder dashboard.
+		 *
+		 * Companion plugins add a card here. Keys: id, title, description, icon, tone, active,
+		 * url (a screen to open) or download (an external page), planned.
+		 *
+		 * @param array<int,array<string,mixed>> $cards Cards.
+		 */
+		$filtered = apply_filters( 'openbuilder_feature_cards', $cards );
+		if ( ! is_array( $filtered ) ) {
+			return $cards;
+		}
+
+		$defaults = array(
+			'id'          => '',
+			'title'       => '',
+			'description' => '',
+			'icon'        => 'widget',
+			'tone'        => 'lavender',
+			'active'      => false,
+			'planned'     => false,
+			'url'         => '',
+			'download'    => '',
+			'toggle'      => false,
+		);
+		$cards    = array();
+		foreach ( $filtered as $card ) {
+			if ( is_array( $card ) && ! empty( $card['title'] ) ) {
+				$cards[] = array_merge( $defaults, array_intersect_key( $card, $defaults ) );
+			}
+		}
 		return $cards;
 	}
 

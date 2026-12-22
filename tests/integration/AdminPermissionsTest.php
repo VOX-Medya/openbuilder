@@ -161,7 +161,58 @@ class AdminPermissionsTest extends TestCase {
 
 		wp_set_current_user( 1 );
 		foreach ( $ctx->feature_cards() as $card ) {
+			if ( '' !== $card['download'] ) {
+				continue; // External download card, no screen to open.
+			}
 			$this->assertNotSame( '', $card['url'], $card['id'] );
 		}
+	}
+
+	public function test_openimage_download_card_until_openimage_is_active() {
+		$ctx = new ViewContext( new Modules(), 'openbuilder', array() );
+		wp_set_current_user( 1 );
+		$cards = wp_list_pluck( $ctx->feature_cards(), 'download', 'id' );
+		if ( defined( 'OPENIMAGE_VERSION' ) ) {
+			$this->assertTrue( empty( $cards['openimage'] ), 'OpenImage adds its own card once active.' );
+		} else {
+			$this->assertSame( ViewContext::OPENIMAGE_URL, $cards['openimage'] );
+		}
+
+		wp_set_current_user( $this->user( 'author' ) );
+		$this->assertArrayNotHasKey( 'openimage', wp_list_pluck( $ctx->feature_cards(), 'download', 'id' ) );
+	}
+
+	public function test_feature_cards_filter_adds_cards_and_ignores_bad_values() {
+		$ctx = new ViewContext( new Modules(), 'openbuilder', array() );
+		wp_set_current_user( 1 );
+		$count = count( $ctx->feature_cards() );
+
+		$add = static function ( $cards ) {
+			$cards[] = array(
+				'id'    => 'companion',
+				'title' => 'Companion',
+				'url'   => admin_url( 'admin.php?page=companion' ),
+				'extra' => 'dropped',
+			);
+			$cards[] = 'not a card';
+			return $cards;
+		};
+		add_filter( 'openbuilder_feature_cards', $add );
+		$cards = $ctx->feature_cards();
+		remove_filter( 'openbuilder_feature_cards', $add );
+
+		$this->assertCount( $count + 1, $cards );
+		$last = end( $cards );
+		$this->assertSame( 'companion', $last['id'] );
+		$this->assertSame( 'widget', $last['icon'] );
+		$this->assertSame( '', $last['download'] );
+		$this->assertArrayNotHasKey( 'extra', $last );
+
+		$bad = static function () {
+			return 'broken';
+		};
+		add_filter( 'openbuilder_feature_cards', $bad );
+		$this->assertCount( $count, $ctx->feature_cards() );
+		remove_filter( 'openbuilder_feature_cards', $bad );
 	}
 }

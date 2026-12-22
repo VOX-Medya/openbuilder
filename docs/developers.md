@@ -31,6 +31,7 @@ Filters:
 | `openbuilder/admin/is_screen` | Whether the current admin screen belongs to OpenBuilder; boolean input, default false at the call site |
 | `openbuilder/donate_url` | Address of the "Support the project" links on the Plugins screen and in the footer of OpenBuilder's screens (default `OPENBUILDER_DONATE_URL`, https://buymeacoffee.com/mehmetaksoy). Only `https://` addresses are used; return an empty string to hide the links. |
 | `openbuilder/author_url` | Address the author's name links to on the Plugins screen and the dashboard card (default `OPENBUILDER_AUTHOR_URL`, https://mehmetaksoy.dev/open-source/#openbuilder). Only `https://` addresses are used; return an empty string for plain text. |
+| `openbuilder_feature_cards` | Cards on the OpenBuilder dashboard's Features grid; argument: array of cards. A card has `title` (required) and optionally `id`, `description`, `icon` (an admin icon alias), `tone`, `active`, `url` (a screen to open) or `download` (an external page, opens in a new tab), `planned`. Other keys and non-array values are dropped. Companion plugins such as OpenImage add their card here. |
 | `openbuilder/admin/page_header` | Header title, description and actions; arguments: header array, navigation screen ID. Add/edit screens replace the actions with a link back to the list afterwards. |
 | `openbuilder/compat/enabled` | Switch the compatibility layer on or off |
 | `openbuilder/modules`, `openbuilder/modules/statuses` | The module list and its switches |

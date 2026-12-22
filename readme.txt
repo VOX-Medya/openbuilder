@@ -5,7 +5,7 @@ Tags: page builder, theme builder, elementor, form builder, popup
 Requires at least: 6.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.1.0
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -146,6 +146,11 @@ Video widgets show YouTube thumbnails from `img.youtube.com` and play YouTube or
 6. The editor with OpenBuilder's widgets in the panel.
 
 == Changelog ==
+
+= 1.1.0 =
+* Dashboard: an OpenImage card with a Download link to the free companion image plugin (AVIF and WebP), shown until OpenImage is installed.
+* New `openbuilder_feature_cards` filter: companion plugins can add their own card to the dashboard.
+* The author's name on the Plugins screen and the dashboard card links to OpenBuilder's project page.
 
 = 1.0.0 =
 * First stable release: theme builder with display conditions, more than 100 widgets, forms, popups, loop templates, dynamic tags, custom code, custom fonts and icons, admin screens and migration check.
