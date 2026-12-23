@@ -144,8 +144,8 @@ class ReviewFixesTest extends TestCase {
 	}
 
 	public function test_snippets_are_not_readable_over_rest_by_visitors() {
-		if ( ! \OpenBuilder\Modules::has_custom_code() ) {
-			$this->markTestSkipped( 'This package has no Custom Code module.' );
+		if ( ! class_exists( '\\OpenBuilder\\Widgets\\Effects\\Custom_Code' ) ) {
+			$this->markTestSkipped( 'There is no Custom Code module here.' );
 		}
 		do_action( 'rest_api_init', rest_get_server() );
 

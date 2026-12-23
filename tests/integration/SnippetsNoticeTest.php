@@ -49,10 +49,12 @@ class SnippetsNoticeTest extends TestCase {
 	}
 
 	public function test_the_module_follows_the_package() {
-		$has = Modules::has_custom_code();
+		$has = class_exists( '\\OpenBuilder\\Widgets\\Effects\\Custom_Code' ); // In this package, or from the OpenBuilder Code add-on.
 		$this->assertSame( $has, isset( ( new Modules() )->definitions()['custom-code'] ) );
 		$this->assertSame( $has, isset( ( new Modules() )->statuses()['custom-code'] ) );
-		$this->assertSame( $has, class_exists( '\\OpenBuilder\\Widgets\\Effects\\Custom_Code' ) );
+		if ( Modules::has_custom_code() ) {
+			$this->assertTrue( $has );
+		}
 	}
 
 	public function test_no_notice_where_the_module_runs_the_snippets() {
