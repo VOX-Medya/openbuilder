@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       OpenBuilder
  * Description:       Free and open-source theme builder, forms and popups for Elementor. Keeps sites built with the premium add-on working after it is switched off.
- * Version:           1.2.1
+ * Version:           1.2.2
  * Requires at least: 6.8
  * Requires PHP:      7.4
  * Requires Plugins:  elementor
@@ -14,6 +14,7 @@
  * License URI:       https://www.gnu.org/licenses/gpl-3.0.html
  * Text Domain:       openbuilder
  * Domain Path:       /languages
+ * Update URI:        https://github.com/VOX-Medya/openbuilder
  *
  * OpenBuilder is an independent project. It is not affiliated with, endorsed by or
  * sponsored by Elementor Ltd. "Elementor" is a trademark of Elementor Ltd.
@@ -25,7 +26,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'OPENBUILDER_VERSION', '1.2.1' );
+define( 'OPENBUILDER_VERSION', '1.2.2' );
 define( 'OPENBUILDER_FILE', __FILE__ );
 define( 'OPENBUILDER_PATH', plugin_dir_path( __FILE__ ) );
 define( 'OPENBUILDER_URL', plugin_dir_url( __FILE__ ) );
