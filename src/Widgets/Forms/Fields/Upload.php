@@ -27,6 +27,13 @@ class Upload extends Field_Base {
 	const DEFAULT_FILE_TYPES = 'jpg,jpeg,png,gif,pdf,doc,docx,ppt,pptx,odt,avi,ogg,m4a,mov,mp3,mp4,mpg,wav,wmv';
 
 	/**
+	 * Files this request has stored so far.
+	 *
+	 * @var string[]
+	 */
+	private $stored = array();
+
+	/**
 	 * Uploaded files regrouped per field, built once per request.
 	 *
 	 * @var array|null
@@ -285,25 +292,35 @@ class Upload extends Field_Base {
 		};
 
 		add_filter( 'upload_dir', $folder, PHP_INT_MAX );
-		// Type and size were checked against the field's own settings; the name is ours, never the visitor's.
-		$stored = wp_handle_upload(
-			$file,
-			array(
-				'test_form'                => false,
-				'test_type'                => false,
-				'test_size'                => false,
-				'unique_filename_callback' => static function () use ( $name ) {
-					return $name;
-				},
-			)
-		);
-		remove_filter( 'upload_dir', $folder, PHP_INT_MAX );
+		try {
+			// Type and size were checked against the field's own settings; the name is ours, never the visitor's.
+			$result = wp_handle_upload(
+				$file,
+				array(
+					'test_form'                => false,
+					'test_type'                => false,
+					'test_size'                => false,
+					'unique_filename_callback' => static function () use ( $name ) {
+						return $name;
+					},
+				)
+			);
+		} finally {
+			remove_filter( 'upload_dir', $folder, PHP_INT_MAX );
+		}
 
-		if ( empty( $stored['file'] ) || ! empty( $stored['error'] ) ) {
+		if ( empty( $result['file'] ) || ! empty( $result['error'] ) ) {
 			return '';
 		}
-		@chmod( $stored['file'], 0644 ); // phpcs:ignore WordPress.PHP.NoSilencedErrors,WordPress.WP.AlternativeFunctions
-		return $stored['file'];
+		// Another plugin may have converted the file, but it has to stay in the protected folder.
+		if ( untrailingslashit( wp_normalize_path( dirname( $result['file'] ) ) ) !== untrailingslashit( wp_normalize_path( $dir ) ) ) {
+			wp_delete_file( $result['file'] );
+			wp_delete_file( trailingslashit( $dir ) . $name );
+			return '';
+		}
+		@chmod( $result['file'], 0644 ); // phpcs:ignore WordPress.PHP.NoSilencedErrors,WordPress.WP.AlternativeFunctions
+		$this->stored[] = $result['file'];
+		return $result['file'];
 	}
 
 	/**
@@ -357,6 +374,9 @@ class Upload extends Field_Base {
 					)
 				);
 			} else {
+				// The submission fails as a whole: files of it that were stored already must not stay behind.
+				array_map( 'wp_delete_file', $this->stored );
+				$this->stored = array();
 				$handler->add_error( $id, esc_html__( 'The file could not be saved.', 'openbuilder' ) );
 			}
 		}
