@@ -72,8 +72,9 @@ Funktionen kostenlos und erhält die Seiten, die Sie bereits erstellt haben.
   Icon-Auswahl. Eine Seite lädt nur das Inline-SVG der Icons, die sie verwendet.
 - **Kits.** Theme-Vorlagen zusammen mit ihren Anzeigebedingungen exportieren,
   importieren und zurücksetzen.
-- **Eigener Code für das Premium-Add-on läuft weiter.** Die Formular-, Theme-
-  Bedingungs- und Popup-Hooks werden unter ihren ursprünglichen Namen ausgelöst.
+- **Eigener Code für das Premium-Add-on kann weiterlaufen.** Schalten Sie das
+  Modul „Premium Add-on Hooks“ (`pro-hooks`) ein, das bei neuen Installationen
+  aus ist. Die Formular-, Theme-Bedingungs- und Popup-Hooks werden unter ihren ursprünglichen Namen ausgelöst.
   Siehe den [Leitfaden für Entwickler](developers.md).
 
 ## In vier Schritten von Elementor Pro wechseln
@@ -110,7 +111,7 @@ Sie können jederzeit zurückwechseln, da nichts umgewandelt wurde.
 
 ## Status und Tests
 
-- **Version:** 1.1.0, stabil (22. Dezember 2026; erste Version 1.0.0 am 15. Dezember 2026).
+- **Version:** 1.2.0, stabil (24. Dezember 2026; erste Version 1.0.0 am 15. Dezember 2026).
 - **Geprüft mit:** WordPress 7.2, PHP 8.3 und Elementor 4.4.3.
 - **Automatisierte Tests:** 744 Integrationstests.
 - **Paritätsprüfung:** Rendert dieselben Seiten mit Elementor Pro und mit
@@ -145,7 +146,7 @@ dieselben Vorlagen, Popups, Formulare und Bedingungen aus derselben Datenbank
 dar. Wir haben das an der Kopie einer fünfsprachigen Live-Website geprüft: Mit
 beiden Plugins aktiv waren 40 Seiten identisch mit der Ausgabe von Elementor Pro
 allein; nach dem Deaktivieren von Elementor Pro blieb ihr sichtbarer Text
-gleich; und das erneute Aktivieren von Elementor Pro stellte die ursprünglichen
+gleich (geprüft mit Version 1.0.0); und das erneute Aktivieren von Elementor Pro stellte die ursprünglichen
 Seiten wieder her. Danach können Sie Elementor Pro löschen. Es hat keine
 Deinstallationsroutine (geprüft mit Version 4.4.3), daher entfernt das Löschen
 nur seine Dateien, und Ihre Inhalte bleiben in der Datenbank.

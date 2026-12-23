@@ -401,7 +401,12 @@ class Mega_Menu extends Widget_Nested_Base {
 						<button <?php $this->print_render_attribute_string( $key . '_link' ); ?> >
 							<span class="e-n-menu-dropdown-icon-opened">
 								<?php echo $dropdown_icon_active; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Icon markup. ?>
-								<span class="elementor-screen-only"><?php echo wp_kses_post( sprintf( Front_Text::get( 'Close %s' ), $item['item_title'] ) ); ?></span>
+								<span class="elementor-screen-only">
+								<?php
+								/* translators: %s: menu item title. */
+								echo wp_kses_post( sprintf( __( 'Close %s', 'openbuilder' ), $item['item_title'] ) );
+								?>
+								</span>
 							</span>
 							<span class="e-n-menu-dropdown-icon-closed">
 								<?php echo $dropdown_icon; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Icon markup. ?>

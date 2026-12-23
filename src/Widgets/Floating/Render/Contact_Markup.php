@@ -235,16 +235,13 @@ trait Contact_Markup {
 	}
 
 	/**
-	 * Text from the original add-on's translations (aria labels).
+	 * Formats and escapes a translated ARIA label.
 	 *
 	 * @param string $text   Text with a %1$s placeholder.
 	 * @param string ...$args Values.
 	 * @return string
 	 */
 	protected static function label( $text, ...$args ) {
-		if ( 0 !== strpos( get_locale(), 'en_' ) ) {
-			$text = translate( $text, 'elementor-pro' ); // phpcs:ignore WordPress.WP.I18n
-		}
 		return esc_attr( vsprintf( $text, $args ) );
 	}
 }

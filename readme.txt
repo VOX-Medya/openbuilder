@@ -5,7 +5,7 @@ Tags: page builder, theme builder, elementor, form builder, popup
 Requires at least: 6.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.1.0
+Stable tag: 1.2.0
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -55,7 +55,7 @@ Templates, widgets and settings are stored in the format Elementor uses, so site
 
 = Languages =
 
-English and Turkish are complete. German, Spanish and French are included as machine-assisted translations. Labels that OpenBuilder shares with Elementor come from Elementor's own language packs.
+OpenBuilder is translation ready. Translations come from translate.wordpress.org and WordPress installs them as language packs. Labels that OpenBuilder shares with Elementor come from Elementor's own language packs, so parts of the editor are translated even where OpenBuilder has no language pack yet.
 
 OpenBuilder is an independent project. It is not affiliated with or endorsed by Elementor Ltd. Elementor is a trademark of its owner.
 
@@ -146,6 +146,12 @@ Video widgets show YouTube thumbnails from `img.youtube.com` and play YouTube or
 6. The editor with OpenBuilder's widgets in the panel.
 
 == Changelog ==
+
+= 1.2.0 =
+* The "Premium Add-on Hooks" module, which runs custom code written for another add-on's hooks and class names, is now off on new installations. Sites that update keep it on. Switch it under OpenBuilder > Modules.
+* Hook names of that add-on are used only while the module is on.
+* Translations come from OpenBuilder and Elementor only; language files of other add-ons are no longer read.
+* The condition label request names a term only for the taxonomy of the condition, and a user only when that user has published posts or you may list users.
 
 = 1.1.0 =
 * Dashboard: an OpenImage card with a Download link to the free companion image plugin (AVIF and WebP), shown until OpenImage is installed.

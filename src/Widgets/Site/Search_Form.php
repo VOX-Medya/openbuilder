@@ -14,6 +14,7 @@ use Elementor\Group_Control_Box_Shadow;
 use Elementor\Group_Control_Typography;
 use Elementor\Icons_Manager;
 use Elementor\Widget_Base;
+use OpenBuilder\Compat\ProHooks;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -723,8 +724,8 @@ class Search_Form extends Widget_Base {
 		<search role="search">
 			<form <?php $this->print_render_attribute_string( 'form' ); ?>>
 				<?php
-				/** Fires before the search input (hook name kept for existing sites). */
-				do_action( 'elementor_pro/search_form/before_input', $this );
+				/** Fires before the search input while the pro-hooks module is active. */
+				ProHooks::fire( 'elementor_pro/search_form/before_input', $this );
 				?>
 				<?php if ( 'full_screen' === $skin ) : ?>
 				<div class="elementor-search-form__toggle" role="button" tabindex="0" aria-label="<?php esc_attr_e( 'Search', 'openbuilder' ); ?>">
@@ -741,8 +742,8 @@ class Search_Form extends Widget_Base {
 					<?php endif; ?>
 					<input <?php $this->print_render_attribute_string( 'input' ); ?>>
 					<?php
-					/** Fires after the search input (hook name kept for existing sites). */
-					do_action( 'elementor_pro/search_form/after_input', $this );
+					/** Fires after the search input while the pro-hooks module is active. */
+					ProHooks::fire( 'elementor_pro/search_form/after_input', $this );
 					?>
 					<?php if ( 'classic' === $skin ) : ?>
 						<button class="elementor-search-form__submit" type="submit" aria-label="<?php esc_attr_e( 'Search', 'openbuilder' ); ?>">

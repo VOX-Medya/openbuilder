@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.2.0 (24 December 2026)
+
+- The "Premium Add-on Hooks" module (`pro-hooks`) is off on new installations. Sites where OpenBuilder ran before keep it on, unless it was switched off there. Switch it under OpenBuilder > Modules or with `wp openbuilder modules enable pro-hooks`.
+- Every `elementor_pro/*` and `elementor-pro/*` hook now goes through that module. Some of them, such as `elementor_pro/utils/get_public_post_types` and `elementor_pro/search_form/before_input`, fired without it before.
+- Translations are borrowed from Elementor only. OpenBuilder no longer reads the `elementor-pro` text domain or a language file that Elementor Pro left on the site, and the `openbuilder/i18n/pack_directory` filter is gone. A migrated site that is not in English may show OpenBuilder's or Elementor's wording for some labels.
+- New hooks `openbuilder/off_canvas/id` and `openbuilder/loop/document/query_settings`; OpenBuilder's own loop code uses them instead of the premium names.
+- 24 front-end labels (countdown units, table of contents, share, payment, video and floating bar labels) are now part of the translation template, with Turkish, German, Spanish and French texts.
+- REST `conditions/label` names a term only for the taxonomy of the condition, and a user only when that user has published posts or the current user may list users.
+- WordPress loads the plugin's translations itself (6.8 and newer), so the `load_plugin_textdomain()` call is gone. The WordPress.org zip has no translation files; they come from translate.wordpress.org. The GitHub zip keeps them.
+
 ## 1.1.0 (22 December 2026)
 
 - Dashboard: an OpenImage card with a Download button that opens the free companion image plugin's repository (https://github.com/VOX-Medya/openimage). It shows only to users who can install plugins and only until OpenImage is active; OpenImage then adds its own card.

@@ -234,6 +234,8 @@ class Rest {
 
 	/**
 	 * GET conditions/label: the title of the post, term or author a saved condition points at.
+	 * Answers only for items that search_objects() could offer or the user may read; the label
+	 * is empty for everything else, so the answer does not tell missing and hidden items apart.
 	 *
 	 * @param WP_REST_Request $request Request.
 	 * @return array|WP_Error
@@ -250,6 +252,7 @@ class Rest {
 		}
 
 		$id    = (int) $request['id'];
+		$query = (array) $condition->get_id_query();
 		$label = '';
 		switch ( $condition->get_id_object() ) {
 			case 'post':
@@ -259,12 +262,24 @@ class Rest {
 				}
 				break;
 			case 'term':
-				$term  = get_term( $id );
-				$label = $term && ! is_wp_error( $term ) ? $term->name : '';
+				$taxonomies = isset( $query['taxonomy'] ) ? (array) $query['taxonomy'] : get_taxonomies( array( 'public' => true ) );
+				$term       = get_term( $id );
+				if ( $term && ! is_wp_error( $term ) && in_array( $term->taxonomy, $taxonomies, true ) ) {
+					$label = $term->name;
+				}
 				break;
 			case 'author':
-				$user  = get_userdata( $id );
-				$label = $user ? $user->display_name : '';
+				$args = array(
+					'include' => array( $id ),
+					'number'  => 1,
+					'fields'  => array( 'ID', 'display_name' ),
+				);
+				// WordPress shows the names of published authors publicly; other users need list_users.
+				if ( ! current_user_can( 'list_users' ) ) {
+					$args['has_published_posts'] = true;
+				}
+				$users = $id > 0 ? get_users( $args ) : array();
+				$label = $users ? $users[0]->display_name : '';
 				break;
 		}
 

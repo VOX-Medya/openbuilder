@@ -9,6 +9,7 @@ namespace OpenBuilder\Widgets\Tags;
 
 use Elementor\Controls_Manager;
 use Elementor\Modules\DynamicTags\Module as TagsModule;
+use OpenBuilder\Compat\ProHooks;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -58,8 +59,8 @@ class Post_Terms extends \Elementor\Core\DynamicTags\Tag {
 			'object_type'       => array( get_post_type() ),
 		);
 
-		/** Same filter name sites already use to change the taxonomy list. */
-		$args = apply_filters( 'elementor_pro/dynamic_tags/post_terms/taxonomy_args', $args );
+		/** Filters the taxonomy list arguments while the pro-hooks module is active. */
+		$args = ProHooks::filter( 'elementor_pro/dynamic_tags/post_terms/taxonomy_args', $args );
 
 		$object_types = isset( $args['object_type'] ) ? (array) $args['object_type'] : null;
 		unset( $args['object_type'] );

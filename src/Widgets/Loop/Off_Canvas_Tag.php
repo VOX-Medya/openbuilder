@@ -108,7 +108,7 @@ class Off_Canvas_Tag extends Tag {
 			'off_canvas:' . $settings['action'],
 			array(
 				/** This filter is documented in Off_Canvas::panel_id(). */
-				'id'          => apply_filters( 'elementor-pro/off-canvas/id', $settings['off_canvas'] ),
+				'id'          => Off_Canvas::filter_id( $settings['off_canvas'] ),
 				'displayMode' => $settings['action'],
 			)
 		);

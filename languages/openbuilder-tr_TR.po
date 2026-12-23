@@ -22251,3 +22251,113 @@ msgstr "Koşullar kaydedilemedi. Lütfen yeniden deneyin."
 #: assets/js/frontend/forms-editor.js:131
 msgid "The list could not be loaded."
 msgstr "Liste yüklenemedi."
+
+#: src/Widgets/Creative/Table_Of_Contents.php:115
+msgid "Close table of contents"
+msgstr "İçindekiler tablosunu kapat"
+
+#: src/Widgets/Creative/Table_Of_Contents.php:114
+msgid "Open table of contents"
+msgstr "İçindekiler tablosunu aç"
+
+#: src/Widgets/Creative/Countdown.php:85
+msgid "Hours"
+msgstr "Saatler"
+
+#: src/Widgets/Creative/Countdown.php:86
+msgid "Minutes"
+msgstr "Dakikalar"
+
+#: src/Widgets/Creative/Countdown.php:87
+msgid "Seconds"
+msgstr "Saniyeler"
+
+#: src/Widgets/Creative/Media_Carousel.php:216
+msgid "Play"
+msgstr "Oynat"
+
+#: src/Widgets/Creative/Share_Buttons.php:189
+#, php-format
+msgid "Share on %s"
+msgstr "%s üzerinde paylaş"
+
+#: src/Widgets/Creative/Blockquote.php:135
+msgid "Tweet"
+msgstr "Tweetle"
+
+#: src/Widgets/Extras/Payment_Button.php:73
+msgid "An error occurred."
+msgstr "Bir hata oluştu."
+
+#: src/Widgets/Extras/Payment_Button.php:74
+msgid "No payment method connected. Contact seller."
+msgstr "Bağlı ödeme yöntemi yok. Satıcıyla iletişime geçin."
+
+#: src/Widgets/Extras/Video_Playlist.php:304
+msgid "Play Video"
+msgstr "Videoyu oynat"
+
+#: src/Widgets/Extras/Facebook_Base.php:97
+msgid "Please enter a valid URL"
+msgstr "Lütfen geçerli bir URL girin"
+
+#: src/Widgets/Extras/Facebook_Embed.php:55
+msgid "Please set the embed type"
+msgstr "Lütfen yerleştirme türünü seçin"
+
+#: src/Widgets/Loop/Mega_Menu.php:407
+#, php-format
+msgid "Close %s"
+msgstr "Kapat: %s"
+
+#: src/Widgets/Loop/Search.php:500
+msgid "Results for search"
+msgstr "Arama sonuçları"
+
+#: src/Widgets/Floating/Render/Contact_Var_6.php:52
+#, php-format
+msgid "Access %1$s %2$s"
+msgstr "Eriş: %1$s %2$s"
+
+#: src/Widgets/Floating/Render/Contact_Var_3.php:68
+#: src/Widgets/Floating/Render/Contact_Var_4.php:51
+#: src/Widgets/Floating/Render/Contact_Var_8.php:44
+#, php-format
+msgid "Close %1$s"
+msgstr "Kapat: %1$s"
+
+#: src/Widgets/Floating/Render/Bars_Var_3.php:68
+#, php-format
+msgid "Copy %1$s coupon code"
+msgstr "%1$s kupon kodunu kopyala"
+
+#: src/Widgets/Floating/Render/Contact_Var_4.php:74
+#, php-format
+msgid "Expand %1$s"
+msgstr "Genişlet: %1$s"
+
+#: src/Widgets/Floating/Render/Contact_Var_8.php:67
+#, php-format
+msgid "Open %1$s"
+msgstr "Aç: %1$s"
+
+#: src/Widgets/Floating/Render/Contact_Var_5.php:41
+#: src/Widgets/Floating/Render/Contact_Var_7.php:63
+#, php-format
+msgid "Open %1$s %2$s"
+msgstr "Aç: %1$s %2$s"
+
+#: src/Widgets/Floating/Render/Bars_Var_2.php:67
+#, php-format
+msgid "Pause %1$s"
+msgstr "Duraklat: %1$s"
+
+#: src/Widgets/Floating/Render/Bars_Var_2.php:75
+#, php-format
+msgid "Play %1$s"
+msgstr "Oynat: %1$s"
+
+#: src/Widgets/Floating/Render/Contact_Var_3.php:41
+#, php-format
+msgid "Toggle %1$s"
+msgstr "Aç/kapat: %1$s"

@@ -11,6 +11,7 @@ use Elementor\Controls_Manager;
 use Elementor\Controls_Stack;
 use Elementor\Element_Base;
 use Elementor\Utils;
+use OpenBuilder\Compat\ProHooks;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -40,8 +41,8 @@ class CustomAttributes {
 		if ( null === $blocked ) {
 			$blocked = array( 'id', 'class', 'data-id', 'data-settings', 'data-element_type', 'data-widget_type', 'data-model-cid' );
 
-			/** This filter is documented by the existing page builder ecosystem. */
-			$blocked = apply_filters( 'elementor_pro/element/attributes/black_list', $blocked );
+			/** Filters reserved attribute names while the pro-hooks module is active. */
+			$blocked = ProHooks::filter( 'elementor_pro/element/attributes/black_list', $blocked );
 		}
 		return $blocked;
 	}

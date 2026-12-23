@@ -40,6 +40,9 @@ class ThemeConditionHooksTest extends TestCase {
 		if ( ! class_exists( Module::class ) || ! did_action( 'elementor/init' ) ) {
 			$this->markTestSkipped( 'Theme builder not running.' );
 		}
+		if ( ! \OpenBuilder\Compat\ProHooks::is_active() ) {
+			$this->markTestSkipped( 'The pro-hooks module is off.' );
+		}
 		$this->manager = Module::instance()->get_conditions_manager();
 		$this->declare_classes();
 	}

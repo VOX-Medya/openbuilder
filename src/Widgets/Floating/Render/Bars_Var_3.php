@@ -64,10 +64,8 @@ class Bars_Var_3 extends Floating_Bars_Core_Render {
 			$classes .= ' has-border';
 		}
 
-		$text = 'Copy %1$s coupon code';
-		if ( 0 !== strpos( get_locale(), 'en_' ) ) {
-			$text = translate( $text, 'elementor-pro' ); // phpcs:ignore WordPress.WP.I18n
-		}
+		/* translators: %1$s: accessible name of the bar. */
+		$text = __( 'Copy %1$s coupon code', 'openbuilder' );
 		$this->widget->add_render_attribute(
 			'coupon-button',
 			array(

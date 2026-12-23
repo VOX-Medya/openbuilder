@@ -301,7 +301,7 @@ class Video_Playlist extends Base {
 							<?php if ( $item['overlay'] ) : ?>
 								<div class="elementor-custom-embed-image-overlay elementor-clickable" style="background-image: url('<?php echo esc_url( $overlay ); ?>');">
 									<?php if ( ! empty( $s['show_play_icon']['value'] ) ) : ?>
-										<div class="elementor-custom-embed-play" role="button" tabindex="0" aria-label="<?php echo esc_attr( self::text( 'Play Video' ) ); ?>">
+										<div class="elementor-custom-embed-play" role="button" tabindex="0" aria-label="<?php echo esc_attr__( 'Play Video', 'openbuilder' ); ?>">
 											<?php Icons_Manager::render_icon( $s['show_play_icon'], $icon_attr ); ?>
 										</div>
 									<?php endif; ?>

@@ -8,6 +8,7 @@
 namespace OpenBuilder\Widgets\Effects;
 
 use Elementor\Controls_Manager;
+use OpenBuilder\Compat\ProHooks;
 use OpenBuilder\Widgets\Effects\Conditions\Ob_Conditions;
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -179,11 +180,11 @@ class Display_Conditions {
 		global $wpdb;
 
 		/**
-		 * Filters how many post meta keys the Dynamic Tags rule lists (the premium add-on's filter name).
+		 * Filters how many post meta keys the Dynamic Tags rule lists while the pro-hooks module is active.
 		 *
 		 * @param int $limit Number of keys.
 		 */
-		$limit = (int) apply_filters( 'elementor_pro/display_conditions/dynamic_tags/custom_fields_meta_limit', 500 );
+		$limit = (int) ProHooks::filter( 'elementor_pro/display_conditions/dynamic_tags/custom_fields_meta_limit', 500 );
 
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- editor only, once per load.
 		$meta = (array) $wpdb->get_col( $wpdb->prepare( "SELECT DISTINCT meta_key FROM {$wpdb->postmeta} WHERE meta_key NOT LIKE %s ORDER BY meta_key LIMIT %d", $wpdb->esc_like( '_' ) . '%', max( 1, $limit ) ) );

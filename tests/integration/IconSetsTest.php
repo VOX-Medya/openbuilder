@@ -145,7 +145,7 @@ class IconSetsTest extends TestCase {
 		$this->assertTrue( $modules->is_active( 'icons-lucide' ) );
 		$this->assertFalse( $modules->is_active( 'icons-tabler' ) );
 		$this->assertFalse( $modules->is_active( 'icons-phosphor' ) );
-		$this->assertSame( array( 'icons-tabler', 'icons-phosphor' ), $modules->default_off() );
+		$this->assertSame( array( 'icons-tabler', 'icons-phosphor', 'pro-hooks' ), $modules->default_off() );
 
 		// The old list keeps its meaning: other modules stay on unless listed there.
 		$this->assertTrue( $modules->is_active( 'widgets' ) );

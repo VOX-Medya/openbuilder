@@ -37,7 +37,8 @@ class Contact_Var_3 extends Contact_Buttons_Core_Render {
 				'class'         => $this->button_classes( 'e-contact-buttons__chat-button e-contact-buttons__chat-button-shadow' ),
 				'aria-controls' => 'e-contact-buttons__content-wrapper',
 				'type'          => 'button',
-				'aria-label'    => self::label( 'Toggle %1$s', $this->settings['chat_aria_label'] ),
+				/* translators: %1$s: accessible name. */
+				'aria-label'    => self::label( __( 'Toggle %1$s', 'openbuilder' ), $this->settings['chat_aria_label'] ),
 				'aria-expanded' => 'true',
 			)
 		);
@@ -63,7 +64,8 @@ class Contact_Var_3 extends Contact_Buttons_Core_Render {
 			array(
 				'class'         => 'e-contact-buttons__close-button',
 				'aria-controls' => 'e-contact-buttons__content-wrapper',
-				'aria-label'    => self::label( 'Close %1$s', $this->settings['chat_aria_label'] ),
+				/* translators: %1$s: accessible name. */
+				'aria-label'    => self::label( __( 'Close %1$s', 'openbuilder' ), $this->settings['chat_aria_label'] ),
 				'type'          => 'button',
 			)
 		);

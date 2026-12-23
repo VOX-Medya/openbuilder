@@ -159,9 +159,7 @@ final class Controls {
 	}
 
 	/**
-	 * Default content text. Sites that switch from the premium add-on often
-	 * still have its language pack installed; reading the same strings from
-	 * it keeps translated default content unchanged.
+	 * Translates default content using the OpenBuilder text domain.
 	 *
 	 * @param string $text English text.
 	 * @return string
@@ -170,6 +168,6 @@ final class Controls {
 		if ( '' === $text || 0 === strpos( get_locale(), 'en_' ) ) {
 			return $text;
 		}
-		return translate( $text, 'elementor-pro' ); // phpcs:ignore WordPress.WP.I18n
+		return translate( $text, 'openbuilder' ); // phpcs:ignore WordPress.WP.I18n
 	}
 }

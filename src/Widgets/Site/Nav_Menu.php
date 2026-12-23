@@ -54,7 +54,7 @@ class Nav_Menu extends Widget_Base {
 	 * {@inheritdoc}
 	 */
 	public function get_title() {
-		// Elementor Pro's own title for this widget, so its language packs translate it; Elementor's menu widget is "Navigation Menu".
+		// Use the WordPress Menu label in the editor.
 		return __( 'WordPress Menu', 'openbuilder' );
 	}
 

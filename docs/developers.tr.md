@@ -17,6 +17,7 @@ kılavuzdadır](developers.md#hooks). En sık kullanılanlar:
 | `openbuilder/search/max_results` | Arama bileşeninin getireceği en fazla sonuç (varsayılan 100, sınırsız için 0) |
 | `openbuilder/tags/site_option_allowlist` | Site Seçeneği (Plus) etiketinin gösterebileceği seçenek adları |
 | `openbuilder/i18n/fallback_domains` | Eksik çevirilerin ödünç alındığı metin alanları |
+| `openbuilder/off_canvas/id` | Yan panelin ve onu açan bağlantıların kimliği |
 | `openbuilder/modules` | Modül listesi |
 | `openbuilder/kit/include_templates` | Kit isteğinde belirtilmeyen tema şablonlarının eklenip eklenmeyeceği; argümanlar: mantıksal değer (varsayılan true), bağlam (`export` veya `import`), kit işlemi. Açık özelleştirme seçimleriyle dışlanan şablonlar eklenmez. |
 | `openbuilder/forms/atomic/validation_error` | Yerleşik kontrollerden sonra atomik formu doğrular; argümanlar: hata (varsayılan null), gönderilen kimliklere göre temizlenmiş değerler, öğe kimliklerine göre kayıtlı alan öğeleri. Boş olmayan bir metin döndürmek gönderimi durdurur. |
@@ -54,7 +55,9 @@ karşılığı olan ücretli eklenti kancasını aynı argümanlarla tetikler:
 
 `elementor_pro/init` bilerek tetiklenmez, çünkü oraya bağlanan kod ücretli
 eklentinin bütün nesnesini bekler. Bu katmanın kendi modül anahtarı vardır
-(`pro-hooks`).
+(`pro-hooks`). Yeni kurulumlarda kapalıdır; OpenBuilder'ın 1.2.0'dan önce
+çalıştığı sitelerde açık kalır. Kapalıyken ücretli eklentinin hiçbir PHP kancası
+tetiklenmez, hiçbir sınıf adı karşılanmaz.
 
 ## Modül anahtarları
 
@@ -150,8 +153,5 @@ olarak eşler.
 - OpenBuilder'ın kendi çevirisi olmayan yerlerde aynı İngilizce metin
   Elementor'un dil paketinde aranır. Metin alanı listesini
   `openbuilder/i18n/fallback_domains` süzgeciyle değiştirebilir, boş bir dizi
-  döndürerek bunu kapatabilirsiniz. Bu, sitenin kendi Elementor Pro dil dosyasının
-  (`elementor-pro-<dil>.mo` veya `.l10n.php`, Pro etkin değilken kullanılır)
-  ödünç alınmasını da durdurur; `openbuilder/i18n/pack_directory` dosyanın
-  okunduğu klasörü değiştirir.
+  döndürerek bunu kapatabilirsiniz.
 - `wp-i18n` bağımlılığı olan betikler çevirilerini kendiliğinden alır.

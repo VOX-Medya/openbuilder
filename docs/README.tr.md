@@ -73,7 +73,8 @@ pencereler ve Pro bileşenleri nedeniyle ödeme yapıyorsanız OpenBuilder aynı
   Bir sayfa yalnızca kullandığı simgelerin satır içi SVG'sini yükler.
 - **Kitler.** Tema şablonlarını görüntüleme koşullarıyla birlikte dışa aktarın,
   içe aktarın ve önceki hâline döndürün.
-- **Ücretli eklenti için yazılmış özel kod çalışmaya devam eder.** Eklentinin
+- **Ücretli eklenti için yazılmış özel kod çalışmaya devam edebilir.** Yeni
+  kurulumlarda kapalı gelen "Premium Add-on Hooks" (`pro-hooks`) modülünü açın;
   form, tema koşulu ve açılır pencere kancaları özgün adlarıyla tetiklenir.
   [Geliştirici kılavuzuna](developers.md) bakın.
 
@@ -111,7 +112,7 @@ Hiçbir şey dönüştürülmediği için istediğiniz zaman geri dönebilirsini
 
 ## Durum ve testler
 
-- **Sürüm:** 1.1.0, kararlı (22 Aralık 2026; ilk yayın 1.0.0, 15 Aralık 2026).
+- **Sürüm:** 1.2.0, kararlı (24 Aralık 2026; ilk yayın 1.0.0, 15 Aralık 2026).
 - **Kontrol edildiği ortam:** WordPress 7.2, PHP 8.3 ve Elementor 4.4.3.
 - **Otomatik testler:** 744 entegrasyon testi.
 - **Eşdeğerlik denetimi:** Aynı veritabanındaki Elementor Pro ve OpenBuilder ile
@@ -145,7 +146,7 @@ Elementor Pro'yu devre dışı bıraktığınızda OpenBuilder aynı şablonlar�
 pencereleri, formları ve koşulları aynı veritabanından görüntüler. Bunu beş
 dilli canlı bir sitenin kopyasında denedik: iki eklenti de etkinken 40 sayfa,
 yalnızca Elementor Pro etkinken çıkanla aynı çıktı; Elementor Pro devre dışı
-bırakılınca sayfaların görünen metni değişmedi; Elementor Pro yeniden
+bırakılınca sayfaların görünen metni değişmedi (1.0.0 sürümünde denetlendi); Elementor Pro yeniden
 açılınca ilk sayfalar geri geldi. Bundan sonra Elementor Pro'yu silebilirsiniz.
 Eklentinin kaldırma rutini yoktur (4.4.3 sürümünde denetlendi); silmek yalnızca
 dosyalarını kaldırır, içeriğiniz veritabanında kalır.

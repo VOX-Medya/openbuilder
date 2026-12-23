@@ -66,7 +66,8 @@ the pages you already built.
   page loads only the inline SVG of the icons it uses.
 - **Kits.** Export, import and revert theme templates together with their display
   conditions.
-- **Custom code built for the premium add-on keeps running.** Its form, theme
+- **Custom code built for the premium add-on can keep running.** Switch on the
+  "Premium Add-on Hooks" module (off on new installations) and its form, theme
   condition and popup hooks fire under their original names. See the
   [developer guide](docs/developers.md).
 
@@ -102,7 +103,7 @@ You can switch back at any time, because nothing was converted.
 
 ## Status and testing
 
-- **Version:** 1.1.0, stable (22 December 2026; first release 1.0.0 on 15 December 2026).
+- **Version:** 1.2.0, stable (24 December 2026; first release 1.0.0 on 15 December 2026).
 - **Checked on:** WordPress 7.2, PHP 8.3 and Elementor 4.4.3.
 - **Automated tests:** 744 integration tests.
 - **Parity check:** renders the same pages with Elementor Pro and with
@@ -135,7 +136,7 @@ your pages. When you deactivate Elementor Pro, OpenBuilder renders the same
 templates, popups, forms and conditions from the same database. We checked this
 on a copy of a live five-language site: with both plugins active, 40 pages came
 out the same as with Elementor Pro alone; after Elementor Pro was deactivated,
-their visible text stayed the same; and turning Elementor Pro back on restored
+their visible text stayed the same (checked with version 1.0.0); and turning Elementor Pro back on restored
 the original pages. After that you can delete Elementor Pro. It has no
 uninstall routine (checked with version 4.4.3), so deleting it removes only its
 files and your content stays in the database.

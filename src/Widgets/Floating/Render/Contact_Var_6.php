@@ -48,7 +48,8 @@ class Contact_Var_6 extends Contact_Buttons_Core_Render {
 					if ( ! empty( $hover ) ) {
 						$classes .= ' elementor-animation-' . $hover;
 					}
-					$label = self::label( 'Access %1$s %2$s', $this->settings['contact_aria_label'], Networks::get_text_mapping( $row['contact_icon_platform'] ) );
+					/* translators: 1: accessible name, 2: platform name. */
+					$label = self::label( __( 'Access %1$s %2$s', 'openbuilder' ), $this->settings['contact_aria_label'], Networks::get_text_mapping( $row['contact_icon_platform'] ) );
 					$this->link_attributes( 'icon-link-' . $key, $this->row_link( $row, false ), 'contact_icon', $classes, false, $label );
 					?>
 

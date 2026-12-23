@@ -50,7 +50,7 @@ as they are, so you can stop renewing a licence without rebuilding your site.
 | Icon sets built into the picker | Lucide, Tabler and Phosphor | Not compared |
 | Extra display conditions | **13 more** | n/a |
 | Upgrade prompts in the editor and admin | **Removed** | n/a |
-| Existing Elementor Pro hooks for forms, conditions and popups | Fired under their original names | Yes |
+| Existing Elementor Pro hooks for forms, conditions and popups | Fired under their original names when the "Premium Add-on Hooks" module is on (off on new installations) | Yes |
 
 "Yes" for Elementor Pro means the feature is part of its product. This table does
 not compare the two products feature by feature. Where OpenBuilder has a known

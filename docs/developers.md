@@ -42,6 +42,7 @@ Filters:
 | `openbuilder/tags/site_option_allowlist` | Option names the Site Option (Plus) tag may output |
 | `openbuilder/migration/supported_widgets` | Widgets the migration scan counts as rendered |
 | `openbuilder/i18n/fallback_domains` | Text domains missing translations are borrowed from |
+| `openbuilder/off_canvas/id` | Id of an off-canvas panel and of the links that open it |
 | `openbuilder/forms/fields`, `openbuilder/forms/render/item` | Form field types and the markup of one field |
 | `openbuilder/forms/submit_actions`, `openbuilder/forms/record/actions_before` | Actions of a submission |
 | `openbuilder/forms/wp_mail_fields`, `.../wp_mail_headers`, `.../wp_mail_message` | Parts of the email action |
@@ -75,7 +76,9 @@ to each of its own hooks that mirrors it, with the same arguments:
 
 `elementor_pro/init` is deliberately not fired, because code hooked there
 expects the whole premium plugin object. The layer has its own module switch
-(`pro-hooks`).
+(`pro-hooks`). It is off on new installations and stays on where OpenBuilder ran
+before 1.2.0. While it is off, no premium
+PHP hook fires and no premium class name is answered.
 
 ## Module switches
 
@@ -170,8 +173,5 @@ looks for the script's `.json` file.
 - Where OpenBuilder has no translation of its own, the same English text is
   looked up in Elementor's language pack. Change the list of text domains with
   the `openbuilder/i18n/fallback_domains` filter, or return an empty array to
-  switch this off. That also stops the site's own Elementor Pro language file
-  (`elementor-pro-<locale>.mo` or `.l10n.php`, used while Pro is not active) from
-  being borrowed from; `openbuilder/i18n/pack_directory` moves the folder it is
-  read from.
+  switch this off.
 - Scripts that depend on `wp-i18n` get their translations automatically.

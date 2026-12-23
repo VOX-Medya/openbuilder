@@ -52,7 +52,7 @@ class Facebook_Embed extends Facebook_Base {
 		$type = $s['type'];
 
 		if ( empty( $type ) ) {
-			echo esc_html( self::text( 'Please set the embed type' ) );
+			echo esc_html__( 'Please set the embed type', 'openbuilder' );
 			return;
 		}
 

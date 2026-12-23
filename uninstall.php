@@ -17,7 +17,7 @@ if ( ! function_exists( 'openbuilder_uninstall_site' ) ) {
 	 * Removes OpenBuilder's own options and transients from the current site.
 	 */
 	function openbuilder_uninstall_site() {
-		foreach ( array( 'openbuilder_disabled_modules', 'openbuilder_enabled_modules', 'openbuilder_migration_report', 'openbuilder_clear_cache' ) as $option ) {
+		foreach ( array( 'openbuilder_disabled_modules', 'openbuilder_enabled_modules', 'openbuilder_module_defaults', 'openbuilder_migration_report', 'openbuilder_clear_cache' ) as $option ) {
 			delete_option( $option );
 		}
 		delete_transient( 'openbuilder_user_count' );
