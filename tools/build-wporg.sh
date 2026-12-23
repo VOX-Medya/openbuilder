@@ -1,7 +1,7 @@
 #!/bin/sh
 # Builds a release zip of the committed HEAD without the .distignore entries.
 # Default: the WordPress.org zip, which also leaves out the GitHub-only pages
-# (README.md and docs/) and the translation files. With "github" as the second argument: the GitHub
+# (README.md and docs/), the translation files and the Custom Code module. With "github" as the second argument: the GitHub
 # release zip, which keeps them.
 # Usage: sh tools/build-wporg.sh [output folder, default ~/Desktop] [wporg|github]
 set -eu
@@ -25,6 +25,11 @@ if [ "$kind" != github ]; then
 	rm -rf README.md docs
 	# WordPress.org delivers translations as language packs; only the template stays.
 	find languages -type f ! -name '*.pot' -exec rm -f {} +
+	# The directory takes no plugins that let users insert scripts, so the Custom Code module stays out.
+	# Modules::has_custom_code() sees that it is missing.
+	rm -rf src/Widgets/CustomCode src/ThemeBuilder/Kit/Components/CustomCode
+	rm -f src/Widgets/Effects/Custom_Code.php src/Widgets/Effects/Custom_Code_*.php
+	if grep -rqE 'class Custom_Code|_elementor_code' src; then echo "Custom Code is still in the package" >&2; exit 1; fi
 fi
 
 stable=$(sed -n 's/^Stable tag: *//p' readme.txt | tr -d '[:space:]')

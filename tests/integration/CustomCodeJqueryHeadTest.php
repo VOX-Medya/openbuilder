@@ -21,6 +21,9 @@ class CustomCodeJqueryHeadTest extends TestCase {
 	private $scripts;
 
 	protected function setUp(): void {
+		if ( ! class_exists( '\\OpenBuilder\\Widgets\\Effects\\Custom_Code' ) ) {
+			$this->markTestSkipped( 'There is no Custom Code module here.' );
+		}
 		$this->scripts           = $GLOBALS['wp_scripts'] ?? null;
 		$GLOBALS['wp_scripts'] = new WP_Scripts();
 		wp_default_scripts( $GLOBALS['wp_scripts'] );

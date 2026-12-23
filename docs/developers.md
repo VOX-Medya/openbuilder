@@ -90,6 +90,12 @@ Switch them under **OpenBuilder > Modules** or with WP-CLI. Content saved with a
 switched-off module stays in the database and comes back when the module is
 switched on again.
 
+## The OpenBuilder Code add-on
+
+The WordPress.org package has no Custom Code module. `sh tools/build-code-addon.sh <folder>` builds
+`openbuilder-code-<version>.zip`, a small plugin that adds the module back through the module, family and
+kit component filters. It does nothing with the GitHub package, which contains the module.
+
 ## WP-CLI
 
 The commands are available while the premium add-on is not active.

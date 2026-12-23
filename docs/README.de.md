@@ -72,6 +72,9 @@ Funktionen kostenlos und erhält die Seiten, die Sie bereits erstellt haben.
   Icon-Auswahl. Eine Seite lädt nur das Inline-SVG der Icons, die sie verwendet.
 - **Kits.** Theme-Vorlagen zusammen mit ihren Anzeigebedingungen exportieren,
   importieren und zurücksetzen.
+- **Eigener Code ist nur in der GitHub-Version enthalten.** Im WordPress.org-Paket
+  fehlt er, weil das Verzeichnis keine neuen Plugins aufnimmt, mit denen man Skripte einfügen kann.
+  Das kostenlose Add-on [OpenBuilder Code](https://github.com/VOX-Medya/openbuilder/releases) ergänzt ihn dort wieder.
 - **Eigener Code für das Premium-Add-on kann weiterlaufen.** Schalten Sie das
   Modul „Premium Add-on Hooks“ (`pro-hooks`) ein, das bei neuen Installationen
   aus ist. Die Formular-, Theme-Bedingungs- und Popup-Hooks werden unter ihren ursprünglichen Namen ausgelöst.
@@ -111,7 +114,7 @@ Sie können jederzeit zurückwechseln, da nichts umgewandelt wurde.
 
 ## Status und Tests
 
-- **Version:** 1.2.0, stabil (24. Dezember 2026; erste Version 1.0.0 am 15. Dezember 2026).
+- **Version:** 1.2.1, stabil (24. Dezember 2026; erste Version 1.0.0 am 15. Dezember 2026).
 - **Geprüft mit:** WordPress 7.2, PHP 8.3 und Elementor 4.4.3.
 - **Automatisierte Tests:** 744 Integrationstests.
 - **Paritätsprüfung:** Rendert dieselben Seiten mit Elementor Pro und mit

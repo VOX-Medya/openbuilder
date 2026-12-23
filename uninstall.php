@@ -26,6 +26,7 @@ if ( ! function_exists( 'openbuilder_uninstall_site' ) ) {
 			delete_option( $option );
 		}
 		delete_transient( 'openbuilder_user_count' );
+		delete_metadata( 'user', 0, $GLOBALS['wpdb']->get_blog_prefix() . 'openbuilder_snippets_notice_dismissed', '', true );
 	}
 }
 

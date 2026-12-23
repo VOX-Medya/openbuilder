@@ -9,6 +9,7 @@ namespace OpenBuilder;
 
 use OpenBuilder\Admin\Admin;
 use OpenBuilder\Admin\Rest;
+use OpenBuilder\Admin\Snippets_Notice;
 use OpenBuilder\Compat\Compat;
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -71,6 +72,7 @@ final class Plugin {
 
 		if ( is_admin() ) {
 			( new Admin( $this->modules ) )->register();
+			( new Snippets_Notice() )->register();
 		}
 		( new Rest( $this->modules ) )->register();
 

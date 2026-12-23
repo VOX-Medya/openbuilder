@@ -77,6 +77,9 @@ créées.
   d’icônes. Une page ne charge que le SVG en ligne des icônes qu’elle utilise.
 - **Kits.** Exporter, importer et rétablir les modèles de thème avec leurs
   conditions d’affichage.
+- **Le code personnalisé se trouve uniquement dans la version GitHub.** Le paquet
+  WordPress.org ne le contient pas, car le répertoire n’accepte plus de nouvelles extensions permettant d’insérer des scripts.
+  Le module complémentaire gratuit [OpenBuilder Code](https://github.com/VOX-Medya/openbuilder/releases) l’y rétablit.
 - **Le code personnalisé conçu pour l’extension premium peut continuer de
   fonctionner.** Activez le module « Premium Add-on Hooks » (`pro-hooks`),
   désactivé sur les nouvelles installations : ses hooks de formulaire, de conditions de thème et de popup sont déclenchés
@@ -118,7 +121,7 @@ Vous pouvez revenir en arrière à tout moment, puisque rien n’a été convert
 
 ## État et tests
 
-- **Version :** 1.2.0, stable (24 décembre 2026 ; première version 1.0.0 le 15 décembre 2026).
+- **Version :** 1.2.1, stable (24 décembre 2026 ; première version 1.0.0 le 15 décembre 2026).
 - **Vérifié avec :** WordPress 7.2, PHP 8.3 et Elementor 4.4.3.
 - **Tests automatisés :** 744 tests d’intégration.
 - **Vérification de parité :** affiche les mêmes pages avec Elementor Pro et

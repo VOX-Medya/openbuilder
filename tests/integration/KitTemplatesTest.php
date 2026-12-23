@@ -757,24 +757,27 @@ class KitTemplatesTest extends TestCase {
 	}
 
 	public function test_section_keeps_its_location() {
+		$locations = ThemeBuilder::instance()->get_locations_manager();
+		$locations->get_locations(); // Runs the one-time registration first.
+		$locations->register_location( 'ob_test_section', array( 'multiple' => true, 'public' => false ) );
 		$page    = $this->page( 'ob-kit-section' );
 		$section = $this->template( 'section', 'OB kit section', array( 'include/singular/page/' . $page ) );
-		update_post_meta( $section, '_elementor_location', 'elementor_head' );
+		update_post_meta( $section, '_elementor_location', 'ob_test_section' );
 		$this->manager->get_cache()->regenerate();
-		$this->assertSame( 'elementor_head', Plugin::$instance->documents->get( $section )->get_location() );
+		$this->assertSame( 'ob_test_section', Plugin::$instance->documents->get( $section )->get_location() );
 
 		$export = ( new Export_Runner() )->export_templates( array( $section ) );
-		$this->assertSame( 'elementor_head', $export['manifest'][0]['templates'][ $section ]['location'] );
+		$this->assertSame( 'ob_test_section', $export['manifest'][0]['templates'][ $section ]['location'] );
 		wp_delete_post( $section, true );
 
 		$importer = new Import_Runner();
 		$result   = $importer->import( $this->unpack( $export, 'obkit-s4' ), array() );
 		$new      = $result['templates']['succeed'][ $section ];
 
-		$this->assertSame( 'elementor_head', get_post_meta( $new, '_elementor_location', true ) );
-		$this->assertSame( 'elementor_head', Plugin::$instance->documents->get( $new )->get_location() );
+		$this->assertSame( 'ob_test_section', get_post_meta( $new, '_elementor_location', true ) );
+		$this->assertSame( 'ob_test_section', Plugin::$instance->documents->get( $new )->get_location() );
 		$this->assertSame( array( 'include/singular/page/' . $page ), $this->conditions_of( $new ) );
-		$this->assertArrayHasKey( $new, $this->manager->get_cache()->get_by_location( 'elementor_head' ) );
+		$this->assertArrayHasKey( $new, $this->manager->get_cache()->get_by_location( 'ob_test_section' ) );
 	}
 
 	public function test_popup_display_settings_travel_with_the_template() {

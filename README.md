@@ -66,6 +66,9 @@ the pages you already built.
   page loads only the inline SVG of the icons it uses.
 - **Kits.** Export, import and revert theme templates together with their display
   conditions.
+- **Custom Code is only in the GitHub release.** The WordPress.org package leaves
+  it out, because the directory takes no new plugins that let users insert scripts.
+  The free [OpenBuilder Code](https://github.com/VOX-Medya/openbuilder/releases) add-on brings it back there.
 - **Custom code built for the premium add-on can keep running.** Switch on the
   "Premium Add-on Hooks" module (off on new installations) and its form, theme
   condition and popup hooks fire under their original names. See the
@@ -103,7 +106,7 @@ You can switch back at any time, because nothing was converted.
 
 ## Status and testing
 
-- **Version:** 1.2.0, stable (24 December 2026; first release 1.0.0 on 15 December 2026).
+- **Version:** 1.2.1, stable (24 December 2026; first release 1.0.0 on 15 December 2026).
 - **Checked on:** WordPress 7.2, PHP 8.3 and Elementor 4.4.3.
 - **Automated tests:** 744 integration tests.
 - **Parity check:** renders the same pages with Elementor Pro and with

@@ -157,6 +157,11 @@ final class Modules {
 			),
 		);
 
+		if ( ! self::has_custom_code() ) {
+			unset( $definitions['custom-code'] );
+			$definitions['widgets']['description'] = __( 'Menus, post lists, sliders, galleries, loop grids, WooCommerce and atomic widgets, with the names your pages already use. Forms, popups, effects and fonts have their own switches.', 'openbuilder' );
+		}
+
 		foreach ( $this->statuses() as $slug => $status ) {
 			if ( isset( $definitions[ $slug ] ) ) {
 				$definitions[ $slug ]['status'] = $status;
@@ -169,6 +174,16 @@ final class Modules {
 		 * @param array $definitions Module definitions keyed by slug.
 		 */
 		return apply_filters( 'openbuilder/modules', $definitions );
+	}
+
+	/**
+	 * Whether this package contains the Custom Code module. The WordPress.org package does not:
+	 * the directory takes no plugins that let users insert scripts (see tools/build-wporg.sh).
+	 *
+	 * @return bool
+	 */
+	public static function has_custom_code() {
+		return is_file( __DIR__ . '/Widgets/CustomCode/family.php' );
 	}
 
 	/**
@@ -196,6 +211,9 @@ final class Modules {
 			'icons-tabler'      => 'stable',
 			'icons-phosphor'    => 'stable',
 		);
+		if ( ! self::has_custom_code() ) {
+			unset( $statuses['custom-code'] );
+		}
 
 		/**
 		 * Filters module statuses.
