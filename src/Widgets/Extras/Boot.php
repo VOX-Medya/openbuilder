@@ -48,7 +48,7 @@ class Boot {
 			'prismjs_line_numbers'      => array( '/plugins/line-numbers/prism-line-numbers.min.js', array( 'prismjs_normalize' ) ),
 			'prismjs_line_highlight'    => array( '/plugins/line-highlight/prism-line-highlight.min.js', array( 'prismjs_normalize' ) ),
 			'prismjs_toolbar'           => array( '/plugins/toolbar/prism-toolbar.min.js', array( 'prismjs_normalize' ) ),
-			'prismjs_copy_to_clipboard' => array( '/plugins/copy-to-clipboard/prism-copy-to-clipboard.min.js', array( 'prismjs_toolbar' ) ),
+			'prismjs_copy_to_clipboard' => array( '/plugins/copy-to-clipboard/prism-copy-code.min.js', array( 'prismjs_toolbar' ) ),
 		);
 		foreach ( $scripts as $handle => $script ) {
 			if ( ! wp_script_is( $handle, 'registered' ) ) {

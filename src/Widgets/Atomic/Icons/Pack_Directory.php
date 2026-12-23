@@ -110,12 +110,13 @@ final class Pack_Directory {
 		$fallback   = isset( $candidates[0] ) && is_string( $candidates[0] ) ? $candidates[0] : '';
 
 		/**
-		 * Filters the folder of an icon pack. Only folders inside uploads/elementor/custom-icons are honoured.
+		 * Filters the folder of an icon pack while the pro-hooks module is active.
+		 * Only folders inside uploads/elementor/custom-icons are honoured.
 		 *
 		 * @param string $fallback Folder found from the tab name.
 		 * @param array  $tab      Icon library tab.
 		 */
-		$filtered = apply_filters( 'elementor-pro/atomic-custom-icons/library-dir', $fallback, $tab ); // phpcs:ignore WordPress.NamingConventions.ValidHookName.UseUnderscores -- Pro hook name.
+		$filtered = \OpenBuilder\Compat\ProHooks::filter( 'elementor-pro/atomic-custom-icons/library-dir', $fallback, $tab );
 
 		if ( is_string( $filtered ) && '' !== $filtered && self::is_allowed_pack_dir( $filtered ) ) {
 			array_unshift( $candidates, rtrim( $filtered, '/\\' ) );

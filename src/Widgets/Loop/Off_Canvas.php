@@ -128,13 +128,30 @@ class Off_Canvas extends Widget_Nested_Base {
 	}
 
 	/**
+	 * Off-canvas id after filters, for the panel and for the links that open it.
+	 *
+	 * @param string $id Widget id.
+	 * @return string
+	 */
+	public static function filter_id( $id ) {
+		// Premium callbacks run first, so one that replaces the id cannot drop the part that tells loop items apart.
+		$id = \OpenBuilder\Compat\ProHooks::filter( 'elementor-pro/off-canvas/id', $id );
+
+		/**
+		 * Filters the off-canvas id. Loop items use it to give every item its own panel.
+		 *
+		 * @param string $id Widget id.
+		 */
+		return apply_filters( 'openbuilder/off_canvas/id', $id );
+	}
+
+	/**
 	 * Id of the panel; loop items add their own prefix.
 	 *
 	 * @return string
 	 */
 	private function panel_id() {
-		/** Filters the off-canvas id (hook name kept for existing sites). */
-		return 'off-canvas-' . apply_filters( 'elementor-pro/off-canvas/id', $this->get_id() );
+		return 'off-canvas-' . self::filter_id( $this->get_id() );
 	}
 
 	/**

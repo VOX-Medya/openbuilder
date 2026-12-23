@@ -273,6 +273,10 @@ class AtomicIconResolverTest extends TestCase {
 	}
 
 	public function test_fetch_json_urls_cannot_point_outside_the_icon_folder() {
+		if ( ! \OpenBuilder\Compat\ProHooks::is_active() ) {
+			$this->markTestSkipped( 'The pro-hooks module is inactive.' );
+		}
+
 		$upload = wp_upload_dir();
 		$secret = $upload['basedir'] . '/obtest-outside-' . wp_generate_password( 6, false );
 		wp_mkdir_p( $secret );

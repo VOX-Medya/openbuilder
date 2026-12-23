@@ -31,6 +31,6 @@ class Utils {
 			return true;
 		}
 
-		return (bool) filter_var( 'https://localhost/' . ltrim( $value, '/' ), FILTER_VALIDATE_URL );
+		return (bool) filter_var( 'https://example.com/' . ltrim( $value, '/' ), FILTER_VALIDATE_URL );
 	}
 }

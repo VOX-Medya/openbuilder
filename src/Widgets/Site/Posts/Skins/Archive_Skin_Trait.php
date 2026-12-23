@@ -37,11 +37,11 @@ trait Archive_Skin_Trait {
 		$this->render_loop_header();
 
 		/**
-		 * Filters whether the "nothing found" message is escaped (hook name kept for existing sites).
+		 * Filters whether the "nothing found" message is escaped while the pro-hooks module is active.
 		 *
 		 * @param bool $escape Whether to escape.
 		 */
-		$escape  = apply_filters( 'elementor_pro/theme_builder/archive/escape_nothing_found_message', true );
+		$escape  = \OpenBuilder\Compat\ProHooks::filter( 'elementor_pro/theme_builder/archive/escape_nothing_found_message', true );
 		$message = $this->parent->get_settings_for_display( 'nothing_found_message' );
 		?>
 			<div class="elementor-posts-nothing-found">

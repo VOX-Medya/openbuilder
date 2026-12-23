@@ -356,13 +356,7 @@ final class Fontello_Glyph_Parser {
 	 * @return int|null
 	 */
 	private static function unicode_codepoint( string $unicode ): ?int {
-		if ( '' === $unicode || mb_strlen( $unicode, 'UTF-8' ) !== 1 ) {
-			return null;
-		}
-
-		$code = mb_ord( $unicode, 'UTF-8' );
-
-		return false === $code ? null : $code;
+		return Svg_Guard::codepoint( $unicode );
 	}
 
 	/**

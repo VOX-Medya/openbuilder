@@ -81,12 +81,12 @@ class Countdown extends Base {
 	 */
 	private static function default_label( $key ) {
 		$labels = array(
-			'label_days'    => 'Days',
-			'label_hours'   => 'Hours',
-			'label_minutes' => 'Minutes',
-			'label_seconds' => 'Seconds',
+			'label_days'    => __( 'Days', 'openbuilder' ),
+			'label_hours'   => __( 'Hours', 'openbuilder' ),
+			'label_minutes' => __( 'Minutes', 'openbuilder' ),
+			'label_seconds' => __( 'Seconds', 'openbuilder' ),
 		);
-		return esc_html( self::text( $labels[ $key ] ) );
+		return esc_html( $labels[ $key ] );
 	}
 
 	/**

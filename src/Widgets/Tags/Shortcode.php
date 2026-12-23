@@ -9,6 +9,7 @@ namespace OpenBuilder\Widgets\Tags;
 
 use Elementor\Controls_Manager;
 use Elementor\Modules\DynamicTags\Module as TagsModule;
+use OpenBuilder\Compat\ProHooks;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -76,11 +77,11 @@ class Shortcode extends \Elementor\Core\DynamicTags\Tag {
 
 		/**
 		 * Whether to pass shortcode output through wp_kses_post (default true).
-		 * Same filter name sites already use.
+		 * Available while the pro-hooks module is active.
 		 *
 		 * @param bool $should_escape Escape the output.
 		 */
-		if ( apply_filters( 'elementor_pro/dynamic_tags/shortcode/should_escape', true ) ) {
+		if ( ProHooks::filter( 'elementor_pro/dynamic_tags/shortcode/should_escape', true ) ) {
 			$value = wp_kses_post( $value );
 		}
 

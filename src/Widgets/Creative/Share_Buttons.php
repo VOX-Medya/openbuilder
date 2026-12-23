@@ -186,7 +186,7 @@ class Share_Buttons extends Base {
 						'role'       => 'button',
 						'tabindex'   => '0',
 						/* translators: %s: network key. */
-						'aria-label' => sprintf( esc_attr( self::text( 'Share on %s' ) ), esc_attr( $network ) ),
+						'aria-label' => esc_attr( sprintf( __( 'Share on %s', 'openbuilder' ), $network ) ),
 					)
 				);
 				?>

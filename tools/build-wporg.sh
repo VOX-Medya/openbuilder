@@ -1,7 +1,7 @@
 #!/bin/sh
 # Builds a release zip of the committed HEAD without the .distignore entries.
 # Default: the WordPress.org zip, which also leaves out the GitHub-only pages
-# (README.md and docs/). With "github" as the second argument: the GitHub
+# (README.md and docs/) and the translation files. With "github" as the second argument: the GitHub
 # release zip, which keeps them.
 # Usage: sh tools/build-wporg.sh [output folder, default ~/Desktop] [wporg|github]
 set -eu
@@ -21,7 +21,11 @@ grep -v '^#' "$root/.distignore" | grep -v '^[[:space:]]*$' | while IFS= read -r
 		*) find . -name "$entry" -exec rm -rf {} + ;;
 	esac
 done
-[ "$kind" = github ] || rm -rf README.md docs
+if [ "$kind" != github ]; then
+	rm -rf README.md docs
+	# WordPress.org delivers translations as language packs; only the template stays.
+	find languages -type f ! -name '*.pot' -exec rm -f {} +
+fi
 
 stable=$(sed -n 's/^Stable tag: *//p' readme.txt | tr -d '[:space:]')
 [ "$stable" = "$version" ] || { echo "readme.txt Stable tag $stable is not the plugin version $version" >&2; exit 1; }

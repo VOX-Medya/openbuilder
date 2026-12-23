@@ -187,7 +187,8 @@ final class Integrations {
 	public function kit() {
 		$id = self::id( get_option( self::AWESOME, '' ) );
 		if ( $id ) {
-			wp_enqueue_script( 'font-awesome-pro', 'https://kit.fontawesome.com/' . rawurlencode( $id ) . '.js', array(), null );
+			// The administrator's own Font Awesome Pro kit: a paid service that is served only from the account's address (see External services in readme.txt).
+			wp_enqueue_script( 'font-awesome-pro', 'https://kit.fontawesome.com/' . rawurlencode( $id ) . '.js', array(), null, false ); // phpcs:ignore PluginCheck.CodeAnalysis.EnqueuedResourceOffloading.OffloadedContent, WordPress.WP.EnqueuedResourceParameters.MissingVersion
 		}
 	}
 }

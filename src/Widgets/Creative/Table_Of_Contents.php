@@ -111,8 +111,8 @@ class Table_Of_Contents extends Base {
 
 		if ( $minimize ) {
 			foreach ( array(
-				'expand'   => 'Open table of contents',
-				'collapse' => 'Close table of contents',
+				'expand'   => __( 'Open table of contents', 'openbuilder' ),
+				'collapse' => __( 'Close table of contents', 'openbuilder' ),
 			) as $kind => $label ) {
 				$this->add_render_attribute(
 					$kind . '-button',
@@ -122,7 +122,7 @@ class Table_Of_Contents extends Base {
 						'tabindex'      => '0',
 						'aria-controls' => $body_id,
 						'aria-expanded' => 'true',
-						'aria-label'    => esc_attr( self::text( $label ) ),
+						'aria-label'    => esc_attr( $label ),
 					)
 				);
 			}

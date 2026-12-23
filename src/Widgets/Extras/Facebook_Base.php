@@ -94,6 +94,6 @@ abstract class Facebook_Base extends Base {
 	 * @param bool $with_title Whether to prefix the widget title.
 	 */
 	protected function print_invalid_url( $with_title = true ) {
-		echo ( $with_title ? esc_html( $this->get_title() ) . ': ' : '' ) . esc_html( self::text( 'Please enter a valid URL' ) );
+		echo ( $with_title ? esc_html( $this->get_title() ) . ': ' : '' ) . esc_html__( 'Please enter a valid URL', 'openbuilder' );
 	}
 }

@@ -211,7 +211,7 @@ abstract class Skin_Loop_Base extends Skin_Base {
 		// An inner post loop must not inherit an enclosing taxonomy item.
 		$wp_query->is_loop_taxonomy = false;
 		$wp_query->loop_term        = null;
-		add_filter( 'elementor-pro/off-canvas/id', array( $this, 'filter_off_canvas_id' ) );
+		add_filter( 'openbuilder/off_canvas/id', array( $this, 'filter_off_canvas_id' ) );
 	}
 
 	/**
@@ -228,7 +228,7 @@ abstract class Skin_Loop_Base extends Skin_Base {
 				}
 			}
 		}
-		remove_filter( 'elementor-pro/off-canvas/id', array( $this, 'filter_off_canvas_id' ) );
+		remove_filter( 'openbuilder/off_canvas/id', array( $this, 'filter_off_canvas_id' ) );
 	}
 
 	/**

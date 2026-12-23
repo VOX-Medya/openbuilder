@@ -10,6 +10,7 @@ namespace OpenBuilder\Widgets\Loop;
 use Elementor\Icons_Manager;
 use Elementor\Utils;
 use Elementor\Widget_Base;
+use OpenBuilder\Compat\ProHooks;
 use OpenBuilder\Widgets\Creative\Controls;
 use OpenBuilder\Widgets\Loop\Css\Loop_Dynamic_Css;
 use OpenBuilder\Widgets\Site\Query\Query_Module;
@@ -496,7 +497,7 @@ class Search extends Widget_Base {
 				'class'       => 'e-search-results-container hide-loader',
 				'aria-live'   => 'polite',
 				'aria-atomic' => 'true',
-				'aria-label'  => esc_attr( Front_Text::get( 'Results for search' ) ),
+				'aria-label'  => esc_attr__( 'Results for search', 'openbuilder' ),
 				'tabindex'    => '0',
 			)
 		);
@@ -513,8 +514,8 @@ class Search extends Widget_Base {
 			<form <?php $this->print_render_attribute_string( 'form' ); ?>>
 
 				<?php
-				/** Fires before the search field (hook name kept for existing add-ons). */
-				do_action( 'elementor_pro/search/before_input', $this );
+				/** Fires before the search field while the pro-hooks module is active. */
+				ProHooks::fire( 'elementor_pro/search/before_input', $this );
 				?>
 
 				<label <?php $this->print_render_attribute_string( 'label' ); ?>>
@@ -540,8 +541,8 @@ class Search extends Widget_Base {
 				?>
 
 				<?php
-				/** Fires after the search field (hook name kept for existing add-ons). */
-				do_action( 'elementor_pro/search/after_input', $this );
+				/** Fires after the search field while the pro-hooks module is active. */
+				ProHooks::fire( 'elementor_pro/search/after_input', $this );
 				?>
 
 				<button <?php $this->print_render_attribute_string( 'submit_button' ); ?>>

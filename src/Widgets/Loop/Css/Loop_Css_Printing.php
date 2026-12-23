@@ -98,10 +98,12 @@ trait Loop_Css_Printing {
 
 		$fonts = $frontend->get_list_of_google_fonts_by_type();
 		if ( ! empty( $fonts['google'] ) ) {
+			// phpcs:ignore WordPress.WP.EnqueuedResources.NonEnqueuedStylesheet -- Printed with a template that is rendered after wp_head or over AJAX.
 			echo '<link rel="stylesheet" id="fonts-' . esc_attr( $this->get_file_handle_id() ) . '" href="' . esc_attr( $frontend->get_stable_google_fonts_url( $fonts['google'] ) ) . '" />';
 		}
 		if ( ! empty( $fonts['early'] ) && method_exists( $frontend, 'get_early_access_google_font_urls' ) ) {
 			foreach ( $frontend->get_early_access_google_font_urls( $fonts['early'] ) as $url ) {
+				// phpcs:ignore WordPress.WP.EnqueuedResources.NonEnqueuedStylesheet -- Same.
 				echo '<link rel="stylesheet" type="text/css" href="' . esc_attr( $url ) . '">';
 			}
 		}

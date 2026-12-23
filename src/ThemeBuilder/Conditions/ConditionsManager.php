@@ -7,6 +7,7 @@
 
 namespace OpenBuilder\ThemeBuilder\Conditions;
 
+use OpenBuilder\Compat\ProHooks;
 use OpenBuilder\ThemeBuilder\Documents\Theme_Document;
 use OpenBuilder\ThemeBuilder\Module;
 
@@ -95,8 +96,8 @@ class ConditionsManager {
 			$post_types[ $name ] = $object->label;
 		}
 
-		/** Same filter name as the existing ecosystem uses for this list. */
-		$post_types = apply_filters( 'elementor_pro/utils/get_public_post_types', $post_types );
+		/** Filters this list of post types while the pro-hooks module is active. */
+		$post_types = ProHooks::filter( 'elementor_pro/utils/get_public_post_types', $post_types );
 
 		// WooCommerce products have their own templates.
 		if ( class_exists( 'woocommerce' ) ) {
@@ -536,8 +537,8 @@ class ConditionsManager {
 	 * @return array<int, int>
 	 */
 	public function get_theme_templates_ids( $location ) {
-		/** Lets previews force a template into its location. */
-		$forced = apply_filters( 'elementor_pro/theme_builder/force_template_id', null, $location );
+		/** Lets previews force a template into its location while the pro-hooks module is active. */
+		$forced = ProHooks::filter( 'elementor_pro/theme_builder/force_template_id', null, $location );
 		if ( null === $forced && isset( $_GET['theme_template_id'] ) && is_user_logged_in() ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 			$forced = absint( wp_unslash( $_GET['theme_template_id'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 			// Only someone who may edit the template may preview it: it can be a draft or private.

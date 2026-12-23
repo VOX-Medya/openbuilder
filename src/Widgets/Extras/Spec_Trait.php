@@ -117,13 +117,13 @@ trait Spec_Trait {
 	protected function register_parent_controls() {}
 
 	/**
-	 * Visible front end text that saved pages already show in their language.
+	 * Translates visible front-end text using the OpenBuilder domain by default.
 	 *
 	 * @param string $text   English text.
 	 * @param string $domain Text domain that holds the translation.
 	 * @return string
 	 */
-	protected static function text( $text, $domain = 'elementor-pro' ) {
+	protected static function text( $text, $domain = 'openbuilder' ) {
 		if ( 0 === strpos( get_locale(), 'en_' ) ) {
 			return $text;
 		}

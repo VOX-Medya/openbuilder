@@ -41,7 +41,8 @@ normalize-whitespace, line-numbers, line-highlight, toolbar and copy-to-clipboar
 plugins, used by the Code Highlight widget. Copyright (c) 2012 Lea Verou. Source:
 https://prismjs.com, npm package `prismjs` 1.30.0 (readable sources:
 https://github.com/PrismJS/prism/tree/v1.30.0). Licence: MIT, full text in
-`assets/lib/prism/LICENSE`.
+`assets/lib/prism/LICENSE`. The copy-to-clipboard plugin's file is unchanged but named
+`prism-copy-code.min.js`.
 
 ## SmartMenus jQuery plugin 1.2.1
 

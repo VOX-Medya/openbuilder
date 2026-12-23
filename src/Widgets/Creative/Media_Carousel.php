@@ -213,7 +213,7 @@ class Media_Carousel extends Carousel_Base {
 						array( 'aria-hidden' => 'true' )
 					);
 					?>
-					<span class="elementor-screen-only"><?php echo esc_html( self::text( 'Play' ) ); ?></span>
+					<span class="elementor-screen-only"><?php echo esc_html( __( 'Play', 'openbuilder' ) ); ?></span>
 				</div>
 			<?php endif; ?>
 		</div>

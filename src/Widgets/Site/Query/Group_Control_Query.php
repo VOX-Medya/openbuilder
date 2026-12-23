@@ -9,6 +9,7 @@ namespace OpenBuilder\Widgets\Site\Query;
 
 use Elementor\Controls_Manager;
 use Elementor\Group_Control_Base;
+use OpenBuilder\Compat\ProHooks;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -404,8 +405,8 @@ class Group_Control_Query extends Group_Control_Base {
 		foreach ( get_post_types( wp_parse_args( $query, $args ), 'objects' ) as $name => $object ) {
 			$types[ $name ] = $object->label;
 		}
-		/** This filter is documented by the add-on that created these settings. */
-		return apply_filters( 'elementor_pro/utils/get_public_post_types', $types );
+		/** Filters this list of post types while the pro-hooks module is active. */
+		return ProHooks::filter( 'elementor_pro/utils/get_public_post_types', $types );
 	}
 
 	/**

@@ -168,8 +168,8 @@ class Form extends Form_Widget_Base {
 			'honeypot'   => esc_html__( 'Honeypot', 'openbuilder' ),
 		);
 
-		/** Same filter name third-party field types already use. */
-		return apply_filters( 'elementor_pro/forms/field_types', $types );
+		/** Lets field types of add-ons join the list while the pro-hooks module is active. */
+		return \OpenBuilder\Compat\ProHooks::filter( 'elementor_pro/forms/field_types', $types );
 	}
 
 	/**

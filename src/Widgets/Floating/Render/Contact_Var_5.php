@@ -37,7 +37,8 @@ class Contact_Var_5 extends Contact_Buttons_Core_Render {
 		if ( 'yes' === $this->setting( 'chat_button_show_dot' ) ) {
 			$classes .= ' has-dot';
 		}
-		$label = self::label( 'Open %1$s %2$s', $this->settings['chat_aria_label'], Networks::get_text_mapping( $platform ) );
+		/* translators: 1: accessible name, 2: platform name. */
+		$label = self::label( __( 'Open %1$s %2$s', 'openbuilder' ), $this->settings['chat_aria_label'], Networks::get_text_mapping( $platform ) );
 
 		$this->link_attributes( 'formatted-cta', $this->chat_link( false ), 'chat_button', $classes, false, $label );
 		?>

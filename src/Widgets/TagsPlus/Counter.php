@@ -213,7 +213,12 @@ class Counter extends \Elementor\Core\DynamicTags\Tag {
 			return 0;
 		}
 
-		$count = wp_count_terms( $taxonomy, array( 'hide_empty' => false ) );
+		$count = wp_count_terms(
+			array(
+				'taxonomy'   => $taxonomy,
+				'hide_empty' => false,
+			)
+		);
 		return is_wp_error( $count ) ? 0 : (int) $count;
 	}
 }

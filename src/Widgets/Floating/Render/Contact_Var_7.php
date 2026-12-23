@@ -57,9 +57,10 @@ class Contact_Var_7 extends Contact_Buttons_Core_Render {
 	 * {@inheritdoc}
 	 */
 	protected function render_chat_button(): void {
-		$custom  = 'cta' === $this->settings['chat_button_display_text_select'];
-		$text    = $custom ? $this->settings['chat_button_display_text'] : $this->platform_text();
-		$label   = $custom ? $this->settings['chat_button_display_text'] : self::label( 'Open %1$s %2$s', $this->settings['chat_aria_label'], Networks::get_text_mapping( $this->setting( 'chat_button_platform' ) ) );
+		$custom = 'cta' === $this->settings['chat_button_display_text_select'];
+		$text   = $custom ? $this->settings['chat_button_display_text'] : $this->platform_text();
+		/* translators: 1: accessible name, 2: platform name. */
+		$label   = $custom ? $this->settings['chat_button_display_text'] : self::label( __( 'Open %1$s %2$s', 'openbuilder' ), $this->settings['chat_aria_label'], Networks::get_text_mapping( $this->setting( 'chat_button_platform' ) ) );
 		$classes = 'e-contact-buttons__chat-button';
 		if ( ! empty( $this->settings['style_button_color_hover_animation'] ) ) {
 			$classes .= ' elementor-animation-' . $this->settings['style_button_color_hover_animation'];

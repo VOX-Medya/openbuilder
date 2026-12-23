@@ -64,10 +64,10 @@ final class Plugin {
 	 * Wires everything up.
 	 */
 	private function init() {
-		add_action( 'init', array( $this, 'load_textdomain' ) );
 		Support\I18n::register();
 
 		$this->modules = new Modules();
+		$this->modules->settle_defaults();
 
 		if ( is_admin() ) {
 			( new Admin( $this->modules ) )->register();
@@ -95,13 +95,6 @@ final class Plugin {
 		 * @param Plugin $plugin The plugin instance.
 		 */
 		do_action( 'openbuilder/loaded', $this );
-	}
-
-	/**
-	 * Loads translations.
-	 */
-	public function load_textdomain() {
-		load_plugin_textdomain( 'openbuilder', false, dirname( plugin_basename( OPENBUILDER_FILE ) ) . '/languages' );
 	}
 
 	/**

@@ -22347,3 +22347,113 @@ msgstr "No se pudieron guardar las condiciones. Inténtelo de nuevo."
 #: assets/js/frontend/forms-editor.js:131
 msgid "The list could not be loaded."
 msgstr "No se ha podido cargar la lista."
+
+#: src/Widgets/Creative/Table_Of_Contents.php:115
+msgid "Close table of contents"
+msgstr "Cerrar la tabla de contenidos"
+
+#: src/Widgets/Creative/Table_Of_Contents.php:114
+msgid "Open table of contents"
+msgstr "Abrir la tabla de contenidos"
+
+#: src/Widgets/Creative/Countdown.php:85
+msgid "Hours"
+msgstr "Horas"
+
+#: src/Widgets/Creative/Countdown.php:86
+msgid "Minutes"
+msgstr "Minutos"
+
+#: src/Widgets/Creative/Countdown.php:87
+msgid "Seconds"
+msgstr "Segundos"
+
+#: src/Widgets/Creative/Media_Carousel.php:216
+msgid "Play"
+msgstr "Reproducir"
+
+#: src/Widgets/Creative/Share_Buttons.php:189
+#, php-format
+msgid "Share on %s"
+msgstr "Compartir en %s"
+
+#: src/Widgets/Creative/Blockquote.php:135
+msgid "Tweet"
+msgstr "Tuitear"
+
+#: src/Widgets/Extras/Payment_Button.php:73
+msgid "An error occurred."
+msgstr "Se ha producido un error."
+
+#: src/Widgets/Extras/Payment_Button.php:74
+msgid "No payment method connected. Contact seller."
+msgstr "No hay ningún método de pago conectado. Contacta con el vendedor."
+
+#: src/Widgets/Extras/Video_Playlist.php:304
+msgid "Play Video"
+msgstr "Reproducir vídeo"
+
+#: src/Widgets/Extras/Facebook_Base.php:97
+msgid "Please enter a valid URL"
+msgstr "Introduce una URL válida"
+
+#: src/Widgets/Extras/Facebook_Embed.php:55
+msgid "Please set the embed type"
+msgstr "Elige el tipo de inserción"
+
+#: src/Widgets/Loop/Mega_Menu.php:407
+#, php-format
+msgid "Close %s"
+msgstr "Cerrar %s"
+
+#: src/Widgets/Loop/Search.php:500
+msgid "Results for search"
+msgstr "Resultados de la búsqueda"
+
+#: src/Widgets/Floating/Render/Contact_Var_6.php:52
+#, php-format
+msgid "Access %1$s %2$s"
+msgstr "Acceder a %1$s %2$s"
+
+#: src/Widgets/Floating/Render/Contact_Var_3.php:68
+#: src/Widgets/Floating/Render/Contact_Var_4.php:51
+#: src/Widgets/Floating/Render/Contact_Var_8.php:44
+#, php-format
+msgid "Close %1$s"
+msgstr "Cerrar %1$s"
+
+#: src/Widgets/Floating/Render/Bars_Var_3.php:68
+#, php-format
+msgid "Copy %1$s coupon code"
+msgstr "Copiar el código de cupón %1$s"
+
+#: src/Widgets/Floating/Render/Contact_Var_4.php:74
+#, php-format
+msgid "Expand %1$s"
+msgstr "Desplegar %1$s"
+
+#: src/Widgets/Floating/Render/Contact_Var_8.php:67
+#, php-format
+msgid "Open %1$s"
+msgstr "Abrir %1$s"
+
+#: src/Widgets/Floating/Render/Contact_Var_5.php:41
+#: src/Widgets/Floating/Render/Contact_Var_7.php:63
+#, php-format
+msgid "Open %1$s %2$s"
+msgstr "Abrir %1$s %2$s"
+
+#: src/Widgets/Floating/Render/Bars_Var_2.php:67
+#, php-format
+msgid "Pause %1$s"
+msgstr "Pausar %1$s"
+
+#: src/Widgets/Floating/Render/Bars_Var_2.php:75
+#, php-format
+msgid "Play %1$s"
+msgstr "Reproducir %1$s"
+
+#: src/Widgets/Floating/Render/Contact_Var_3.php:41
+#, php-format
+msgid "Toggle %1$s"
+msgstr "Mostrar u ocultar %1$s"

@@ -38,6 +38,9 @@ class FormEditorHooksTest extends TestCase {
 	}
 
 	public function test_a_premium_style_field_still_renders_its_own_php_markup() {
+		if ( ! ProHooks::is_active() ) {
+			$this->markTestSkipped( 'The pro-hooks module is off.' );
+		}
 		if ( ! class_exists( 'Obfix_H03_Field', false ) ) {
 			eval( // phpcs:ignore Squiz.PHP.Eval.Discouraged -- Declares the class at run time, as an add-on's file would.
 				'class Obfix_H03_Field extends \ElementorPro\Modules\Forms\Fields\Field_Base {

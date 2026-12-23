@@ -29,7 +29,12 @@ final class Modules {
 	/**
 	 * Modules that are off on a fresh install until the user switches them on.
 	 */
-	const DEFAULT_OFF = array( 'icons-tabler', 'icons-phosphor' );
+	const DEFAULT_OFF = array( 'icons-tabler', 'icons-phosphor', 'pro-hooks' );
+
+	/**
+	 * Remembers that settle_defaults() has run on this site.
+	 */
+	const DEFAULTS_OPTION = 'openbuilder_module_defaults';
 
 	/**
 	 * Module definitions.
@@ -218,6 +223,33 @@ final class Modules {
 			return in_array( $slug, $this->enabled(), true );
 		}
 		return ! in_array( $slug, $this->disabled(), true );
+	}
+
+	/**
+	 * Keeps `pro-hooks` on where it was on before it became off by default (1.2.0).
+	 *
+	 * Runs once per site. A site with any earlier OpenBuilder option has run the plugin before: the
+	 * module stays on there, unless the user had switched it off. A site without one is a new
+	 * installation and gets the default. Call it before anything else writes an option.
+	 */
+	public function settle_defaults() {
+		if ( get_option( self::DEFAULTS_OPTION ) ) {
+			return;
+		}
+
+		global $wpdb;
+		$like = $wpdb->esc_like( 'openbuilder_' ) . '%';
+		$rows = (array) $wpdb->get_col( $wpdb->prepare( "SELECT option_name FROM {$wpdb->options} WHERE option_name LIKE %s", $like ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		if ( in_array( self::DEFAULTS_OPTION, $rows, true ) ) {
+			return; // Another request settled it a moment ago.
+		}
+
+		// Activation itself schedules a cache reset, so that option does not show earlier use.
+		$ran_before = array_diff( $rows, array( Support\CacheReset::OPTION ) );
+		if ( $ran_before && ! in_array( 'pro-hooks', $this->disabled(), true ) && ! in_array( 'pro-hooks', $this->enabled(), true ) ) {
+			update_option( self::ENABLED_OPTION, array_merge( $this->enabled(), array( 'pro-hooks' ) ), false );
+		}
+		update_option( self::DEFAULTS_OPTION, OPENBUILDER_VERSION, true );
 	}
 
 	/**

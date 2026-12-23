@@ -233,7 +233,7 @@ final class Fonts {
 			if ( ! $sources ) {
 				continue;
 			}
-			$display = apply_filters( 'elementor_pro/custom_fonts/font_display', 'auto', $family, $data );
+			$display = \OpenBuilder\Compat\ProHooks::filter( 'elementor_pro/custom_fonts/font_display', 'auto', $family, $data );
 			$display = in_array( $display, array( 'auto', 'block', 'swap', 'fallback', 'optional' ), true ) ? $display : 'auto';
 			$css    .= "@font-face {\n\tfont-family: '" . self::css_string( $family ) . "';\n";
 			if ( 'variable' !== $data['font_type'] ) {

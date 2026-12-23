@@ -12,9 +12,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Text that saved pages already show in the site language (button labels,
- * screen reader text). Sites that switch often keep the previous add-on's
- * language pack, so its translation is used when there is one.
+ * Translates loop widget button labels and screen reader text using
+ * OpenBuilder's text domain.
  */
 final class Front_Text {
 

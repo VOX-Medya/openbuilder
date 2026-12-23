@@ -64,7 +64,7 @@ abstract class Base extends Widget_Base {
 	 * @return string
 	 */
 	public function filter_gettext( $translation, $text, $domain ) {
-		if ( 'woocommerce' !== $domain && 'elementor-pro' !== $domain && 'openbuilder' !== $domain ) {
+		if ( 'woocommerce' !== $domain && 'openbuilder' !== $domain ) {
 			return $translation;
 		}
 		if ( null === $this->gettext_modifications ) {

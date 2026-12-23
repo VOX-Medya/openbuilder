@@ -117,12 +117,11 @@ class Component extends Abstract_Component {
 	public function export( array $data ): array {
 		$posts = get_posts(
 			array(
-				'post_type'        => Custom_Code::CPT,
-				'post_status'      => 'publish',
-				'numberposts'      => self::MAX_SNIPPETS + 1,
-				'orderby'          => 'ID',
-				'order'            => 'ASC',
-				'suppress_filters' => true,
+				'post_type'   => Custom_Code::CPT,
+				'post_status' => 'publish',
+				'numberposts' => self::MAX_SNIPPETS + 1,
+				'orderby'     => 'ID',
+				'order'       => 'ASC',
 			)
 		);
 		unset( $data );
@@ -482,12 +481,11 @@ class Component extends Abstract_Component {
 	private function exists( $title ) {
 		return (bool) get_posts(
 			array(
-				'post_type'        => Custom_Code::CPT,
-				'post_status'      => array( 'publish', 'draft', 'pending', 'private', 'future' ),
-				'title'            => $title,
-				'numberposts'      => 1,
-				'fields'           => 'ids',
-				'suppress_filters' => true,
+				'post_type'   => Custom_Code::CPT,
+				'post_status' => array( 'publish', 'draft', 'pending', 'private', 'future' ),
+				'title'       => $title,
+				'numberposts' => 1,
+				'fields'      => 'ids',
 			)
 		);
 	}

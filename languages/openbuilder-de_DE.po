@@ -22347,3 +22347,113 @@ msgstr ""
 #: assets/js/frontend/forms-editor.js:131
 msgid "The list could not be loaded."
 msgstr "Die Liste konnte nicht geladen werden."
+
+#: src/Widgets/Creative/Table_Of_Contents.php:115
+msgid "Close table of contents"
+msgstr "Inhaltsverzeichnis schließen"
+
+#: src/Widgets/Creative/Table_Of_Contents.php:114
+msgid "Open table of contents"
+msgstr "Inhaltsverzeichnis öffnen"
+
+#: src/Widgets/Creative/Countdown.php:85
+msgid "Hours"
+msgstr "Stunden"
+
+#: src/Widgets/Creative/Countdown.php:86
+msgid "Minutes"
+msgstr "Minuten"
+
+#: src/Widgets/Creative/Countdown.php:87
+msgid "Seconds"
+msgstr "Sekunden"
+
+#: src/Widgets/Creative/Media_Carousel.php:216
+msgid "Play"
+msgstr "Abspielen"
+
+#: src/Widgets/Creative/Share_Buttons.php:189
+#, php-format
+msgid "Share on %s"
+msgstr "Auf %s teilen"
+
+#: src/Widgets/Creative/Blockquote.php:135
+msgid "Tweet"
+msgstr "Twittern"
+
+#: src/Widgets/Extras/Payment_Button.php:73
+msgid "An error occurred."
+msgstr "Ein Fehler ist aufgetreten."
+
+#: src/Widgets/Extras/Payment_Button.php:74
+msgid "No payment method connected. Contact seller."
+msgstr "Keine Zahlungsmethode verbunden. Kontaktieren Sie den Verkäufer."
+
+#: src/Widgets/Extras/Video_Playlist.php:304
+msgid "Play Video"
+msgstr "Video abspielen"
+
+#: src/Widgets/Extras/Facebook_Base.php:97
+msgid "Please enter a valid URL"
+msgstr "Bitte geben Sie eine gültige URL ein"
+
+#: src/Widgets/Extras/Facebook_Embed.php:55
+msgid "Please set the embed type"
+msgstr "Bitte wählen Sie die Einbettungsart"
+
+#: src/Widgets/Loop/Mega_Menu.php:407
+#, php-format
+msgid "Close %s"
+msgstr "%s schließen"
+
+#: src/Widgets/Loop/Search.php:500
+msgid "Results for search"
+msgstr "Suchergebnisse"
+
+#: src/Widgets/Floating/Render/Contact_Var_6.php:52
+#, php-format
+msgid "Access %1$s %2$s"
+msgstr "%1$s %2$s aufrufen"
+
+#: src/Widgets/Floating/Render/Contact_Var_3.php:68
+#: src/Widgets/Floating/Render/Contact_Var_4.php:51
+#: src/Widgets/Floating/Render/Contact_Var_8.php:44
+#, php-format
+msgid "Close %1$s"
+msgstr "%1$s schließen"
+
+#: src/Widgets/Floating/Render/Bars_Var_3.php:68
+#, php-format
+msgid "Copy %1$s coupon code"
+msgstr "Gutscheincode %1$s kopieren"
+
+#: src/Widgets/Floating/Render/Contact_Var_4.php:74
+#, php-format
+msgid "Expand %1$s"
+msgstr "%1$s ausklappen"
+
+#: src/Widgets/Floating/Render/Contact_Var_8.php:67
+#, php-format
+msgid "Open %1$s"
+msgstr "%1$s öffnen"
+
+#: src/Widgets/Floating/Render/Contact_Var_5.php:41
+#: src/Widgets/Floating/Render/Contact_Var_7.php:63
+#, php-format
+msgid "Open %1$s %2$s"
+msgstr "%1$s %2$s öffnen"
+
+#: src/Widgets/Floating/Render/Bars_Var_2.php:67
+#, php-format
+msgid "Pause %1$s"
+msgstr "%1$s anhalten"
+
+#: src/Widgets/Floating/Render/Bars_Var_2.php:75
+#, php-format
+msgid "Play %1$s"
+msgstr "%1$s abspielen"
+
+#: src/Widgets/Floating/Render/Contact_Var_3.php:41
+#, php-format
+msgid "Toggle %1$s"
+msgstr "%1$s ein- oder ausblenden"

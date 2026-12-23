@@ -62,6 +62,15 @@ class FormValidationHooksTest extends TestCase {
 		$_POST        = array();
 	}
 
+	/**
+	 * Skips a test that registers callbacks on the premium hook names.
+	 */
+	private function require_premium_hooks() {
+		if ( ! ProHooks::is_active() ) {
+			$this->markTestSkipped( 'The pro-hooks module is off.' );
+		}
+	}
+
 	private function install() {
 		$property = new ReflectionProperty( Migration::class, 'checked' );
 		$property->setAccessible( true );
@@ -159,6 +168,7 @@ class FormValidationHooksTest extends TestCase {
 	}
 
 	public function test_skip_types_removes_a_field_type_and_keeps_every_other_check() {
+		$this->require_premium_hooks();
 		$seen  = 0;
 		$types = array( 'honeypot', 'recaptcha' );
 		$this->add_filter(
@@ -194,6 +204,7 @@ class FormValidationHooksTest extends TestCase {
 	}
 
 	public function test_skipped_field_types_do_not_run_their_validators() {
+		$this->require_premium_hooks();
 		$ran = array();
 		$cb  = static function ( $field ) use ( &$ran ) {
 			$ran[] = $field['id'];
@@ -214,6 +225,7 @@ class FormValidationHooksTest extends TestCase {
 	}
 
 	public function test_skip_all_returns_early_and_strips_captcha_and_honeypot_values() {
+		$this->require_premium_hooks();
 		$general = 0;
 		$count   = static function () use ( &$general ) {
 			++$general;
@@ -244,6 +256,7 @@ class FormValidationHooksTest extends TestCase {
 	}
 
 	public function test_skip_all_strip_types_can_be_changed() {
+		$this->require_premium_hooks();
 		$defaults = array();
 		$this->add_filter( 'openbuilder/forms/validation/skip_all', '__return_true' );
 		$this->add_filter(
@@ -261,6 +274,7 @@ class FormValidationHooksTest extends TestCase {
 	}
 
 	public function test_skipped_values_never_reach_the_stored_submission() {
+		$this->require_premium_hooks();
 		$this->add_filter( 'elementor_pro/forms/validation/skip_all', '__return_true' );
 		$post = self::factory_post();
 		$this->posts[] = $post;
@@ -276,6 +290,7 @@ class FormValidationHooksTest extends TestCase {
 	}
 
 	public function test_snapshot_applies_the_render_filters() {
+		$this->require_premium_hooks();
 		$post = self::factory_post();
 		$this->posts[] = $post;
 

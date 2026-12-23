@@ -77,8 +77,9 @@ créées.
   d’icônes. Une page ne charge que le SVG en ligne des icônes qu’elle utilise.
 - **Kits.** Exporter, importer et rétablir les modèles de thème avec leurs
   conditions d’affichage.
-- **Le code personnalisé conçu pour l’extension premium continue de fonctionner.**
-  Ses hooks de formulaire, de conditions de thème et de popup sont déclenchés
+- **Le code personnalisé conçu pour l’extension premium peut continuer de
+  fonctionner.** Activez le module « Premium Add-on Hooks » (`pro-hooks`),
+  désactivé sur les nouvelles installations : ses hooks de formulaire, de conditions de thème et de popup sont déclenchés
   sous leurs noms d’origine. Consultez le
   [guide du développeur](developers.md).
 
@@ -117,7 +118,7 @@ Vous pouvez revenir en arrière à tout moment, puisque rien n’a été convert
 
 ## État et tests
 
-- **Version :** 1.1.0, stable (22 décembre 2026 ; première version 1.0.0 le 15 décembre 2026).
+- **Version :** 1.2.0, stable (24 décembre 2026 ; première version 1.0.0 le 15 décembre 2026).
 - **Vérifié avec :** WordPress 7.2, PHP 8.3 et Elementor 4.4.3.
 - **Tests automatisés :** 744 tests d’intégration.
 - **Vérification de parité :** affiche les mêmes pages avec Elementor Pro et
@@ -154,7 +155,7 @@ OpenBuilder affiche les mêmes modèles, popups, formulaires et conditions à
 partir de la même base de données. Nous l’avons vérifié sur la copie d’un site
 réel en cinq langues : avec les deux extensions actives, 40 pages étaient
 identiques à celles d’Elementor Pro seul ; après la désactivation d’Elementor
-Pro, leur texte visible est resté le même ; et la réactivation d’Elementor Pro a
+Pro, leur texte visible est resté le même (vérifié avec la version 1.0.0) ; et la réactivation d’Elementor Pro a
 rétabli les pages d’origine. Vous pouvez ensuite supprimer Elementor Pro. Il n’a
 pas de routine de désinstallation (vérifié avec la version 4.4.3) : le supprimer
 n’efface que ses fichiers, et votre contenu reste dans la base de données.

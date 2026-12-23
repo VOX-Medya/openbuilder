@@ -102,12 +102,11 @@ class Component extends Abstract_Component {
 	private function pack_posts(): array {
 		return get_posts(
 			array(
-				'post_type'        => 'elementor_icons',
-				'post_status'      => 'publish',
-				'numberposts'      => -1,
-				'orderby'          => 'ID',
-				'order'            => 'ASC',
-				'suppress_filters' => true,
+				'post_type'   => 'elementor_icons',
+				'post_status' => 'publish',
+				'numberposts' => -1,
+				'orderby'     => 'ID',
+				'order'       => 'ASC',
 			)
 		);
 	}
@@ -311,12 +310,11 @@ class Component extends Abstract_Component {
 	private function pack_exists( $title ): bool {
 		return (bool) get_posts(
 			array(
-				'post_type'        => 'elementor_icons',
-				'post_status'      => array( 'publish', 'draft', 'pending', 'private', 'future' ),
-				'title'            => $title,
-				'numberposts'      => 1,
-				'fields'           => 'ids',
-				'suppress_filters' => true,
+				'post_type'   => 'elementor_icons',
+				'post_status' => array( 'publish', 'draft', 'pending', 'private', 'future' ),
+				'title'       => $title,
+				'numberposts' => 1,
+				'fields'      => 'ids',
 			)
 		);
 	}

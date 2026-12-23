@@ -63,14 +63,16 @@ class Bars_Var_2 extends Floating_Bars_Core_Render {
 			'pause-button',
 			array(
 				'class'      => 'e-floating-bars__pause-button',
-				'aria-label' => self::label( 'Pause %1$s', $name ),
+				/* translators: %1$s: accessible name. */
+				'aria-label' => self::label( __( 'Pause %1$s', 'openbuilder' ), $name ),
 			)
 		);
 		$this->widget->add_render_attribute(
 			'play-button',
 			array(
 				'class'      => 'e-floating-bars__play-button',
-				'aria-label' => self::label( 'Play %1$s', $name ),
+				/* translators: %1$s: accessible name. */
+				'aria-label' => self::label( __( 'Play %1$s', 'openbuilder' ), $name ),
 			)
 		);
 		?>
@@ -82,16 +84,13 @@ class Bars_Var_2 extends Floating_Bars_Core_Render {
 	}
 
 	/**
-	 * Aria label text from the original add-on's translations.
+	 * Formats and escapes a translated ARIA label.
 	 *
 	 * @param string $text Text with a %1$s placeholder.
 	 * @param string $name Accessible name.
 	 * @return string
 	 */
 	private static function label( $text, $name ) {
-		if ( 0 !== strpos( get_locale(), 'en_' ) ) {
-			$text = translate( $text, 'elementor-pro' ); // phpcs:ignore WordPress.WP.I18n
-		}
 		return esc_attr( sprintf( $text, $name ) );
 	}
 

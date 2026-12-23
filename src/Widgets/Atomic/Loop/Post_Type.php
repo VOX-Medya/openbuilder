@@ -13,6 +13,7 @@ use Elementor\Modules\AtomicWidgets\PropTypes\Primitives\Number_Prop_Type;
 use Elementor\Modules\AtomicWidgets\PropTypes\Primitives\String_Prop_Type;
 use Elementor\Modules\AtomicWidgets\PropTypes\Query_Array_Prop_Type;
 use Elementor\Modules\AtomicWidgets\PropTypes\Query_Filter_Array_Prop_Type;
+use OpenBuilder\Compat\ProHooks;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -60,8 +61,8 @@ class Post_Type extends Template_Type {
 		foreach ( get_post_types( array( 'show_in_nav_menus' => true ), 'objects' ) as $slug => $object ) {
 			$types[ $slug ] = $object->label;
 		}
-		/** Same filter name sites already use to change this list. */
-		return apply_filters( 'elementor_pro/utils/get_public_post_types', $types );
+		/** Filters this list of post types while the pro-hooks module is active. */
+		return ProHooks::filter( 'elementor_pro/utils/get_public_post_types', $types );
 	}
 
 	/**

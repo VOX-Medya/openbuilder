@@ -70,8 +70,8 @@ abstract class Payment_Button extends Widget_Button {
 	 */
 	protected function default_messages() {
 		return array(
-			self::ERROR_GLOBAL  => self::text( 'An error occurred.' ),
-			self::ERROR_PAYMENT => self::text( 'No payment method connected. Contact seller.' ),
+			self::ERROR_GLOBAL  => __( 'An error occurred.', 'openbuilder' ),
+			self::ERROR_PAYMENT => __( 'No payment method connected. Contact seller.', 'openbuilder' ),
 		);
 	}
 

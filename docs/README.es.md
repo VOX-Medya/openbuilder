@@ -77,8 +77,9 @@ mismas funciones gratis y conserva las páginas que ya has creado.
   que utiliza.
 - **Kits.** Exporta, importa y revierte plantillas de tema junto con sus
   condiciones de visualización.
-- **El código personalizado creado para el complemento premium sigue
-  funcionando.** Sus hooks de formulario, condiciones de tema y popup se
+- **El código personalizado creado para el complemento premium puede seguir
+  funcionando.** Activa el módulo «Premium Add-on Hooks» (`pro-hooks`),
+  desactivado en las instalaciones nuevas: sus hooks de formulario, condiciones de tema y popup se
   ejecutan con sus nombres originales. Consulta la
   [guía para desarrolladores](developers.md).
 
@@ -115,7 +116,7 @@ Puedes volver atrás en cualquier momento, porque no se convirtió nada.
 
 ## Estado y pruebas
 
-- **Versión:** 1.1.0, estable (22 de diciembre de 2026; primera versión 1.0.0 el 15 de diciembre de 2026).
+- **Versión:** 1.2.0, estable (24 de diciembre de 2026; primera versión 1.0.0 el 15 de diciembre de 2026).
 - **Comprobado con:** WordPress 7.2, PHP 8.3 y Elementor 4.4.3.
 - **Pruebas automatizadas:** 744 pruebas de integración.
 - **Comprobación de paridad:** muestra las mismas páginas con Elementor Pro y
@@ -149,7 +150,7 @@ Cuando desactivas Elementor Pro, OpenBuilder muestra las mismas plantillas,
 popups, formularios y condiciones a partir de la misma base de datos. Lo
 comprobamos en una copia de un sitio real en cinco idiomas: con los dos plugins
 activos, 40 páginas salieron iguales que con Elementor Pro solo; tras desactivar
-Elementor Pro, su texto visible no cambió; y al volver a activar Elementor Pro
+Elementor Pro, su texto visible no cambió (comprobado con la versión 1.0.0); y al volver a activar Elementor Pro
 regresaron las páginas originales. Después puedes borrar Elementor Pro. No tiene
 rutina de desinstalación (comprobado con la versión 4.4.3), así que borrarlo
 solo elimina sus archivos y tu contenido se queda en la base de datos.

@@ -132,7 +132,7 @@ class Blockquote extends Base {
 							if ( 'text' !== $view ) {
 								$this->print_tweet_icon();
 								if ( 'icon-text' !== $view ) {
-									echo "\n" . '<span class="elementor-screen-only">' . esc_html( self::text( 'Tweet' ) ) . '</span>';
+									echo "\n" . '<span class="elementor-screen-only">' . esc_html( __( 'Tweet', 'openbuilder' ) ) . '</span>';
 								}
 							}
 							if ( 'icon-text' === $view || 'text' === $view ) {

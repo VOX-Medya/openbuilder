@@ -7,6 +7,8 @@
 
 namespace OpenBuilder\Compat;
 
+use OpenBuilder\Modules;
+
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
@@ -37,7 +39,7 @@ class Experiments {
 	 *
 	 * @var string[]
 	 */
-	const NEUTRAL_OPTIONS = array( self::POLICY_OPTION, 'openbuilder_clear_cache' );
+	const NEUTRAL_OPTIONS = array( self::POLICY_OPTION, 'openbuilder_clear_cache', Modules::DEFAULTS_OPTION );
 
 	/**
 	 * Hooks into Elementor.

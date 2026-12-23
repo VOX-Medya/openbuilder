@@ -35,8 +35,8 @@ class Loop_Products {
 		// "Products" and "Product taxonomy" as loop item sources (new template dialog and the item's settings).
 		add_action( 'elementor/template-library/create_new_dialog_fields', array( $this, 'add_dialog_product_source' ), 11 );
 		add_action( 'elementor/template-library/create_new_dialog_fields', array( $this, 'add_dialog_taxonomy_source' ), 13 );
-		add_action( 'elementor-pro/modules/loop-builder/documents/loop/query_settings', array( $this, 'add_document_product_source' ), 11 );
-		add_action( 'elementor-pro/modules/loop-builder/documents/loop/query_settings', array( $this, 'add_document_taxonomy_source' ), 13 );
+		add_action( 'openbuilder/loop/document/query_settings', array( $this, 'add_document_product_source' ), 11 );
+		add_action( 'openbuilder/loop/document/query_settings', array( $this, 'add_document_taxonomy_source' ), 13 );
 	}
 
 	/**
