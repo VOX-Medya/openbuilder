@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.1 (24 December 2026)
+
+- The WordPress.org zip has no Custom Code module, because the directory takes no new plugins that let users insert scripts. The GitHub zip keeps it. A site that moves from the GitHub zip to the WordPress.org one keeps its snippets in the database, but they no longer run; administrators see a notice about it.
+
 ## 1.2.0 (24 December 2026)
 
 - The "Premium Add-on Hooks" module (`pro-hooks`) is off on new installations. Sites where OpenBuilder ran before keep it on, unless it was switched off there. Switch it under OpenBuilder > Modules or with `wp openbuilder modules enable pro-hooks`.

@@ -157,7 +157,9 @@ class AdminPermissionsTest extends TestCase {
 		wp_set_current_user( $this->user( 'author' ) );
 		$urls = wp_list_pluck( $ctx->feature_cards(), 'url', 'id' );
 		$this->assertNotSame( '', $urls['theme-builder'] );
-		$this->assertSame( '', $urls['custom-code'] );
+		if ( \OpenBuilder\Modules::has_custom_code() ) {
+			$this->assertSame( '', $urls['custom-code'] );
+		}
 
 		wp_set_current_user( 1 );
 		foreach ( $ctx->feature_cards() as $card ) {

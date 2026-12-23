@@ -66,7 +66,11 @@ class ModuleSwitchesTest extends TestCase {
 		$this->disabled = array( 'widgets' );
 		$families       = $this->families();
 
-		foreach ( array( 'Forms', 'Popups', 'Assets', 'CustomCode', 'Effects', 'Roles', 'Cli', 'Tags' ) as $kept ) {
+		$expected = array( 'Forms', 'Popups', 'Assets', 'Effects', 'Roles', 'Cli', 'Tags' );
+		if ( \OpenBuilder\Modules::has_custom_code() ) {
+			$expected[] = 'CustomCode';
+		}
+		foreach ( $expected as $kept ) {
 			$this->assertContains( $kept, $families, $kept . ' has its own switch and must stay on.' );
 		}
 		foreach ( array( 'Creative', 'Extras', 'Loop', 'Site', 'Woo', 'Atomic', 'Floating' ) as $closed ) {
@@ -78,7 +82,9 @@ class ModuleSwitchesTest extends TestCase {
 		$this->disabled = array( 'effects' );
 		$families       = $this->families();
 		$this->assertNotContains( 'Effects', $families );
-		$this->assertContains( 'CustomCode', $families, 'Custom Code is no longer tied to the effects family.' );
+		if ( \OpenBuilder\Modules::has_custom_code() ) {
+			$this->assertContains( 'CustomCode', $families, 'Custom Code is no longer tied to the effects family.' );
+		}
 		$this->assertContains( 'Creative', $families );
 
 		$this->disabled = array( 'custom-code', 'forms' );

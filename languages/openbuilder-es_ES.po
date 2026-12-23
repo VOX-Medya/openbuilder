@@ -22457,3 +22457,15 @@ msgstr "Reproducir %1$s"
 #, php-format
 msgid "Toggle %1$s"
 msgstr "Mostrar u ocultar %1$s"
+
+#: src/Modules.php:162
+msgid "Menus, post lists, sliders, galleries, loop grids, WooCommerce and atomic widgets, with the names your pages already use. Forms, popups, effects and fonts have their own switches."
+msgstr "Menús, listas de entradas, sliders, galerías, cuadrículas de bucle, widgets de WooCommerce y atómicos, con los nombres que tus páginas ya usan. Los formularios, popups, efectos y fuentes tienen sus propios interruptores."
+
+#: src/Admin/Snippets_Notice.php:69
+msgid "The custom code snippets saved on this site no longer run: this package of OpenBuilder has no Custom Code module. The snippets are kept in the database. Use a code snippet plugin for code your site still needs, such as analytics."
+msgstr "Los fragmentos de código guardados en este sitio ya no se ejecutan: este paquete de OpenBuilder no incluye el módulo de código personalizado. Los fragmentos se conservan en la base de datos. Usa un plugin de fragmentos de código para el código que tu sitio aún necesite, como el de analítica."
+
+#: src/Admin/Snippets_Notice.php:71
+msgid "Do not show this again"
+msgstr "No volver a mostrar"

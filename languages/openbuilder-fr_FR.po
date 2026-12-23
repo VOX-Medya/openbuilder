@@ -22477,3 +22477,15 @@ msgstr "Lire %1$s"
 #, php-format
 msgid "Toggle %1$s"
 msgstr "Afficher ou masquer %1$s"
+
+#: src/Modules.php:162
+msgid "Menus, post lists, sliders, galleries, loop grids, WooCommerce and atomic widgets, with the names your pages already use. Forms, popups, effects and fonts have their own switches."
+msgstr "Menus, listes d’articles, sliders, galeries, grilles de boucle, widgets WooCommerce et atomiques, avec les noms que vos pages utilisent déjà. Les formulaires, popups, effets et polices ont leurs propres interrupteurs."
+
+#: src/Admin/Snippets_Notice.php:69
+msgid "The custom code snippets saved on this site no longer run: this package of OpenBuilder has no Custom Code module. The snippets are kept in the database. Use a code snippet plugin for code your site still needs, such as analytics."
+msgstr "Les extraits de code enregistrés sur ce site ne s’exécutent plus : ce paquet d’OpenBuilder ne contient pas le module de code personnalisé. Les extraits restent dans la base de données. Utilisez une extension d’extraits de code pour le code dont votre site a encore besoin, par exemple pour les statistiques."
+
+#: src/Admin/Snippets_Notice.php:71
+msgid "Do not show this again"
+msgstr "Ne plus afficher"

@@ -73,6 +73,8 @@ pencereler ve Pro bileşenleri nedeniyle ödeme yapıyorsanız OpenBuilder aynı
   Bir sayfa yalnızca kullandığı simgelerin satır içi SVG'sini yükler.
 - **Kitler.** Tema şablonlarını görüntüleme koşullarıyla birlikte dışa aktarın,
   içe aktarın ve önceki hâline döndürün.
+- **Özel Kod yalnızca GitHub sürümünde bulunur.** WordPress.org paketinde yoktur;
+  dizin, betik eklemeye izin veren yeni eklentileri kabul etmiyor.
 - **Ücretli eklenti için yazılmış özel kod çalışmaya devam edebilir.** Yeni
   kurulumlarda kapalı gelen "Premium Add-on Hooks" (`pro-hooks`) modülünü açın;
   form, tema koşulu ve açılır pencere kancaları özgün adlarıyla tetiklenir.
@@ -112,7 +114,7 @@ Hiçbir şey dönüştürülmediği için istediğiniz zaman geri dönebilirsini
 
 ## Durum ve testler
 
-- **Sürüm:** 1.2.0, kararlı (24 Aralık 2026; ilk yayın 1.0.0, 15 Aralık 2026).
+- **Sürüm:** 1.2.1, kararlı (24 Aralık 2026; ilk yayın 1.0.0, 15 Aralık 2026).
 - **Kontrol edildiği ortam:** WordPress 7.2, PHP 8.3 ve Elementor 4.4.3.
 - **Otomatik testler:** 744 entegrasyon testi.
 - **Eşdeğerlik denetimi:** Aynı veritabanındaki Elementor Pro ve OpenBuilder ile

@@ -5,7 +5,7 @@ Tags: page builder, theme builder, elementor, form builder, popup
 Requires at least: 6.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.2.0
+Stable tag: 1.2.1
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -45,7 +45,7 @@ Dynamic tags for post, archive, site, author, user and WooCommerce data, ACF and
 = Effects and site tools =
 
 * Motion effects, sticky elements, scroll snap, page transitions and element display conditions.
-* Custom CSS, custom attributes, custom code snippets, custom fonts, Adobe Fonts and custom icon sets.
+* Custom CSS, custom attributes, custom fonts, Adobe Fonts and custom icon sets.
 * Built-in Lucide, Tabler and Phosphor icon sets. A page loads only the inline SVG of the icons it uses.
 * A role manager for content-only editing, module switches to turn off what you do not use, kit export and import of theme templates, and WP-CLI commands.
 
@@ -147,6 +147,9 @@ Video widgets show YouTube thumbnails from `img.youtube.com` and play YouTube or
 
 == Changelog ==
 
+= 1.2.1 =
+* The package from the WordPress.org directory has no Custom Code module. Sites that used it with another package keep their snippets in the database and see a notice; use a code snippet plugin for code you still need.
+
 = 1.2.0 =
 * The "Premium Add-on Hooks" module, which runs custom code written for another add-on's hooks and class names, is now off on new installations. Sites that update keep it on. Switch it under OpenBuilder > Modules.
 * Hook names of that add-on are used only while the module is on.
@@ -159,7 +162,7 @@ Video widgets show YouTube thumbnails from `img.youtube.com` and play YouTube or
 * The author's name on the Plugins screen and the dashboard card links to OpenBuilder's project page.
 
 = 1.0.0 =
-* First stable release: theme builder with display conditions, more than 100 widgets, forms, popups, loop templates, dynamic tags, custom code, custom fonts and icons, admin screens and migration check.
+* First stable release: theme builder with display conditions, more than 100 widgets, forms, popups, loop templates, dynamic tags, custom fonts and icons, admin screens and migration check.
 * Email marketing form actions (Mailchimp, ActiveCampaign, GetResponse, ConvertKit, MailerLite, Drip, MailPoet), filters, bulk actions and CSV export of form submissions, display conditions inside the editor.
 * Kit export, import and revert of theme templates with display conditions.
 * "Support the project" link on the Plugins screen and in the footer of OpenBuilder's screens.

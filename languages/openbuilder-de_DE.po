@@ -22457,3 +22457,15 @@ msgstr "%1$s abspielen"
 #, php-format
 msgid "Toggle %1$s"
 msgstr "%1$s ein- oder ausblenden"
+
+#: src/Modules.php:162
+msgid "Menus, post lists, sliders, galleries, loop grids, WooCommerce and atomic widgets, with the names your pages already use. Forms, popups, effects and fonts have their own switches."
+msgstr "Menüs, Beitragslisten, Slider, Galerien, Loop-Raster, WooCommerce- und atomare Widgets mit den Namen, die Ihre Seiten bereits verwenden. Formulare, Popups, Effekte und Schriften haben eigene Schalter."
+
+#: src/Admin/Snippets_Notice.php:69
+msgid "The custom code snippets saved on this site no longer run: this package of OpenBuilder has no Custom Code module. The snippets are kept in the database. Use a code snippet plugin for code your site still needs, such as analytics."
+msgstr "Die auf dieser Website gespeicherten eigenen Code-Snippets werden nicht mehr ausgeführt: Dieses OpenBuilder-Paket enthält kein Modul für eigenen Code. Die Snippets bleiben in der Datenbank. Verwenden Sie ein Code-Snippet-Plugin für Code, den Ihre Website noch braucht, zum Beispiel für Analysen."
+
+#: src/Admin/Snippets_Notice.php:71
+msgid "Do not show this again"
+msgstr "Nicht mehr anzeigen"

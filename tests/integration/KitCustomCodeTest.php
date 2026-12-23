@@ -35,6 +35,9 @@ class KitCustomCodeTest extends TestCase {
 	private $users = array();
 
 	protected function setUp(): void {
+		if ( ! \OpenBuilder\Modules::has_custom_code() ) {
+			$this->markTestSkipped( 'This package has no Custom Code module.' );
+		}
 		if ( ! did_action( 'elementor/init' ) || ! class_exists( '\\Elementor\\App\\Modules\\ImportExportCustomization\\Module' ) ) {
 			$this->markTestSkipped( 'Elementor or the kit module is not running.' );
 		}

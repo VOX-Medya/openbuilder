@@ -77,6 +77,8 @@ mismas funciones gratis y conserva las páginas que ya has creado.
   que utiliza.
 - **Kits.** Exporta, importa y revierte plantillas de tema junto con sus
   condiciones de visualización.
+- **El código personalizado solo está en la versión de GitHub.** El paquete de
+  WordPress.org no lo incluye, porque el directorio no admite plugins nuevos que permitan insertar scripts.
 - **El código personalizado creado para el complemento premium puede seguir
   funcionando.** Activa el módulo «Premium Add-on Hooks» (`pro-hooks`),
   desactivado en las instalaciones nuevas: sus hooks de formulario, condiciones de tema y popup se
@@ -116,7 +118,7 @@ Puedes volver atrás en cualquier momento, porque no se convirtió nada.
 
 ## Estado y pruebas
 
-- **Versión:** 1.2.0, estable (24 de diciembre de 2026; primera versión 1.0.0 el 15 de diciembre de 2026).
+- **Versión:** 1.2.1, estable (24 de diciembre de 2026; primera versión 1.0.0 el 15 de diciembre de 2026).
 - **Comprobado con:** WordPress 7.2, PHP 8.3 y Elementor 4.4.3.
 - **Pruebas automatizadas:** 744 pruebas de integración.
 - **Comprobación de paridad:** muestra las mismas páginas con Elementor Pro y
