@@ -79,6 +79,7 @@ mismas funciones gratis y conserva las páginas que ya has creado.
   condiciones de visualización.
 - **El código personalizado solo está en la versión de GitHub.** El paquete de
   WordPress.org no lo incluye, porque el directorio no admite plugins nuevos que permitan insertar scripts.
+  El complemento gratuito [OpenBuilder Code](https://github.com/VOX-Medya/openbuilder/releases) lo recupera allí.
 - **El código personalizado creado para el complemento premium puede seguir
   funcionando.** Activa el módulo «Premium Add-on Hooks» (`pro-hooks`),
   desactivado en las instalaciones nuevas: sus hooks de formulario, condiciones de tema y popup se

@@ -68,6 +68,7 @@ the pages you already built.
   conditions.
 - **Custom Code is only in the GitHub release.** The WordPress.org package leaves
   it out, because the directory takes no new plugins that let users insert scripts.
+  The free [OpenBuilder Code](https://github.com/VOX-Medya/openbuilder/releases) add-on brings it back there.
 - **Custom code built for the premium add-on can keep running.** Switch on the
   "Premium Add-on Hooks" module (off on new installations) and its form, theme
   condition and popup hooks fire under their original names. See the

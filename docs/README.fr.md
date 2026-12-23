@@ -79,6 +79,7 @@ créées.
   conditions d’affichage.
 - **Le code personnalisé se trouve uniquement dans la version GitHub.** Le paquet
   WordPress.org ne le contient pas, car le répertoire n’accepte plus de nouvelles extensions permettant d’insérer des scripts.
+  Le module complémentaire gratuit [OpenBuilder Code](https://github.com/VOX-Medya/openbuilder/releases) l’y rétablit.
 - **Le code personnalisé conçu pour l’extension premium peut continuer de
   fonctionner.** Activez le module « Premium Add-on Hooks » (`pro-hooks`),
   désactivé sur les nouvelles installations : ses hooks de formulaire, de conditions de thème et de popup sont déclenchés

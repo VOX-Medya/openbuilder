@@ -75,6 +75,7 @@ pencereler ve Pro bileşenleri nedeniyle ödeme yapıyorsanız OpenBuilder aynı
   içe aktarın ve önceki hâline döndürün.
 - **Özel Kod yalnızca GitHub sürümünde bulunur.** WordPress.org paketinde yoktur;
   dizin, betik eklemeye izin veren yeni eklentileri kabul etmiyor.
+  Ücretsiz [OpenBuilder Code](https://github.com/VOX-Medya/openbuilder/releases) ek eklentisi onu orada da geri getirir.
 - **Ücretli eklenti için yazılmış özel kod çalışmaya devam edebilir.** Yeni
   kurulumlarda kapalı gelen "Premium Add-on Hooks" (`pro-hooks`) modülünü açın;
   form, tema koşulu ve açılır pencere kancaları özgün adlarıyla tetiklenir.

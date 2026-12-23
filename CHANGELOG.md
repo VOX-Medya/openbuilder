@@ -3,6 +3,7 @@
 ## 1.2.1 (24 December 2026)
 
 - The WordPress.org zip has no Custom Code module, because the directory takes no new plugins that let users insert scripts. The GitHub zip keeps it. A site that moves from the GitHub zip to the WordPress.org one keeps its snippets in the database, but they no longer run; administrators see a notice about it.
+- New add-on OpenBuilder Code 1.0.0 (`openbuilder-code-1.0.0.zip` on the release page): adds the Custom Code module to the WordPress.org package. It does nothing with the GitHub package.
 
 ## 1.2.0 (24 December 2026)
 

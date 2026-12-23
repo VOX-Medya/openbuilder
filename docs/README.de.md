@@ -74,6 +74,7 @@ Funktionen kostenlos und erhält die Seiten, die Sie bereits erstellt haben.
   importieren und zurücksetzen.
 - **Eigener Code ist nur in der GitHub-Version enthalten.** Im WordPress.org-Paket
   fehlt er, weil das Verzeichnis keine neuen Plugins aufnimmt, mit denen man Skripte einfügen kann.
+  Das kostenlose Add-on [OpenBuilder Code](https://github.com/VOX-Medya/openbuilder/releases) ergänzt ihn dort wieder.
 - **Eigener Code für das Premium-Add-on kann weiterlaufen.** Schalten Sie das
   Modul „Premium Add-on Hooks“ (`pro-hooks`) ein, das bei neuen Installationen
   aus ist. Die Formular-, Theme-Bedingungs- und Popup-Hooks werden unter ihren ursprünglichen Namen ausgelöst.
