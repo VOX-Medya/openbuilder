@@ -179,4 +179,23 @@ final class Svg_Guard {
 		}
 		return true;
 	}
+
+	/**
+	 * Code point of a string that is exactly one valid UTF-8 character. Needs no mbstring.
+	 *
+	 * @param string $character Text.
+	 * @return int|null Null for an empty, longer or invalid string.
+	 */
+	public static function codepoint( string $character ): ?int {
+		if ( 1 !== preg_match( '/^.$/Dsu', $character ) ) {
+			return null;
+		}
+		$bytes = array_values( unpack( 'C*', $character ) );
+		$count = count( $bytes );
+		$code  = 1 === $count ? $bytes[0] : $bytes[0] & ( 0xff >> ( $count + 1 ) );
+		for ( $i = 1; $i < $count; $i++ ) {
+			$code = ( $code << 6 ) | ( $bytes[ $i ] & 0x3f );
+		}
+		return $code;
+	}
 }

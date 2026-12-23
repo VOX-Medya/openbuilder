@@ -392,13 +392,15 @@ class Loop_Document extends Theme_Document {
 			)
 		);
 
+		// Premium callbacks run first; the WooCommerce sources below are added to whatever they leave.
+		\OpenBuilder\Compat\ProHooks::fire( 'elementor-pro/modules/loop-builder/documents/loop/query_settings', $this );
+
 		/**
 		 * Fires after the source control of a loop template.
 		 *
 		 * @param Loop_Document $document Document whose controls are being registered.
 		 */
 		do_action( 'openbuilder/loop/document/query_settings', $this );
-		\OpenBuilder\Compat\ProHooks::fire( 'elementor-pro/modules/loop-builder/documents/loop/query_settings', $this );
 
 		$this->add_control(
 			'query_source_description',

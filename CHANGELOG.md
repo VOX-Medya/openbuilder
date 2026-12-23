@@ -7,6 +7,7 @@
 - Translations are borrowed from Elementor only. OpenBuilder no longer reads the `elementor-pro` text domain or a language file that Elementor Pro left on the site, and the `openbuilder/i18n/pack_directory` filter is gone. A migrated site that is not in English may show OpenBuilder's or Elementor's wording for some labels.
 - New hooks `openbuilder/off_canvas/id` and `openbuilder/loop/document/query_settings`; OpenBuilder's own loop code uses them instead of the premium names.
 - 24 front-end labels (countdown units, table of contents, share, payment, video and floating bar labels) are now part of the translation template, with Turkish, German, Spanish and French texts.
+- Files sent with the Upload field are stored through WordPress's own `wp_handle_upload()`.
 - REST `conditions/label` names a term only for the taxonomy of the condition, and a user only when that user has published posts or the current user may list users.
 - WordPress loads the plugin's translations itself (6.8 and newer), so the `load_plugin_textdomain()` call is gone. The WordPress.org zip has no translation files; they come from translate.wordpress.org. The GitHub zip keeps them.
 

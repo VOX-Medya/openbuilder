@@ -17,7 +17,12 @@ if ( ! function_exists( 'openbuilder_uninstall_site' ) ) {
 	 * Removes OpenBuilder's own options and transients from the current site.
 	 */
 	function openbuilder_uninstall_site() {
-		foreach ( array( 'openbuilder_disabled_modules', 'openbuilder_enabled_modules', 'openbuilder_module_defaults', 'openbuilder_migration_report', 'openbuilder_clear_cache' ) as $option ) {
+		// openbuilder_module_defaults stays, so a later reinstall is not taken for an upgrade from a version
+		// before 1.2.0. It goes where the premium hooks were on: a reinstall then switches them on again.
+		if ( in_array( 'pro-hooks', (array) get_option( 'openbuilder_enabled_modules', array() ), true ) ) {
+			delete_option( 'openbuilder_module_defaults' );
+		}
+		foreach ( array( 'openbuilder_disabled_modules', 'openbuilder_enabled_modules', 'openbuilder_migration_report', 'openbuilder_clear_cache' ) as $option ) {
 			delete_option( $option );
 		}
 		delete_transient( 'openbuilder_user_count' );

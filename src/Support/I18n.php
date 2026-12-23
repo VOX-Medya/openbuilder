@@ -31,6 +31,11 @@ class I18n {
 	 * Registers the translation filters and script hooks.
 	 */
 	public static function register() {
+		// Older WordPress versions read the Domain Path header of site-activated plugins only, not of network-activated ones.
+		if ( is_multisite() && isset( $GLOBALS['wp_textdomain_registry'] ) && self::bundled_locales() ) {
+			$GLOBALS['wp_textdomain_registry']->set_custom_path( self::DOMAIN, OPENBUILDER_PATH . 'languages' );
+		}
+
 		add_filter( 'gettext_' . self::DOMAIN, array( __CLASS__, 'fallback' ), 10, 2 );
 		add_filter( 'gettext_with_context_' . self::DOMAIN, array( __CLASS__, 'fallback_with_context' ), 10, 3 );
 

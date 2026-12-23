@@ -321,12 +321,11 @@ class Condition_Refs {
 		}
 		$ids = get_posts(
 			array(
-				'post_type'        => $type,
-				'name'             => sanitize_title( (string) $ref['slug'] ),
-				'post_status'      => 'any',
-				'numberposts'      => 2,
-				'fields'           => 'ids',
-				'suppress_filters' => true,
+				'post_type'   => $type,
+				'name'        => sanitize_title( (string) $ref['slug'] ),
+				'post_status' => 'any',
+				'numberposts' => 2,
+				'fields'      => 'ids',
 			)
 		);
 		// Two posts with the same slug and no path to tell them apart: do not guess.

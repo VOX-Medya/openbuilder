@@ -82,6 +82,33 @@ class ModuleDefaultsTest extends TestCase {
 		$this->assertSame( array(), $found, 'Use ProHooks::filter() or ProHooks::fire().' );
 	}
 
+	public function test_a_premium_callback_cannot_drop_the_loop_part_of_an_off_canvas_id() {
+		if ( ! \OpenBuilder\Compat\ProHooks::is_active() ) {
+			$this->markTestSkipped( 'The pro-hooks module is off.' );
+		}
+		$replace = static function () {
+			return 'mine';
+		};
+		$prefix  = static function ( $id ) {
+			return $id . '-7';
+		};
+		add_filter( 'elementor-pro/off-canvas/id', $replace, 5 );
+		add_filter( 'openbuilder/off_canvas/id', $prefix );
+		$this->assertSame( 'mine-7', \OpenBuilder\Widgets\Loop\Off_Canvas::filter_id( 'abc' ) );
+		remove_filter( 'elementor-pro/off-canvas/id', $replace, 5 );
+		remove_filter( 'openbuilder/off_canvas/id', $prefix );
+	}
+
+	public function test_code_points_are_read_without_mbstring() {
+		$guard = \OpenBuilder\Widgets\Atomic\Icons\Svg_Guard::class;
+		$this->assertSame( 0x41, $guard::codepoint( 'A' ) );
+		$this->assertSame( 0xe900, $guard::codepoint( "\u{E900}" ) );
+		$this->assertSame( 0x1f600, $guard::codepoint( "\u{1F600}" ) );
+		$this->assertNull( $guard::codepoint( '' ) );
+		$this->assertNull( $guard::codepoint( 'ab' ) );
+		$this->assertNull( $guard::codepoint( "\xff" ) );
+	}
+
 	public function test_loop_items_change_the_off_canvas_id_without_the_module() {
 		$prefix = static function ( $id ) {
 			return $id . '-7';
@@ -91,9 +118,25 @@ class ModuleDefaultsTest extends TestCase {
 		remove_filter( 'openbuilder/off_canvas/id', $prefix );
 	}
 
+	public function test_a_reinstall_keeps_the_choice_the_site_had() {
+		if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
+			define( 'WP_UNINSTALL_PLUGIN', 'openbuilder/openbuilder.php' );
+		}
+		foreach ( array( false, true ) as $was_on ) {
+			update_option( \OpenBuilder\Compat\Experiments::POLICY_OPTION, 'fresh' );
+			update_option( Modules::DEFAULTS_OPTION, '1.2.0' );
+			update_option( Modules::ENABLED_OPTION, $was_on ? array( 'pro-hooks' ) : array() );
+			include OPENBUILDER_PATH . 'uninstall.php';
+			$this->assertFalse( get_option( Modules::ENABLED_OPTION ) );
+
+			$modules = new Modules();
+			$modules->settle_defaults();
+			$this->assertSame( $was_on, $modules->is_active( 'pro-hooks' ) );
+		}
+	}
+
 	public function test_the_marker_does_not_make_a_new_site_look_used() {
 		( new Modules() )->settle_defaults();
 		$this->assertContains( Modules::DEFAULTS_OPTION, \OpenBuilder\Compat\Experiments::NEUTRAL_OPTIONS );
-		$this->assertStringContainsString( "'" . Modules::DEFAULTS_OPTION . "'", (string) file_get_contents( OPENBUILDER_PATH . 'uninstall.php' ) );
 	}
 }

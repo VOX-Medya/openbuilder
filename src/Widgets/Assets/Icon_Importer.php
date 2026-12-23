@@ -301,8 +301,8 @@ final class Icon_Importer {
 			foreach ( array_keys( $written ) as $path ) {
 				wp_delete_file( $path );
 			}
-			rmdir( $directory . 'fonts' );
-			rmdir( $directory );
+			rmdir( $directory . 'fonts' ); // phpcs:ignore WordPress.WP.AlternativeFunctions -- Empty folder this import created a moment ago.
+			rmdir( $directory ); // phpcs:ignore WordPress.WP.AlternativeFunctions -- Same.
 			throw $error;
 		}
 	}
@@ -434,11 +434,9 @@ final class Icon_Importer {
 				$glyph .= ' glyph-name="' . $name . '"';
 			}
 			$unicode = $node->getAttribute( 'unicode' );
-			if ( '' !== $unicode && 1 === mb_strlen( $unicode, 'UTF-8' ) ) {
-				$code = mb_ord( $unicode, 'UTF-8' );
-				if ( false !== $code && $code >= 0x20 && ( $code < 0xd800 || $code > 0xdfff ) && $code < 0xfffe ) {
-					$glyph .= ' unicode="&#x' . dechex( $code ) . ';"';
-				}
+			$code    = Svg_Guard::codepoint( $unicode );
+			if ( null !== $code && $code >= 0x20 && $code < 0xfffe ) {
+				$glyph .= ' unicode="&#x' . dechex( $code ) . ';"';
 			}
 			if ( $node->hasAttribute( 'horiz-adv-x' ) ) {
 				$glyph .= ' horiz-adv-x="' . Svg_Guard::side( $node->getAttribute( 'horiz-adv-x' ), $advance ) . '"';

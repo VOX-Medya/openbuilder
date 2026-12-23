@@ -266,6 +266,47 @@ class Upload extends Field_Base {
 	}
 
 	/**
+	 * Moves an uploaded file that passed the field's own checks into the storage folder.
+	 *
+	 * @param array  $file One entry of $_FILES.
+	 * @param string $dir  Storage folder.
+	 * @param string $name File name in that folder.
+	 * @return string Path of the stored file, empty when WordPress refused it.
+	 */
+	private function store( array $file, $dir, $name ) {
+		if ( ! function_exists( 'wp_handle_upload' ) ) {
+			require_once ABSPATH . 'wp-admin/includes/file.php';
+		}
+		$folder = static function ( $uploads ) use ( $dir ) {
+			$uploads['path']   = untrailingslashit( $dir );
+			$uploads['subdir'] = '';
+			$uploads['error']  = false;
+			return $uploads;
+		};
+
+		add_filter( 'upload_dir', $folder, PHP_INT_MAX );
+		// Type and size were checked against the field's own settings; the name is ours, never the visitor's.
+		$stored = wp_handle_upload(
+			$file,
+			array(
+				'test_form'                => false,
+				'test_type'                => false,
+				'test_size'                => false,
+				'unique_filename_callback' => static function () use ( $name ) {
+					return $name;
+				},
+			)
+		);
+		remove_filter( 'upload_dir', $folder, PHP_INT_MAX );
+
+		if ( empty( $stored['file'] ) || ! empty( $stored['error'] ) ) {
+			return '';
+		}
+		@chmod( $stored['file'], 0644 ); // phpcs:ignore WordPress.PHP.NoSilencedErrors,WordPress.WP.AlternativeFunctions
+		return $stored['file'];
+	}
+
+	/**
 	 * Public URL of a stored file.
 	 *
 	 * @param string $name File name.
@@ -305,16 +346,14 @@ class Upload extends Field_Base {
 				continue;
 			}
 
-			$name   = wp_unique_filename( $dir, uniqid() . '.' . $extension );
-			$target = trailingslashit( $dir ) . $name;
-			if ( move_uploaded_file( $file['tmp_name'], $target ) ) {
-				@chmod( $target, 0644 ); // phpcs:ignore WordPress.PHP.NoSilencedErrors,WordPress.WP.AlternativeFunctions
+			$target = $this->store( $file, $dir, wp_unique_filename( $dir, uniqid() . '.' . $extension ) );
+			if ( $target ) {
 				$record->add_file(
 					$id,
 					$index,
 					array(
 						'path' => $target,
-						'url'  => $this->file_url( $name ),
+						'url'  => $this->file_url( wp_basename( $target ) ),
 					)
 				);
 			} else {
