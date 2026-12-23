@@ -115,7 +115,7 @@ Hiçbir şey dönüştürülmediği için istediğiniz zaman geri dönebilirsini
 
 ## Durum ve testler
 
-- **Sürüm:** 1.2.1, kararlı (24 Aralık 2026; ilk yayın 1.0.0, 15 Aralık 2026).
+- **Sürüm:** 1.2.2, kararlı (24 Aralık 2026; ilk yayın 1.0.0, 15 Aralık 2026).
 - **Kontrol edildiği ortam:** WordPress 7.2, PHP 8.3 ve Elementor 4.4.3.
 - **Otomatik testler:** 744 entegrasyon testi.
 - **Eşdeğerlik denetimi:** Aynı veritabanındaki Elementor Pro ve OpenBuilder ile

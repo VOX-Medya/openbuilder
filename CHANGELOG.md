@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.2 (24 December 2026)
+
+- The GitHub package has an `Update URI` header, so WordPress does not offer the WordPress.org package as an update for it and the Custom Code module cannot disappear that way. New GitHub versions are installed by uploading the ZIP, as before. The WordPress.org package is built without the header.
+
 ## 1.2.1 (24 December 2026)
 
 - The WordPress.org zip has no Custom Code module, because the directory takes no new plugins that let users insert scripts. The GitHub zip keeps it. A site that moves from the GitHub zip to the WordPress.org one keeps its snippets in the database, but they no longer run; administrators see a notice about it.

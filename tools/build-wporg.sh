@@ -29,7 +29,15 @@ if [ "$kind" != github ]; then
 	# Modules::has_custom_code() sees that it is missing.
 	rm -rf src/Widgets/CustomCode src/ThemeBuilder/Kit/Components/CustomCode
 	rm -f src/Widgets/Effects/Custom_Code.php src/Widgets/Effects/Custom_Code_*.php
+	# The header keeps WordPress.org updates away from the GitHub package; the directory's own package needs them.
+	sed '/^ \* Update URI:/d' openbuilder.php > openbuilder.tmp && mv openbuilder.tmp openbuilder.php
+	if grep -q 'Update URI' openbuilder.php; then echo "Update URI is still in the package" >&2; exit 1; fi
 	if grep -rqE 'class Custom_Code|_elementor_code' src; then echo "Custom Code is still in the package" >&2; exit 1; fi
+fi
+
+if [ "$kind" = github ] && ! grep -q '^ \* Update URI: .*github.com/VOX-Medya/openbuilder$' openbuilder.php; then
+	echo "The GitHub package has no Update URI: WordPress.org updates would remove Custom Code" >&2
+	exit 1
 fi
 
 stable=$(sed -n 's/^Stable tag: *//p' readme.txt | tr -d '[:space:]')
