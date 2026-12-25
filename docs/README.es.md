@@ -119,7 +119,7 @@ Puedes volver atrás en cualquier momento, porque no se convirtió nada.
 
 ## Estado y pruebas
 
-- **Versión:** 1.2.2, estable (24 de diciembre de 2026; primera versión 1.0.0 el 15 de diciembre de 2026).
+- **Versión:** 1.2.3, estable (24 de diciembre de 2026; primera versión 1.0.0 el 15 de diciembre de 2026).
 - **Comprobado con:** WordPress 7.2, PHP 8.3 y Elementor 4.4.3.
 - **Pruebas automatizadas:** 744 pruebas de integración.
 - **Comprobación de paridad:** muestra las mismas páginas con Elementor Pro y

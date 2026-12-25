@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.3 (25 December 2026)
+
+- Fixed: on servers with a case-sensitive file system (Linux) a site with WooCommerce stopped with "Class OpenBuilder\Widgets\Woo\Controls\Group_Control_Posts not found". The class file sat in `controls/` while its namespace said `Controls`; it is now `src/Widgets/Woo/Group_Control_Posts.php`. A new test compares every class file path with its name, letter case included.
+
 ## 1.2.2 (24 December 2026)
 
 - The GitHub package has an `Update URI` header, so WordPress does not offer the WordPress.org package as an update for it and the Custom Code module cannot disappear that way. New GitHub versions are installed by uploading the ZIP, as before. The WordPress.org package is built without the header.

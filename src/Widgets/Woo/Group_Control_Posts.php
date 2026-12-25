@@ -5,7 +5,7 @@
  * @package OpenBuilder
  */
 
-namespace OpenBuilder\Widgets\Woo\Controls;
+namespace OpenBuilder\Widgets\Woo;
 
 use Elementor\Controls_Manager;
 use Elementor\Group_Control_Base;

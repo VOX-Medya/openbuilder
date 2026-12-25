@@ -5,7 +5,7 @@ Tags: page builder, theme builder, elementor, form builder, popup
 Requires at least: 6.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.2.2
+Stable tag: 1.2.3
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -146,6 +146,9 @@ Video widgets show YouTube thumbnails from `img.youtube.com` and play YouTube or
 6. The editor with OpenBuilder's widgets in the panel.
 
 == Changelog ==
+
+= 1.2.3 =
+* Fixed: on Linux servers a site with WooCommerce stopped with "Class Group_Control_Posts not found", because the class file sat in a folder with other letter case.
 
 = 1.2.2 =
 * The package from GitHub is no longer replaced by updates from the WordPress.org directory, so its Custom Code module stays. The package from the directory is unchanged and gets its updates there.
