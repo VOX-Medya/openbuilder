@@ -64,6 +64,9 @@ the pages you already built.
   editing, module switches, a migration scan and WP-CLI commands.
 - **Icons included.** Lucide, Tabler and Phosphor icon sets in the icon picker. A
   page loads only the inline SVG of the icons it uses.
+  Hosting with a tight file (inode) limit? The `without-iconpack` download on the
+  [releases page](https://github.com/VOX-Medya/openbuilder/releases) leaves the sets out: about 1,650 files instead of 14,000.
+  Do not use it on a site whose pages already use these icons; they would stop showing.
 - **Kits.** Export, import and revert theme templates together with their display
   conditions.
 - **Custom Code is only in the GitHub release.** The WordPress.org package leaves

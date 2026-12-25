@@ -7,6 +7,8 @@
 
 namespace OpenBuilder;
 
+use OpenBuilder\Widgets\Icons\Icon_Sets\Catalog;
+
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
@@ -162,6 +164,8 @@ final class Modules {
 			$definitions['widgets']['description'] = __( 'Menus, post lists, sliders, galleries, loop grids, WooCommerce and atomic widgets, with the names your pages already use. Forms, popups, effects and fonts have their own switches.', 'openbuilder' );
 		}
 
+		$definitions = self::without_missing_icon_sets( $definitions );
+
 		foreach ( $this->statuses() as $slug => $status ) {
 			if ( isset( $definitions[ $slug ] ) ) {
 				$definitions[ $slug ]['status'] = $status;
@@ -184,6 +188,22 @@ final class Modules {
 	 */
 	public static function has_custom_code() {
 		return is_file( __DIR__ . '/Widgets/CustomCode/family.php' );
+	}
+
+	/**
+	 * Drops the switches of icon sets this package does not contain. The "without-iconpack"
+	 * package has none of them (see tools/build-wporg.sh).
+	 *
+	 * @param array $modules Definitions or statuses keyed by module slug.
+	 * @return array
+	 */
+	private static function without_missing_icon_sets( array $modules ) {
+		foreach ( Catalog::SETS as $set => $slug ) {
+			if ( ! is_file( Catalog::path( $set ) . 'libraries.php' ) ) {
+				unset( $modules[ $slug ] );
+			}
+		}
+		return $modules;
 	}
 
 	/**
@@ -214,6 +234,7 @@ final class Modules {
 		if ( ! self::has_custom_code() ) {
 			unset( $statuses['custom-code'] );
 		}
+		$statuses = self::without_missing_icon_sets( $statuses );
 
 		/**
 		 * Filters module statuses.

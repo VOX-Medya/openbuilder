@@ -2,12 +2,19 @@
 # Builds a release zip of the committed HEAD without the .distignore entries.
 # Default: the WordPress.org zip, which also leaves out the GitHub-only pages
 # (README.md and docs/), the translation files and the Custom Code module. With "github" as the second argument: the GitHub
-# release zip, which keeps them.
-# Usage: sh tools/build-wporg.sh [output folder, default ~/Desktop] [wporg|github]
+# release zip, which keeps them. With "without-iconpack": the GitHub zip without the
+# bundled icon sets (about 12,500 files), for hosts with a file count (inode) limit.
+# Usage: sh tools/build-wporg.sh [output folder, default ~/Desktop] [wporg|github|without-iconpack]
 set -eu
 root=$(cd "$(dirname "$0")/.." && pwd)
 out=${1:-"$HOME/Desktop"}
 kind=${2:-wporg}
+iconpack=1
+case "$kind" in
+	wporg|github) ;;
+	without-iconpack) kind=github; iconpack=0 ;;
+	*) echo "Unknown package: $kind" >&2; exit 1 ;;
+esac
 version=$(sed -n "s/^ \* Version: *//p" "$root/openbuilder.php" | tr -d '[:space:]')
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
@@ -35,6 +42,11 @@ if [ "$kind" != github ]; then
 	if grep -rqE 'class Custom_Code|_elementor_code' src; then echo "Custom Code is still in the package" >&2; exit 1; fi
 fi
 
+if [ "$iconpack" = 0 ]; then
+	# Catalog::variants() is empty without these files, and Modules hides their switches.
+	rm -rf assets/icon-sets assets/js/editor/icon-sets-renderer.js assets/js/editor/icon-sets-renderer.min.js
+fi
+
 if [ "$kind" = github ] && ! grep -q '^ \* Update URI: .*github.com/VOX-Medya/openbuilder$' openbuilder.php; then
 	echo "The GitHub package has no Update URI: WordPress.org updates would remove Custom Code" >&2
 	exit 1
@@ -44,6 +56,7 @@ stable=$(sed -n 's/^Stable tag: *//p' readme.txt | tr -d '[:space:]')
 [ "$stable" = "$version" ] || { echo "readme.txt Stable tag $stable is not the plugin version $version" >&2; exit 1; }
 
 if [ "$kind" = github ]; then zip_file="$out/openbuilder-$version.zip"; else zip_file="$out/openbuilder-$version-wporg.zip"; fi
+[ "$iconpack" = 1 ] || zip_file="$out/openbuilder-$version-without-iconpack.zip"
 rm -f "$zip_file"
 cd "$work" && zip -qr -X "$zip_file" openbuilder
 size=$(wc -c < "$zip_file" | tr -d ' ')

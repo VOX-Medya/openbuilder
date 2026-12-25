@@ -3,6 +3,7 @@
 ## 1.2.3 (25 December 2026)
 
 - Fixed: on servers with a case-sensitive file system (Linux) a site with WooCommerce stopped with "Class OpenBuilder\Widgets\Woo\Controls\Group_Control_Posts not found". The class file sat in `controls/` while its namespace said `Controls`; it is now `src/Widgets/Woo/Group_Control_Posts.php`. A new test compares every class file path with its name, letter case included.
+- New extra download `openbuilder-1.2.3-without-iconpack.zip`: the GitHub package without the Lucide, Tabler and Phosphor sets, for hosts with a file count limit. The switches of missing sets are not shown under Modules.
 
 ## 1.2.2 (24 December 2026)
 
