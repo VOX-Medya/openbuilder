@@ -64,10 +64,6 @@ class Product_Images extends Base {
 			wc_get_template( 'loop/sale-flash.php' );
 		}
 		wc_get_template( 'single-product/product-image.php' );
-
-		if ( \Elementor\Plugin::$instance->editor->is_edit_mode() ) {
-			echo "<script>jQuery( '.woocommerce-product-gallery' ).each( function() { jQuery( this ).wc_product_gallery(); } );</script>";
-		}
 	}
 
 	/**

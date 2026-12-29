@@ -33,6 +33,7 @@ return array(
 	),
 	'boot'    => array(
 		\OpenBuilder\Widgets\Forms\Boot::class,
+		\OpenBuilder\Widgets\Forms\Upload_Storage::class,
 		\OpenBuilder\Widgets\Forms\Global_Widgets::class,
 		\OpenBuilder\Widgets\Forms\Atomic\Module::class,
 	),

@@ -608,7 +608,7 @@ class Login extends Widget_Base {
 				<?php if ( $show_lost || $show_register ) : ?>
 					<div class="elementor-field-group elementor-column elementor-col-100">
 						<?php if ( $show_lost ) : ?>
-							<a class="elementor-lost-password" href="<?php echo esc_url_raw( wp_lostpassword_url( $redirect_url ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- esc_url_raw strips quotes and unsafe characters. ?>">
+							<a class="elementor-lost-password" href="<?php echo esc_url( wp_lostpassword_url( $redirect_url ) ); ?>">
 								<?php echo esc_html__( 'Lost your password?', 'openbuilder' ); ?>
 							</a>
 						<?php endif; ?>
@@ -617,7 +617,7 @@ class Login extends Widget_Base {
 							<?php if ( $show_lost ) : ?>
 								<span class="elementor-login-separator"> | </span>
 							<?php endif; ?>
-							<a class="elementor-register" href="<?php echo esc_url_raw( wp_registration_url() ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- esc_url_raw strips quotes and unsafe characters. ?>">
+							<a class="elementor-register" href="<?php echo esc_url( wp_registration_url() ); ?>">
 								<?php echo esc_html__( 'Register', 'openbuilder' ); ?>
 							</a>
 						<?php endif; ?>

@@ -15,7 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * "Validate API Key" buttons under the key fields on Elementor > Settings > Integrations.
  *
  * Follows the premium add-on's contract so scripts and tests written for it keep working: one AJAX
- * action per service named "<option>_validate" (for example pro_mailchimp_api_key_validate), a nonce
+ * action per service named "openbuilder_<option>_validate" (for example openbuilder_pro_mailchimp_api_key_validate), a nonce
  * created for the option name and sent as "_nonce", the typed values sent as "api_key" and "api_url",
  * and a plain success or error answer. The typed value is checked, so a key can be tried before it
  * is saved. Only admins may ask; the answer never contains the key or the service's own message.
@@ -44,7 +44,7 @@ class Credential_Validator {
 	 * @return string
 	 */
 	public static function action( $service ) {
-		return Mailing_Services::OPTIONS[ $service ]['key'] . '_validate';
+		return 'openbuilder_' . Mailing_Services::OPTIONS[ $service ]['key'] . '_validate';
 	}
 
 	/**
@@ -90,7 +90,7 @@ class Credential_Validator {
 		// phpcs:disable WordPress.Security.NonceVerification.Missing -- Checked above.
 		// The key is not sanitized: it may hold special characters. It is only ever sent as a request header or an encoded query value.
 		$key = isset( $_POST['api_key'] ) && is_string( $_POST['api_key'] ) ? trim( wp_unslash( $_POST['api_key'] ) ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
-		$url = isset( $_POST['api_url'] ) && is_string( $_POST['api_url'] ) ? trim( wp_unslash( $_POST['api_url'] ) ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Passed through esc_url_raw() when the request is built.
+		$url = isset( $_POST['api_url'] ) && is_string( $_POST['api_url'] ) ? esc_url_raw( sanitize_text_field( wp_unslash( $_POST['api_url'] ) ) ) : '';
 		// phpcs:enable
 
 		// A key never holds white space or control characters; refusing them also keeps header injection out.

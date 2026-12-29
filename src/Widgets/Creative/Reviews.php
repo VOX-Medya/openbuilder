@@ -203,7 +203,7 @@ class Reviews extends Carousel_Base {
 			<?php if ( $slide['content'] ) : ?>
 				<div class="elementor-testimonial__content">
 					<div class="elementor-testimonial__text">
-						<?php echo $slide['content']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Widget text, printed as saved. ?>
+						<?php echo wp_kses_post( $slide['content'] ); ?>
 					</div>
 				</div>
 			<?php endif; ?>

@@ -59,6 +59,20 @@ eklentinin bütün nesnesini bekler. Bu katmanın kendi modül anahtarı vardır
 çalıştığı sitelerde açık kalır. Kapalıyken ücretli eklentinin hiçbir PHP kancası
 tetiklenmez, hiçbir sınıf adı karşılanmaz.
 
+## Form yüklemeleri
+
+Formla gönderilen dosyalar `uploads/elementor/forms/protected` klasöründe rastgele
+(128 bit) bir adla saklanır. Klasörde Apache ve LiteSpeed için erişim yasağı vardır.
+E-postalar, gönderimler ve webhook'lar dosyayı indirten bir
+`admin-ajax.php?action=openbuilder_form_file&file=…` adresi taşır. Adres e-postadan
+açıldığı için oturum istemez; adresi bilen dosyayı açabilir. Örneğin oturum istemek
+için `openbuilder/forms/upload_download_allowed` süzgecinden `false` döndürün. nginx
+`.htaccess` okumaz: aynı yasak için klasörü sunucu ayarında kapatın. 1.2.4'ten önce
+yüklenen dosyalar yerinde kalır.
+
+`openbuilder/forms/upload_path` ile seçilen klasöre yasak konmaz; site onu
+`openbuilder/forms/upload_url` ile birlikte kendisi sunabilir.
+
 ## Modül anahtarları
 
 Modüller: `theme-builder`, `dynamic-tags`, `widgets`, `custom-css`,

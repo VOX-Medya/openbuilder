@@ -251,14 +251,14 @@ class Price_Table extends Base {
 				<?php $this->print_symbol( $symbol, 'before' ); ?>
 				<?php if ( ! empty( $integer ) || 0 <= $integer ) : ?>
 					<span class="elementor-price-table__integer-part">
-						<?php echo $integer; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Widget text, printed as saved. ?>
+						<?php echo wp_kses_post( $integer ); ?>
 					</span>
 				<?php endif; ?>
 
 				<?php if ( '' !== $fraction || $beside ) : ?>
 					<div class="elementor-price-table__after-price">
 						<span class="elementor-price-table__fractional-part">
-							<?php echo $fraction; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Widget text, printed as saved. ?>
+							<?php echo wp_kses_post( $fraction ); ?>
 						</span>
 
 						<?php

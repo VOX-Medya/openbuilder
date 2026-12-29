@@ -180,12 +180,12 @@ class Email extends Action_Base {
 	}
 
 	/**
-	 * Metadata sent by default.
+	 * Metadata sent by default. The credit line is only added when the site owner picks it.
 	 *
 	 * @return string[]
 	 */
 	protected function default_metadata() {
-		return array( 'date', 'time', 'page_url', 'user_agent', 'remote_ip', 'credit' );
+		return array( 'date', 'time', 'page_url', 'user_agent', 'remote_ip' );
 	}
 
 	/**
@@ -401,8 +401,9 @@ class Email extends Action_Base {
 			$content
 		);
 		$content = do_shortcode( $content );
-		$content = str_replace( array( $open, $close ), array( '[', ']' ), $content );
-		return $this->all_fields( $content, $record, $br );
+		// The field list goes in before the brackets come back, so "[all-fields]" typed by a visitor stays text.
+		$content = $this->all_fields( $content, $record, $br );
+		return str_replace( array( $open, $close ), array( '[', ']' ), $content );
 	}
 
 	/**

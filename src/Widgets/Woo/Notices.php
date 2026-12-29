@@ -74,14 +74,6 @@ class Notices extends Base {
 			return;
 		}
 		?>
-		<style>
-			.woocommerce-notices-wrapper,
-			.woocommerce-message,
-			.woocommerce-error,
-			.woocommerce-info {
-				display: none;
-			}
-		</style>
 		<div class="e-woocommerce-notices-wrapper e-woocommerce-notices-wrapper-loading">
 			<?php woocommerce_output_all_notices(); ?>
 		</div>

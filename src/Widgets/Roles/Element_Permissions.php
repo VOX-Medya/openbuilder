@@ -113,8 +113,8 @@ class Element_Permissions {
 		if ( '' === $nonce || ! wp_verify_nonce( $nonce, self::NONCE ) ) {
 			return;
 		}
-		$raw = isset( $_POST['elements_restriction'] ) ? wp_unslash( $_POST['elements_restriction'] ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- JSON, every value is validated in sanitize().
-		if ( ! is_string( $raw ) || '' === $raw ) {
+		$raw = isset( $_POST['elements_restriction'] ) && is_string( $_POST['elements_restriction'] ) ? sanitize_text_field( wp_unslash( $_POST['elements_restriction'] ) ) : ''; // JSON of widget names and roles; every value is validated again in sanitize().
+		if ( '' === $raw ) {
 			return;
 		}
 		$decoded = json_decode( $raw, true );

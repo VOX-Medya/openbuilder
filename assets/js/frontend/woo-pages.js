@@ -2,7 +2,8 @@
  * Cart, checkout, my account, purchase summary and notices widgets:
  * hover animations on buttons the store renders, the sticky totals column,
  * automatic cart updates, the checkout login and coupon boxes, editor tab
- * switching and moving store notices into the notices widget.
+ * switching, the product tabs and gallery in the editor, and moving store
+ * notices into the notices widget.
  */
 ( function ( $, window ) {
 	'use strict';
@@ -331,6 +332,39 @@
 			},
 		} );
 	} );
+
+	/**
+	 * A handler that starts the store's script on freshly rendered markup. Only the editor needs
+	 * it: on the site the store's script starts itself when the page is ready.
+	 *
+	 * @param {Function} start Receives the widget element.
+	 * @return {Function} Handler factory.
+	 */
+	function editorOnly( start ) {
+		return function () {
+			return base().extend( {
+				onInit: function () {
+					base().prototype.onInit.apply( this, arguments );
+					if ( window.elementorFrontend.isEditMode() ) {
+						start( this.$element );
+					}
+				},
+			} );
+		};
+	}
+
+	add( 'woocommerce-product-data-tabs', editorOnly( function ( $element ) {
+		$element.find( '.wc-tabs-wrapper, .woocommerce-tabs, #rating' ).trigger( 'init' );
+	} ) );
+
+	add( 'woocommerce-product-images', editorOnly( function ( $element ) {
+		$element.find( '.woocommerce-product-gallery' ).each( function () {
+			var $gallery = $( this );
+			if ( $.fn.wc_product_gallery && ! $gallery.data( 'product_gallery' ) ) {
+				$gallery.wc_product_gallery();
+			}
+		} );
+	} ) );
 
 	add( 'woocommerce-notices', function () {
 		return base().extend( {

@@ -237,7 +237,7 @@ class Store_Hooks {
 		if ( ! empty( $_POST['post_data'] ) ) {
 			parse_str( html_entity_decode( wp_unslash( $_POST['post_data'] ) ), $post_data ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- parsed, values sanitized below.
 			if ( isset( $post_data['_wp_http_referer'] ) ) {
-				$query = wp_parse_url( wp_unslash( $post_data['_wp_http_referer'] ), PHP_URL_QUERY );
+				$query = is_string( $post_data['_wp_http_referer'] ) ? wp_parse_url( esc_url_raw( $post_data['_wp_http_referer'] ), PHP_URL_QUERY ) : '';
 				if ( $query ) {
 					parse_str( $query, $vars );
 					$page_id   = isset( $vars['elementorPageId'] ) ? absint( $vars['elementorPageId'] ) : 0;

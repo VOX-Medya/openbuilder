@@ -127,14 +127,14 @@ class MailingValidationTest extends TestCase {
 		return json_decode( ob_get_clean(), true );
 	}
 
-	public function test_it_follows_pros_action_names_and_hooks_one_action_per_service() {
+	public function test_it_hooks_one_prefixed_action_per_service() {
 		$expected = array(
-			'mailchimp'      => 'pro_mailchimp_api_key_validate',
-			'drip'           => 'pro_drip_api_token_validate',
-			'activecampaign' => 'pro_activecampaign_api_key_validate',
-			'getresponse'    => 'pro_getresponse_api_key_validate',
-			'convertkit'     => 'pro_convertkit_api_key_validate',
-			'mailerlite'     => 'pro_mailerlite_api_key_validate',
+			'mailchimp'      => 'openbuilder_pro_mailchimp_api_key_validate',
+			'drip'           => 'openbuilder_pro_drip_api_token_validate',
+			'activecampaign' => 'openbuilder_pro_activecampaign_api_key_validate',
+			'getresponse'    => 'openbuilder_pro_getresponse_api_key_validate',
+			'convertkit'     => 'openbuilder_pro_convertkit_api_key_validate',
+			'mailerlite'     => 'openbuilder_pro_mailerlite_api_key_validate',
 		);
 		Credential_Validator::register();
 		foreach ( $expected as $service => $action ) {
@@ -167,7 +167,7 @@ class MailingValidationTest extends TestCase {
 			$this->assertSame( 'raw_html', $field['field_args']['type'], $service );
 			$html = $field['field_args']['html'];
 			$this->assertStringContainsString( 'id="elementor_' . $names['key'] . '_button"', $html, $service );
-			$this->assertStringContainsString( 'data-action="' . $names['key'] . '_validate"', $html, $service );
+			$this->assertStringContainsString( 'data-action="openbuilder_' . $names['key'] . '_validate"', $html, $service );
 			$this->assertStringContainsString( 'data-nonce="' . wp_create_nonce( $names['key'] ) . '"', $html, $service );
 			$this->assertStringContainsString( 'class="button elementor-button-spinner"', $html, $service );
 			$this->assertStringContainsString( 'data-key-field="elementor_' . $names['key'] . '"', $html, $service );

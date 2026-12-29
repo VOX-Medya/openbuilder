@@ -219,13 +219,15 @@ class Module {
 	}
 
 	/**
-	 * Editor AJAX: saves triggers and timing rules (same action name the
-	 * editor already sends).
+	 * Saves triggers and timing rules for custom code that sends the premium
+	 * add-on's editor request. Our own editor saves them with the document.
 	 *
 	 * @param \Elementor\Core\Common\Modules\Ajax\Module $ajax AJAX module.
 	 */
 	public function register_ajax_actions( $ajax ) {
-		$ajax->register_ajax_action( 'pro_popup_save_display_settings', array( $this, 'save_display_settings' ) );
+		if ( \OpenBuilder\Compat\ProHooks::is_active() ) {
+			$ajax->register_ajax_action( 'pro_popup_save_display_settings', array( $this, 'save_display_settings' ) );
+		}
 	}
 
 	/**

@@ -322,12 +322,15 @@ class Module {
 
 	/**
 	 * Registers Pro's editor request for the lists, groups, tags and fields of a mailing service, so
-	 * code written against Pro's "pro_forms_panel_action_data" contract keeps working.
+	 * code written against Pro's "pro_forms_panel_action_data" contract keeps working while the
+	 * "Premium Add-on Hooks" module is on. Our own editor uses `openbuilder_forms_integration_data`.
 	 *
 	 * @param \Elementor\Core\Common\Modules\Ajax\Module $ajax Elementor's AJAX manager.
 	 */
 	public function register_ajax_actions( $ajax ) {
-		$ajax->register_ajax_action( 'pro_forms_panel_action_data', array( $this, 'forms_panel_action_data' ) );
+		if ( \OpenBuilder\Compat\ProHooks::is_active() ) {
+			$ajax->register_ajax_action( 'pro_forms_panel_action_data', array( $this, 'forms_panel_action_data' ) );
+		}
 	}
 
 	/**

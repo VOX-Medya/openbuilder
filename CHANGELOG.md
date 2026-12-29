@@ -1,5 +1,23 @@
 # Changelog
 
+## 1.2.4 (unreleased)
+
+Changes from the WordPress.org plugin review.
+
+- Files sent with a form are stored under a random name in a folder the web server refuses to serve, and are opened through a download address (`openbuilder_form_file`). Links to files sent before keep working. New filter `openbuilder/forms/upload_download_allowed`. A form whose upload folder is not writable now shows an error instead of sending without the file.
+- Form values, filter terms and other request data are sanitized where they are read. Form actions and their hooks get the clean values, `raw_value` and `sent_data` included.
+- Text settings of the carousels, price table, gallery, headline, hotspot, video playlist, share buttons, author box and form labels go through `wp_kses_post()`.
+- The Add to Cart widget no longer filters `esc_html` for the whole page while it prints its button.
+- The "Powered by" credit is no longer part of the default email metadata. Forms that have it selected keep it.
+- The menu cart no longer writes the `elementor_use_mini_cart_template` option when a page is shown. Without the option only the menu cart widget uses OpenBuilder's cart template; with `yes` or `no` a site works as before.
+- Inline CSS and scripts go through the WordPress style and script functions. Loop templates leave Google Fonts to Elementor, so its Google Fonts switch and local copies apply.
+- New Video Playlist items start with Elementor's placeholder image instead of a picture from `img.youtube.com`.
+- Form textarea defaults and the labels of checkbox and radio choices are escaped.
+- An address in a text, hidden or atomic URL field keeps its percent codes (`a%20b`).
+- "[all-fields]" or "[field id=…]" typed by a visitor stays text in the form email.
+- Files of a form submission that is refused are deleted, also when a later file is the reason. A submission with several files shows one link per file.
+- Editor and AJAX requests have the `openbuilder_` prefix, the key checks of the mailing services included (`openbuilder_pro_mailchimp_api_key_validate`). The premium names `pro_forms_panel_action_data` and `pro_popup_save_display_settings` are registered only while the "Premium Add-on Hooks" module is on.
+
 ## 1.2.3 (25 December 2026)
 
 - Fixed: on servers with a case-sensitive file system (Linux) a site with WooCommerce stopped with "Class OpenBuilder\Widgets\Woo\Controls\Group_Control_Posts not found". The class file sat in `controls/` while its namespace said `Controls`; it is now `src/Widgets/Woo/Group_Control_Posts.php`. A new test compares every class file path with its name, letter case included.
