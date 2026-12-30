@@ -123,7 +123,7 @@ class Save_To_Database extends Action_Base {
 				'actions_succeeded_count' => 0,
 				'meta'                    => wp_json_encode( array( 'edit_post_id' => $record->get_form_settings( 'edit_post_id' ) ) ),
 			),
-			$record->get_field( null )
+			$record->get_readable_fields()
 		);
 
 		if ( ! $this->submission_id ) {

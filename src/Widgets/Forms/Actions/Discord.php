@@ -132,7 +132,7 @@ class Discord extends Action_Base {
 
 		if ( isset( $settings['discord_form_data'] ) && 'yes' === $settings['discord_form_data'] ) {
 			$embed['fields'] = array();
-			foreach ( $record->get( 'fields' ) as $id => $field ) {
+			foreach ( $record->get_readable_fields() as $id => $field ) {
 				$embed['fields'][] = array(
 					'name'   => $id,
 					'value'  => $field['value'],

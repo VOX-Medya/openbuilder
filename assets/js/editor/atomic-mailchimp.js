@@ -1,7 +1,7 @@
 /**
  * Atomic form Mailchimp controls: the API key notice, the audience select, the groups chips and the field
- * mapping of the "Mailchimp" section. The same control types, prop shapes and editor request
- * (`pro_atomic_form_mailchimp_data`) as Elementor Pro, which registers its own when it is active.
+ * mapping of the "Mailchimp" section. The same control types and prop shapes as Elementor Pro, which
+ * registers its own when it is active.
  *
  * Also removes a custom API key from the copied element JSON, so a key typed on one form does not travel with
  * copy and paste.
@@ -45,7 +45,7 @@
 		GROUPS: 'mailchimp-groups',
 		FIELDS_MAP: 'mailchimp-fields-map',
 	};
-	const AJAX_ACTION = 'pro_atomic_form_mailchimp_data';
+	const AJAX_ACTION = 'openbuilder_atomic_mailchimp_data';
 	const KEY_STATUS_RESOURCE = 'api-key-status';
 	const STALE_TIME = 60 * 1000;
 	const NO_ITEMS = [];

@@ -22469,3 +22469,7 @@ msgstr "Die auf dieser Website gespeicherten eigenen Code-Snippets werden nicht 
 #: src/Admin/Snippets_Notice.php:71
 msgid "Do not show this again"
 msgstr "Nicht mehr anzeigen"
+
+#: src/Widgets/Forms/Upload_Storage.php
+msgid "File not found."
+msgstr "Datei nicht gefunden."

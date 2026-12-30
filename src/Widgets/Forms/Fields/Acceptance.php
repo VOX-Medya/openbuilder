@@ -33,13 +33,13 @@ class Acceptance extends Field_Base {
 		$form->add_render_attribute( $key, 'type', 'checkbox', true );
 
 		if ( ! empty( $item['acceptance_text'] ) ) {
-			$label = '<label for="' . $form->get_attribute_id( $item ) . '">' . $item['acceptance_text'] . '</label>';
+			$label = '<label for="' . esc_attr( $form->get_attribute_id( $item ) ) . '">' . wp_kses_post( $item['acceptance_text'] ) . '</label>';
 		}
 		if ( ! empty( $item['checked_by_default'] ) ) {
 			$form->add_render_attribute( $key, 'checked', 'checked' );
 		}
 
-		// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the text allows HTML, like the saved behaviour.
+		// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Input attributes and the label's for attribute are escaped, and the label text is filtered.
 		echo "\t\t<div class=\"elementor-field-subgroup\">\n\t\t\t<span class=\"elementor-field-option\">\n\t\t\t\t<input " . $form->get_render_attribute_string( $key ) . ">\n\t\t\t\t" . $label . "\t\t\t</span>\n\t\t</div>\n\t\t";
 	}
 }

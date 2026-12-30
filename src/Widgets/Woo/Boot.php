@@ -52,8 +52,8 @@ class Boot {
 	 * @param \Elementor\Controls_Manager $manager Controls manager.
 	 */
 	public function register_controls( $manager ) {
-		if ( ! $manager->get_control_groups( Controls\Group_Control_Posts::get_type() ) ) {
-			$manager->add_group_control( Controls\Group_Control_Posts::get_type(), new Controls\Group_Control_Posts() );
+		if ( ! $manager->get_control_groups( Group_Control_Posts::get_type() ) ) {
+			$manager->add_group_control( Group_Control_Posts::get_type(), new Group_Control_Posts() );
 		}
 	}
 

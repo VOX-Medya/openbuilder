@@ -187,7 +187,7 @@ class Ajax_Handler {
 		$post_id    = isset( $_POST['post_id'] ) ? absint( $_POST['post_id'] ) : 0;
 		$queried_id = isset( $_POST['queried_id'] ) ? absint( $_POST['queried_id'] ) : $post_id;
 		$form_id    = isset( $_POST['form_id'] ) ? sanitize_text_field( wp_unslash( $_POST['form_id'] ) ) : '';
-		$sent       = isset( $_POST['form_fields'] ) && is_array( $_POST['form_fields'] ) ? $_POST['form_fields'] : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput -- cleaned per field type in Form_Record.
+		$sent       = isset( $_POST['form_fields'] ) && is_array( $_POST['form_fields'] ) ? $_POST['form_fields'] : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput -- Form_Record unslashes it and cleans every value for its field type before it is stored or passed on.
 		// phpcs:enable
 
 		$elementor = \Elementor\Plugin::$instance;
@@ -225,6 +225,10 @@ class Ajax_Handler {
 
 		$record->process_fields( $this );
 		if ( ! empty( $this->errors ) ) {
+			$upload = Module::instance()->field( 'upload' );
+			if ( $upload instanceof Fields\Upload ) {
+				$upload->discard();
+			}
 			$this->send();
 		}
 

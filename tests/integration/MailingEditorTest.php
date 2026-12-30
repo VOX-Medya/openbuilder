@@ -176,7 +176,7 @@ class MailingEditorTest extends TestCase {
 
 	/* ------------------------------------------------------------ Pro's contract and its authorization */
 
-	public function test_the_module_registers_pros_ajax_action_unless_pro_is_active() {
+	public function test_the_module_registers_pros_ajax_action_only_with_the_premium_hooks_module() {
 		$registered = array();
 		$ajax       = new class( $registered ) {
 			public $names = array();
@@ -188,7 +188,8 @@ class MailingEditorTest extends TestCase {
 			}
 		};
 		Module::instance()->register_ajax_actions( $ajax );
-		$this->assertSame( array( Module::instance(), 'forms_panel_action_data' ), $registered['pro_forms_panel_action_data'] );
+		$expected = \OpenBuilder\Compat\ProHooks::is_active() ? array( 'pro_forms_panel_action_data' => array( Module::instance(), 'forms_panel_action_data' ) ) : array();
+		$this->assertSame( $expected, $registered );
 		$this->assertSame( ! defined( 'ELEMENTOR_PRO_VERSION' ), (bool) has_action( 'elementor/ajax/register_actions', array( Module::instance(), 'register_ajax_actions' ) ) );
 	}
 

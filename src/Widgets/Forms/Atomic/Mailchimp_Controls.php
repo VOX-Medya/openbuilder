@@ -23,14 +23,14 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Makes the Mailchimp action configurable in the atomic form editor: the "Mailchimp" chip, the
  * section (API key source, custom key, audience, groups, tags, double opt-in, field mapping) and
- * Pro's `pro_atomic_form_mailchimp_data` editor request that fills the audience, group and field
+ * the `openbuilder_atomic_mailchimp_data` editor request that fills the audience, group and field
  * pickers. The subscription itself is `Submit_Handler::action_mailchimp()`.
  */
 class Mailchimp_Controls {
 
 	const ACTIONS_PROP        = 'actions-after-submit';
 	const ACTION_NAME         = 'mailchimp';
-	const AJAX_ACTION         = 'pro_atomic_form_mailchimp_data';
+	const AJAX_ACTION         = 'openbuilder_atomic_mailchimp_data';
 	const RESOURCE_KEY_STATUS = 'api-key-status';
 	const OPTION              = 'elementor_pro_mailchimp_api_key';
 

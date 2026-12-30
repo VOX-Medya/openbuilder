@@ -1864,7 +1864,7 @@ class Form extends Form_Widget_Base {
 					if ( $print_label && $item['field_label'] ) {
 						?>
 							<label <?php $this->print_render_attribute_string( 'label' . $index ); ?>>
-								<?php echo $item['field_label']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- label HTML is allowed, like the saved behaviour. ?>
+								<?php echo wp_kses_post( $item['field_label'] ); ?>
 							</label>
 						<?php
 					}

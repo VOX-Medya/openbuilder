@@ -241,7 +241,7 @@ class Video_Playlist extends Base {
 			<div class="e-tabs-main-area">
 				<div class="e-tabs-wrapper">
 					<div class="e-tabs-header">
-						<<?php Utils::print_validated_html_tag( $title_tag ); ?> class="e-tabs-title" id="e-playlist-<?php echo esc_attr( $this->get_id() ); ?>"><?php echo $s['playlist_title']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Widget text. ?></<?php Utils::print_validated_html_tag( $title_tag ); ?>>
+						<<?php Utils::print_validated_html_tag( $title_tag ); ?> class="e-tabs-title" id="e-playlist-<?php echo esc_attr( $this->get_id() ); ?>"><?php echo wp_kses_post( $s['playlist_title'] ); ?></<?php Utils::print_validated_html_tag( $title_tag ); ?>>
 						<div class="e-tabs-header-right-side">
 							<?php if ( $s['show_video_count'] ) : ?>
 								<span class="e-tabs-videos-count"><?php echo esc_html( $count ); ?> <?php echo esc_html( self::text( 'Videos' ) ); ?></span>
@@ -264,7 +264,7 @@ class Video_Playlist extends Base {
 						<div class="e-tabs-items" role="tablist">
 							<?php foreach ( $items as $item ) : ?>
 								<?php if ( 'section' === $item['type'] ) : ?>
-									<<?php Utils::print_validated_html_tag( $item['tag'] ); ?> class="e-section-title"><?php echo $item['title']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Widget text. ?></<?php Utils::print_validated_html_tag( $item['tag'] ); ?>>
+									<<?php Utils::print_validated_html_tag( $item['tag'] ); ?> class="e-section-title"><?php echo wp_kses_post( $item['title'] ); ?></<?php Utils::print_validated_html_tag( $item['tag'] ); ?>>
 								<?php elseif ( isset( $item['title_attributes'] ) ) : ?>
 									<div <?php Utils::print_html_attributes( $item['title_attributes'] ); ?>>
 										<?php if ( $s['show_thumbnail'] ) : ?>
@@ -280,7 +280,7 @@ class Video_Playlist extends Base {
 											<span class="icon-watched"><?php Icons_Manager::render_icon( $s['watched_icon'], $icon_attr ); ?></span>
 										<?php endif; ?>
 										<<?php Utils::print_validated_html_tag( $item['tag'] ); ?> class="e-tab-title-text">
-											<button type="button"><?php echo $item['title']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Widget text. ?></button>
+											<button type="button"><?php echo wp_kses_post( $item['title'] ); ?></button>
 										</<?php Utils::print_validated_html_tag( $item['tag'] ); ?>>
 										<?php if ( $item['duration'] ) : ?>
 											<span class="e-tab-duration"><?php echo esc_html( $item['duration'] ); ?></span>
@@ -321,7 +321,7 @@ class Video_Playlist extends Base {
 									<?php foreach ( $item['tabs'] as $tab ) : ?>
 										<?php if ( $tab['content'] ) : ?>
 											<div class="e-inner-tab-title <?php echo esc_attr( $tab['class'] ); ?>">
-												<a class="e-inner-tab-title-text" tabindex="0"><?php echo $tab['title']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Widget text. ?></a>
+												<a class="e-inner-tab-title-text" tabindex="0"><?php echo wp_kses_post( $tab['title'] ); ?></a>
 											</div>
 										<?php endif; ?>
 									<?php endforeach; ?>
@@ -330,18 +330,18 @@ class Video_Playlist extends Base {
 									<?php foreach ( $item['tabs'] as $tab ) : ?>
 										<?php if ( $tab['content'] ) : ?>
 											<div class="e-inner-tab-title e-tab-mobile-title <?php echo esc_attr( $tab['class'] ); ?>">
-												<?php echo $tab['title']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Widget text. ?>
+												<?php echo wp_kses_post( $tab['title'] ); ?>
 											</div>
 											<div <?php echo esc_attr( $tab['hidden'] ); ?> class="e-inner-tab-content <?php echo esc_attr( $tab['class'] ); ?> <?php echo esc_attr( $s['inner_tab_is_content_collapsible'] ); ?>">
 												<div class="e-inner-tab-text">
 													<?php $this->add_inline_editing_attributes( $tab['key'], 'advanced' ); ?>
 													<div <?php $this->print_render_attribute_string( $tab['key'] ); ?>>
-														<?php echo $this->parse_text_editor( $tab['content'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Widget text. ?>
+														<?php echo $this->parse_text_editor( $tab['content'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Elementor's parse_text_editor() builds the markup, including shortcodes and embeds. ?>
 													</div>
 												</div>
 												<div class="e-inner-tab-buttons">
-													<button class="show-button"><?php echo $s['inner_tab_label_show_more']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Widget text. ?></button>
-													<button><?php echo $s['inner_tab_label_show_less']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Widget text. ?></button>
+													<button class="show-button"><?php echo wp_kses_post( $s['inner_tab_label_show_more'] ); ?></button>
+													<button><?php echo wp_kses_post( $s['inner_tab_label_show_less'] ); ?></button>
 												</div>
 											</div>
 										<?php endif; ?>

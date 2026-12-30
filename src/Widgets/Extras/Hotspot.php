@@ -183,7 +183,7 @@ class Hotspot extends Widget_Image {
 							<div class="e-hotspot__icon"><?php Icons_Manager::render_icon( $item['hotspot_icon'] ); ?></div>
 						<?php endif; ?>
 						<?php if ( $has_label ) : ?>
-							<div class="e-hotspot__label"><?php echo $item['hotspot_label']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Widget text. ?></div>
+							<div class="e-hotspot__label"><?php echo wp_kses_post( $item['hotspot_label'] ); ?></div>
 						<?php endif; ?>
 					<?php endif; ?>
 				</div>
@@ -193,7 +193,7 @@ class Hotspot extends Widget_Image {
 						<div <?php $this->print_render_attribute_string( $mask ); ?>>
 					<?php endif; ?>
 					<div <?php $this->print_render_attribute_string( $tip ); ?> >
-						<?php echo $item['hotspot_tooltip_content']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Widget text. ?>
+						<?php echo wp_kses_post( $item['hotspot_tooltip_content'] ); ?>
 					</div>
 					<?php if ( $direction_animation ) : ?>
 						</div>

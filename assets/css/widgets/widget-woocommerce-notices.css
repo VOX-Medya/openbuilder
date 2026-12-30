@@ -1,17 +1,27 @@
 /**
  * OpenBuilder: WooCommerce notices widget styles.
+ *
+ * This file is loaded only on pages with the widget. The store's notices are hidden where they
+ * stand and shown again inside the widget, where the script collects them. The repeated widget
+ * class keeps the "show" rules stronger than the "hide" rules, whatever order styles load in.
  */
-.elementor-widget-woocommerce-notices .e-woocommerce-notices-wrapper.e-woocommerce-notices-wrapper-loading * {
+body:not(.elementor-editor-active) .woocommerce-error,
+body:not(.elementor-editor-active) .woocommerce-info,
+body:not(.elementor-editor-active) .woocommerce-message,
+body:not(.elementor-editor-active) .woocommerce-notices-wrapper {
 	display: none;
 }
-.elementor-widget-woocommerce-notices .woocommerce .is-error,
-.elementor-widget-woocommerce-notices .woocommerce .is-info,
-.elementor-widget-woocommerce-notices .woocommerce .is-success,
-.elementor-widget-woocommerce-notices .woocommerce-error,
-.elementor-widget-woocommerce-notices .woocommerce-info,
-.elementor-widget-woocommerce-notices .woocommerce-message,
-.elementor-widget-woocommerce-notices .woocommerce-notices-wrapper {
+.elementor-widget-woocommerce-notices.elementor-widget-woocommerce-notices .woocommerce .is-error,
+.elementor-widget-woocommerce-notices.elementor-widget-woocommerce-notices .woocommerce .is-info,
+.elementor-widget-woocommerce-notices.elementor-widget-woocommerce-notices .woocommerce .is-success,
+.elementor-widget-woocommerce-notices.elementor-widget-woocommerce-notices .woocommerce-error,
+.elementor-widget-woocommerce-notices.elementor-widget-woocommerce-notices .woocommerce-info,
+.elementor-widget-woocommerce-notices.elementor-widget-woocommerce-notices .woocommerce-message,
+.elementor-widget-woocommerce-notices.elementor-widget-woocommerce-notices .woocommerce-notices-wrapper {
 	display: block;
+}
+.elementor-widget-woocommerce-notices.elementor-widget-woocommerce-notices .e-woocommerce-notices-wrapper.e-woocommerce-notices-wrapper-loading * {
+	display: none;
 }
 .e-preview--show-hidden-elements:not(.elementor-editor-active) .elementor-widget-woocommerce-notices .e-notices-demo-notice {
 	display: none;

@@ -9,14 +9,15 @@ namespace OpenBuilder\Widgets\Loop\Css;
 
 use Elementor\Core\Files\CSS\Base;
 use Elementor\Icons_Manager;
+use OpenBuilder\Support\Inline_Style;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
 /**
- * Loop item CSS is printed in a `<style id="loop-{id}">` tag once per page,
- * in front of the first item that uses the template.
+ * Loop item CSS is printed inline once per page, in front of the first item
+ * that uses the template.
  */
 trait Loop_Css_Printing {
 
@@ -57,9 +58,9 @@ trait Loop_Css_Printing {
 			$custom   = $document ? (string) $document->get_settings( 'custom_css' ) : '';
 		}
 
-		echo '<style id="' . esc_attr( $handle ) . '">' . esc_html( $custom ) . $this->get_content() . '</style>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Generated CSS.
+		Inline_Style::print_css( 'openbuilder-' . $handle, esc_html( $custom ) . $this->get_content() );
 
-		if ( \Elementor\Plugin::$instance->editor->is_edit_mode() && method_exists( \Elementor\Plugin::$instance->frontend, 'get_list_of_google_fonts_by_type' ) ) {
+		if ( \Elementor\Plugin::$instance->editor->is_edit_mode() && method_exists( \Elementor\Plugin::$instance->frontend, 'print_fonts_links' ) ) {
 			$this->print_font_links();
 		}
 
@@ -96,16 +97,12 @@ trait Loop_Css_Printing {
 			}
 		}
 
-		$fonts = $frontend->get_list_of_google_fonts_by_type();
-		if ( ! empty( $fonts['google'] ) ) {
-			// phpcs:ignore WordPress.WP.EnqueuedResources.NonEnqueuedStylesheet -- Printed with a template that is rendered after wp_head or over AJAX.
-			echo '<link rel="stylesheet" id="fonts-' . esc_attr( $this->get_file_handle_id() ) . '" href="' . esc_attr( $frontend->get_stable_google_fonts_url( $fonts['google'] ) ) . '" />';
-		}
-		if ( ! empty( $fonts['early'] ) && method_exists( $frontend, 'get_early_access_google_font_urls' ) ) {
-			foreach ( $frontend->get_early_access_google_font_urls( $fonts['early'] ) as $url ) {
-				// phpcs:ignore WordPress.WP.EnqueuedResources.NonEnqueuedStylesheet -- Same.
-				echo '<link rel="stylesheet" type="text/css" href="' . esc_attr( $url ) . '">';
-			}
+		// Elementor loads the fonts itself: its Google Fonts switch, its local copies and its filters all apply.
+		$queued = wp_styles()->queue;
+		$frontend->print_fonts_links();
+		$added = array_values( array_diff( wp_styles()->queue, $queued ) );
+		if ( $added ) {
+			wp_print_styles( $added ); // The template is rendered after wp_head or over AJAX.
 		}
 	}
 }

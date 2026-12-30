@@ -200,7 +200,7 @@ class Share_Buttons extends Base {
 							<?php if ( $with_title ) : ?>
 								<div class="elementor-share-btn__text">
 										<span class="elementor-share-btn__title">
-										<?php echo $button['text'] ? $button['text'] : esc_html( self::NETWORKS[ $network ] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Widget text, printed as saved. ?>
+										<?php echo $button['text'] ? wp_kses_post( $button['text'] ) : esc_html( self::NETWORKS[ $network ] ); ?>
 									</span>
 								</div>
 							<?php endif; ?>

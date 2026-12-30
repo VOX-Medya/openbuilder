@@ -55,10 +55,5 @@ class Product_Data_Tabs extends Base {
 
 		setup_postdata( $product->get_id() );
 		wc_get_template( 'single-product/tabs/tabs.php' );
-
-		if ( wp_doing_ajax() ) {
-			// Widget re-rendered in the editor: start the store's tab script again.
-			echo "<script>jQuery( '.wc-tabs-wrapper, .woocommerce-tabs, #rating' ).trigger( 'init' );</script>";
-		}
 	}
 }

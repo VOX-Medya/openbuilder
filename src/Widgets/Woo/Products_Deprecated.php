@@ -7,8 +7,6 @@
 
 namespace OpenBuilder\Widgets\Woo;
 
-use OpenBuilder\Widgets\Woo\Controls\Group_Control_Posts;
-
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }

@@ -22373,3 +22373,7 @@ msgstr "Bu sitede kayıtlı özel kod parçaları artık çalışmıyor: OpenBui
 #: src/Admin/Snippets_Notice.php:71
 msgid "Do not show this again"
 msgstr "Bunu bir daha gösterme"
+
+#: src/Widgets/Forms/Upload_Storage.php
+msgid "File not found."
+msgstr "Dosya bulunamadı."

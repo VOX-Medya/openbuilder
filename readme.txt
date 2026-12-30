@@ -5,7 +5,7 @@ Tags: page builder, theme builder, elementor, form builder, popup
 Requires at least: 6.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.2.2
+Stable tag: 1.2.4
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -128,13 +128,17 @@ Used by the PayPal Button widget. When a visitor clicks the button, the browser 
 
 Used by the Facebook Button, Comments, Embed and Page widgets. On pages with such a widget, the visitor's browser loads the Facebook SDK from `connect.facebook.net`. Terms: https://www.facebook.com/terms.php. Privacy: https://www.facebook.com/privacy/policy/.
 
+= Google Fonts =
+
+OpenBuilder's own screens and widgets load no Google Fonts. When an administrator picks a Google font for an element, Elementor loads it: from `fonts.googleapis.com` and `fonts.gstatic.com`, or from the site itself when Elementor's setting for local Google Fonts is on. The visitor's browser then sends its IP address and user agent to Google. For loop templates in the editor OpenBuilder asks Elementor to load the fonts of the template, so Elementor's settings apply there too: turn Google Fonts off under Elementor > Settings and none is loaded. Terms: https://developers.google.com/fonts/terms. Privacy: https://policies.google.com/privacy.
+
 = Adobe Fonts and Font Awesome Pro kits =
 
 Used only when an administrator enters a kit. With an Adobe Fonts kit, pages load the kit's stylesheet from `use.typekit.net`, and the settings screen reads the kit's fonts from `typekit.com` with the administrator's token. With a Font Awesome Pro kit, pages load the kit script from `kit.fontawesome.com`. Adobe: https://www.adobe.com/legal/terms.html and https://www.adobe.com/privacy.html. Font Awesome: https://fontawesome.com/tos and https://fontawesome.com/privacy.
 
 = Videos, maps and share links =
 
-Video widgets show YouTube thumbnails from `img.youtube.com` and play YouTube or Vimeo videos from those services when a visitor starts them. Share buttons and "add to calendar" links send nothing until a visitor clicks them; then the browser opens the chosen network or calendar service.
+Video widgets play YouTube or Vimeo videos from those services when a visitor starts them. Share buttons and "add to calendar" links send nothing until a visitor clicks them; then the browser opens the chosen network or calendar service.
 
 == Screenshots ==
 
@@ -146,6 +150,18 @@ Video widgets show YouTube thumbnails from `img.youtube.com` and play YouTube or
 6. The editor with OpenBuilder's widgets in the panel.
 
 == Changelog ==
+
+= 1.2.4 =
+* Files sent with a form are stored under a random name in a protected folder and opened through a download address. Links to earlier files keep working.
+* Form values, filter terms and widget texts are cleaned in more places.
+* Files of a form submission that is refused are deleted.
+* Passwords typed into a form are shown as ******** in emails, chat messages and stored submissions. Webhooks still get the real value.
+* The "Powered by" credit in form emails is off unless you select it.
+* The menu cart no longer changes a site option when a page is shown, and the Add to Cart button no longer affects other text on the page.
+* Loop templates follow Elementor's Google Fonts setting. The Video Playlist starts with a local placeholder image.
+
+= 1.2.3 =
+* Fixed: on Linux servers a site with WooCommerce stopped with "Class Group_Control_Posts not found", because the class file sat in a folder with other letter case.
 
 = 1.2.2 =
 * The package from GitHub is no longer replaced by updates from the WordPress.org directory, so its Custom Code module stays. The package from the directory is unchanged and gets its updates there.

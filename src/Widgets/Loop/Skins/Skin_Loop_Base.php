@@ -394,7 +394,8 @@ abstract class Skin_Loop_Base extends Skin_Base {
 			}
 
 			$css = str_replace( '.elementor-' . $post_id, '.e-loop-item-' . $post_id, $css );
-			printf( '<style id="%s">%s</style>', esc_attr( 'loop-dynamic-' . $template_id ), $css ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Generated CSS.
+			// The CSS differs per item. The scripts skip styles whose ID is on the page already, so the ID names the item.
+			\OpenBuilder\Support\Inline_Style::print_css( 'openbuilder-loop-dynamic-' . $template_id . '-' . $post_id, $css );
 		} finally {
 			$plugin->documents->restore_document();
 		}

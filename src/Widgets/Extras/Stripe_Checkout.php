@@ -14,12 +14,17 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Answers the `submit_stripe_form` AJAX request. The product, price and
+ * Answers the AJAX request of the Stripe button. The product, price and
  * redirect come from the saved widget, never from the request. The response
  * keeps the shape the button script reads: `{ response: { code }, body }`
  * where body is Stripe's JSON (with `url`) or `{ error: { message } }`.
  */
 class Stripe_Checkout {
+
+	/**
+	 * AJAX action.
+	 */
+	const ACTION = 'openbuilder_stripe_checkout';
 
 	const API_URL = 'https://api.stripe.com/v1/checkout/sessions';
 
@@ -61,16 +66,14 @@ class Stripe_Checkout {
 	 * Handles the request.
 	 */
 	public function handle() {
-		// phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Verified below, sanitized per field.
-		$data = isset( $_POST['data'] ) && is_array( $_POST['data'] ) ? wp_unslash( $_POST['data'] ) : array();
-
-		if ( empty( $data['nonce'] ) || ! wp_verify_nonce( sanitize_text_field( $data['nonce'] ), 'stripe_form_submit' ) ) {
+		$nonce = isset( $_POST['data']['nonce'] ) && is_string( $_POST['data']['nonce'] ) ? sanitize_text_field( wp_unslash( $_POST['data']['nonce'] ) ) : '';
+		if ( '' === $nonce || ! wp_verify_nonce( $nonce, self::ACTION ) ) {
 			$this->fail( 403, __( 'Something went wrong, please refresh the page.', 'openbuilder' ) );
 		}
 
-		$post_id   = isset( $data['postId'] ) ? absint( $data['postId'] ) : 0;
-		$widget_id = isset( $data['widgetId'] ) ? sanitize_text_field( $data['widgetId'] ) : '';
-		$page_url  = isset( $data['pageUrl'] ) ? esc_url_raw( $data['pageUrl'] ) : '';
+		$post_id   = isset( $_POST['data']['postId'] ) ? absint( $_POST['data']['postId'] ) : 0;
+		$widget_id = isset( $_POST['data']['widgetId'] ) ? sanitize_text_field( wp_unslash( $_POST['data']['widgetId'] ) ) : '';
+		$page_url  = isset( $_POST['data']['pageUrl'] ) && is_string( $_POST['data']['pageUrl'] ) ? esc_url_raw( wp_unslash( $_POST['data']['pageUrl'] ) ) : '';
 		$page_url  = wp_validate_redirect( $page_url, home_url() );
 
 		$settings = $this->widget_settings( $post_id, $widget_id );

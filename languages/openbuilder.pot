@@ -22348,3 +22348,7 @@ msgstr ""
 #: src/Admin/Snippets_Notice.php:71
 msgid "Do not show this again"
 msgstr ""
+
+#: src/Widgets/Forms/Upload_Storage.php
+msgid "File not found."
+msgstr ""

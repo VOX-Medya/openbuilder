@@ -22489,3 +22489,7 @@ msgstr "Les extraits de code enregistrés sur ce site ne s’exécutent plus : c
 #: src/Admin/Snippets_Notice.php:71
 msgid "Do not show this again"
 msgstr "Ne plus afficher"
+
+#: src/Widgets/Forms/Upload_Storage.php
+msgid "File not found."
+msgstr "Fichier introuvable."
