@@ -419,7 +419,7 @@ class Email extends Action_Base {
 			return $content;
 		}
 		$text = '';
-		foreach ( $record->get( 'fields' ) as $field ) {
+		foreach ( $record->get_readable_fields() as $field ) {
 			if ( isset( $field['attachment_type'] ) && Upload::MODE_ATTACH === $field['attachment_type'] ) {
 				continue;
 			}

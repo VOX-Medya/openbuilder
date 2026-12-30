@@ -124,7 +124,7 @@ class Slack extends Action_Base {
 
 		if ( isset( $settings['slack_add_fields'] ) && 'yes' === $settings['slack_add_fields'] ) {
 			$attachment['fields'] = array();
-			foreach ( $record->get( 'fields' ) as $id => $field ) {
+			foreach ( $record->get_readable_fields() as $id => $field ) {
 				$attachment['fields'][] = array(
 					'title' => $field['title'] ? $field['title'] : $id,
 					'value' => $field['value'],

@@ -1,9 +1,10 @@
 # Changelog
 
-## 1.2.4 (unreleased)
+## 1.2.4 (30 December 2026)
 
-Changes from the WordPress.org plugin review.
+Security and privacy fixes, most of them from the WordPress.org plugin review.
 
+- Passwords typed into a classic or atomic form are shown as `********` in emails, Slack and Discord messages, Contact Form DB, stored submissions and redirect addresses, and are not sent to mailing services. Webhooks and custom actions still get the real value (`Form_Record::get( 'fields' )`); `Form_Record::get_readable_fields()` is the masked list. Submissions stored before this version are not changed.
 - Files sent with a form are stored under a random name in a folder the web server refuses to serve, and are opened through a download address (`openbuilder_form_file`). Links to files sent before keep working. New filter `openbuilder/forms/upload_download_allowed`. A form whose upload folder is not writable now shows an error instead of sending without the file.
 - Form values, filter terms and other request data are sanitized where they are read. Form actions and their hooks get the clean values, `raw_value` and `sent_data` included.
 - Text settings of the carousels, price table, gallery, headline, hotspot, video playlist, share buttons, author box and form labels go through `wp_kses_post()`.

@@ -5,7 +5,7 @@ Tags: page builder, theme builder, elementor, form builder, popup
 Requires at least: 6.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.2.3
+Stable tag: 1.2.4
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -155,6 +155,7 @@ Video widgets play YouTube or Vimeo videos from those services when a visitor st
 * Files sent with a form are stored under a random name in a protected folder and opened through a download address. Links to earlier files keep working.
 * Form values, filter terms and widget texts are cleaned in more places.
 * Files of a form submission that is refused are deleted.
+* Passwords typed into a form are shown as ******** in emails, chat messages and stored submissions. Webhooks still get the real value.
 * The "Powered by" credit in form emails is off unless you select it.
 * The menu cart no longer changes a site option when a page is shown, and the Add to Cart button no longer affects other text on the page.
 * Loop templates follow Elementor's Google Fonts setting. The Video Playlist starts with a local placeholder image.

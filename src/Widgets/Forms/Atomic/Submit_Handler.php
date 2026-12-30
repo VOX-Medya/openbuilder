@@ -190,6 +190,7 @@ class Submit_Handler {
 				'referer_title'       => is_string( $title ) ? sanitize_text_field( $title ) : '',
 				'referrer'            => is_string( $referrer ) ? esc_url_raw( $referrer ) : '',
 				'cssid_map'           => $cssid_map,
+				'password_fields'     => $this->password_fields( $elements ),
 				'field_group_members' => $this->field_group_members( $elements ),
 				'files'               => $upload['files'],
 				'file_field_settings' => $upload['settings'],
@@ -243,6 +244,41 @@ class Submit_Handler {
 			}
 		}
 		return $found;
+	}
+
+	/**
+	 * IDs a password may be posted under. The saved form decides, not the type the browser sends.
+	 *
+	 * @param array $elements Field elements by element ID.
+	 * @return string[]
+	 */
+	private function password_fields( array $elements ) {
+		$ids = array();
+		foreach ( $elements as $element_id => $element ) {
+			if ( 'e-form-input' === $element['type'] && isset( $element['settings']['type'] ) && 'password' === $element['settings']['type'] ) {
+				$ids[] = (string) $element_id;
+				if ( '' !== $element['cssid'] ) {
+					$ids[] = $element['cssid'];
+				}
+			}
+		}
+		return $ids;
+	}
+
+	/**
+	 * The values as people may read them: a password is only shown as filled in.
+	 *
+	 * @param array $data    Values by field ID.
+	 * @param array $context Context.
+	 * @return array
+	 */
+	private static function readable( array $data, array $context ) {
+		foreach ( isset( $context['password_fields'] ) ? $context['password_fields'] : array() as $id ) {
+			if ( isset( $data[ $id ] ) && ! self::is_blank( $data[ $id ] ) ) {
+				$data[ $id ] = Form_Record::MASK;
+			}
+		}
+		return $data;
 	}
 
 	/**
@@ -883,6 +919,8 @@ class Submit_Handler {
 		}
 		$context['pending_actions_count'] = count( array_diff( $actions, array( self::COLLECT_SUBMISSIONS ) ) );
 
+		// Webhooks and custom actions get the real values, everything people read gets these.
+		$readable  = self::readable( $data, $context );
 		$results   = array();
 		$failed    = array();
 		$succeeded = 0;
@@ -891,22 +929,22 @@ class Submit_Handler {
 			try {
 				switch ( $base ) {
 					case 'email':
-						$result = $this->action_email( $type, $data, $settings, $context );
+						$result = $this->action_email( $type, $readable, $settings, $context );
 						break;
 					case self::COLLECT_SUBMISSIONS:
-						$result = $this->action_collect( $data, $settings, $context );
+						$result = $this->action_collect( $readable, $settings, $context );
 						break;
 					case 'webhook':
 						$result = $this->action_webhook( $data, $settings, $context );
 						break;
 					case 'redirect':
-						$result = $this->action_redirect( $data, $settings, $context );
+						$result = $this->action_redirect( $readable, $settings, $context );
 						break;
 					case 'popup':
 						$result = $this->action_popup( $settings );
 						break;
 					case 'mailchimp':
-						$result = $this->action_mailchimp( $data, $settings, $context );
+						$result = $this->action_mailchimp( array_diff_key( $data, array_flip( $context['password_fields'] ) ), $settings, $context );
 						break;
 					default:
 						$custom = \OpenBuilder\Compat\ProHooks::atomic_action( $type );

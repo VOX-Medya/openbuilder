@@ -17,6 +17,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 class Form_Record {
 
 	/**
+	 * Stands for a password wherever people read a submission. The length says
+	 * nothing about the real one.
+	 */
+	const MASK = '********';
+
+	/**
 	 * Posted values by field ID, sanitized.
 	 *
 	 * @var array
@@ -313,6 +319,24 @@ class Form_Record {
 	}
 
 	/**
+	 * The fields as people may read them: a password is only shown as filled in.
+	 * Emails, chat messages and stored submissions use this list. The record
+	 * keeps the real value for the checks, webhooks and custom actions.
+	 *
+	 * @return array
+	 */
+	public function get_readable_fields() {
+		$fields = $this->fields;
+		foreach ( $fields as $id => $field ) {
+			if ( 'password' === $field['type'] && '' !== $field['value'] ) {
+				$fields[ $id ]['value']     = self::MASK;
+				$fields[ $id ]['raw_value'] = self::MASK;
+			}
+		}
+		return $fields;
+	}
+
+	/**
 	 * Removes a field.
 	 *
 	 * @param string $id Field ID.
@@ -338,11 +362,13 @@ class Form_Record {
 	 * Fields (and optionally metadata) as label => value.
 	 *
 	 * @param bool $with_meta Include metadata.
+	 * @param bool $readable  Mask passwords, see get_readable_fields().
 	 * @return array
 	 */
-	public function get_formatted_data( $with_meta = false ) {
+	public function get_formatted_data( $with_meta = false, $readable = false ) {
 		$out    = array();
-		$fields = $with_meta ? array_merge( $this->fields, $this->meta ) : $this->fields;
+		$fields = $readable ? $this->get_readable_fields() : $this->fields;
+		$fields = $with_meta ? array_merge( $fields, $this->meta ) : $fields;
 		foreach ( $fields as $key => $field ) {
 			$label         = empty( $field['title'] ) ? esc_html__( 'No Label', 'openbuilder' ) . ' ' . $key : $field['title'];
 			$out[ $label ] = $field['value'];
@@ -412,17 +438,18 @@ class Form_Record {
 	}
 
 	/**
-	 * Replaces `[field id="…"]` shortcodes with submitted values.
+	 * Replaces `[field id="…"]` shortcodes with submitted values, passwords masked.
 	 *
 	 * @param string $setting   Text.
 	 * @param bool   $urlencode Encode values for URLs.
 	 * @return string
 	 */
 	public function replace_setting_shortcodes( $setting, $urlencode = false ) {
+		$fields = $this->get_readable_fields();
 		return preg_replace_callback(
 			'/(\[field[^]]*id="(\w+)"[^]]*\])/',
-			function ( $matches ) use ( $urlencode ) {
-				$value = isset( $this->fields[ $matches[2] ] ) ? $this->fields[ $matches[2] ]['value'] : '';
+			function ( $matches ) use ( $urlencode, $fields ) {
+				$value = isset( $fields[ $matches[2] ] ) ? $fields[ $matches[2] ]['value'] : '';
 				return $urlencode ? urlencode( $value ) : $value; // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions -- "+" for spaces, like saved redirect URLs expect.
 			},
 			(string) $setting
