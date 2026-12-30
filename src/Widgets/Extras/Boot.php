@@ -31,8 +31,8 @@ class Boot {
 		add_action( 'wp_head', array( $this, 'print_app_id_meta' ) );
 		add_filter( 'wp_check_filetype_and_ext', array( $this, 'json_file_type' ), 10, 3 );
 		add_action( 'elementor/admin/after_create_settings/elementor', array( $this, 'register_settings' ), 999 );
-		add_action( 'wp_ajax_submit_stripe_form', array( new Stripe_Checkout(), 'handle' ) );
-		add_action( 'wp_ajax_nopriv_submit_stripe_form', array( new Stripe_Checkout(), 'handle' ) );
+		add_action( 'wp_ajax_' . Stripe_Checkout::ACTION, array( new Stripe_Checkout(), 'handle' ) );
+		add_action( 'wp_ajax_nopriv_' . Stripe_Checkout::ACTION, array( new Stripe_Checkout(), 'handle' ) );
 	}
 
 	/**

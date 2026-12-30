@@ -11,6 +11,7 @@ use Elementor\Controls_Manager;
 use Elementor\Core\Kits\Documents\Tabs\Global_Typography;
 use Elementor\Group_Control_Typography;
 use Elementor\Widget_Base;
+use OpenBuilder\Widgets\Loop\Taxonomy\Loop_Filter;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -617,8 +618,7 @@ abstract class Posts_Base extends Widget_Base {
 	 * @return bool
 	 */
 	public function current_url_contains_taxonomy_filter() {
-		$query = isset( $_SERVER['QUERY_STRING'] ) ? wp_unslash( $_SERVER['QUERY_STRING'] ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
-		return false !== strpos( (string) $query, 'e-filter-' );
+		return '' !== self::current_params( 'e-filter-' );
 	}
 
 	/**
@@ -673,19 +673,17 @@ abstract class Posts_Base extends Widget_Base {
 	}
 
 	/**
-	 * Loop filter parameters of the current URL, as `&key=value` pairs.
+	 * Listing parameters of the current URL, as encoded `&key=value` pairs.
 	 *
 	 * @param string $match Parameter prefix.
 	 * @param string $skip  Parameter to leave out.
 	 * @return string
 	 */
 	private static function current_params( $match, $skip = '' ) {
-		$query = isset( $_SERVER['QUERY_STRING'] ) ? wp_unslash( $_SERVER['QUERY_STRING'] ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
-		wp_parse_str( htmlspecialchars_decode( (string) $query ), $params );
 		$out = '';
-		foreach ( $params as $key => $value ) {
-			if ( false !== strpos( $key, $match ) && $key !== $skip && is_scalar( $value ) ) {
-				$out .= '&' . $key . '=' . $value;
+		foreach ( Loop_Filter::url_params() as $key => $value ) {
+			if ( 0 === strpos( $key, $match ) && $key !== $skip && is_scalar( $value ) ) {
+				$out .= '&' . rawurlencode( $key ) . '=' . rawurlencode( $value );
 			}
 		}
 		return $out;

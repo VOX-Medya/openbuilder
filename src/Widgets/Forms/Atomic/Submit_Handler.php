@@ -14,9 +14,11 @@
 namespace OpenBuilder\Widgets\Forms\Atomic;
 
 use OpenBuilder\Widgets\Forms\Ajax_Handler;
+use OpenBuilder\Widgets\Forms\Form_Record;
 use OpenBuilder\Widgets\Forms\Module as Forms_Module;
 use OpenBuilder\Widgets\Forms\Submissions\Query;
 use OpenBuilder\Widgets\Forms\Submissions\Snapshots;
+use OpenBuilder\Widgets\Forms\Upload_Storage;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -29,7 +31,6 @@ class Submit_Handler {
 
 	const ACTION              = 'elementor_pro_atomic_forms_send_form';
 	const COLLECT_SUBMISSIONS = 'collect-submissions';
-	const UPLOAD_SUBDIR       = 'elementor/forms';
 
 	/**
 	 * File types never accepted.
@@ -78,15 +79,14 @@ class Submit_Handler {
 	 * Handles the request and exits with JSON.
 	 */
 	public function send() {
-		$nonce = self::posted( '_nonce' );
-		if ( ! is_string( $nonce ) || '' === $nonce || ! wp_verify_nonce( $nonce, self::ACTION ) ) {
+		$nonce = isset( $_POST['_nonce'] ) && is_string( $_POST['_nonce'] ) ? sanitize_text_field( wp_unslash( $_POST['_nonce'] ) ) : '';
+		if ( '' === $nonce || ! wp_verify_nonce( $nonce, self::ACTION ) ) {
 			$this->invalid();
 		}
 
 		$post_id = absint( self::posted( 'post_id' ) );
 		$form_id = sanitize_text_field( (string) self::posted( 'form_id' ) );
-		$fields  = self::posted( 'form_fields' );
-		$fields  = is_array( $fields ) ? $fields : array();
+		$fields  = $this->clean_fields( self::posted( 'form_fields' ) );
 		if ( ! $post_id || '' === $form_id || empty( $fields ) ) {
 			$this->invalid();
 		}
@@ -117,17 +117,13 @@ class Submit_Handler {
 		$posted_fields = $fields;
 		$kept          = array();
 		foreach ( $fields as $field ) {
-			if ( ! is_array( $field ) ) {
-				continue;
-			}
-			$id = sanitize_text_field( isset( $field['id'] ) ? (string) $field['id'] : '' );
-			if ( '' !== $id && isset( $traps[ $id ] ) ) {
-				$value = isset( $field['value'] ) ? $field['value'] : '';
-				if ( is_array( $value ) || '' !== (string) $value ) {
+			if ( isset( $traps[ $field['id'] ] ) ) {
+				if ( $field['filled'] ) {
 					$this->error();
 				}
 				continue;
 			}
+			unset( $field['filled'] );
 			$kept[] = $field;
 		}
 		$fields = $kept;
@@ -163,17 +159,19 @@ class Submit_Handler {
 		 * Whether an atomic form post is spam.
 		 *
 		 * @param bool  $is_spam  Whether it is spam.
-		 * @param array $fields   Raw fields (not sanitized).
+		 * @param array $fields   Posted fields, sanitized: id, type, label, value and options.
 		 * @param array $settings Form settings.
 		 * @param int   $post_id  Post ID.
 		 * @param array $data     Sanitized values by field ID.
 		 */
 		if ( apply_filters( 'openbuilder/forms/atomic/spam_check', false, $fields, $settings, $post_id, $data ) ) {
+			$this->delete_files( $upload['files'] );
 			$this->error( __( 'Your submission was flagged as spam. Please try again or contact the site administrator.', 'openbuilder' ) );
 		}
 
 		$actions = isset( $settings['actions-after-submit'] ) && is_array( $settings['actions-after-submit'] ) ? $settings['actions-after-submit'] : array();
 		if ( empty( $actions ) ) {
+			$this->delete_files( $upload['files'] );
 			$this->error( __( 'No actions configured for this form', 'openbuilder' ) );
 		}
 
@@ -192,6 +190,7 @@ class Submit_Handler {
 				'referer_title'       => is_string( $title ) ? sanitize_text_field( $title ) : '',
 				'referrer'            => is_string( $referrer ) ? esc_url_raw( $referrer ) : '',
 				'cssid_map'           => $cssid_map,
+				'password_fields'     => $this->password_fields( $elements ),
 				'field_group_members' => $this->field_group_members( $elements ),
 				'files'               => $upload['files'],
 				'file_field_settings' => $upload['settings'],
@@ -245,6 +244,41 @@ class Submit_Handler {
 			}
 		}
 		return $found;
+	}
+
+	/**
+	 * IDs a password may be posted under. The saved form decides, not the type the browser sends.
+	 *
+	 * @param array $elements Field elements by element ID.
+	 * @return string[]
+	 */
+	private function password_fields( array $elements ) {
+		$ids = array();
+		foreach ( $elements as $element_id => $element ) {
+			if ( 'e-form-input' === $element['type'] && isset( $element['settings']['type'] ) && 'password' === $element['settings']['type'] ) {
+				$ids[] = (string) $element_id;
+				if ( '' !== $element['cssid'] ) {
+					$ids[] = $element['cssid'];
+				}
+			}
+		}
+		return $ids;
+	}
+
+	/**
+	 * The values as people may read them: a password is only shown as filled in.
+	 *
+	 * @param array $data    Values by field ID.
+	 * @param array $context Context.
+	 * @return array
+	 */
+	private static function readable( array $data, array $context ) {
+		foreach ( isset( $context['password_fields'] ) ? $context['password_fields'] : array() as $id ) {
+			if ( isset( $data[ $id ] ) && ! self::is_blank( $data[ $id ] ) ) {
+				$data[ $id ] = Form_Record::MASK;
+			}
+		}
+		return $data;
 	}
 
 	/**
@@ -377,25 +411,79 @@ class Submit_Handler {
 	}
 
 	/**
-	 * Sanitized values by field ID.
+	 * Sanitizes the posted fields before anything else reads them. The list
+	 * keeps its keys: uploaded files are matched to fields by index.
 	 *
-	 * @param array $fields Posted fields.
+	 * @param mixed $posted Posted fields.
+	 * @return array Fields with id, type, label, value, options and `filled` (whether anything was posted, for honeypots).
+	 */
+	private function clean_fields( $posted ) {
+		$clean = array();
+		foreach ( is_array( $posted ) ? $posted : array() as $index => $field ) {
+			if ( ! is_array( $field ) ) {
+				continue;
+			}
+			$text = array();
+			foreach ( array( 'id', 'type', 'label' ) as $key ) {
+				$text[ $key ] = isset( $field[ $key ] ) && is_scalar( $field[ $key ] ) ? sanitize_text_field( (string) $field[ $key ] ) : '';
+			}
+
+			$raw = isset( $field['value'] ) ? $field['value'] : '';
+			if ( is_array( $raw ) ) {
+				$value = array_map( 'sanitize_text_field', array_map( 'strval', array_filter( $raw, 'is_scalar' ) ) );
+			} elseif ( 'textarea' === $text['type'] ) {
+				$value = sanitize_textarea_field( (string) $raw );
+			} elseif ( in_array( $text['type'], array( 'text', 'url', 'hidden' ), true ) ) {
+				$value = Form_Record::sanitize_line( (string) $raw );
+			} else {
+				$value = sanitize_text_field( (string) $raw );
+			}
+
+			$clean[ $index ] = $text + array(
+				'value'   => $value,
+				'options' => $this->clean_options( isset( $field['options'] ) ? $field['options'] : null ),
+				'filled'  => is_array( $raw ) || '' !== (string) $raw,
+			);
+		}
+		return $clean;
+	}
+
+	/**
+	 * Decodes and sanitizes the posted choices of a field.
+	 *
+	 * @param mixed $json JSON list of texts or value/label pairs.
+	 * @return array|null
+	 */
+	private function clean_options( $json ) {
+		$options = is_string( $json ) ? json_decode( $json, true ) : null;
+		if ( ! is_array( $options ) ) {
+			return null;
+		}
+		$clean = array();
+		foreach ( $options as $option ) {
+			if ( is_string( $option ) ) {
+				$clean[] = sanitize_text_field( $option );
+			} elseif ( is_array( $option ) ) {
+				$clean[] = array(
+					'value' => isset( $option['value'] ) && is_scalar( $option['value'] ) ? sanitize_text_field( (string) $option['value'] ) : '',
+					'label' => isset( $option['label'] ) && is_scalar( $option['label'] ) ? sanitize_text_field( (string) $option['label'] ) : '',
+				);
+			}
+		}
+		return $clean;
+	}
+
+	/**
+	 * Values by field ID.
+	 *
+	 * @param array $fields Fields from clean_fields().
 	 * @return array
 	 */
 	private function field_data( array $fields ) {
 		$data = array();
 		foreach ( $fields as $field ) {
-			$id = sanitize_text_field( isset( $field['id'] ) ? (string) $field['id'] : '' );
-			if ( '' === $id ) {
-				continue;
-			}
-			$value = isset( $field['value'] ) ? $field['value'] : '';
-			if ( is_array( $value ) ) {
-				$data[ $id ] = array_map( 'sanitize_text_field', array_map( 'strval', array_filter( $value, 'is_scalar' ) ) );
-			} elseif ( 'textarea' === sanitize_text_field( isset( $field['type'] ) ? (string) $field['type'] : 'text' ) ) {
-				$data[ $id ] = sanitize_textarea_field( (string) $value );
-			} else {
-				$data[ $id ] = sanitize_text_field( (string) $value );
+			if ( '' !== $field['id'] ) {
+				$data[ $field['id'] ] = $field['value'];
 			}
 		}
 		return $data;
@@ -614,36 +702,19 @@ class Submit_Handler {
 	/**
 	 * Label, type and options of each posted field.
 	 *
-	 * @param array $fields Posted fields.
+	 * @param array $fields Fields from clean_fields().
 	 * @return array
 	 */
 	private function field_metadata( array $fields ) {
 		$meta = array();
 		foreach ( $fields as $field ) {
-			$id = sanitize_text_field( isset( $field['id'] ) ? (string) $field['id'] : '' );
-			if ( '' === $id ) {
-				continue;
+			if ( '' !== $field['id'] ) {
+				$meta[ $field['id'] ] = array(
+					'label'   => $field['label'],
+					'type'    => $field['type'],
+					'options' => $field['options'],
+				);
 			}
-			$options = isset( $field['options'] ) && is_string( $field['options'] ) ? json_decode( $field['options'], true ) : null;
-			$clean   = null;
-			if ( is_array( $options ) ) {
-				$clean = array();
-				foreach ( $options as $option ) {
-					if ( is_string( $option ) ) {
-						$clean[] = sanitize_text_field( $option );
-					} elseif ( is_array( $option ) ) {
-						$clean[] = array(
-							'value' => isset( $option['value'] ) && is_scalar( $option['value'] ) ? sanitize_text_field( (string) $option['value'] ) : '',
-							'label' => isset( $option['label'] ) && is_scalar( $option['label'] ) ? sanitize_text_field( (string) $option['label'] ) : '',
-						);
-					}
-				}
-			}
-			$meta[ $id ] = array(
-				'label'   => sanitize_text_field( isset( $field['label'] ) ? (string) $field['label'] : '' ),
-				'type'    => sanitize_text_field( isset( $field['type'] ) ? (string) $field['type'] : '' ),
-				'options' => $clean,
-			);
 		}
 		return $meta;
 	}
@@ -741,7 +812,7 @@ class Submit_Handler {
 	/**
 	 * Files posted as `form_fields[index][value][]`, by element ID.
 	 *
-	 * @param array $fields Posted fields.
+	 * @param array $fields Fields from clean_fields().
 	 * @return array
 	 */
 	private function posted_files( array $fields ) {
@@ -751,7 +822,7 @@ class Submit_Handler {
 		}
 		$by_id = array();
 		foreach ( $raw['name'] as $index => $branch ) {
-			$id = isset( $fields[ $index ]['id'] ) ? sanitize_text_field( (string) $fields[ $index ]['id'] ) : '';
+			$id = isset( $fields[ $index ]['id'] ) ? $fields[ $index ]['id'] : '';
 			if ( '' === $id || ! isset( $branch['value'] ) || ! is_array( $branch['value'] ) ) {
 				continue;
 			}
@@ -809,7 +880,18 @@ class Submit_Handler {
 	}
 
 	/**
-	 * Moves one upload into uploads/elementor/forms.
+	 * Deletes the files of a submission that is refused after they were stored.
+	 *
+	 * @param array $files Paths by element ID.
+	 */
+	private function delete_files( array $files ) {
+		foreach ( $files as $paths ) {
+			array_map( 'wp_delete_file', $paths );
+		}
+	}
+
+	/**
+	 * Moves one upload into the protected storage folder.
 	 *
 	 * @param array $file File array.
 	 * @return array path and url, or error.
@@ -818,41 +900,7 @@ class Submit_Handler {
 		if ( UPLOAD_ERR_OK !== $file['error'] ) {
 			return array( 'error' => __( 'Could not upload the file.', 'openbuilder' ) );
 		}
-		$uploads = wp_upload_dir( null, false );
-		$dir     = trailingslashit( $uploads['basedir'] ) . self::UPLOAD_SUBDIR;
-		if ( ! file_exists( $dir ) ) {
-			wp_mkdir_p( $dir );
-		}
-		if ( ! file_exists( $dir . '/index.php' ) ) {
-			file_put_contents( $dir . '/index.php', "<?php\n// Silence is golden.\n" ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents
-		}
-		if ( ! file_exists( $dir . '/.htaccess' ) ) {
-			file_put_contents( $dir . '/.htaccess', "Options -Indexes\n<IfModule mod_headers.c>\n\tHeader set Content-Disposition attachment\n</IfModule>\n" ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents
-		}
-
-		$filter = function ( $paths ) {
-			$paths['path']   = trailingslashit( $paths['basedir'] ) . self::UPLOAD_SUBDIR;
-			$paths['url']    = trailingslashit( $paths['baseurl'] ) . self::UPLOAD_SUBDIR;
-			$paths['subdir'] = '/' . self::UPLOAD_SUBDIR;
-			$paths['error']  = false;
-			return $paths;
-		};
-		if ( ! function_exists( 'wp_handle_upload' ) ) {
-			require_once ABSPATH . 'wp-admin/includes/file.php';
-		}
-		add_filter( 'upload_dir', $filter );
-		try {
-			$moved = wp_handle_upload( $file, array( 'action' => self::ACTION ) );
-		} finally {
-			remove_filter( 'upload_dir', $filter );
-		}
-		if ( ! is_array( $moved ) || isset( $moved['error'] ) ) {
-			return array( 'error' => is_array( $moved ) && isset( $moved['error'] ) ? (string) $moved['error'] : __( 'Could not upload the file.', 'openbuilder' ) );
-		}
-		return array(
-			'path' => (string) $moved['file'],
-			'url'  => (string) $moved['url'],
-		);
+		return Upload_Storage::store( $file, array( 'action' => self::ACTION ), pathinfo( $file['name'], PATHINFO_FILENAME ) );
 	}
 
 	/**
@@ -871,6 +919,8 @@ class Submit_Handler {
 		}
 		$context['pending_actions_count'] = count( array_diff( $actions, array( self::COLLECT_SUBMISSIONS ) ) );
 
+		// Webhooks and custom actions get the real values, everything people read gets these.
+		$readable  = self::readable( $data, $context );
 		$results   = array();
 		$failed    = array();
 		$succeeded = 0;
@@ -879,22 +929,22 @@ class Submit_Handler {
 			try {
 				switch ( $base ) {
 					case 'email':
-						$result = $this->action_email( $type, $data, $settings, $context );
+						$result = $this->action_email( $type, $readable, $settings, $context );
 						break;
 					case self::COLLECT_SUBMISSIONS:
-						$result = $this->action_collect( $data, $settings, $context );
+						$result = $this->action_collect( $readable, $settings, $context );
 						break;
 					case 'webhook':
 						$result = $this->action_webhook( $data, $settings, $context );
 						break;
 					case 'redirect':
-						$result = $this->action_redirect( $data, $settings, $context );
+						$result = $this->action_redirect( $readable, $settings, $context );
 						break;
 					case 'popup':
 						$result = $this->action_popup( $settings );
 						break;
 					case 'mailchimp':
-						$result = $this->action_mailchimp( $data, $settings, $context );
+						$result = $this->action_mailchimp( array_diff_key( $data, array_flip( $context['password_fields'] ) ), $settings, $context );
 						break;
 					default:
 						$custom = \OpenBuilder\Compat\ProHooks::atomic_action( $type );

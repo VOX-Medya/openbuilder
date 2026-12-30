@@ -72,13 +72,13 @@ class Stripe_Button extends Payment_Button {
 
 		<form class="elementor-stripe-form">
 			<input type="hidden" name="url" value="<?php echo esc_attr( admin_url( 'admin-ajax.php' ) ); ?>">
-			<input type="hidden" name="action" value="submit_stripe_form"/>
+			<input type="hidden" name="action" value="<?php echo esc_attr( Stripe_Checkout::ACTION ); ?>"/>
 			<input type="hidden" name="widget_id" value="<?php echo esc_attr( $this->get_id() ); ?>"/>
 			<input type="hidden" name="current_url" value="<?php echo esc_attr( $self ); ?>"/>
 			<input type="hidden" name="custom_error_msg" value="<?php echo esc_attr( $s['custom_messages'] ); ?>" />
 			<input type="hidden" name="custom_error_msg_global" value="<?php echo esc_attr( $s['error_message_global'] ); ?>" />
 			<input type="hidden" name="custom_error_msg_payment" value="<?php echo esc_attr( $s['error_message_payment'] ); ?>" />
-			<?php wp_nonce_field( 'stripe_form_submit', 'stripe_form_submit_nonce' ); ?>
+			<?php wp_nonce_field( Stripe_Checkout::ACTION, 'stripe_form_submit_nonce' ); ?>
 			<input type="hidden" name="open_in_new_window" value="<?php echo esc_attr( $s['open_in_new_window'] ); ?>"/>
 			<?php
 			$this->print_button_tag( 'button' );

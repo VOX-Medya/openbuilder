@@ -41,6 +41,6 @@ class Cf7db extends Action_Base {
 	 * {@inheritdoc}
 	 */
 	public function run( $record, $handler ) {
-		do_action( 'cfdb_submit', $record->get_formatted_data( true ) );
+		do_action( 'cfdb_submit', $record->get_formatted_data( true, true ) );
 	}
 }

@@ -24,8 +24,9 @@ class Mini_Cart {
 	const ACTION = 'openbuilder_menu_cart_fragments';
 
 	/**
-	 * Option that tells whether our mini cart template replaces the store's
-	 * (same option the saved sites already have).
+	 * Option of saved sites, never written here: `yes` replaces the store's mini
+	 * cart template everywhere, `no` leaves the store's template everywhere.
+	 * Without it only the menu cart widget shows our template.
 	 */
 	const OPTION = 'elementor_use_mini_cart_template';
 
@@ -55,6 +56,17 @@ class Mini_Cart {
 			return __DIR__ . '/templates/cart/mini-cart.php';
 		}
 		return $template;
+	}
+
+	/**
+	 * Prints the contents of the menu cart widget.
+	 */
+	public static function render_contents() {
+		if ( 'no' === get_option( self::OPTION, '' ) ) {
+			woocommerce_mini_cart();
+			return;
+		}
+		include __DIR__ . '/templates/cart/mini-cart.php';
 	}
 
 	/**
@@ -129,7 +141,7 @@ class Mini_Cart {
 	}
 
 	/**
-	 * Subtotal and counter of every menu cart button, sent with the store's fragments.
+	 * Subtotal, counter and contents of every menu cart, sent with the store's fragments.
 	 *
 	 * @param array $fragments Fragments.
 	 * @return array
@@ -143,6 +155,14 @@ class Mini_Cart {
 		$fragments['.elementor-menu-cart__toggle_button span.elementor-button-text']     = '<span class="elementor-button-text">' . WC()->cart->get_cart_subtotal() . '</span>';
 		$fragments['.elementor-menu-cart__toggle_button span.elementor-button-icon-qty'] = '<span class="elementor-button-icon-qty" data-counter=' . (int) $count . '>' . (int) $count . '</span>';
 
+		// The store fills every cart container with its own template first; fragments are applied in
+		// order, so this one then replaces the contents inside the menu cart widget only.
+		if ( ! in_array( get_option( self::OPTION, '' ), array( 'yes', 'no' ), true ) ) {
+			ob_start();
+			self::render_contents();
+			$fragments['.elementor-menu-cart__main div.widget_shopping_cart_content'] = '<div class="widget_shopping_cart_content">' . ob_get_clean() . '</div>';
+		}
+
 		return $fragments;
 	}
 
@@ -155,10 +175,10 @@ class Mini_Cart {
 			wp_send_json( array() );
 		}
 
-		$templates = isset( $_POST['templates'] ) ? (array) wp_unslash( $_POST['templates'] ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- cast to ids below.
+		$templates = isset( $_POST['templates'] ) ? array_map( 'absint', (array) wp_unslash( $_POST['templates'] ) ) : array();
 		$fragments = array();
 
-		foreach ( array_unique( array_map( 'absint', $templates ) ) as $id ) {
+		foreach ( array_unique( $templates ) as $id ) {
 			if ( ! $id || ! $this->can_read( $id ) ) {
 				continue;
 			}

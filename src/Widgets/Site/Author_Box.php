@@ -832,7 +832,7 @@ class Author_Box extends Widget_Base {
 				)
 			);
 		}
-		// phpcs:disable WordPress.Security.EscapeOutput.OutputNotEscaped -- Tags are validated, attributes escaped, name and bio come from the user profile or the editor.
+		// phpcs:disable WordPress.Security.EscapeOutput.OutputNotEscaped -- Link tags are fixed, and the name tag is validated above.
 		?>
 		<div class="elementor-author-box">
 			<?php if ( $print_avatar ) : ?>
@@ -844,13 +844,13 @@ class Author_Box extends Widget_Base {
 				<?php if ( $print_name ) : ?>
 					<<?php echo $link_tag; ?> <?php $this->print_render_attribute_string( 'author_link' ); ?>>
 						<<?php echo $name_tag; ?> class="elementor-author-box__name">
-							<?php echo $author['display_name']; ?>
+							<?php echo wp_kses_post( $author['display_name'] ); ?>
 						</<?php echo $name_tag; ?>>
 					</<?php echo $link_tag; ?>>
-				<?php endif; ?>
+				<?php endif; // phpcs:enable WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 				<?php if ( $print_bio ) : ?>
 					<div class="elementor-author-box__bio">
-						<?php echo $author['bio']; ?>
+						<?php echo wp_kses_post( $author['bio'] ); ?>
 					</div>
 				<?php endif; ?>
 				<?php if ( $print_link ) : ?>
@@ -861,6 +861,5 @@ class Author_Box extends Widget_Base {
 			</div>
 		</div>
 		<?php
-		// phpcs:enable
 	}
 }

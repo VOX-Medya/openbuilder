@@ -108,7 +108,7 @@ class Frontend {
 		$queried = get_queried_object();
 		$route   = array(
 			'title'   => $this->get_title(),
-			'url'     => Note::clean_url( isset( $_SERVER['REQUEST_URI'] ) ? wp_unslash( $_SERVER['REQUEST_URI'] ) : '' ), // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+			'url'     => Note::clean_url( isset( $_SERVER['REQUEST_URI'] ) ? esc_url_raw( wp_unslash( $_SERVER['REQUEST_URI'] ) ) : '' ),
 			'post_id' => null,
 		);
 

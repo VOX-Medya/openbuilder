@@ -79,9 +79,7 @@ class Loop_Filter {
 	public function register() {
 		self::$instance = $this;
 
-		if ( ! empty( $_SERVER['QUERY_STRING'] ) ) {
-			$this->read_query_string( wp_unslash( $_SERVER['QUERY_STRING'] ) ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Parsed and sanitized below.
-		}
+		$this->read_params( self::url_params() );
 
 		add_filter( 'elementor/query/query_args', array( $this, 'filter_loop_query' ), 10, 2 );
 		add_filter( 'paginate_links', array( $this, 'remove_rest_route' ) );
@@ -115,14 +113,25 @@ class Loop_Filter {
 	}
 
 	/**
+	 * Parameters of the current address, decoded and sanitized.
+	 *
+	 * @return array
+	 */
+	public static function url_params() {
+		$params = array();
+		foreach ( map_deep( wp_unslash( $_GET ), 'sanitize_text_field' ) as $key => $value ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read only: narrows a public listing.
+			// Addresses copied from HTML may still carry `&amp;`.
+			$params[ sanitize_text_field( preg_replace( '/^amp;/', '', (string) $key ) ) ] = $value;
+		}
+		return $params;
+	}
+
+	/**
 	 * Reads `e-filter-*` parameters.
 	 *
-	 * @param string $query_string Query string.
+	 * @param array $params Parameters from url_params().
 	 */
-	private function read_query_string( $query_string ) {
-		$params = array();
-		wp_parse_str( htmlspecialchars_decode( (string) $query_string ), $params );
-
+	private function read_params( array $params ) {
 		foreach ( $params as $key => $value ) {
 			if ( ! is_string( $value ) || ! preg_match( '/^e-filter-([a-z0-9]{7})-([a-z0-9_\-]+)$/', $key, $match ) ) {
 				continue;
@@ -167,7 +176,15 @@ class Loop_Filter {
 			}
 		}
 
-		return array( explode( $separator, $value ), $join );
+		// Cleaned one by one: the separators would not survive. Decoded slugs, like the ones the filter widget compares with.
+		$terms = array();
+		foreach ( explode( $separator, $value ) as $term ) {
+			$term = urldecode( sanitize_title( $term ) );
+			if ( '' !== $term ) {
+				$terms[] = $term;
+			}
+		}
+		return array( $terms, $join );
 	}
 
 	/**

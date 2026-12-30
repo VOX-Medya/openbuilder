@@ -22469,3 +22469,7 @@ msgstr "Los fragmentos de código guardados en este sitio ya no se ejecutan: est
 #: src/Admin/Snippets_Notice.php:71
 msgid "Do not show this again"
 msgstr "No volver a mostrar"
+
+#: src/Widgets/Forms/Upload_Storage.php
+msgid "File not found."
+msgstr "Archivo no encontrado."

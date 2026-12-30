@@ -315,7 +315,8 @@ class Search extends Widget_Base {
 			$plugin->documents->switch_to_document( $doc );
 			$css = ( new Loop_Dynamic_Css( $post_id, $template_id ) )->get_content();
 			if ( ! empty( $css ) ) {
-				printf( '<style id="%s">%s</style>', esc_attr( 'loop-dynamic-' . $template_id ), str_replace( '.elementor-' . $post_id, '.e-loop-item-' . $post_id, $css ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Generated CSS.
+				// The CSS differs per item. The scripts skip styles whose ID is on the page already, so the ID names the item.
+				\OpenBuilder\Support\Inline_Style::print_css( 'openbuilder-loop-dynamic-' . $template_id . '-' . $post_id, str_replace( '.elementor-' . $post_id, '.e-loop-item-' . $post_id, $css ) );
 				$plugin->documents->restore_document();
 			}
 		}

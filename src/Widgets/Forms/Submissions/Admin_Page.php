@@ -575,7 +575,19 @@ class Admin_Page {
 		foreach ( $row['values'] as $value ) {
 			$label = isset( $labels[ $value['key'] ] ) ? $labels[ $value['key'] ] : $value['key'];
 			$text  = (string) $value['value'];
-			$cell  = wp_http_validate_url( $text ) ? '<a href="' . esc_url( $text ) . '">' . esc_html( $text ) . '</a>' : nl2br( esc_html( $text ) );
+			// An upload field with several files holds their addresses in one list.
+			$urls = preg_split( '#\s*,\s*(?=https?://)#i', $text );
+			$cell = count( array_filter( $urls, 'wp_http_validate_url' ) ) === count( $urls )
+				? implode(
+					'<br>',
+					array_map(
+						static function ( $url ) {
+							return '<a href="' . esc_url( $url ) . '">' . esc_html( $url ) . '</a>';
+						},
+						$urls
+					)
+				)
+				: nl2br( esc_html( $text ) );
 			echo '<tr><th scope="row">' . esc_html( $label ) . '</th><td>' . $cell . '</td></tr>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped above.
 		}
 		echo '</tbody></table></article>';

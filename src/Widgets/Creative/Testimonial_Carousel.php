@@ -71,12 +71,12 @@ class Testimonial_Carousel extends Carousel_Base {
 		}
 		$html = '<cite class="elementor-testimonial__cite">';
 		if ( ! empty( $slide['name'] ) ) {
-			$html .= '<span class="elementor-testimonial__name">' . $slide['name'] . '</span>';
+			$html .= '<span class="elementor-testimonial__name">' . wp_kses_post( $slide['name'] ) . '</span>';
 		}
 		if ( ! empty( $slide['title'] ) ) {
-			$html .= '<span class="elementor-testimonial__title">' . $slide['title'] . '</span>';
+			$html .= '<span class="elementor-testimonial__title">' . wp_kses_post( $slide['title'] ) . '</span>';
 		}
-		echo $html . '</cite>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Widget text, printed as saved.
+		echo $html . '</cite>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Name and title are filtered above.
 	}
 
 	/**
@@ -97,7 +97,7 @@ class Testimonial_Carousel extends Carousel_Base {
 			<?php if ( $slide['content'] ) : ?>
 				<div class="elementor-testimonial__content">
 					<div class="elementor-testimonial__text">
-						<?php echo $slide['content']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Widget text, printed as saved. ?>
+						<?php echo wp_kses_post( $slide['content'] ); ?>
 					</div>
 					<?php $this->print_cite( $slide, 'outside' ); ?>
 				</div>

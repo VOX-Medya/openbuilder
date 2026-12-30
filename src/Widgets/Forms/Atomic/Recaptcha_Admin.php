@@ -15,13 +15,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 /**
  * Key ID, project ID, API key, threshold and a "Validate" button, with Pro's field names (so saved settings
- * carry over) and its `elementor_pro_recaptcha_score_validate` request.
+ * carry over).
  */
 class Recaptcha_Admin {
 
 	const SECTION_ID      = 'recaptcha_score';
-	const VALIDATE_ACTION = 'elementor_pro_recaptcha_score_validate';
-	const VALIDATE_BUTTON = 'elementor_pro_recaptcha_score_validate_button';
+	const VALIDATE_ACTION = 'openbuilder_recaptcha_score_validate';
+	const VALIDATE_BUTTON = 'openbuilder_recaptcha_score_validate_button';
 	const SECTION_ANCHOR  = 'elementor-pro-recaptcha-score-section';
 	const SECTION_ARG     = 'elementor_settings_section';
 	const SETUP_GUIDE_URL = 'https://developers.google.com/recaptcha/docs/v3';

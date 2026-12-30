@@ -326,14 +326,14 @@ class Gallery extends Base {
 						if ( $has_title && ! empty( $data[ $title_key ] ) ) :
 							?>
 								<div <?php $this->print_render_attribute_string( 'gallery_item_title' ); ?>>
-									<?php echo $data[ $title_key ]; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Attachment text, printed as before. ?>
+									<?php echo wp_kses_post( $data[ $title_key ] ); ?>
 								</div>
 							<?php
 						endif;
 						if ( $has_desc && ! empty( $data[ $desc_key ] ) ) :
 							?>
 								<div <?php $this->print_render_attribute_string( 'gallery_item_description' ); ?>>
-									<?php echo $data[ $desc_key ]; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Attachment text, printed as before. ?>
+									<?php echo wp_kses_post( $data[ $desc_key ] ); ?>
 								</div>
 							<?php
 						endif;

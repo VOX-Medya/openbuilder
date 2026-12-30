@@ -83,7 +83,7 @@
 					url: this.field( $form, 'url' ),
 					dataType: 'json',
 					data: {
-						action: 'submit_stripe_form',
+						action: 'openbuilder_stripe_checkout',
 						data: {
 							postId: this.$element.closest( '[data-elementor-id]' ).attr( 'data-elementor-id' ),
 							widgetId: this.getID(),

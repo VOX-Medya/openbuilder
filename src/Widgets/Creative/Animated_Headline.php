@@ -80,6 +80,26 @@ class Animated_Headline extends Base {
 	}
 
 	/**
+	 * Filters a rotating word and replaces spaces outside HTML tags.
+	 *
+	 * @param string $word Rotating word.
+	 * @return string
+	 */
+	private static function format_rotating_word( $word ) {
+		$word  = wp_kses_post( $word );
+		$parts = preg_split( '/(<(?:[^<>"\']++|"[^"]*"|\'[^\']*\')*>)/', $word, -1, PREG_SPLIT_DELIM_CAPTURE );
+		if ( false === $parts ) {
+			return $word;
+		}
+		foreach ( $parts as $index => $part ) {
+			if ( 0 === $index % 2 ) {
+				$parts[ $index ] = str_replace( ' ', '&nbsp;', $part );
+			}
+		}
+		return implode( '', $parts );
+	}
+
+	/**
 	 * {@inheritdoc}
 	 */
 	protected function render() {
@@ -113,7 +133,7 @@ class Animated_Headline extends Base {
 			foreach ( explode( "\n", $s['rotating_text'] ) as $i => $word ) :
 				?>
 			<span class="elementor-headline-dynamic-text<?php echo 0 === $i ? ' elementor-headline-text-active' : ''; ?>">
-				<?php echo str_replace( ' ', '&nbsp;', $word ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Saved editor content, printed as before. ?>
+				<?php echo self::format_rotating_word( $word ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- The formatter filters the word before replacing spaces in text. ?>
 			</span>
 				<?php
 			endforeach;

@@ -304,6 +304,9 @@ class Mailing_Services {
 			if ( ! is_array( $item ) || empty( $item['remote_id'] ) || empty( $item['local_id'] ) || ! isset( $fields[ $item['local_id'] ]['value'] ) ) {
 				continue;
 			}
+			if ( isset( $fields[ $item['local_id'] ]['type'] ) && 'password' === $fields[ $item['local_id'] ]['type'] ) {
+				continue; // A password has no place in a mailing list.
+			}
 			$value = $fields[ $item['local_id'] ]['value'];
 			// Blank is "not filled in"; a zero is a real answer.
 			if ( '' === $value || array() === $value ) {
@@ -559,7 +562,7 @@ class Mailing_Services {
 			}
 			$custom = array();
 			foreach ( (array) $record->get( 'fields' ) as $id => $field ) {
-				if ( $id !== $email_field && isset( $field['value'] ) && '' !== $field['value'] ) {
+				if ( $id !== $email_field && isset( $field['value'] ) && '' !== $field['value'] && ( ! isset( $field['type'] ) || 'password' !== $field['type'] ) ) {
 					$custom[ $id ] = $field['value'];
 				}
 			}

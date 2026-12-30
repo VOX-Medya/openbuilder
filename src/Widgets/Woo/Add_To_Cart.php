@@ -67,17 +67,6 @@ class Add_To_Cart extends \Elementor\Widget_Button {
 	}
 
 	/**
-	 * `esc_html` filter used while the form renders: keeps markup in the button text.
-	 *
-	 * @param string $safe_text Escaped text.
-	 * @param string $text      Raw text.
-	 * @return string
-	 */
-	public function keep_button_markup( $safe_text, $text ) {
-		return $text;
-	}
-
-	/**
 	 * Prints the button or the quantity form.
 	 */
 	protected function render() {
@@ -171,15 +160,18 @@ class Add_To_Cart extends \Elementor\Widget_Button {
 			return;
 		}
 
-		$text = function () {
-			ob_start();
-			$this->render_text();
-			return ob_get_clean();
+		// The store escapes the button text, icon markup included. A placeholder goes through
+		// the store's template instead, and only this button's text is put in its place.
+		ob_start();
+		$this->render_text();
+		$markup      = ob_get_clean();
+		$placeholder = 'obtext' . wp_generate_password( 20, false );
+		$text        = static function () use ( $placeholder ) {
+			return $placeholder;
 		};
 
 		add_filter( 'woocommerce_get_stock_html', '__return_empty_string' );
 		add_filter( 'woocommerce_product_single_add_to_cart_text', $text );
-		add_filter( 'esc_html', array( $this, 'keep_button_markup' ), 10, 2 );
 
 		ob_start();
 		woocommerce_template_single_add_to_cart();
@@ -187,8 +179,17 @@ class Add_To_Cart extends \Elementor\Widget_Button {
 
 		remove_filter( 'woocommerce_product_single_add_to_cart_text', $text );
 		remove_filter( 'woocommerce_get_stock_html', '__return_empty_string' );
-		remove_filter( 'esc_html', array( $this, 'keep_button_markup' ) );
 
-		echo str_replace( 'single_add_to_cart_button', 'single_add_to_cart_button elementor-button', $form ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Store markup.
+		// A theme's template may also print the text in an attribute, where markup does not belong.
+		$form = preg_replace_callback(
+			'/<[^<>]*' . $placeholder . '[^<>]*>/',
+			static function ( $tag ) use ( $placeholder, $markup ) {
+				return str_replace( $placeholder, esc_attr( trim( wp_strip_all_tags( $markup ) ) ), $tag[0] );
+			},
+			$form
+		);
+		$form = str_replace( $placeholder, $markup, $form );
+
+		echo str_replace( 'single_add_to_cart_button', 'single_add_to_cart_button elementor-button', $form ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Store markup, with the button text as Elementor's button widget prints it.
 	}
 }

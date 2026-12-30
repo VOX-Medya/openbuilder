@@ -109,7 +109,7 @@ abstract class Form_Widget_Base extends Widget_Base {
 
 		$value = empty( $item['field_value'] ) ? '' : $item['field_value'];
 
-		return '<textarea ' . $this->get_render_attribute_string( $key ) . '>' . $value . '</textarea>';
+		return '<textarea ' . $this->get_render_attribute_string( $key ) . '>' . esc_textarea( $value ) . '</textarea>';
 	}
 
 	/**
@@ -214,7 +214,7 @@ abstract class Form_Widget_Base extends Widget_Base {
 				$this->add_render_attribute( $element_key, 'required', 'required' );
 			}
 
-			$html .= '<span class="elementor-field-option"><input ' . $this->get_render_attribute_string( $element_key ) . '> <label for="' . $html_id . '">' . $label . '</label></span>';
+			$html .= '<span class="elementor-field-option"><input ' . $this->get_render_attribute_string( $element_key ) . '> <label for="' . esc_attr( $html_id ) . '">' . wp_kses_post( $label ) . '</label></span>';
 		}
 
 		return $html . '</div>';

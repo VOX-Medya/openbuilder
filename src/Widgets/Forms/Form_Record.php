@@ -17,7 +17,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 class Form_Record {
 
 	/**
-	 * Raw posted values by field ID.
+	 * Stands for a password wherever people read a submission. The length says
+	 * nothing about the real one.
+	 */
+	const MASK = '********';
+
+	/**
+	 * Posted values by field ID, sanitized.
 	 *
 	 * @var array
 	 */
@@ -67,18 +73,22 @@ class Form_Record {
 	public function __construct( $sent_data, $form ) {
 		$this->form_type     = isset( $form['widgetType'] ) ? $form['widgetType'] : 'form';
 		$this->form_settings = $form['settings'];
-		$this->sent_data     = is_array( $sent_data ) ? stripslashes_deep( $sent_data ) : array();
 
-		$this->set_fields();
+		$this->set_fields( is_array( $sent_data ) ? stripslashes_deep( $sent_data ) : array() );
 		if ( ! empty( $this->form_settings['form_metadata'] ) ) {
 			$this->meta = $this->get_form_meta( $this->form_settings['form_metadata'] );
 		}
 	}
 
 	/**
-	 * Builds the field list from the saved fields.
+	 * Builds the field list from the saved fields. Everything kept on the
+	 * record, `raw_value` and `sent_data` included, is sanitized here.
+	 *
+	 * @param array $sent Posted values, unslashed.
 	 */
-	private function set_fields() {
+	private function set_fields( array $sent ) {
+		$this->sent_data = map_deep( $sent, 'sanitize_text_field' );
+
 		foreach ( (array) $this->form_settings['form_fields'] as $form_field ) {
 			$id    = $form_field['custom_id'];
 			$field = array(
@@ -100,14 +110,29 @@ class Form_Record {
 				$field['field_max'] = isset( $form_field['field_max'] ) ? $form_field['field_max'] : '';
 			}
 
-			if ( isset( $this->sent_data[ $id ] ) ) {
-				$field['raw_value'] = $this->sent_data[ $id ];
-				$value              = is_array( $field['raw_value'] ) ? implode( ', ', $field['raw_value'] ) : $field['raw_value'];
-				$field['value']     = $this->sanitize( $field, $value );
+			if ( isset( $sent[ $id ] ) ) {
+				$list           = is_array( $sent[ $id ] );
+				$field['value'] = $this->sanitize( $field, $list ? implode( ', ', array_filter( $sent[ $id ], 'is_scalar' ) ) : $sent[ $id ] );
+
+				// A list keeps its items apart; a single value is the cleaned value itself.
+				$field['raw_value']     = $list ? $this->sent_data[ $id ] : $field['value'];
+				$this->sent_data[ $id ] = $field['raw_value'];
 			}
 
 			$this->fields[ $id ] = $field;
 		}
+	}
+
+	/**
+	 * Cleans one line of text. An address is cleaned as an address: the text
+	 * rules would drop its percent codes ("a%20b" would become "ab").
+	 *
+	 * @param string $value Value.
+	 * @return string
+	 */
+	public static function sanitize_line( $value ) {
+		$value = trim( (string) $value );
+		return preg_match( '#^https?://[^\s<>"]+$#i', $value ) ? sanitize_url( $value, array( 'http', 'https' ) ) : sanitize_text_field( $value );
 	}
 
 	/**
@@ -120,8 +145,9 @@ class Form_Record {
 	private function sanitize( $field, $value ) {
 		switch ( $field['type'] ) {
 			case 'text':
-			case 'password':
 			case 'hidden':
+				return self::sanitize_line( $value );
+			case 'password':
 			case 'search':
 			case 'checkbox':
 			case 'radio':
@@ -293,6 +319,24 @@ class Form_Record {
 	}
 
 	/**
+	 * The fields as people may read them: a password is only shown as filled in.
+	 * Emails, chat messages and stored submissions use this list. The record
+	 * keeps the real value for the checks, webhooks and custom actions.
+	 *
+	 * @return array
+	 */
+	public function get_readable_fields() {
+		$fields = $this->fields;
+		foreach ( $fields as $id => $field ) {
+			if ( 'password' === $field['type'] && '' !== $field['value'] ) {
+				$fields[ $id ]['value']     = self::MASK;
+				$fields[ $id ]['raw_value'] = self::MASK;
+			}
+		}
+		return $fields;
+	}
+
+	/**
 	 * Removes a field.
 	 *
 	 * @param string $id Field ID.
@@ -318,11 +362,13 @@ class Form_Record {
 	 * Fields (and optionally metadata) as label => value.
 	 *
 	 * @param bool $with_meta Include metadata.
+	 * @param bool $readable  Mask passwords, see get_readable_fields().
 	 * @return array
 	 */
-	public function get_formatted_data( $with_meta = false ) {
+	public function get_formatted_data( $with_meta = false, $readable = false ) {
 		$out    = array();
-		$fields = $with_meta ? array_merge( $this->fields, $this->meta ) : $this->fields;
+		$fields = $readable ? $this->get_readable_fields() : $this->fields;
+		$fields = $with_meta ? array_merge( $fields, $this->meta ) : $fields;
 		foreach ( $fields as $key => $field ) {
 			$label         = empty( $field['title'] ) ? esc_html__( 'No Label', 'openbuilder' ) . ' ' . $key : $field['title'];
 			$out[ $label ] = $field['value'];
@@ -392,17 +438,18 @@ class Form_Record {
 	}
 
 	/**
-	 * Replaces `[field id="…"]` shortcodes with submitted values.
+	 * Replaces `[field id="…"]` shortcodes with submitted values, passwords masked.
 	 *
 	 * @param string $setting   Text.
 	 * @param bool   $urlencode Encode values for URLs.
 	 * @return string
 	 */
 	public function replace_setting_shortcodes( $setting, $urlencode = false ) {
+		$fields = $this->get_readable_fields();
 		return preg_replace_callback(
 			'/(\[field[^]]*id="(\w+)"[^]]*\])/',
-			function ( $matches ) use ( $urlencode ) {
-				$value = isset( $this->fields[ $matches[2] ] ) ? $this->fields[ $matches[2] ]['value'] : '';
+			function ( $matches ) use ( $urlencode, $fields ) {
+				$value = isset( $fields[ $matches[2] ] ) ? $fields[ $matches[2] ]['value'] : '';
 				return $urlencode ? urlencode( $value ) : $value; // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions -- "+" for spaces, like saved redirect URLs expect.
 			},
 			(string) $setting

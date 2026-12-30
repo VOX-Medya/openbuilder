@@ -9,14 +9,15 @@ namespace OpenBuilder\Widgets\Forms\Fields;
 
 use OpenBuilder\Widgets\Forms\Ajax_Handler;
 use OpenBuilder\Widgets\Forms\Form_Record;
+use OpenBuilder\Widgets\Forms\Upload_Storage;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
 /**
- * File input. Files are checked by extension, size and content, then stored
- * in uploads/elementor/forms (the folder saved submissions already link to).
+ * File input. Files are checked by extension, size and content, then handed
+ * to Upload_Storage, which keeps them out of the web server's reach.
  */
 class Upload extends Field_Base {
 
@@ -250,91 +251,6 @@ class Upload extends Field_Base {
 	}
 
 	/**
-	 * Storage folder, created with protection files.
-	 *
-	 * @return string
-	 */
-	private function upload_dir() {
-		$uploads = wp_upload_dir();
-		$path    = apply_filters( 'openbuilder/forms/upload_path', $uploads['basedir'] . '/elementor/forms' );
-		if ( ! file_exists( $path . '/index.php' ) ) {
-			wp_mkdir_p( $path );
-			$files = array(
-				'index.php' => "<?php\n// Silence is golden.",
-				'.htaccess' => "Options -Indexes\n<ifModule mod_headers.c>\n\t<Files *.*>\n       Header set Content-Disposition attachment\n\t</Files>\n</IfModule>",
-			);
-			foreach ( $files as $name => $content ) {
-				if ( ! file_exists( trailingslashit( $path ) . $name ) ) {
-					@file_put_contents( trailingslashit( $path ) . $name, $content ); // phpcs:ignore WordPress.PHP.NoSilencedErrors,WordPress.WP.AlternativeFunctions
-				}
-			}
-		}
-		return $path;
-	}
-
-	/**
-	 * Moves an uploaded file that passed the field's own checks into the storage folder.
-	 *
-	 * @param array  $file One entry of $_FILES.
-	 * @param string $dir  Storage folder.
-	 * @param string $name File name in that folder.
-	 * @return string Path of the stored file, empty when WordPress refused it.
-	 */
-	private function store( array $file, $dir, $name ) {
-		if ( ! function_exists( 'wp_handle_upload' ) ) {
-			require_once ABSPATH . 'wp-admin/includes/file.php';
-		}
-		$folder = static function ( $uploads ) use ( $dir ) {
-			$uploads['path']   = untrailingslashit( $dir );
-			$uploads['subdir'] = '';
-			$uploads['error']  = false;
-			return $uploads;
-		};
-
-		add_filter( 'upload_dir', $folder, PHP_INT_MAX );
-		try {
-			// Type and size were checked against the field's own settings; the name is ours, never the visitor's.
-			$result = wp_handle_upload(
-				$file,
-				array(
-					'test_form'                => false,
-					'test_type'                => false,
-					'test_size'                => false,
-					'unique_filename_callback' => static function () use ( $name ) {
-						return $name;
-					},
-				)
-			);
-		} finally {
-			remove_filter( 'upload_dir', $folder, PHP_INT_MAX );
-		}
-
-		if ( empty( $result['file'] ) || ! empty( $result['error'] ) ) {
-			return '';
-		}
-		// Another plugin may have converted the file, but it has to stay in the protected folder.
-		if ( untrailingslashit( wp_normalize_path( dirname( $result['file'] ) ) ) !== untrailingslashit( wp_normalize_path( $dir ) ) ) {
-			wp_delete_file( $result['file'] );
-			wp_delete_file( trailingslashit( $dir ) . $name );
-			return '';
-		}
-		@chmod( $result['file'], 0644 ); // phpcs:ignore WordPress.PHP.NoSilencedErrors,WordPress.WP.AlternativeFunctions
-		$this->stored[] = $result['file'];
-		return $result['file'];
-	}
-
-	/**
-	 * Public URL of a stored file.
-	 *
-	 * @param string $name File name.
-	 * @return string
-	 */
-	private function file_url( $name ) {
-		$uploads = wp_upload_dir();
-		return apply_filters( 'openbuilder/forms/upload_url', $uploads['baseurl'] . '/elementor/forms/' . $name, $name );
-	}
-
-	/**
 	 * {@inheritdoc}
 	 */
 	public function process_field( $field, Form_Record $record, Ajax_Handler $handler ) {
@@ -357,29 +273,32 @@ class Upload extends Field_Base {
 				continue;
 			}
 
-			$dir = $this->upload_dir();
-			if ( ! is_dir( $dir ) || ! wp_is_writable( $dir ) ) {
-				$handler->add_admin_error_message( esc_html__( 'The upload folder is missing or not writable.', 'openbuilder' ) );
-				continue;
-			}
-
-			$target = $this->store( $file, $dir, wp_unique_filename( $dir, uniqid() . '.' . $extension ) );
-			if ( $target ) {
-				$record->add_file(
-					$id,
-					$index,
-					array(
-						'path' => $target,
-						'url'  => $this->file_url( wp_basename( $target ) ),
-					)
-				);
+			// Type and size were checked against the field's own settings.
+			$stored = Upload_Storage::store(
+				$file,
+				array(
+					'test_form' => false,
+					'test_type' => false,
+					'test_size' => false,
+				)
+			);
+			if ( empty( $stored['error'] ) ) {
+				$this->stored[] = $stored['path'];
+				$record->add_file( $id, $index, $stored );
 			} else {
-				// The submission fails as a whole: files of it that were stored already must not stay behind.
-				array_map( 'wp_delete_file', $this->stored );
-				$this->stored = array();
+				$handler->add_admin_error_message( esc_html( $stored['error'] ) );
 				$handler->add_error( $id, esc_html__( 'The file could not be saved.', 'openbuilder' ) );
 			}
 		}
+	}
+
+	/**
+	 * Deletes the files this request has stored. The form handler calls it when
+	 * the submission is refused, whichever field is the reason.
+	 */
+	public function discard() {
+		array_map( 'wp_delete_file', $this->stored );
+		$this->stored = array();
 	}
 
 	/**

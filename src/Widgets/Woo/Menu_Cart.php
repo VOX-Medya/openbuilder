@@ -82,12 +82,6 @@ class Menu_Cart extends Base {
 			wp_enqueue_script( 'wc-cart-fragments' );
 		}
 
-		// The first menu cart switches the mini cart template on, unless it was switched off on purpose.
-		$option = get_option( Mini_Cart::OPTION, '' );
-		if ( '' === $option || 'initial' === $option ) {
-			update_option( Mini_Cart::OPTION, 'yes' );
-		}
-
 		self::render_cart( $settings );
 	}
 
@@ -192,7 +186,7 @@ class Menu_Cart extends Base {
 							<div class="widget_shopping_cart_content">
 								<?php
 								if ( $edit_mode ) {
-									woocommerce_mini_cart();
+									Mini_Cart::render_contents();
 								}
 								?>
 							</div>

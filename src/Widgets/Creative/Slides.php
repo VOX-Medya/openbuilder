@@ -139,13 +139,13 @@ class Slides extends Base {
 		}
 		$html .= '<' . $outer_tag . ' class="swiper-slide-inner" ' . $outer_attrs . '><div class="swiper-slide-contents">';
 		if ( $slide['heading'] ) {
-			$html .= '<' . $title_tag . ' class="elementor-slide-heading">' . $slide['heading'] . '</' . $title_tag . '>';
+			$html .= '<' . $title_tag . ' class="elementor-slide-heading">' . wp_kses_post( $slide['heading'] ) . '</' . $title_tag . '>';
 		}
 		if ( $slide['description'] ) {
-			$html .= '<' . $desc_tag . ' class="elementor-slide-description">' . $slide['description'] . '</' . $desc_tag . '>';
+			$html .= '<' . $desc_tag . ' class="elementor-slide-description">' . wp_kses_post( $slide['description'] ) . '</' . $desc_tag . '>';
 		}
 		if ( $slide['button_text'] ) {
-			$html .= '<' . $button_tag . ' ' . $button_link . ' ' . $this->get_render_attribute_string( 'button' ) . '>' . $slide['button_text'] . '</' . $button_tag . '>';
+			$html .= '<' . $button_tag . ' ' . $button_link . ' ' . $this->get_render_attribute_string( 'button' ) . '>' . wp_kses_post( $slide['button_text'] ) . '</' . $button_tag . '>';
 		}
 		$html .= '</div></' . $outer_tag . '>';
 
@@ -193,7 +193,7 @@ class Slides extends Base {
 		<?php endif; ?>
 			<div <?php $this->print_render_attribute_string( 'wrapper' ); ?>>
 				<div class="swiper-wrapper elementor-slides">
-					<?php echo $html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Slide content as saved, attributes escaped. ?>
+					<?php echo $html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Slide text is filtered, tags are validated or fixed, and attributes are escaped. ?>
 				</div>
 				<?php if ( $many && $arrows ) : ?>
 						<div class="elementor-swiper-button elementor-swiper-button-prev" role="button" tabindex="0" aria-label="<?php echo esc_attr( self::text( 'Previous slide' ) ); ?>">

@@ -48,6 +48,7 @@ Filters:
 | `openbuilder/forms/wp_mail_fields`, `.../wp_mail_headers`, `.../wp_mail_message` | Parts of the email action |
 | `openbuilder/forms/webhooks/request_args`, `.../slack/webhook_args`, `.../discord/webhook_args` | Outgoing requests |
 | `openbuilder/forms/upload_path`, `.../upload_url`, `.../upload/blocked_extensions` | File uploads |
+| `openbuilder/forms/upload_download_allowed` | Whether this visitor may download a form upload (`$allowed`, `$name`) |
 | `openbuilder/forms/atomic/*` | The same for atomic (v4) forms |
 
 Widget families supplied through `openbuilder/widgets/families` may declare a `requires`
@@ -167,6 +168,19 @@ looks for the script's `.json` file.
   Elementor and never loaded by URL. When you register a new script or
   stylesheet, pass its path through `Assets::src()`.
 - `package.json` and `package-lock.json` stay out of release zips (`.distignore`).
+
+## Form uploads
+
+Files sent with a form are stored in `uploads/elementor/forms/protected` under a random name
+(128 bits). The folder has a deny rule for Apache and LiteSpeed. Emails, submissions and webhooks
+carry an `admin-ajax.php?action=openbuilder_form_file&file=…` address that sends the file as a
+download. The address works without a login, because it is opened from emails; whoever has it can
+open the file. Return `false` from `openbuilder/forms/upload_download_allowed` to ask for more,
+for example a login. nginx does not read `.htaccess`: deny the folder in the server configuration
+if you want the same rule there. Files stored before 1.2.4 stay where they were.
+
+A folder set with `openbuilder/forms/upload_path` gets no deny rule, so a site can serve it itself
+together with `openbuilder/forms/upload_url`.
 
 ## Translations
 
